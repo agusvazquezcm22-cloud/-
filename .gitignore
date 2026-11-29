@@ -5,3 +5,6 @@ __pycache__/
 gabriel/entregas/*.mp4
 gabriel/*/salida/render.log
 gabriel/entregas/*.zip
+gabriel/*/salida/*.jpg
+gabriel/*/salida/hoja/
+gabriel/*/__pycache__/
