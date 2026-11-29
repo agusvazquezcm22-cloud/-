@@ -57,9 +57,14 @@ Las frases textuales de Gabriel y cómo se resolvió cada una están en `referen
 - **Cada video o anuncio una sola vez**: si se reusa un clip, ponerle su nombre real de fuente para que `--control` lo detecte.
 - Si la marca no tiene ningún video (Bio.me: sin anuncios activos ni videos en su sitio), se avisa en la entrega.
 
-## Cierre con "Sígueme 👇" (SIEMPRE)
+## Cierre con la tarjeta "Seguir → Siguiendo" (SIEMPRE)
 
-Agus, 2026-11-29: "necesito aplicar el vector de seguirlo, como venimos haciendo con los otros videos". Todo video termina con la etiqueta `T_(['Sígueme'], 620, 80, t0=0.1, emo='👇')` sobre la última toma (la del llamado: "compártelo", "dime si quieres aprender", "sígueme"…), con un `bop` cuando aparece. Plantilla: toma 31 de `50/gabriel50_v01.py` y de `49/gabriel49_v03.py`. El 47 y el 49 v02 salieron sin ella; no se rehacen los ya entregados salvo que lo pidan.
+Agus, 2026-11-29: "necesito que me hagas el vector de seguirme como venimos haciendo con todos los clientes, agarra su foto de perfil". Todo video termina con `tarjeta_seguir(t0=0.1, cy=470, toque=1.2)` (en `_kit/verde_ayudas.py`) sobre la última toma, la del llamado ("compártelo", "dime si quieres aprender", "sígueme"…), en lugar de la etiqueta "Sígueme 👇".
+- Píldora blanca con sombra, avatar redondo con aro verde, "Gabriel Monsalve" + verificado azul, `@gabriel.growthp`, botón verde bosque "Seguir". Sin logo de Instagram ni cursor.
+- Entra subiendo 26 px con fundido de 0,18 s. En `toque` hay una onda blanca, el botón se hunde y pasa a "✓ Siguiendo" gris. Queda hasta el final.
+- Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque.
+- Avatar: `_kit/avatar_gabriel.png`, un cuadro del crudo 49 (37,5 s) con el verde quitado. Instagram responde 429 sin sesión. Si Agus pasa la foto de perfil real, reemplazar ese archivo (cuadrado, ≥ 400 px).
+- Plantilla: toma 31 de `49/gabriel49_v04.py`. El 47, 48 y 50 salieron sin ella y no se rehacen salvo que lo pidan.
 
 ## Base para los próximos videos (Agus, 2026-11-23: "top, seguir así, el cliente va a renovar 30 videos más… quiero que sea una base")
 
