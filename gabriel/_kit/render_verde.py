@@ -105,16 +105,21 @@ def poner_gabriel(dst, fr, lay):
 #   None  = la fuente a pantalla completa, sin Gabriel.
 # El config puede fijar: DIV_Y (alto de la mitad de arriba, 960), DIV_CRUDO_Y (fila del crudo donde empieza la mitad de abajo, 720),
 # DIV_ANCLA (0..1, que parte vertical de la fuente se ve arriba; 0.5 = centro).
-def dividida(fr, crudo, lay, cfg):
+def dividida(fr, crudo, lay, cfg, shot=None):
+    """'ARR' = Gabriel arriba y la fuente abajo (la vista "YO ARRIBA" de la guia del 55/56). Cada toma puede fijar
+    shot['ancla'] (0..1: que franja vertical de la fuente se ve en su mitad; 0 = la de arriba) en vez de DIV_ANCLA."""
     if lay == 'GAB':
         return np.ascontiguousarray(crudo if crudo.shape[:2] == (H, W) else cv2.resize(crudo, (W, H), interpolation=cv2.INTER_AREA))
-    yd = getattr(cfg, 'DIV_Y', 960); cy0 = getattr(cfg, 'DIV_CRUDO_Y', 720); anc = getattr(cfg, 'DIV_ANCLA', 0.5)
+    yd = getattr(cfg, 'DIV_Y', 960); cy0 = getattr(cfg, 'DIV_CRUDO_Y', 720)
+    anc = (shot or {}).get('ancla', getattr(cfg, 'DIV_ANCLA', 0.5))
     out = np.empty((H, W, 3), np.uint8)
-    s0 = int(round((H - yd) * anc))
-    out[:yd] = fr[s0:s0 + yd]
     hb = H - yd
     cy0 = max(0, min(cy0, crudo.shape[0] - hb))
-    out[yd:] = crudo[cy0:cy0 + hb, :W]
+    if lay == 'DIV':
+        s0 = int(round((H - yd) * anc)); out[:yd] = fr[s0:s0 + yd]; out[yd:] = crudo[cy0:cy0 + hb, :W]
+    else:                                                  # 'ARR': mismo tamano de mitades, invertidas
+        s0 = int(round((H - hb) * anc)); out[:yd] = crudo[cy0:cy0 + yd, :W] if yd == hb else cv2.resize(crudo[cy0:cy0 + hb, :W], (W, yd))
+        out[yd:] = fr[s0:s0 + hb]
     out[yd - 3:yd + 3] = 255
     return out
 
@@ -497,7 +502,7 @@ def componer(cfg, shot, t, crudo, seq=True):
         if shot.get('antes'): shot['antes'](pil, tl, T)
         fr = np.asarray(pil).copy()
     lay = shot['gab'](tl) if callable(shot['gab']) else shot['gab']
-    if lay in ('DIV', 'GAB'): fr = dividida(fr, crudo, lay, cfg)
+    if lay in ('DIV', 'ARR', 'GAB'): fr = dividida(fr, crudo, lay, cfg, shot)
     elif lay: poner_gabriel(fr, crudo, lay)
     subs = getattr(cfg, 'SUBS', None)
     if shot.get('texto') or subs:
