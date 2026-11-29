@@ -23,6 +23,10 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - Si Amy arranca una frase y la deja a medias, **se saca entera** y se pasa a la siguiente idea completa. Ejemplo: «ella se llama Ya…» afuera, directo a «Si quieres saber qué fue lo que hizo mi clienta».
 - Nunca dos tramos seguidos con el mismo encuadre: se ve como un salto.
 - El final no se recorta: la última palabra entra completa y después hay cierre.
+- **Respiraciones**: cada toma arranca unos 60 ms antes del primer sonido de voz. Si el corte arranca antes, se oye la inhalación (pasó en «y estas fueron», video 3). Medir el arranque real, no fiarse del tiempo de la transcripción.
+- **Enumeraciones**: cuando Amy dice primero / segundo / número 3, va el número grande en verde (SemiBold 250 px) sobre el subtítulo.
+- **Overlays**: B-roll de Amy entrenando sobre frases que hablan de gimnasio o constancia, y fotos de la clienta a pantalla completa. Usarlos en todos los videos largos.
+- **Ropa clara**: si Amy lleva musculosa blanca, reforzar la sombra del texto (opacidad 0,8, ganancia 3).
 - Antes de entregar: transcribir el audio del resultado y comparar con el guion, y medir el nivel en cada unión. Si una unión cae sobre voz, se corrige.
 
 **Cierre**

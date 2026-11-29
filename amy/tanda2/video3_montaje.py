@@ -16,14 +16,15 @@ ENC = {"2021": {"med": "1440:2560:522:690", "close": "1080:1920:702:882"},
        "2028": {"med": "1440:2560:144:501", "close": "1080:1920:324:693"},
        "2030": {"med": "1080:1920:469:1125", "close": "864:1536:594:1159", "fin": "1080:1920:488:974"}}
 g = lambda t: round(t * FPS) / FPS
-# (toma, t0, t1, encuadre | "foto:<archivo>")  — cortes solo en pausas medidas
-SEG = [("2021", 7.08, 10.12, "med"), ("2021", 10.12, 12.05, "foto:foto_E42.png"),
-       ("2024", 10.52, 15.80, "close"), ("2024", 15.80, 17.80, "med"), ("2024", 17.80, 20.74, "close"),
+# (toma, t0, t1, encuadre | "foto:<archivo>" | "broll:<clip>:<inicio s>")  — cortes solo en pausas medidas.
+# Cada toma arranca ~60 ms antes del primer sonido de voz: si arranca antes se oye la inhalación.
+SEG = [("2021", 7.17, 10.12, "med"), ("2021", 10.12, 12.05, "foto:foto_E42.png"),
+       ("2024", 10.60, 13.62, "close"), ("2024", 13.62, 15.80, "broll:br_squat.mp4:2.0"), ("2024", 15.80, 17.80, "med"), ("2024", 17.80, 20.74, "close"),
        ("2027", 8.96, 12.86, "lejos"), ("2027", 12.86, 17.70, "med"), ("2027", 17.70, 20.34, "close"),
-       ("2028", 35.30, 39.44, "med"), ("2028", 39.44, 41.86, "foto:foto_8ED.png"),
+       ("2028", 35.93, 39.44, "med"), ("2028", 39.44, 41.86, "foto:foto_8ED.png"),
        ("2028", 45.78, 50.42, "close"), ("2028", 50.42, 55.84, "med"), ("2028", 55.84, 58.66, "close"),
-       ("2028", 63.16, 67.02, "med"), ("2028", 67.02, 69.62, "close"),      # fuera: 2 intentos fallidos de «y número 3»
-       ("2030", 6.24, 11.64, "med"), ("2030", 11.64, 15.62, "close"), ("2030", 15.62, 19.40, "foto:foto_A28.png"), ("2030", 19.40, 21.60, "fin")]
+       ("2028", 63.16, 64.18, "med"), ("2028", 64.18, 67.02, "broll:br_rdl.mp4:2.6"), ("2028", 67.02, 69.62, "close"),      # fuera: 2 intentos fallidos de «y número 3»
+       ("2030", 6.24, 7.66, "med"), ("2030", 7.66, 9.50, "broll:br_crunch.mp4:3.0"), ("2030", 9.50, 11.64, "med"), ("2030", 11.64, 15.62, "close"), ("2030", 15.62, 19.40, "foto:foto_A28.png"), ("2030", 19.40, 21.60, "fin")]
 SEG = [(k, g(a), g(b), e) for k, a, b, e in SEG]
 FIN = 14; T_SEGUIR = ("2030", 20.20)
 out0 = []; n = 0
@@ -61,6 +62,9 @@ if "--solo-json" not in sys.argv:
     for (k, a, b, e), (o0, o1) in zip(SEG, out0):
         nfr = o1 - o0
         if e.startswith("foto:"): src = foto_frames(f"{RAW}/{e[5:]}", nfr)
+        elif e.startswith("broll:"):
+            _, clip, t_in = e.split(":"); cb = cv2.VideoCapture(f"{S}/v1/{clip}"); cb.set(cv2.CAP_PROP_POS_FRAMES, int(float(t_in) * FPS))
+            src = (cb.read()[1] for _ in range(nfr))
         else:
             p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.4f}", "-i", f"{RAW}/IMG_{k}.MOV", "-frames:v", str(nfr), "-vf", f"fps={FPS},crop={ENC[k][e]},scale={W}:{H}:flags=lanczos,{TM}",
                                   "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
@@ -128,12 +132,16 @@ def lista(k, t0, t1, items, x=150, base=1030):
     titulos.append({"f0": tm(k, t0), "f1": tm(k, t1), "lineas": [dict(texto=t, fuente="light", tam=60, tracking=TR, x=x, base=base + 74 * i, estilo="titulo_fino", f_ver=tm(k, tv)) for i, (t, tv) in enumerate(items)]})
     ev.extend({"f": tm(k, tv), "tipo": "lista"} for _, tv in items)
 B2 = 1300; BF = 1500
+def numero(k, t0, t1, txt):
+    """Número grande en verde cuando Amy enumera (primero / segundo / número 3)."""
+    titulos.append({"f0": tm(k, t0), "f1": tm(k, t1), "lineas": [dict(texto=txt, fuente="semibold", tam=250, tracking=0, x=round(540 - adv(txt, "semibold", 250) / 2, 1), base=985, estilo="titulo_clave")]})
+numero("2028", 45.86, 47.60, "1"); numero("2028", 50.46, 51.72, "2"); numero("2028", 63.22, 64.18, "3")
 # gancho visual pedido por Amy + lo que dice, más abajo
-titulo("2021", 7.08, 10.12, [("Deja de pagar", 0, None, None), ("un gimnasio", 1, 7.50, None), ("al que no vas", 0, 7.90, None)], base=930)
+titulo("2021", 7.17, 10.12, [("Deja de pagar", 0, None, None), ("un gimnasio", 1, 7.50, None), ("al que no vas", 0, 7.90, None)], base=930)
 cap("2021", 7.20, 7.86, "tú también llevas", B2); cap("2021", 7.86, 8.62, "un año pagando", B2); cap("2021", 8.62, 9.28, "gimnasio", B2); cap("2021", 9.28, 10.12, "al que no vas", B2)
 cap("2021", 10.26, 11.04, "esto fue lo que hizo", BF); cap("2021", 11.04, 12.05, [("Mari", 1), (" en su casa", 0)], BF)
 c = lambda *a: cap("2024", *a)
-c(10.52, 10.94, "María"); c(10.94, 11.46, "al igual que tú"); c(11.46, 11.96, "pensaba que"); c(11.96, 12.62, [("para ", 0), ("perder grasa", 1)]); c(12.62, 13.62, "y cambiar su físico")
+c(10.62, 10.94, "María"); c(10.94, 11.46, "al igual que tú"); c(11.46, 11.96, "pensaba que"); c(11.96, 12.62, [("para ", 0), ("perder grasa", 1)]); c(12.62, 13.62, "y cambiar su físico")
 c(13.62, 14.10, "tenía que"); c(14.10, 14.88, [("matarse a cardio", 1)]); c(14.88, 15.80, "en el gimnasio"); c(16.00, 16.52, "pero tenía un"); c(16.52, 17.80, [("itinerario ", 0), ("muy ocupado", 1)])
 lista("2024", 18.24, 19.60, [("niños", 18.28), ("trabajo", 18.68), ("la casa", 19.24)]); c(19.60, 20.74, "y no se lo permitía")
 c = lambda *a: cap("2027", *a)
@@ -141,7 +149,7 @@ c(9.04, 9.76, "hasta que un día"); c(9.76, 10.48, "decidió que ya era"); c(10.
 c(12.90, 13.38, "simplemente"); titulo("2027", 13.38, 15.42, [("hicimos un plan", 0, None, None), ("que se adaptara a su vida", 1, 14.28, 64)])
 c(15.42, 16.12, "para que pudiera"); c(16.12, 17.70, [("conseguir ese ", 0), ("cambio físico", 1)]); c(18.00, 18.88, "dentro del tiempo"); c(18.88, 19.42, "que ella tenía"); c(19.42, 20.34, [("en su ", 0), ("día a día", 1)])
 c = lambda *a: cap("2028", *a)
-c(35.70, 36.86, "y estas fueron"); c(36.86, 37.56, [("las ", 0), ("3 cosas", 1), (" que hizo", 0)]); c(37.56, 38.42, "para poder conseguir"); c(38.42, 39.44, "ese cambio físico")
+c(35.96, 36.86, "y estas fueron"); c(36.86, 37.56, [("las ", 0), ("3 cosas", 1), (" que hizo", 0)]); c(37.56, 38.42, "para poder conseguir"); c(38.42, 39.44, "ese cambio físico")
 c(39.44, 40.58, [("en solo ", 0), ("3 meses", 1)], BF); c(40.58, 41.86, [("perder ", 0), ("15 kilos", 1)], BF)
 c(45.90, 46.42, [("primero", 1)]); c(46.42, 47.60, [("entrenó de ", 0), ("2 a 3 días", 1)]); c(47.60, 48.20, "en su casa"); c(48.20, 48.98, "en su espacio"); c(48.98, 49.66, "y con los recursos"); c(49.66, 50.42, "que tenía")
 c(50.48, 50.96, [("segundo", 1)]); c(50.96, 51.72, "no dejó de comer"); c(51.72, 52.84, [("los alimentos ", 0), ("que le gustan", 1)]); c(52.84, 53.38, "no le prohibí"); c(53.38, 54.36, "ningún tipo de alimento")
@@ -155,7 +163,7 @@ c(15.62, 16.34, "lo que hizo Mari", BF); c(16.34, 17.76, [("para perder ", 0), (
 titulo("2030", 19.66, 21.60, [("comenta", 0, None, None), ("GUÍA", 1, 20.06, None), ("y te la regalo", 0, 20.36, 60)], base=1040)
 titulos[-1]["f1"] = NF
 for (k, a, b, e), (o0, o1) in zip(SEG, out0):
-    if e.startswith("foto:"): ev.append({"f": o0, "tipo": "foto"})
+    if e.startswith("foto:") or e.startswith("broll:"): ev.append({"f": o0, "tipo": "foto"})
 ev += [{"f": tm(*T_SEGUIR), "tipo": "seguir"}, {"f": tm(*T_SEGUIR) + CARD.TAP, "tipo": "toque"}]
 # Amy lleva musculosa blanca: sombra más fuerte para que el texto blanco se lea encima
 SH = {"sombra_op": 0.8, "sombra_sigma": 7, "sombra_gan": 3.0, "sombra_dy": 2}; SH2 = {"sombra_op": 0.78, "sombra_sigma": 11, "sombra_gan": 3.0, "sombra_dy": 2}
