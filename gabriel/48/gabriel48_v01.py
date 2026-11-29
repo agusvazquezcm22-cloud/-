@@ -247,23 +247,24 @@ def g_publica(tl, T):                 # "Una persona cercana con muchos seguidor
     return im
 
 
-BARRAS = [(4000, 0.00, 0.65, 'Mes 1', 40), (8000, 1.98, 0.35, 'Mes 2', 75), (40000, 2.78, 0.45, 'Mes 3', 210), (1000000, 4.44, 0.55, 'Mes 8', 900)]
+BARRAS = [(4000, 0.00, 0.65, 'Mes 1', 150), (8000, 1.98, 0.35, 'Mes 2', 240), (40000, 2.78, 0.45, 'Mes 3', 400), (1000000, 4.44, 0.55, 'Mes 8', 900)]
 
 
 def g_barras(tl, T):                  # "4 mil dolares ese mes, el siguiente 8 mil, despues 40 mil y al octavo mes ya iban por un millon"
-    im = fondo_grafico(); d = ImageDraw.Draw(im); base = 690
+    im = fondo_grafico(); d = ImageDraw.Draw(im); base = 680
+    if tl < 2.70: pegar(im, pastilla('Ventas por mes', 56, fondo=TINTA), 540, 215, 1.0)
     d.line([(90, base), (990, base)], fill=TINTA, width=8)
     for k, (v, t0, du, mes, h) in enumerate(BARRAS):
         if tl < t0 - 0.05: continue
         x = 220 + k * 215; p = ease((tl - t0) / du)
         top = base - h * p
         col = VERDE_B if k == 3 else (140, 196, 160)
-        d.rounded_rectangle([x - 75, max(-40, top), x + 75, base], radius=18, fill=col)
-        _txt(d, (x, base + 30), mes, 40, GRIS)
-        if k < 3: contador(v, t0, dur=du, tam=50 if k < 2 else 54, color=TINTA)(im, tl, x, top - 45)
+        d.rounded_rectangle([x - 85, max(-40, top), x + 85, base], radius=18, fill=col)
+        _txt(d, (x, base + 32), mes, 44, GRIS)
+        if k < 3: contador(v, t0, dur=du, tam=52 if k < 2 else 60, color=TINTA)(im, tl, x, top - 46)
     if tl > 4.40:                                                          # el millon: la barra se sale del cuadro y llueven billetes
         d.rounded_rectangle([110, 190, 970, 380], radius=40, fill=(255, 255, 255), outline=VERDE_B, width=8)
-        contador(1000000, 4.44, dur=0.55, tam=128, color=VERDE_OSC)(im, tl, 540, 285)
+        contador(1000000, 4.44, dur=0.55, tam=108, color=VERDE_OSC)(im, tl, 540, 285)
         for k in range(16):
             t0 = 4.5 + k * 0.05
             if tl > t0:
@@ -281,14 +282,14 @@ def g_logo(tl, T):                    # "La marca se llama Arrae": el logo, niti
 
 def g_numero1(tl, T):                 # "y se volvieron la marca de suplementos que mas vendia ahi" (Smart Marketer: #1 en TikTok Shop)
     im = fondo_grafico(); d = ImageDraw.Draw(im); base = 700
-    pegar(im, pastilla('Suplementos en TikTok Shop', 56, fondo=TINTA), 540, 225, pop(tl, 0.0))
-    for k, (x, h, txt, col, t0) in enumerate([(230, 200, '#2', GRIS_C, 0.15), (850, 140, '#3', GRIS_C, 0.25), (540, 360, '#1', ROJO_ARRAE, 0.55)]):
+    pegar(im, pastilla('Suplementos en TikTok Shop', 56, fondo=TINTA), 540, 225, 1.0)
+    for k, (x, h, txt, col, t0) in enumerate([(230, 200, '#2', GRIS_C, -0.3), (850, 140, '#3', GRIS_C, -0.2), (540, 360, '#1', ROJO_ARRAE, 0.30)]):
         p = ease((tl - t0) / 0.3)
         if p <= 0: continue
         top = base - h * p; d.rounded_rectangle([x - 150, top, x + 150, base], radius=20, fill=col)
         _txt(d, (x, top + 60), txt, 80, (255, 255, 255) if k == 2 else GRIS)
-    if tl > 0.85:
-        lg = logo_arrae(250); pegar(im, lg, 540, base - 360 + 170, pop(tl, 0.85))
+    if tl > 0.60:
+        lg = logo_arrae(250); pegar(im, lg, 540, base - 360 + 170, pop(tl, 0.60))
     _txt(d, (900, 728), 'Fuente: Smart Marketer', 30, GRIS, 'SemiBold')
     return im
 
@@ -299,7 +300,7 @@ def g_canal(tl, T):                   # "cualquier marca tomaria TikTok como su 
     cx, cy = lerp(540, 880, 1 - (s - 0.36) / 0.64), lerp(440, 250, 1 - (s - 0.36) / 0.64)
     if tl < 3.5:
         for k, (x, y) in enumerate([(160, 230), (920, 230), (160, 660), (920, 660), (540, 190)][:4]):
-            t0 = 0.6 + k * 0.15
+            t0 = 0.1 + k * 0.15
             if tl > t0:
                 pegar(im, emoji('🛍️', 120), x, y, pop(tl, t0))
                 flecha_recta(d, (x + (cx - x) * 0.25, y + (cy - y) * 0.25), (x + (cx - x) * 0.62, y + (cy - y) * 0.62), ease((tl - t0) / 0.3))
@@ -358,7 +359,7 @@ def g_vuelve(tl, T):                  # "...el que hace que tu cliente vuelva so
 
 
 # ------------------------------------------------------------ etiquetas encima de videos
-def etiqueta_baja(texto, t0=0.0, cy=300, tam=60, circulo=False):
+def etiqueta_baja(texto, t0=0.0, cy=190, tam=60, circulo=False):
     """Pastilla con una flecha roja hacia abajo (o un circulo tachado): "Ticket bajo", "Margen bajo", "Casi nadie vuelve"."""
     def f(pil, tl, T):
         if tl < t0: return

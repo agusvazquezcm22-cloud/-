@@ -285,8 +285,8 @@ def ficha(id_, tapas_css):
     return c, conv
 
 
-F_CAP, cFCAP = ficha('1074895492237569', [(10, 196, 300, 44), (10, 380, 430, 150)])           # avatar + nombre; la foto del producto
-F_VAL, cFVAL = ficha('1484093039958333', [(10, 196, 300, 44), (10, 400, 430, 150)])
+F_CAP, cFCAP = ficha('1074895492237569', [(0, 196, 445, 32), (10, 380, 430, 150)])           # avatar + nombre; la foto del producto
+F_VAL, cFVAL = ficha('1484093039958333', [(0, 196, 445, 32), (10, 400, 430, 150)])
 
 
 # ------------------------------------------------------------ tomas
@@ -339,7 +339,7 @@ toma('28', 52.88, 54.70, lienzo(N_FISH, *VISTA, [('sub', cNFISH(r), 0.3) for r i
 toma('29', 54.70, 56.16, lienzo(N_FD, *VISTA, nombre='fortune.com: titular (la marca desenfocada)'), GAB)
 toma('30', 56.16, 57.64, Grafico(g_hablaron), GAB)
 S[-1]['fuentes'] = ['grafico: me gusta y comentarios de la publicacion del bacalao (instagram.com/p/DMJdlqNsIgL)']
-toma('31', 57.64, 59.40, Serie([(0.00, clip('1653404016286572', 5.0, nombre='anuncio-video:1653404016286572 s5 (la caja de David a la camara)')),
+toma('31', 57.64, 59.40, Serie([(0.00, clip('1653404016286572', 8.0, nombre='anuncio-video:1653404016286572 s8 (la caja de David a la camara)')),
                                 (0.42, lienzo(blanco(BARRA_DAVID, y=120, ancho=1080), (0, 0, W), (60, 80, W - 120), nombre='anuncio-imagen:1792553671857091 (la barra de David)'))]), GAB)
 toma('32', 59.40, 61.54, Grafico(g_conversion), GAB)
 toma('33', 61.54, 63.10, lienzo(panel(COD_PAQ, ancla=(0.5, 0.6)), (0, 0, W), (60, 80, W - 120), nombre='instagram.com/p/DMJdlqNsIgL: el bacalao de David en su empaque'), GAB)
@@ -347,9 +347,9 @@ toma('34', 63.10, 64.44, lienzo(N_BOLD, *VISTA, [('caja', cNBOLD(r), 0.15) for r
 toma('35', 64.44, 66.10, clip('1442312757464234', 20.0, nombre='anuncio-video:1442312757464234 s20 (creador con las cajas de David)'), GAB)
 toma('36', 66.10, 68.02, Grafico(g_cualquiera), GAB)
 S[-1]['fuentes'] = ['amazon.com: barras de proteina de otras marcas']
-def zoom_a(conv, r, ancho=760):
+def zoom_a(conv, r, ancho=700):
     x, y, w, h = conv(r); cx = x + w / 2
-    return (0, 0, W), (min(max(cx - ancho / 2, 0), W - ancho), max(0, y - 190), ancho)
+    return (0, 60, W), (min(max(cx - ancho / 2, 0), W - ancho), max(0, y - 330 * ancho / W), ancho)
 
 
 R_CAP = FBF['1074895492237569']['frases']['la mejor fórmula'][0]; R_VAL = FBF['1484093039958333']['frases']['la mejor fórmula'][0]
