@@ -25,7 +25,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - El final no se recorta: la última palabra entra completa y después hay cierre.
 - **Respiraciones**: cada toma arranca unos 60 ms antes del primer sonido de voz. Si el corte arranca antes, se oye la inhalación (pasó en «y estas fueron», video 3). Medir el arranque real, no fiarse del tiempo de la transcripción.
 - **Enumeraciones**: cuando Amy dice primero / segundo / número 3, va el número grande en verde (SemiBold 250 px) sobre el subtítulo.
-- **Overlays**: B-roll de Amy entrenando sobre frases que hablan de gimnasio o constancia, y fotos de la clienta a pantalla completa. Usarlos en todos los videos largos.
+- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3).
 - **Ropa clara**: si Amy lleva musculosa blanca, reforzar la sombra del texto (opacidad 0,8, ganancia 3).
 - Antes de entregar: transcribir el audio del resultado y comparar con el guion, y medir el nivel en cada unión. Si una unión cae sobre voz, se corrige.
 

@@ -18,13 +18,17 @@ ENC = {"2021": {"med": "1440:2560:522:690", "close": "1080:1920:702:882"},
 g = lambda t: round(t * FPS) / FPS
 # (toma, t0, t1, encuadre | "foto:<archivo>" | "broll:<clip>:<inicio s>")  — cortes solo en pausas medidas.
 # Cada toma arranca ~60 ms antes del primer sonido de voz: si arranca antes se oye la inhalación.
+# Overlays: stock de Amy (biblioteca de la Tanda 1) que no se usó en los videos 1 y 2.
+# Alimentación -> clips de comida o cocina; entrenamiento -> clips de entreno.
 SEG = [("2021", 7.17, 10.12, "med"), ("2021", 10.12, 12.05, "foto:foto_E42.png"),
-       ("2024", 10.60, 13.62, "close"), ("2024", 13.62, 15.80, "broll:br_squat.mp4:2.0"), ("2024", 15.80, 17.80, "med"), ("2024", 17.80, 20.74, "close"),
+       ("2024", 10.60, 13.62, "close"), ("2024", 13.62, 15.80, "broll:br3_cinta.mp4:0.0"), ("2024", 15.80, 17.80, "med"), ("2024", 17.80, 20.74, "close"),
        ("2027", 8.96, 12.86, "lejos"), ("2027", 12.86, 17.70, "med"), ("2027", 17.70, 20.34, "close"),
        ("2028", 35.93, 39.44, "med"), ("2028", 39.44, 41.86, "foto:foto_8ED.png"),
-       ("2028", 45.78, 50.42, "close"), ("2028", 50.42, 55.84, "med"), ("2028", 55.84, 58.66, "close"),
-       ("2028", 63.16, 64.18, "med"), ("2028", 64.18, 67.02, "broll:br_rdl.mp4:2.6"), ("2028", 67.02, 69.62, "close"),      # fuera: 2 intentos fallidos de «y número 3»
-       ("2030", 6.24, 7.66, "med"), ("2030", 7.66, 9.50, "broll:br_crunch.mp4:3.0"), ("2030", 9.50, 11.64, "med"), ("2030", 11.64, 15.62, "close"), ("2030", 15.62, 19.40, "foto:foto_A28.png"), ("2030", 19.40, 21.60, "fin")]
+       ("2028", 45.78, 47.60, "close"), ("2028", 47.60, 50.42, "broll:br3_suelo.mp4:0.0"),
+       ("2028", 50.42, 51.72, "med"), ("2028", 51.72, 53.38, "broll:br3_come.mp4:0.6"), ("2028", 53.38, 54.36, "med"),
+       ("2028", 54.36, 55.84, "broll:br3_sarten.mp4:0.0"), ("2028", 55.84, 58.66, "close"),
+       ("2028", 63.16, 64.18, "med"), ("2028", 64.18, 67.02, "broll:br3_dominadas.mp4:0.0"), ("2028", 67.02, 69.62, "close"),      # fuera: 2 intentos fallidos de «y número 3»
+       ("2030", 6.24, 7.66, "med"), ("2030", 7.66, 9.50, "broll:br3_mancuernas.mp4:0.0"), ("2030", 9.50, 11.64, "med"), ("2030", 11.64, 15.62, "close"), ("2030", 15.62, 19.40, "foto:foto_A28.png"), ("2030", 19.40, 21.60, "fin")]
 SEG = [(k, g(a), g(b), e) for k, a, b, e in SEG]
 FIN = 14; T_SEGUIR = ("2030", 20.20)
 out0 = []; n = 0
