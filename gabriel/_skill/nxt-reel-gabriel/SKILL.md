@@ -66,6 +66,10 @@ Agus, 2026-11-29: "necesito que me hagas el vector de seguirme como venimos haci
 - Avatar: `_kit/avatar_gabriel.png`, un cuadro del crudo 49 (37,5 s) con el verde quitado. Instagram responde 429 sin sesión. Si Agus pasa la foto de perfil real, reemplazar ese archivo (cuadrado, ≥ 400 px).
 - Plantilla: toma 31 de `49/gabriel49_v04.py`. El 47 y el 49 ya la llevan; el 48 y el 50 salieron sin ella y no se rehacen salvo que lo pidan.
 
+## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
+
+Gabriel, 2026-11-29: "55 y 56 son pantalla dividida". Esos crudos no tienen verde: Gabriel está en su cuarto con la tele detrás. En `sh['gab']`: `'DIV'` = una mitad con el video de la marca y la otra con Gabriel tal cual (línea blanca fina en y 960, subtítulos sobre la línea con `SUB.update(...)`); `'GAB'` = Gabriel a pantalla completa; `None` = el video a pantalla completa (revelación, momentos fuertes). `DIV_CRUDO_Y` elige qué filas del crudo se ven abajo (55: el valor por defecto; 56: 430). Se turnan video arriba / Gabriel arriba / pantalla completa. No se usa la rotación CI/CD/C. Plantillas: `55/gabriel55_v01.py`, `56/gabriel56_v01.py`.
+
 ## Base para los próximos videos (Agus, 2026-11-23: "top, seguir así, el cliente va a renovar 30 videos más… quiero que sea una base")
 
 El enfoque del 38, 39 y 40 es la base: todo lo de esta skill se aplica igual en cada video nuevo, y se va mejorando de a poco.

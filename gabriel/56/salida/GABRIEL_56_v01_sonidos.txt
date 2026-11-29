@@ -1,0 +1,96 @@
+  0.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | Shark Tank
+  1.26s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Allison en el set
+  1.60s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | 9 meses de embarazo
+  2.52s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la pareja frente a los tiburones
+  2.70s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | con su esposo
+  3.84s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: Mother
+  4.40s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | vinagre de manzana
+  5.50s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | Mother
+  6.26s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: el ensayo
+  6.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | 6 meses ensayando
+  7.92s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Fortune
+  8.50s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | subrayado: could change my life
+  9.86s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | su propio problema
+ 11.72s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Entrepreneur
+ 12.10s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | subrayado: doctors for seven years
+ 13.60s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: medicos
+ 13.70s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | 7 anos
+ 13.82s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | medico 1
+ 14.04s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | medico 2
+ 14.26s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | medico 3
+ 14.48s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | medico 4
+ 15.50s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | que tenia
+ 17.42s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: los tiburones
+ 17.84s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Robert
+ 18.26s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Daymond
+ 18.68s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Mark Cuban
+ 19.20s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Kevin O'Leary
+ 20.00s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | la rechazaron
+ 20.72s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Lori Greiner
+ 22.56s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Lori 2
+ 22.62s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | clienta si, socia no
+ 24.06s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: la oferta
+ 24.96s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 400 mil
+ 25.86s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a US$400.000
+ 27.22s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Rohan Oza
+ 28.12s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | experto en marcas de bebidas
+ 30.38s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | un tiburon pide su parte
+ 31.56s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la cuarta parte
+ 31.90s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | 25 %
+ 32.96s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: aceptaron
+ 34.40s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Allison: nacio su bebe
+ 35.40s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: el problema del nombre
+ 36.70s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: registro de marca
+ 37.80s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se tacha Mother
+ 38.30s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | no se podia registrar
+ 39.00s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | 7-Eleven
+ 40.00s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | 7-Eleven 2
+ 40.95s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | 7-Eleven 3
+ 42.24s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: cambiarlo
+ 42.84s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | de la mano de Rohan
+ 43.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | nuevo nombre
+ 44.88s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: Pepsi
+ 45.78s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | 2025
+ 46.72s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | latas de Pepsi
+ 47.62s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 1.950 M
+ 48.22s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | lata de Pepsi
+ 48.62s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega
+ 49.84s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la botella se va
+ 50.56s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: Poppi
+ 51.32s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: como lo transmitieron
+ 52.88s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | lata de cereza
+ 54.38s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la lata de cerca
+ 54.60s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | sigue siendo vinagre de manzana
+ 56.04s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | amigos con latas
+ 56.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | remedio
+ 57.52s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | como una gaseosa
+ 57.60s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | gaseosa
+ 59.14s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la ensenanza
+ 61.80s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | gondola de Poppi
+ 63.10s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | con que te asocian
+ 63.80s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | reponen la gondola
+ 66.52s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: 25 % para Rohan
+ 67.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | 25 %
+ 69.30s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la lata en estudio
+ 69.40s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | sabia de marcas
+ 71.94s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: Mother tachado
+ 72.90s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se tacha
+ 73.62s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la lata de Poppi
+ 74.80s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | saber presentarlo
+ 77.24s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | con su lata
+ 79.92s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 1
+ 80.28s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 2
+ 80.64s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 3
+ 81.00s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 4
+ 81.36s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 5
+ 81.72s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 6
+ 82.62s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | cierre
+ 82.72s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | entra la tarjeta Seguir
+ 83.82s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | toque: Seguir -> Siguiendo
+
+Sonidos: 89 en 86.5 s · archivos distintos: 18 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x36, camera shutter sfx (1).mp3 x16, Mini list (one shot).wav x5, Mini list down _2.wav x5, slow woosh.mp3 x5, Momo WOOSH 3.mp3 x4, Coin Flip (Spin, Rotation) (1).wav x4, Mini list down _1.wav x3, Magnetic, Button (7).wav x3, Countdown, List, Numbers (5).wav x3, Fast Glitch 1.mp3 x3, Mini list (one shot)_2.wav x2, Button, Cursor, Select (5).wav x2, Granular, Button, Select (1).wav x2, Magnetic, Button (10).wav x2, Magnetic, Button (13).wav x2, Hit Impact (No FX) (4).wav x2, Granular, Button, Select (6).wav x1
+Voz: -14.3 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -19.7 dBFS (18.2 dB bajo el pico de la voz)
+Mezcla final: -14.3 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
