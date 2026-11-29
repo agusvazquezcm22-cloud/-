@@ -260,7 +260,7 @@ toma('08', 10.50, 12.50, zclip('1541282523954885', 3.0, 'anuncio-video:154128252
      entre(0.24, 9, T_(['Una pulsera'], 200, 80)))
 # LO QUE NO TIENE
 SIN = lista_sin([('Sin hora', 0.44), ('Sin pantalla', 1.24), ('Sin notificaciones', 2.02), ('Sin pasos', 3.30)])
-toma('09', 12.50, 15.74, Serie([(0.00, zclip('1557331362825452', 19.6, 'anuncio-video:1557331362825452 s20 (la pulsera, de cerca)')),
+toma('09', 12.50, 15.74, Serie([(0.00, zclip('1541282523954885', 0.3, 'anuncio-video:1541282523954885 s0 (muestra la pulsera en la muneca: sin pantalla)')),
                                 (1.24, zclip('1541282523954885', 13.8, 'anuncio-video:1541282523954885 s14 (pulsera tejida)')),
                                 (2.02, zclip('1068418292889610', 1.6, 'anuncio-video:1068418292889610 s2 (la muneca en la playa)'))]), GAB, SIN)
 toma('10', 15.74, 17.16, zclip('1557331362825452', 15.7, 'anuncio-video:1557331362825452 s16 (corriendo)'), GAB,
@@ -270,7 +270,7 @@ toma('11', 17.16, 18.84, Grafico(g_falta), GAB)
 toma('12', 18.84, 21.54, Serie([(0.00, lienzo(foto(WILL, ancla=(0.5, 0.2)) if WILL else will_yf(), *VISTA_F, nombre='commons.wikimedia.org: Will Ahmed')),
                                 (1.40, lienzo(foto(SQUASH, ancla=(0.5, 0.4)), *VISTA_F, nombre='commons.wikimedia.org: partido de squash'))]), GAB,
      varios(entre(0.0, 1.40, T_(['Estudiante de Harvard'], 190, 66)), entre(1.40, 9, T_(['Capitán de squash'], 190, 66))))
-toma('13', 21.54, 25.54, Serie([(0.00, zclip('1465624502440151', 21.6, 'anuncio-video:1465624502440151 s22 (bici a fondo)')),
+toma('13', 21.54, 25.54, Serie([(0.00, zclip('1068418292889610', 5.6, 'anuncio-video:1068418292889610 s6 (entrenando fuerte en el gimnasio)')),
                                 (1.74, zclip('1068418292889610', 27.6, 'anuncio-video:1068418292889610 s28 (gimnasio)')),
                                 (2.82, zclip('1541282523954885', 5.6, 'anuncio-video:1541282523954885 s6 (agotado, en el piso)'))]), GAB,
      entre(1.74, 9, T_(['Se pasaba de la raya'], 190, 66)))

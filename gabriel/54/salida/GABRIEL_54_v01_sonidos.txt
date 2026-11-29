@@ -1,0 +1,82 @@
+  0.10s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | 3 famosos, 1 pulsera
+  0.66s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | LeBron James
+  1.68s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Cristiano Ronaldo
+  2.76s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Niall Horan
+  3.52s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | One Direction
+  4.92s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | en el barco
+  5.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | millonarios
+  7.14s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | yate
+  7.74s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | al timon
+  8.34s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Yahoo: los inversionistas
+  8.64s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | recuadro: Cristiano Ronaldo, LeBron James
+  9.30s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | recuadro: Niall Horan
+ 10.50s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la pulsera
+ 10.74s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | una pulsera
+ 12.50s transicion 19.6 dB bajo la voz ( -21.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: lo que no tiene
+ 12.94s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | sin hora
+ 13.74s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | sin pantalla
+ 14.52s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | sin notificaciones
+ 15.74s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | corriendo
+ 16.10s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | sin pasos
+ 17.16s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: le falta todo
+ 17.60s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se tachan
+ 18.06s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | le falta todo
+ 18.84s transicion 20.7 dB bajo la voz ( -22.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: el origen
+ 18.84s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Will Ahmed
+ 20.24s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | squash
+ 21.54s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | bici a fondo
+ 23.28s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | gimnasio
+ 24.36s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | agotado
+ 25.54s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: articulos
+ 26.04s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador articulos
+ 27.38s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la pulsera en la mano
+ 29.44s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | sueno
+ 30.04s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | recuperacion
+ 30.90s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | esfuerzo
+ 31.54s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: la marca se llama WHOOP
+ 32.80s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Yahoo: valuacion
+ 33.00s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 10.100 M
+ 33.10s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | recuadro: $10.1 billion
+ 34.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 10,1 mil millones
+ 35.30s transicion 19.6 dB bajo la voz ( -21.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: la jugada
+ 35.48s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | signo de pregunta
+ 37.24s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Will Ahmed, fundador
+ 38.68s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | si tiene pantalla es un reloj
+ 38.80s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | la frase
+ 40.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: dos relojes
+ 40.74s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | segundo reloj
+ 41.28s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se tacha
+ 42.00s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Apple Watch
+ 43.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | Apple
+ 44.10s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | con cualquier reloj
+ 45.58s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | escondida en la ropa
+ 47.28s transicion 20.7 dB bajo la voz ( -22.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | la membresia
+ 47.28s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el estuche
+ 49.02s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Yahoo: membresia
+ 49.40s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | recuadro: included at no up-front cost
+ 51.50s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: 2,5 millones de miembros
+ 52.08s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 2,5 M
+ 53.82s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la app en la mano
+ 54.06s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 83 %
+ 55.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la app a la manana
+ 56.96s transicion 19.6 dB bajo la voz ( -21.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la leccion
+ 57.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | lo que le agregas
+ 58.56s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | lo que le quitas
+ 58.80s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | lo que le quitas
+ 59.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | ciclista
+ 60.58s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | dominadas
+ 61.22s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | boxeo
+ 61.96s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 1
+ 62.06s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | entra la tarjeta Seguir
+ 62.13s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 2
+ 62.30s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 3
+ 62.47s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 4
+ 62.64s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | logo
+ 63.26s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | toque: Seguir -> Siguiendo
+
+Sonidos: 75 en 64.8 s · archivos distintos: 18 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x28, camera shutter sfx (1).mp3 x14, Mini list (one shot).wav x5, Mini list down _2.wav x4, Countdown, List, Numbers (5).wav x4, Mini list (one shot)_2.wav x3, slow woosh.mp3 x3, Mini list down _1.wav x3, Fast Glitch 1.mp3 x3, Coin Flip (Spin, Rotation) (1).wav x2, Magnetic, Button (7).wav x2, Magnetic, Button (13).wav x2, Momo WOOSH 3.mp3 x2, Hit Impact (No FX) (4).wav x2, Button, Cursor, Select (5).wav x2, Granular, Button, Select (1).wav x1, Magnetic, Button (10).wav x1, Granular, Button, Select (6).wav x1
+Voz: -14.0 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -17.3 dBFS (15.8 dB bajo el pico de la voz)
+Mezcla final: -13.9 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
