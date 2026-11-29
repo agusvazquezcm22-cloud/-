@@ -1,0 +1,77 @@
+  0.58s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | corredora con lentes rojos
+  1.16s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | corredor sin remera
+  1.72s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | mitades: el estuche
+  1.82s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | aparece: vape saludable?
+  3.70s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | sin humo
+  4.44s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | sin nicotina
+  5.24s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | completa: la caja
+  6.24s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | agotado en 1 semana
+  6.90s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | le pasan el inhalador
+  8.78s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | yo arriba: rafaga de creadores
+  9.30s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | creador 2
+  9.82s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | creadora 3
+ 10.34s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | creadora 4
+ 10.86s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el cartucho
+ 11.16s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | un inhalador
+ 12.60s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el cartucho entra
+ 12.70s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | menta y eucalipto
+ 13.86s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | a la manana
+ 14.16s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | 1 vez al dia
+ 15.98s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | completa: el precio
+ 16.23s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador US$95
+ 16.93s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 95
+ 17.60s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Gabriel
+ 19.24s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | tarjeta de Glossy
+ 19.64s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | subrayado: COO de Seed
+ 21.98s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | los pulmones
+ 23.92s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Gabriel
+ 25.44s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: Nueva York con humo
+ 25.44s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Nueva York
+ 26.92s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | cielo naranja
+ 28.26s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: filtros de aire
+ 28.96s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | filtros de aire
+ 30.62s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el inhalador en la mesa
+ 31.12s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | signo de pregunta
+ 33.26s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: vendieron una idea
+ 34.64s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | completa: todos los dias
+ 34.94s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | todos los dias
+ 36.38s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | como el sueno
+ 36.58s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | como dormir
+ 38.08s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | completa: en 10 anos
+ 38.68s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | en 10 anos
+ 40.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | en la cocina
+ 41.30s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | lavarse los dientes
+ 42.48s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el lanzamiento
+ 42.68s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | el lanzamiento
+ 44.82s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | atletas de HYROX
+ 45.02s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | no a todo el mundo
+ 46.34s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | completa: clubes de corredores
+ 46.64s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | clubes de corredores
+ 47.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | pantallas de HRV
+ 50.10s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: la marca se llama Climatic
+ 51.44s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | atleta de HYROX
+ 51.74s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 10 millones
+ 52.64s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 10 millones
+ 54.50s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: la leccion
+ 56.60s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | en la cocina
+ 57.40s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | 1 el habito
+ 58.58s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el estuche
+ 58.68s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | 2 el producto
+ 59.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | cliente con el buzo
+ 62.78s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | en la cinta
+ 64.94s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: el trabajo de tu marketing
+ 67.36s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | rafaga del cierre
+ 67.74s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | club
+ 68.12s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | pulgar arriba
+ 68.50s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | su mama
+ 68.88s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | atleta
+ 69.26s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | cierre
+ 69.36s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | entra la tarjeta Seguir
+ 70.46s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | toque: Seguir -> Siguiendo
+
+Sonidos: 70 en 72.4 s · archivos distintos: 18 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x35, camera shutter sfx (1).mp3 x8, slow woosh.mp3 x6, Momo WOOSH 3.mp3 x5, Magnetic, Button (7).wav x4, Magnetic, Button (13).wav x3, Mini list (one shot).wav x3, Mini list down _1.wav x2, Mini list down _2.wav x2, Granular, Button, Select (1).wav x2, Magnetic, Button (10).wav x2, Countdown, List, Numbers (5).wav x2, Coin Flip (Spin, Rotation) (1).wav x2, Button, Cursor, Select (5).wav x2, Hit Impact (No FX) (4).wav x2, Mini list (one shot)_2.wav x1, Fast Glitch 1.mp3 x1, Granular, Button, Select (6).wav x1
+Voz: -14.1 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -17.0 dBFS (15.5 dB bajo el pico de la voz)
+Mezcla final: -14.1 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

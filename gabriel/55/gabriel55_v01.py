@@ -213,7 +213,8 @@ t('23', 34.64, 36.38, zclip(COCINA2, 6.5, [(0, 1120, 1080, 260)], 'anuncio-video
 t('24', 36.38, 38.08, clip(HABITO, 18.2, nombre='anuncio-video:1155574627002325 s18 (clienta con los ojos cerrados)'), 'ARR',
   T_(['Como dormir', 'o tomar agua'], 1780, 64, t0=0.2), ancla=0.05)
 # 20. "Y afirman que en 10 anos" · COMPLETA
-t('25', 38.08, 40.40, zclip(CALLE, 0.8, [(330, 1300, 380, 300)], 'anuncio-video:1580832593038944 s1 (Nueva York; bolsa desenfocada)'), None,
+t('25', 38.08, 40.40, Serie([(0.00, zclip(CALLE, 0.8, [(300, 1260, 440, 360)], 'anuncio-video:1580832593038944 s1 (Nueva York; bolsa desenfocada)')),
+                           (1.10, zclip(COCINA2, 9.0, [(0, 1120, 1080, 260)], 'anuncio-video:1597913314578526 s9 (otra clienta en la cocina; rotulo desenfocado)'))]), None,
   T_(['En 10 años'], 230, 76, t0=0.6))
 # 21. "cuidarse los pulmones va a ser tan normal como lavarse los dientes" · YO ABAJO
 t('26', 40.40, 42.48, clip(COCINA, 9.3, nombre='anuncio-video:2159719271461003 s9 (lo usa en la cocina)'), 'DIV',
@@ -245,12 +246,12 @@ t('35', 58.58, 59.96, clip(GARAJE, 18.3, nombre='anuncio-video:1144817858515633 
 # 31. "Muchas veces tus clientes no te compran porque todavia no entienden la razon" · YO ABAJO
 t('36', 59.96, 62.78, zclip(SUDADERA, 10.0, [(0, 120, 1080, 330)], 'anuncio-video:29582817261304884 s10 (cliente con el buzo; rotulo desenfocado)'), 'DIV', ancla=0.30)
 # 32. "por la cual lo necesitan todos los dias" · YO ABAJO
-t('37', 62.78, 64.94, clip(CINTA, 2.6, nombre='anuncio-video:1094193086332793 s3 (en la cinta con sus metricas)'), 'DIV', ancla=0.0)
+t('37', 62.78, 64.94, zclip(CINTA, 2.6, [(0, 680, 1080, 160)], 'anuncio-video:1094193086332793 s3 (en la cinta con sus metricas; rotulo desenfocado)'), 'DIV', ancla=0.0)
 # 33. "Y el trabajo de tu marketing es exactamente ese" · YO ABAJO
 t('38', 64.94, 67.36, clip(CREADOR, 26.0, nombre='anuncio-video:1433583751727390 s26 (clienta inhalando)'), 'DIV', ancla=0.05)
 # 34. "Mandaselo a ese fundador que lleva meses explicando su producto" · COMPLETA · rafaga con lo clave del video
 t('39', 67.36, 69.26, Serie([(0.00, clip(EVENTO, 20.5, nombre='anuncio-video:26622124514113436 s20 (corredora sonriendo)')),
-                           (0.38, clip(CLUB, 25.6, nombre='anuncio-video:1078860601706350 s26 (el club de corredores)')),
+                           (0.38, clip(CLUB, 11.0, nombre='anuncio-video:1078860601706350 s11 (el club de corredores)')),
                            (0.76, clip(GYM, 4.0, nombre='anuncio-video:1719885099104962 s4 (pulgar arriba)')),
                            (1.14, clip(MAMA, 2.0, nombre='anuncio-video:1757411112044455 s2 (su mama)')),
                            (1.52, lienzo(Image.fromarray(cubrir(Image.open(f'{IG}/DfJHnw0IUPK_8.jpg').convert('RGB'), ancla=(0.5, 0.4))), (0, 0, W), nombre='instagram @climatichealth: atleta de HYROX con la pelota'))]), None)
