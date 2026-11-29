@@ -101,7 +101,7 @@ ERIC_Y_STEPH = foto(PAREJA, ancla=(0.5, 0.25))
 SALTO = vertical(nav(0), 560, 400)                                             # delfin saltando junto al bote (Marina)
 SALTO_B = vertical(f'{A}/wiki/cc.jpg', 820, 330, 0.8)                            # delfin saltando en la bahia
 SALTO_B2 = vertical(nav(0), 600, 380, 0.75)                                     # el salto junto al bote, mas cerca
-VETE = vertical(f'{A}/wiki/come2.jpg', 640)                                      # revisando a un delfin
+VETE = vertical(f'{A}/wiki/come2.jpg', 600, 700, 0.6)                                      # revisando a un delfin
 
 
 # ------------------------------------------------------------ graficos propios (sin marca)
@@ -210,7 +210,7 @@ N_ORIG, cORIG = tarjeta_nota(f'{A}/capm/m20_origen.png', 268, 330, 'NutraIngredi
 # ------------------------------------------------------------ tomas
 def _dorso():
     im = frame_ad(MESA, 10.0).resize((W, H), Image.LANCZOS); a = np.array(im)
-    for x, y, w, h in [(50, 280, 340, 240), (150, 610, 170, 100)]:          # cartel de oferta y la promesa del sobre
+    for x, y, w, h in [(170, 280, 780, 260), (390, 625, 400, 150)]:          # cartel de oferta y la promesa del sobre
         m = np.zeros(a.shape[:2], np.float32); m[y:y + h, x:x + w] = 1; m = cv2.GaussianBlur(m, (0, 0), 30)[..., None]
         a = (a * (1 - m) + cv2.GaussianBlur(a, (0, 0), 28) * m).astype(np.uint8)
     return Image.fromarray(a)
