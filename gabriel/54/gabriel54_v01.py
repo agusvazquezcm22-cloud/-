@@ -73,11 +73,11 @@ VISTA = ((0, 0, W), (16, 28, W - 32))
 # ------------------------------------------------------------ fotos
 LEBRON = foto(f'{A}/press/lebron_yh.jpg', ancla=(0.42, 0.2))                    # Yahoo Finance (AP), 4095 px
 CR7 = foto(primera(f'{A}/wiki/cr7b.jpg', f'{A}/wiki/cr7.jpg'), ancla=(0.5, 0.15))
-NIALL_A = primera(f'{A}/wiki/nha.jpg', f'{A}/wiki/nhb.jpg', f'{A}/wiki/nhc.jpg')
-NIALL_B = primera(f'{A}/wiki/nhb.jpg', f'{A}/wiki/nhc.jpg', f'{A}/wiki/nha.jpg')
-WILL = primera(f'{A}/wiki/will.jpg')
-SQUASH = primera(f'{A}/wiki/sqb.jpg', f'{A}/wiki/sqa.jpg', f'{A}/wiki/sqc.jpg')
-AWATCH = primera(f'{A}/wiki/aw.jpg', f'{A}/wiki/aw4.jpg')
+NIALL_A = primera(f'{A}/wiki/nh_w.png', f'{A}/wiki/nha.jpg')
+NIALL_B = primera(f'{A}/wiki/nh2_w.jpg', f'{A}/wiki/nhb.jpg')
+WILL = primera(f'{A}/wiki/will_w.jpg', f'{A}/wiki/will.jpg')
+SQUASH = primera(f'{A}/wiki/sq_w.jpg', f'{A}/wiki/sqb.jpg')
+AWATCH = primera(f'{A}/wiki/aw_w.jpg', f'{A}/wiki/aw.jpg')
 YATE = foto(f'{A}/wiki/yate.jpg', ancla=(0.5, 0.5))
 AUTO = primera(f'{A}/wiki/auto.jpg')
 LOGO_IFA = Image.open(f'{A}/press/logo_ifa.jpg').convert('RGB')                  # logo en el stand de IFA 2025 (Yahoo Finance)
@@ -87,8 +87,8 @@ WILL_YF = Image.open(f'{A}/press/will_og.jpg').convert('RGB')                   
 def logo_pantalla():
     """La revelacion: el logo del stand de IFA, nitido y grande, sobre su mismo fondo negro (a pantalla completa)."""
     c = Image.new('RGB', (W, H), (34, 34, 34))
-    lg = LOGO_IFA.crop((0, 0, 4000, 1300)); lg = lg.resize((W, int(lg.height * W / lg.width)), Image.LANCZOS)
-    c.paste(lg, (0, 330)); return c
+    lg = LOGO_IFA.crop((0, 0, 4000, 1300)); ww = 900; lg = lg.resize((ww, int(lg.height * ww / lg.width)), Image.LANCZOS)
+    c.paste(lg, ((W - ww) // 2, 360)); return c
 
 
 def will_yf():
@@ -232,8 +232,10 @@ def cierre_img():
     for k, (im, anc) in enumerate(fs):
         if im is None: continue
         t = Image.fromarray(cubrir(im.convert('RGB'), 360, 700, ancla=anc)); c.paste(t, (k * 360, 0))
-    lg = LOGO_IFA.crop((0, 0, 4000, 1300)); lg = lg.resize((W, int(lg.height * W / lg.width)), Image.LANCZOS); c.paste(lg, (0, 700))
-    b = frame_ad('1541282523954885', 3.0); b = Image.fromarray(cubrir(b, W, H - 700 - lg.height, ancla=(0.5, 0.45))); c.paste(b, (0, 700 + lg.height))
+    b = frame_ad('1541282523954885', 3.0); b = Image.fromarray(cubrir(b, W, H - 700, ancla=(0.5, 0.45))); c.paste(b, (0, 700))
+    lg = LOGO_IFA.crop((0, 0, 4000, 1300)); ww = 700; lg = lg.resize((ww, int(lg.height * ww / lg.width)), Image.LANCZOS)
+    m = Image.new('L', lg.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, lg.width - 1, lg.height - 1], radius=40, fill=255)
+    c.paste(lg, ((W - ww) // 2, 1000), m)                                         # el logo nitido debajo de los subtitulos
     return c
 
 
@@ -243,8 +245,9 @@ toma('01', 0.00, 0.66, zclip('1068418292889610', 0.3, 'anuncio-video:10684182928
      T_(['3 famosos, 1 pulsera'], 160, 76, t0=-1.0, clave={'3', '1'}))
 toma('02', 0.66, 1.68, lienzo(LEBRON, *VISTA_F, nombre='finance.yahoo.com: LeBron James (AP)'), GAB, T_(['LeBron James'], 190, 70))
 toma('03', 1.68, 2.76, lienzo(CR7, *VISTA_F, nombre='commons.wikimedia.org: Cristiano Ronaldo'), GAB, T_(['Cristiano Ronaldo'], 190, 70))
-toma('04', 2.76, 4.92, Serie([(0.00, lienzo(foto(NIALL_A, ancla=(0.5, 0.2)), *VISTA_F, nombre='commons.wikimedia.org: Niall Horan')),
-                              (0.76, lienzo(foto(NIALL_B, ancla=(0.5, 0.2)), *VISTA_F, nombre='commons.wikimedia.org: Niall Horan en concierto'))]), GAB,
+toma('04', 2.76, 4.92, (Serie([(0.00, lienzo(foto(NIALL_A, ancla=(0.5, 0.2)), *VISTA_F, nombre='commons.wikimedia.org: Niall Horan')),
+                              (0.76, lienzo(foto(NIALL_B, ancla=(0.5, 0.2)), *VISTA_F, nombre='commons.wikimedia.org: Niall Horan en concierto'))]) if NIALL_B
+                       else lienzo(foto(NIALL_A, ancla=(0.5, 0.2)), (0, 0, W), (90, 120, W - 180), nombre='commons.wikimedia.org: Niall Horan (iHeartRadio 2023)')), GAB,
      varios(entre(0.0, 0.76, T_(['Niall Horan'], 190, 70)), entre(0.76, 9, T_(['One Direction'], 190, 70))))
 toma('05', 4.92, 7.14, zclip('1557331362825452', 16.9, 'anuncio-video:1557331362825452 s17 (en el barco)'), GAB,
      entre(0.58, 9, T_(['Millonarios ✓'], 200, 80)))
@@ -282,7 +285,7 @@ toma('16', 31.54, 32.80, lienzo(logo_pantalla(), *VISTA_F, nombre='finance.yahoo
 toma('17', 32.80, 35.30, lienzo(N_VAL, *VISTA, [('caja', cVAL(r), 0.20) for r in JY['val']], nombre='finance.yahoo.com: US$10.100 M'), GAB,
      contador_toma(10.1, 0.20, cy=1180, sufijo=' mil millones', tam=80, dec=1, dur=1.2))
 # LA JUGADA
-toma('18', 35.30, 37.24, clip('1068418292889610', 19.6, nombre='anuncio-video:1068418292889610 s20 (la pulsera sin pantalla)'), GAB, pregunta(0.18))
+toma('18', 35.30, 37.24, clip('1068418292889610', 17.2, nombre='anuncio-video:1068418292889610 s17 (la pulsera sin pantalla, de cerca)'), GAB, pregunta(0.18))
 toma('19', 37.24, 38.68, lienzo(will_yf(), *VISTA_F, nombre='finance.yahoo.com: entrevista a Will Ahmed'), GAB, T_(['Will Ahmed, fundador'], 190, 66))
 toma('20', 38.68, 40.42, ClipZonas(ad('1465624502440151', 'mp4'), 29.6, zonas=CAP), GAB,
      varios(T_(['“Si tiene pantalla,', 'es un reloj”'], 300, 84), T_(['Will Ahmed · TechCrunch'], 520, 44)))
@@ -299,10 +302,10 @@ S[-1]['fuentes'] = ['anuncio-video:1465624502440151 s27 (la pulsera en su estuch
 toma('26', 49.02, 51.50, lienzo(N_MEM, *VISTA, [('caja', cMEM(r), 0.30) for r in JY['mem']], nombre='finance.yahoo.com: membresia con la pulsera'), GAB)
 # LA ENSENANZA
 toma('27', 51.50, 53.82, clip('1673487380913232', 21.4, nombre='anuncio-video:1673487380913232 s22 (su recuperacion cada manana)'), GAB,
-     contador_toma(2.5, 0.58, cy=380, prefijo='', sufijo=' millones de miembros', tam=72, dec=1, dur=0.8))
+     contador_toma(2.5, 0.58, cy=200, prefijo='', sufijo=' millones de miembros', tam=72, dec=1, dur=0.8))
 toma('28', 53.82, 56.96, Serie([(0.00, clip('1541282523954885', 6.9, nombre='anuncio-video:1541282523954885 s7 (la app en la mano)')),
                                 (1.60, clip('1465624502440151', 19.8, nombre='anuncio-video:1465624502440151 s20 (la app a la manana)'))]), GAB,
-     contador_toma(83, 0.24, cy=380, prefijo='', sufijo=' % la abre cada día', tam=72, dur=0.8))
+     contador_toma(83, 0.24, cy=200, prefijo='', sufijo=' % la abre cada día', tam=72, dur=0.8))
 toma('29', 56.96, 58.56, clip('1557331362825452', 4.2, nombre='anuncio-video:1557331362825452 s4 (te explica la pulsera)'), GAB,
      T_(['Lo que le agregas'], 190, 66))
 toma('30', 58.56, 59.96, clip('1068418292889610', 8.6, nombre='anuncio-video:1068418292889610 s9 (en el brazo, sin pantalla)'), GAB,
@@ -311,12 +314,13 @@ toma('31', 59.96, 61.96, Serie([(0.00, clip('1557331362825452', 12.8, nombre='an
                                 (0.62, clip('1541282523954885', 22.8, nombre='anuncio-video:1541282523954885 s23 (dominadas)')),
                                 (1.26, clip('1068418292889610', 13.6, nombre='anuncio-video:1068418292889610 s14 (boxeo en la playa)'))]), GAB,
      T_(['Para quién es'], 190, 70))
-# CIERRE: rafaga con lo clave y la portada con el logo
+# CIERRE: rafaga con lo clave y la portada con el logo; la tarjeta Seguir -> Siguiendo entra en "Sigueme" y sigue en la toma 33
+SEGUIR = tarjeta_seguir(t0=0.1, cy=470, toque=1.2)
 toma('32', 61.96, 62.80, Serie([(0.00, lienzo(LEBRON, *VISTA_F)), (0.17, lienzo(CR7, *VISTA_F)), (0.34, lienzo(foto(NIALL_A, ancla=(0.5, 0.2)), *VISTA_F)),
-                                (0.51, lienzo(Image.fromarray(cubrir(frame_ad('1541282523954885', 3.0))), *VISTA_F)), (0.68, lienzo(logo_pantalla(), *VISTA_F))]), GAB)
+                                (0.51, lienzo(Image.fromarray(cubrir(frame_ad('1541282523954885', 3.0))), *VISTA_F)), (0.68, lienzo(logo_pantalla(), *VISTA_F))]), GAB, SEGUIR)
 S[-1]['fuentes'] = ['rafaga de cierre (repite a proposito lo clave del video, regla 4 de la guia)']
 toma('33', 62.80, DUR, lienzo(cierre_img(), *VISTA_F, nombre='cierre: los tres famosos + el logo y la pulsera'), GAB,
-     T_(['Sígueme'], 620, 80, t0=0.1, emo='👇'))
+     lambda pil, tl, T: SEGUIR(pil, tl + 0.84, T))
 LUGARES = ['CI', 'CD', 'C']
 for _k, _sh in enumerate(S): _sh['gab'] = LUGARES[_k % 3]
 SHOTS = S
@@ -325,7 +329,7 @@ REPETICION_PERMITIDA = {}
 GUION = [
  '¿Qué tienen en *común', 'LeBron *James,', 'Cristiano *Ronaldo', 'y Niall *Horan,', 'el cantante de One *Direction?',
  'Aparte de ser *millonarios,', 'que eso ya lo *sabemos.',
- 'Querían comprarse lo que *quisieran', 'y los tres decidieron', 'invertir su *plata', 'en lo *mismo.',
+ 'Querían comprarse lo que *quisieran', 'y los tres decidieron', 'invertir su plata', 'en lo *mismo.',
  'Una *pulsera', 'para cuidar su *salud.',
  'Pero esa pulsera', 'no te da la *hora,', 'no tiene *pantalla', 'y no te manda *notificaciones.',
  'Ni siquiera cuenta tus *pasos.', 'Cualquiera diría', 'que le falta *todo.',
