@@ -72,12 +72,10 @@
  66.56s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | b4
  66.68s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | b5
  66.80s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | b6
+ 67.48s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | anuncio en espanol: vendedor
  68.02s transicion 19.5 dB bajo la voz ( -21.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: la leccion
- 68.62s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | subrayado: la mejor formula
- 69.84s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | otro anuncio
- 70.44s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | recuadro: la mejor formula
- 71.12s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: como lo se
- 71.72s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | como lo se
+ 69.84s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | anuncio: el mas caro es el mejor
+ 69.94s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | aparece la mejor formula
  72.44s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | creador con las cajas
  74.62s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | abre la caja
  76.10s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | batidos
@@ -86,8 +84,8 @@
  78.74s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | cierre 2
  80.04s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | cierre 3
 
-Sonidos: 87 en 81.4 s · archivos distintos: 18 (todos del paquete de Naza)
-Veces que se usa cada archivo: Granular Combo (13).wav x35, camera shutter sfx (1).mp3 x8, Mini list (one shot).wav x5, Countdown, List, Numbers (5).wav x5, Coin Flip (Spin, Rotation) (1).wav x5, Mini list (one shot)_2.wav x5, Mini list down _1.wav x5, slow woosh.mp3 x4, Mini list down _2.wav x4, Magnetic, Button (7).wav x4, Magnetic, Button (13).wav x3, Momo WOOSH 3.mp3 x3, Fast Glitch 1.mp3 x2, Granular, Button, Select (6).wav x2, Hit Impact (No FX) (4).wav x2, Magnetic, Button (10).wav x2, Button, Cursor, Select (5).wav x1, Granular, Button, Select (1).wav x1
+Sonidos: 85 en 81.4 s · archivos distintos: 18 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x35, camera shutter sfx (1).mp3 x8, Mini list (one shot).wav x5, Countdown, List, Numbers (5).wav x5, Coin Flip (Spin, Rotation) (1).wav x5, Mini list down _1.wav x5, Magnetic, Button (7).wav x5, slow woosh.mp3 x4, Mini list down _2.wav x4, Mini list (one shot)_2.wav x4, Magnetic, Button (13).wav x3, Momo WOOSH 3.mp3 x3, Fast Glitch 1.mp3 x2, Hit Impact (No FX) (4).wav x2, Granular, Button, Select (6).wav x1, Magnetic, Button (10).wav x1, Button, Cursor, Select (5).wav x1, Granular, Button, Select (1).wav x1
 Voz: -13.9 LUFS, pico -1.5 dBFS
 Pico de toda la pista de efectos: -18.3 dBFS (16.8 dB bajo el pico de la voz)
 Mezcla final: -13.9 LUFS, pico -1.4 dBFS
