@@ -8,7 +8,7 @@ A = os.environ.get('GAB_ASSETS', '/tmp/claude-0/-home-user--/5179dee2-39cd-5dce-
 SON = os.environ.get('GAB_SONIDOS', os.path.join(A, '..', 'sonidos'))
 DUR = 81.42
 EVENTOS = [
-    foto(0.72, 'hook: Times Square'), foto(1.42, 'soplete'), foto(2.34, 'filete'),
+    foto(0.72, 'hook: Times Square'), foto(1.42, 'soplete'),
     tr(3.10, SLOW, AIRE_BOT, 'capitulo: quien es'),
     foto(4.50, 'RXBAR'), bop(5.14, O1, "Kellogg's"),
     plano(5.54, 'Entrepreneur: US$600 M'), clic(5.72, MG13, 'recuadro: $600 Million'), bop(5.84, CUENTA, 'contador'), bop(6.74, MONEDA, 'llega a 600'),

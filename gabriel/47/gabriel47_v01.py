@@ -107,16 +107,18 @@ FUNDADORES = foto('cap/rx_founders.jpg')                                        
 COD_PLATO = foto('ig/DMJdlqNsIgL_3.jpg')                                           # el filete en el plato, sin empaque (post de David)
 COD_PAQ = foto('ig/DMJdlqNsIgL_0.jpg')                                             # el filete en su empaque con la marca (post de David)
 COD_PAQ_TAPADO = tapar(COD_PAQ, [(330, 740, 470, 260)], sigma=26)                  # rotulo "David" desenfocado
-COD1, COD2, COD3 = foto('wiki/cod1.jpg'), foto('wiki/cod2.jpg'), foto('wiki/cod5.jpg')
+TABLA = foto('cap/cod/81BW+JYmvCL.jpg')                                            # filetes de bacalao congelados en una tabla (Amazon)
+COD4 = TABLA.crop((400, 420, 930, 1000))                                          # cuatro filetes
+COD_COCIDO = foto('cap/cod/81fC+10LdYL.jpg')                                       # filete de bacalao cocido (Amazon)
 TS1, TS2, TS3, TS4 = foto('wiki/ts1.jpg'), foto('wiki/ts2.jpg'), foto('wiki/ts3.jpg'), foto('wiki/ts4.jpg')
 BARRA_DAVID = foto('ads/1792553671857091.jpg')                                     # la barra con el logo (anuncio en imagen)
 CAL150 = foto('ads/990929563794899.jpg')                                           # "The final protein bar" 0g / 150 / 28g
 
 N_RX, cNRX = tarjeta_nota(f'{A}/capm/rx_m600.png', 196, 370, 'Entrepreneur', FUNDADORES)
-N_NY, cNNY = tarjeta_nota(f'{A}/capm/fo_ny.png', 0, 130, 'Fortune', TS2)
+N_NY, cNNY = tarjeta_nota(f'{A}/capm/fo_ny.png', 0, 130, 'Fortune', TS1)
 N_FISH, cNFISH = tarjeta_nota(f'{A}/capm/en_fish.png', 196, 368, 'Entrepreneur', COD_PLATO)
-N_FD, cNFD = tarjeta_nota(f'{A}/capm/fd_tit.png', 232, 356, 'Fortune', TS3, tapas=[(278, 236, 72, 32)])
-N_BOLD, cNBOLD = tarjeta_nota(f'{A}/capm/en_bold.png', 240, 372, 'Entrepreneur', TS4)
+N_FD, cNFD = tarjeta_nota(f'{A}/capm/fd_tit.png', 232, 356, 'Fortune', TABLA, tapas=[(278, 236, 72, 32)])
+N_BOLD, cNBOLD = tarjeta_nota(f'{A}/capm/en_bold.png', 240, 372, 'Entrepreneur', COD_PAQ)
 
 
 # ------------------------------------------------------------ graficos propios
@@ -293,8 +295,7 @@ F_VAL, cFVAL = ficha('1484093039958333', [(0, 196, 445, 32), (10, 400, 430, 150)
 toma('01', 0.00, 1.42, Serie([(0.00, lienzo(panel(COD_PLATO, ancla=(0.5, 0.62)), (0, 0, W), (120, 210, W - 240), nombre='instagram.com/p/DMJdlqNsIgL: el filete en el plato (sin marca)')),
                               (0.72, lienzo(panel(TS1), (0, 0, W), (60, 60, W - 120), nombre='commons.wikimedia.org: Times Square Billboards'))]), GAB,
      T_(['¿Bacalao en Nueva York?'], 180, 70, t0=-1.0, emo='🐟'))
-toma('02', 1.42, 3.10, Serie([(0.00, clip('1506361597975466', 0.8, nombre='anuncio-video:1506361597975466 (s1: le pasa un soplete a la barra)')),
-                              (0.92, lienzo(panel(COD1), (0, 0, W), (50, 80, W - 100), nombre='commons.wikimedia.org: Frozen cod fillet'))]), GAB)
+toma('02', 1.42, 3.10, clip('1506361597975466', 0.8, nombre='anuncio-video:1506361597975466 (s1: le pasa un soplete a la barra)'), GAB)
 toma('03', 3.10, 4.50, lienzo(np.asarray(RAHAL), (40, 255, 1200), (110, 290, 1060), nombre='commons.wikimedia.org: Peter Rahal (2022)'), GAB,
      T_(['Peter Rahal'], 190, 70))
 toma('04', 4.50, 5.14, lienzo(blanco(RX, y=230, ancho=1000), (0, 0, W), (30, 40, W - 60), nombre='amazon.com: RXBAR (variety pack)'), GAB)
@@ -323,7 +324,7 @@ toma('16', 26.70, 29.10, clip('2696883980768576', 0.2, nombre='anuncio-video:269
 toma('17', 29.10, 31.72, Grafico(g_ultimo), GAB)
 toma('18', 31.72, 34.18, Grafico(g_contrario), GAB)
 toma('19', 34.18, 35.24, lienzo(panel(COD_PAQ_TAPADO, ancla=(0.5, 0.6)), (0, 0, W), (60, 80, W - 120), nombre='instagram.com/p/DMJdlqNsIgL: el bacalao en su empaque (rotulo desenfocado)'), GAB)
-toma('20', 35.24, 37.64, lienzo(panel(COD2), (0, 0, W), (60, 60, W - 120), nombre='commons.wikimedia.org: Frozen cod fillet (2024)'), GAB,
+toma('20', 35.24, 37.64, lienzo(blanco(COD4, y=170, ancho=1000, fondo=(92, 64, 40)), (0, 0, W), (40, 50, W - 80), nombre='amazon.com: filetes de bacalao congelados (cuatro)'), GAB,
      contador_toma(55, 1.12, cy=300, prefijo='US$', tam=120))
 toma('21', 37.64, 39.20, lienzo(panel(TS2), (0, 0, W), (60, 40, W - 120), nombre='commons.wikimedia.org: Times Square 2019'), GAB)
 toma('22', 39.20, 43.06, lienzo(N_NY, *VISTA, [('caja', cNNY(r), 0.25) for r in FOM['ny']] + [('sub', cNNY(r), 1.9) for r in FOM['ny_1']],
@@ -331,7 +332,7 @@ toma('22', 39.20, 43.06, lienzo(N_NY, *VISTA, [('caja', cNNY(r), 0.25) for r in 
 toma('23', 43.06, 45.56, lienzo(panel(TS3), (0, 0, W), (40, 60, W - 80), nombre='commons.wikimedia.org: Times Square de noche'), GAB, peces)
 toma('24', 45.56, 47.12, Grafico(g_porque), GAB)
 toma('25', 47.12, 48.60, clip('3476615852545205', 2.2, nombre='anuncio-video:3476615852545205 (s2: un creador explica)'), GAB)
-toma('26', 48.60, 50.94, lienzo(panel(COD3), (0, 0, W), (60, 60, W - 120), nombre='commons.wikimedia.org: Baked cod fillet'), GAB,
+toma('26', 48.60, 50.94, lienzo(panel(COD_COCIDO, ancla=(0.45, 0.5)), (0, 0, W), (60, 60, W - 120), nombre='amazon.com: filete de bacalao cocido'), GAB,
      contador_toma(92, 0.9, cy=300, prefijo='', sufijo='% proteína', tam=96))
 toma('27', 50.94, 52.88, Grafico(g_proteina), GAB)
 S[-1]['fuentes'] = ['grafico: 23 g de proteina en 100 cal (rotulo del bacalao) vs 28 g en 150 cal (anuncios de la barra)']
