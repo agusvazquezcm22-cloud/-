@@ -425,7 +425,8 @@ FBM = json.load(open(f'{A}/capm/fbmeta.json'))
 C3 = lambda r: tuple(v * 3 for v in r)                                   # rect CSS de frase_movil.js -> px de la captura
 F_100 = C3(FBM['t'][0])                                                  # "US$ 100 millones" (medido por la pagina; revisado en la hoja)
 cen = lambda r: (r[0] + r[2] / 2, r[1] + r[3] / 2)
-FONDO_N = (np.asarray(cuadro('1115288694234982', 15.5)).astype(np.float32) * 0.62).astype(np.uint8)        # anuncio: la bolsa abierta con las gomitas
+_fn = cuadro('1115288694234982', 15.5); _fn.paste(_fn.crop((0, 1330, W, 1490)).filter(ImageFilter.GaussianBlur(30)), (0, 1330))   # sin su subtitulo quemado
+FONDO_N = (np.asarray(_fn).astype(np.float32) * 0.62).astype(np.uint8)        # anuncio: la bolsa abierta con las gomitas
 
 # ------------------------------------------------------------ zonas (px de pantalla) medidas sobre cuadros con grilla (rev/f*.jpg)
 FUND_REC = (520, 924, 60, 356)                       # 1583930306703402: la pareja arriba (caras en y 290-670), sin el rotulo "Reacting to..."
