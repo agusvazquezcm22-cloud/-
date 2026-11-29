@@ -43,8 +43,8 @@ class ClipZonas(Clip):
         return fr, tr
 
 
-def zclip(i, ss, zonas, nombre):
-    usar(nombre); return ClipZonas(ad(i, 'mp4'), ss, zonas=zonas)
+def zclip(i, ss, zonas, nombre, **k):
+    usar(nombre); return ClipZonas(ad(i, 'mp4'), ss, zonas=zonas, **k)
 
 
 def foto(path, ancla=(0.5, 0.3), recorte=None):
@@ -231,7 +231,7 @@ Z_PILA = [(0, 880, 340, 520)]                       # bolsas apiladas con el log
 Z_ROT_AMIGOS = [(0, 1120, 1080, 170)]               # rotulo "I handle bloating"
 
 Z_ROT_PUERTA = [(0, 1110, 1080, 200)]               # rotulo con promesa ("and your digestion")
-Z_CEL = [(0, 0, 1080, 560)]                          # la bolsa con el logo arriba del celular
+Z_CEL = [(0, 0, 1080, 520), (250, 640, 600, 900)]   # la bolsa con el logo arriba y la pantalla del celular (muestra la bolsa)                          # la bolsa con el logo arriba del celular
 
 toma('01', 0.00, 1.46, zclip(POUR, 8.9, Z_POUR, 'anuncio-video:1670306788229044 s9 (cafe cayendo en la taza; bolsa desenfocada)'), GAB,
      T_(['10 a 20 tazas al día'], 190, 74, t0=-1.0, clave={'10', '20'}))
@@ -268,7 +268,7 @@ toma('21', 35.90, 37.08, zclip(BODEGA, 2.4, Z_PILA, 'anuncio-video:2273922953156
      T_(['Año 1'], 190, 80))
 toma('22', 37.08, 39.40, lienzo(N_DES, *VISTA, [('caja', cDES(r), 0.80) for r in JF['desorg']], nombre='forbesargentina.com: super desorganizados'), GAB)
 toma('23', 39.40, 41.30, Grafico(lambda tl, T: g_telefonos(tl + 1.75, T)), GAB)
-toma('24', 41.30, 43.60, zclip(DUDA, 0.1, Z_CEL, 'anuncio-video:1395943929107514 s0 (el celular en la mano; logo desenfocado)'), GAB,
+toma('24', 41.30, 43.60, zclip(DUDA, 0.0, Z_CEL, 'anuncio-video:1395943929107514 s0 (el celular en la mano; logo desenfocado)', vel=0.78), GAB,
      T_(['A cada cliente'], 330, 62))
 toma('25', 43.60, 44.66, clip(BODEGA, 10.3, nombre='anuncio-video:2273922953156517 s10 (la bolsa de RYZE en la mano: revelacion)'), GAB)
 toma('26', 44.66, 46.38, clip(RITUAL, 8.2, nombre='anuncio-video:1715286986584710 s8 (las bolsas de RYZE en la caja)'), GAB)
@@ -290,7 +290,7 @@ toma('34', 63.56, 65.32, clip(MESA, 0.3, nombre='anuncio-video:1131758085901897 
 toma('35', 65.32, 67.58, Serie([(0.00, clip(TALK, 0.2, nombre='anuncio-video:1140665295276878 s0 (clienta con su taza)')),
                                 (0.56, clip(POUR, 5.3, nombre='anuncio-video:1670306788229044 s5 (clienta bailando)')),
                                 (1.12, clip(BOLSA, 4.3, nombre='anuncio-video:1633443081862431 s4 (clienta bailando)')),
-                                (1.68, clip(PINK, 18.6, nombre='anuncio-video:1022523360800308 s19 (otra clienta)'))]), GAB,
+                                (1.68, clip('3266646090205227', 0.8, nombre='anuncio-video:3266646090205227 s1 (otra clienta en su cocina)'))]), GAB,
      entre(0.2, 9, T_(['Personas como ellos'], 190, 66)))
 toma('36', 67.58, DUR, Serie([(0.00, clip(BOLSA, 6.9, nombre='anuncio-video:1633443081862431 s7 (la bolsa y la taza)')),
                               (1.50, clip(HONGOS, 23.2, nombre='anuncio-video:2218538318757001 s23 (clienta con la bolsa y su vaso)'))]), GAB,
