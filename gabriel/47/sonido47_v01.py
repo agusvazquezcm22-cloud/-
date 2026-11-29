@@ -35,6 +35,7 @@ EVENTOS = [
     plano(50.94, 'grafico: proteina por caloria'), bop(51.10, CUENTA, 'barras'), clic(52.24, GR1, 'por muy poquito'),
     tr(52.88, SLOW, AIRE_BOT, 'capitulo: la reaccion'), clic(53.18, MG13, 'subrayado: Raw Fish'),
     plano(54.70, 'Fortune'),
+    plano(56.16, 'grafico: me gusta y comentarios'), bop(56.26, CUENTA, 'contadores'),
     golpe(57.64, 'golpe clave 2 de 2: la marca se llama David'),
     foto(58.06, 'la barra de David'),
     plano(59.40, 'grafico: conversion'), bop(60.50, O2, 'cohete'),
