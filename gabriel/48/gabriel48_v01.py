@@ -54,8 +54,8 @@ class ClipZonas(Clip):
     def frame(self, tl, T, seq=True):
         fr, tr = super().frame(tl, T, seq=seq); fr = np.ascontiguousarray(fr).copy()
         for x, y, w, h in self.zonas:                                                    # borde suave (sin franja marcada)
-            m = np.zeros(fr.shape[:2], np.float32); m[y:y + h, x:x + w] = 1; m = cv2.GaussianBlur(m, (0, 0), 30)[..., None]
-            fr = (fr * (1 - m) + cv2.GaussianBlur(fr, (0, 0), 26) * m).astype(np.uint8)
+            m = np.zeros(fr.shape[:2], np.float32); m[y:y + h, x:x + w] = 1; m = cv2.GaussianBlur(m, (0, 0), 22)[..., None]
+            fr = (fr * (1 - m) + cv2.GaussianBlur(fr, (0, 0), 44) * m).astype(np.uint8)
         return fr, tr
 
 
@@ -281,7 +281,7 @@ def g_logo(tl, T):                    # "La marca se llama Arrae": el logo, niti
 
 def g_numero1(tl, T):                 # "y se volvieron la marca de suplementos que mas vendia ahi" (Smart Marketer: #1 en TikTok Shop)
     im = fondo_grafico(); d = ImageDraw.Draw(im); base = 700
-    pegar(im, pastilla('Suplementos en TikTok Shop', 50, fondo=TINTA), 540, 215, pop(tl, 0.0))
+    pegar(im, pastilla('Suplementos en TikTok Shop', 56, fondo=TINTA), 540, 225, pop(tl, 0.0))
     for k, (x, h, txt, col, t0) in enumerate([(230, 200, '#2', GRIS_C, 0.15), (850, 140, '#3', GRIS_C, 0.25), (540, 360, '#1', ROJO_ARRAE, 0.55)]):
         p = ease((tl - t0) / 0.3)
         if p <= 0: continue
@@ -289,8 +289,7 @@ def g_numero1(tl, T):                 # "y se volvieron la marca de suplementos 
         _txt(d, (x, top + 60), txt, 80, (255, 255, 255) if k == 2 else GRIS)
     if tl > 0.85:
         lg = logo_arrae(250); pegar(im, lg, 540, base - 360 + 170, pop(tl, 0.85))
-        pegar(im, emoji('🏆', 110), 540, base - 360 - 70, pop(tl, 1.0))
-    _txt(d, (540, 728), 'Fuente: Smart Marketer', 26, GRIS, 'SemiBold')
+    _txt(d, (900, 728), 'Fuente: Smart Marketer', 30, GRIS, 'SemiBold')
     return im
 
 
@@ -302,7 +301,7 @@ def g_canal(tl, T):                   # "cualquier marca tomaria TikTok como su 
         for k, (x, y) in enumerate([(160, 230), (920, 230), (160, 660), (920, 660), (540, 190)][:4]):
             t0 = 0.6 + k * 0.15
             if tl > t0:
-                pegar(im, emoji('🏪', 120), x, y, pop(tl, t0))
+                pegar(im, emoji('🛍️', 120), x, y, pop(tl, t0))
                 flecha_recta(d, (x + (cx - x) * 0.25, y + (cy - y) * 0.25), (x + (cx - x) * 0.62, y + (cy - y) * 0.62), ease((tl - t0) / 0.3))
         if tl > 2.52: pegar(im, pastilla('Canal principal', 56, fondo=TINTA), 540, 700, pop(tl, 2.52))
     pegar(im, png('tiktok_glyph', w=int(330 * s)), cx, cy, 1.0)
@@ -328,18 +327,19 @@ def g_logos(tl, T):                   # "en Instagram, en TikTok, en Mercado Lib
 
 def g_caminos(tl, T):                 # "Pero no todo canal que vende te sirve" (camino que vende una vez y termina)
     im = fondo_grafico(); d = ImageDraw.Draw(im)
-    pegar(im, emoji('🏪', 150), 160, 450, pop(tl, 0.0))
+    pegar(im, emoji('🛍️', 220), 170, 470, pop(tl, 0.0))
+    pegar(im, pastilla('Tu marca', 44, fondo=TINTA), 170, 640, pop(tl, 0.1))
     p = ease((tl - 0.2) / 0.7)
     if p > 0:
-        a, b = (250, 420), (820, 300)
-        d.line([a, (a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p)], fill=TINTA, width=18)
-        if p >= 1: d.ellipse([b[0] - 34, b[1] - 34, b[0] + 34, b[1] + 34], fill=ROJO)
-    if tl > 1.10: pegar(im, pastilla('Vende una vez', 54, fondo=ROJO), 720, 410, pop(tl, 1.10))
+        a, b = (300, 430), (870, 250)
+        d.line([a, (a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p)], fill=TINTA, width=28)
+        if p >= 1: d.ellipse([b[0] - 52, b[1] - 52, b[0] + 52, b[1] + 52], fill=ROJO)
+    if tl > 1.10: pegar(im, pastilla('Vende una vez', 64, fondo=ROJO), 700, 390, pop(tl, 1.10))
     q = ease((tl - 0.5) / 0.6)
     if q > 0:
-        for k in range(int(10 * q)):
-            x0 = 250 + k * 60; d.line([(x0, 480 + k * 14), (x0 + 34, 480 + (k + 0.6) * 14)], fill=GRIS_C, width=14)
-    if tl > 1.44: pegar(im, pastilla('¿Te sirve?', 50, fondo=TINTA), 540, 680, pop(tl, 1.44))
+        for k in range(int(9 * q)):
+            x0 = 300 + k * 64; d.line([(x0, 520 + k * 16), (x0 + 38, 520 + (k + 0.6) * 16)], fill=GRIS_C, width=24)
+    if tl > 1.44: pegar(im, pastilla('¿Te sirve?', 60, fondo=TINTA), 700, 690, pop(tl, 1.44))
     return im
 
 
@@ -352,7 +352,7 @@ def g_vuelve(tl, T):                  # "...el que hace que tu cliente vuelva so
         d.polygon([(ex - 10, ey - 50), (ex + 50, ey + 6), (ex - 14, ey + 46)], fill=VERDE_B)
     ang = math.radians(-90 + (tl * 300) % 360)
     pegar(im, _persona(TINTA, 120), cx + r * math.cos(ang), cy + r * math.sin(ang), 1.0)
-    pegar(im, emoji('🏪', 150), cx, cy, pop(tl, 0.1))
+    pegar(im, emoji('🛍️', 150), cx, cy, pop(tl, 0.1))
     if tl > 0.90: pegar(im, pastilla('El cliente vuelve', 58, fondo=VERDE_B), 540, 710, pop(tl, 0.90))
     return im
 
@@ -425,11 +425,11 @@ FBM = json.load(open(f'{A}/capm/fbmeta.json'))
 C3 = lambda r: tuple(v * 3 for v in r)                                   # rect CSS de frase_movil.js -> px de la captura
 F_100 = C3(FBM['t'][0])                                                  # "US$ 100 millones" (medido por la pagina; revisado en la hoja)
 cen = lambda r: (r[0] + r[2] / 2, r[1] + r[3] / 2)
-FONDO_N = (np.asarray(Image.fromarray(cubrir(Image.open(ad('1144146098332021')).convert('RGB')))).astype(np.float32) * 0.62).astype(np.uint8)  # anuncio: los productos de Arrae
+FONDO_N = (np.asarray(cuadro('1115288694234982', 15.5)).astype(np.float32) * 0.62).astype(np.uint8)        # anuncio: la bolsa abierta con las gomitas
 
 # ------------------------------------------------------------ zonas (px de pantalla) medidas sobre cuadros con grilla (rev/f*.jpg)
 FUND_REC = (520, 924, 60, 356)                       # 1583930306703402: la pareja arriba (caras en y 290-670), sin el rotulo "Reacting to..."
-FUND_Z = [(0, 0, 1080, 215), (0, 1250, 1080, 170)]   # resto del rotulo de arriba y el subtitulo quemado
+FUND_Z = [(0, 0, 1080, 215), (0, 1220, 1080, 240)]   # resto del rotulo de arriba y el subtitulo quemado
 PAR_REC = (520, 924, 40, 356)                        # 3587797331395661: igual, la otra charla de los dos
 PAR_Z = [(0, 0, 1080, 230), (0, 1000, 1080, 480)]    # rotulo "Reacting to TONE..." + la bolsa con el logo y el subtitulo
 
@@ -452,7 +452,7 @@ S[-1]['fuentes'] = ['grafico: costilla']
 toma('09', 13.68, 16.10, cz('1155208260286613', 12.0, 's12: Siff hablando y Nish detras; cajas con el logo desenfocadas', [(0, 1330, 1080, 590)]), GAB)   # "Ella no entendia..."
 toma('10', 16.10, 18.16, Grafico(g_quejas), GAB)                                                                      # "los problemas de los que todos nos quejamos"
 S[-1]['fuentes'] = ['grafico: quejas']
-toma('11', 18.16, 19.86, cz('1115288694234982', 19.6, 's19.6: la bolsa de Bloat; logo y etiqueta desenfocados', [(360, 660, 320, 160), (260, 900, 700, 420)]), GAB)   # "un producto para la digestion"
+toma('11', 18.16, 19.86, cz('2592230621223841', 4.6, 's4.6: la bolsa de Bloat; rotulo con promesa, logo y beneficios de la etiqueta desenfocados', [(0, 620, 1080, 260), (420, 1110, 260, 100), (300, 1285, 480, 170)]), GAB)   # "un producto para la digestion"
 toma('12', 19.86, 20.96, Grafico(g_anuncio), GAB)                                                                     # "en vez de pagar anuncios"
 S[-1]['fuentes'] = ['grafico: anuncio tachado']
 toma('13', 20.96, 22.36, foto(f'{A}/cap/siff_forbes.jpg', (0, 0, W), (40, 70, W - 80), 'forbesargentina.com: foto de Siff Haider', ancla=(0.62, 0.3)), GAB)   # "hicieron lo que casi nadie hace"
@@ -472,9 +472,9 @@ toma('21', 33.54, 38.86, Grafico(g_barras), GAB)                                
 S[-1]['fuentes'] = ['grafico: barras de ventas']
 toma('22', 38.86, 39.92, Grafico(g_logo), GAB)                                                                        # "La marca se llama Arrae"
 S[-1]['fuentes'] = ['logo de Arrae (anuncio-imagen:1144146098332021)']
-toma('23', 39.92, 41.68, Nota(f'{A}/capm/fb_t.png', (540, cen(F_100)[1] - 20, 1000), (cen(F_100)[0] + 120, cen(F_100)[1], 860), [('caja', F_100, 0.25)], FONDO_N), GAB,
+toma('23', 39.92, 41.68, Nota(f'{A}/capm/fb_t.png', (540, cen(F_100)[1] - 60, 1060), (540, cen(F_100)[1] - 20, 1040), [('caja', F_100, 0.25)], FONDO_N), GAB,
      contador_toma(100, 0.82, cy=1170, sufijo=' millones', tam=84))                                                  # "y hoy pasa los 100 millones de dolares"
-S[-1]['fuentes'] = ['forbesargentina.com: US$ 100 millones', 'anuncio-imagen:1144146098332021 (fondo)']
+S[-1]['fuentes'] = ['forbesargentina.com: US$ 100 millones', 'anuncio-video:1115288694234982 (s15.5, fondo)']
 toma('24', 41.68, 42.84, cz('3587797331395661', 8.6, 's8.6: Siff y Nish', PAR_Z, recorte=PAR_REC), GAB,
      T_(['Sin inversionistas'], 190, 70, t0=0.0))                                                                     # "sin inversionistas"
 toma('25', 42.84, 44.46, clip('1410893531024601', 40.0, nombre='anuncio-video:1410893531024601 (s40: creadora con TONE)'), GAB,
