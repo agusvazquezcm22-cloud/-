@@ -10,12 +10,13 @@ sobre una foto nitida; cifras con contador; marcas rojas solo sobre rectangulos 
   ni la demanda de Epogee, ni Peter Attia.
 - Material real: anuncios de David (Biblioteca de Anuncios, EE. UU.), su publicacion del bacalao (Instagram, la que cita
   Entrepreneur), Entrepreneur (RXBar $600 M; "Raw Fish"; "something bold"), Fortune ("slightly more protein per calorie
-  than our bars" en Nueva York), Wikimedia Commons (Peter Rahal, Kellogg's, Times Square, filetes de bacalao), Amazon
-  (RXBAR y otras barras), Biblioteca de Anuncios en espanol ("la mejor formula", marcas tapadas).
+  than our bars" en Nueva York), Wikimedia Commons (Peter Rahal, Kellogg's, Times Square), Amazon (RXBAR, otras barras
+  y filetes de bacalao), Biblioteca de Anuncios en espanol ("la mejor formula", marcas tapadas).
 - No se consiguio (avisar): la foto de las vallas del bacalao en Nueva York (Instagram pide sesion; inc.com, nosh.com,
   mastersofscale.com y davidprotein.com no estan habilitados en la red) -> Times Square + la frase de Fortune;
   la encuesta real de X (pide sesion) -> grafico propio con el dato de la guia (galletas con crema 36,6 %);
-  el titular de Inc del "+14.000 %" -> grafico de la conversion sin cifra.
+  el titular de Inc del "+14.000 %" -> grafico de la conversion sin cifra; mas fotos de Nueva York (Wikimedia bloqueo
+  las descargas por exceso de pedidos) -> "Imaginate Nueva York..." es un grafico propio.
 Tiempos de la transcripcion del crudo (81,42 s).
 """
 import os, sys, json, math
@@ -61,8 +62,6 @@ def tapar(im, rects, sigma=24):
 
 
 def foto(n):
-    if not os.path.exists(f'{A}/{n}'):                                                  # provisorio mientras baja de Wikimedia
-        print('FALTA', n); return Image.new('RGB', (1200, 1600), (90, 90, 90))
     return Image.open(f'{A}/{n}').convert('RGB')
 
 
@@ -110,7 +109,7 @@ COD_PAQ_TAPADO = tapar(COD_PAQ, [(330, 740, 470, 260)], sigma=26)               
 TABLA = foto('cap/cod/81BW+JYmvCL.jpg')                                            # filetes de bacalao congelados en una tabla (Amazon)
 COD4 = TABLA.crop((400, 420, 930, 1000))                                          # cuatro filetes
 COD_COCIDO = foto('cap/cod/81fC+10LdYL.jpg')                                       # filete de bacalao cocido (Amazon)
-TS1, TS2, TS3, TS4 = foto('wiki/ts1.jpg'), foto('wiki/ts2.jpg'), foto('wiki/ts3.jpg'), foto('wiki/ts4.jpg')
+TS1 = foto('wiki/ts1.jpg')                                                          # Times Square (Wikimedia Commons)
 BARRA_DAVID = foto('ads/1792553671857091.jpg')                                     # la barra con el logo (anuncio en imagen)
 CAL150 = foto('ads/990929563794899.jpg')                                           # "The final protein bar" 0g / 150 / 28g
 
@@ -267,6 +266,17 @@ def g_hablaron(tl, T):                # "que hablaran de el": la publicacion del
     return im
 
 
+def g_nyc(tl, T):                     # "Imaginate Nueva York con publicidad de pescado por todos lados"
+    im = fondo_grafico(); d = ImageDraw.Draw(im)
+    pegar(im, emoji('🏙️', 260), 540, 450, pop(tl, 0.05))
+    for k, (x, y) in enumerate([(180, 220), (900, 450), (540, 190), (170, 450), (880, 690), (900, 220), (200, 690), (540, 700)]):
+        t0 = 0.25 + k * 0.18
+        if tl < t0: continue
+        c = Image.new('RGBA', (170, 120), (0, 0, 0, 0)); ImageDraw.Draw(c).rounded_rectangle([0, 0, 169, 119], radius=14, fill=(255, 255, 255, 255), outline=TINTA + (255,), width=5)
+        c.paste(emoji('🐟', 90), (40, 15), emoji('🐟', 90)); pegar(im, c, x, y, pop(tl, t0))
+    return im
+
+
 def peces(pil, tl, T):                # "Imaginate Nueva York con publicidad de pescado por todos lados"
     for k in range(12):
         t0 = 0.15 + k * 0.17
@@ -292,8 +302,7 @@ F_VAL, cFVAL = ficha('1484093039958333', [(0, 196, 445, 32), (10, 400, 430, 150)
 
 
 # ------------------------------------------------------------ tomas
-toma('01', 0.00, 1.42, Serie([(0.00, lienzo(panel(COD_PLATO, ancla=(0.5, 0.62)), (0, 0, W), (120, 210, W - 240), nombre='instagram.com/p/DMJdlqNsIgL: el filete en el plato (sin marca)')),
-                              (0.72, lienzo(panel(TS1), (0, 0, W), (60, 60, W - 120), nombre='commons.wikimedia.org: Times Square Billboards'))]), GAB,
+toma('01', 0.00, 1.42, lienzo(panel(COD_PLATO, ancla=(0.5, 0.62)), (0, 0, W), (160, 280, W - 320), nombre='instagram.com/p/DMJdlqNsIgL: el filete en el plato (sin marca)'), GAB,
      T_(['¿Bacalao en Nueva York?'], 180, 70, t0=-1.0, emo='🐟'))
 toma('02', 1.42, 3.10, clip('1506361597975466', 0.8, nombre='anuncio-video:1506361597975466 (s1: le pasa un soplete a la barra)'), GAB)
 toma('03', 3.10, 4.50, lienzo(np.asarray(RAHAL), (40, 255, 1200), (110, 290, 1060), nombre='commons.wikimedia.org: Peter Rahal (2022)'), GAB,
@@ -326,10 +335,10 @@ toma('18', 31.72, 34.18, Grafico(g_contrario), GAB)
 toma('19', 34.18, 35.24, lienzo(panel(COD_PAQ_TAPADO, ancla=(0.5, 0.6)), (0, 0, W), (60, 80, W - 120), nombre='instagram.com/p/DMJdlqNsIgL: el bacalao en su empaque (rotulo desenfocado)'), GAB)
 toma('20', 35.24, 37.64, lienzo(blanco(COD4, y=170, ancho=1000, fondo=(92, 64, 40)), (0, 0, W), (40, 50, W - 80), nombre='amazon.com: filetes de bacalao congelados (cuatro)'), GAB,
      contador_toma(55, 1.12, cy=300, prefijo='US$', tam=120))
-toma('21', 37.64, 39.20, lienzo(panel(TS2), (0, 0, W), (60, 40, W - 120), nombre='commons.wikimedia.org: Times Square 2019'), GAB)
+toma('21', 37.64, 39.20, lienzo(panel(TS1), (0, 0, W), (60, 40, W - 120), nombre='commons.wikimedia.org: Times Square Billboards'), GAB)
 toma('22', 39.20, 43.06, lienzo(N_NY, *VISTA, [('caja', cNNY(r), 0.25) for r in FOM['ny']] + [('sub', cNNY(r), 1.9) for r in FOM['ny_1']],
                                 nombre='fortune.com: "slightly more protein per calorie than our bars" en Nueva York'), GAB)
-toma('23', 43.06, 45.56, lienzo(panel(TS3), (0, 0, W), (40, 60, W - 80), nombre='commons.wikimedia.org: Times Square de noche'), GAB, peces)
+toma('23', 43.06, 45.56, Grafico(g_nyc), GAB)
 toma('24', 45.56, 47.12, Grafico(g_porque), GAB)
 toma('25', 47.12, 48.60, clip('3476615852545205', 2.2, nombre='anuncio-video:3476615852545205 (s2: un creador explica)'), GAB)
 toma('26', 48.60, 50.94, lienzo(panel(COD_COCIDO, ancla=(0.45, 0.5)), (0, 0, W), (60, 60, W - 120), nombre='amazon.com: filete de bacalao cocido'), GAB,

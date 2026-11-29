@@ -311,7 +311,7 @@ class ClipZ(Clip):
         fr = np.ascontiguousarray(fr).copy(); m = np.zeros(fr.shape[:2], np.float32)
         for x, y, w, h in act: m[max(0, y):y + h, max(0, x):x + w] = 1
         m = cv2.GaussianBlur(m, (0, 0), 16)[..., None]
-        bl = cv2.GaussianBlur(fr, (0, 0), 28)
+        bl = cv2.GaussianBlur(fr, (0, 0), 36)
         return (fr * (1 - m) + bl * m).astype(np.uint8), tr
 
 
@@ -356,15 +356,14 @@ R_206 = SHM['frases']['$206 million in sales'][0]
 
 
 # ------------------------------------------------------------ tomas
-toma('01', 0.00, 2.54, Serie([(0.00, av(FAM, 0.0, 'sobre que se vacia en el frasco', [(360, 330, 660, 780), BAJO])),
+toma('01', 0.00, 2.54, Serie([(0.00, av(FAM, 0.0, 'sobre que se vacia en el frasco', [(150, 250, 870, 860), BAJO])),
                               (1.30, av(COF, 23.5, 'la guia casera en el celular del cofundador',
-                                        [(460, 50, 160, 130), (90, 260, 900, 170), (90, 750, 360, 120), (90, 1090, 170, 140), (180, 1390, 720, 190)]))]), GAB,
+                                        [(460, 50, 160, 130), (90, 260, 900, 170), (90, 750, 360, 120), (90, 1090, 170, 140), (90, 1230, 900, 120), (90, 1390, 900, 530)]))]), GAB,
      T_(['La receta, gratis'], 190, 76, t0=-1.0, clave={'gratis'}))
 toma('02', 2.54, 5.00, lienzo(N_REC, *VISTA, [('caja', cREC(R_SOD), 1.84)], nombre='science.drinklmnt.com: la receta en gramos (tarjeta)'), GAB)
-toma('03', 5.00, 6.94, av(FAM, 11.6, 'clienta entrenando en su casa', [BAJO]), GAB)
+toma('03', 5.00, 6.94, av(FAM, 11.5, 'clienta entrenando en su casa', [BAJO]), GAB)
 usar('grafico: receta = sobre (foto del sobre de cdn.shopify.com, logo desenfocado)')
-toma('04', 6.94, 8.86, Grafico(g_receta), GAB)
-toma('05', 8.86, 9.98, av(ISR, 9.3, 'sobre que se vacia en la botella', [(400, 620, 380, 560), BAJO]), GAB)
+toma('04', 6.94, 9.98, Grafico(g_receta), GAB)
 toma('06', 9.98, 11.76, lienzo(FOTO_ROBB, (0, 0, W), (30, 40, W - 60), nombre='robbwolf.com: Robb Wolf (portada de su podcast)'), GAB,
      lambda pil, tl, T: pegar(pil, pastilla('Robb Wolf · cofundador', 46, fondo=TINTA, pad=(30, 16)), 340, 640, pop(tl, 0.5)))
 toma('07', 11.76, 13.00, lienzo(FOTO_PALEO, (0, 0, W), (20, 30, W - 40), nombre='robbwolf.com: portada de The Paleo Solution'), GAB)
@@ -374,25 +373,26 @@ toma('10', 16.82, 17.92, av(FIRE, 0.0, 'bombera con el sobre: MORE SALT',
                             [(120, 440, 460, 500, 0, 0.6), (250, 620, 360, 330, 0.5, 9), (290, 1320, 300, 430, 0.4, 9)]), GAB)
 toma('11', 17.92, 20.40, lienzo(N_STO, *VISTA, [('sub', cSTO(R_AZU), 1.68)], nombre='drinklmnt.com/pages/our-story: too high in sugar (tarjeta)'), GAB)
 toma('12', 20.40, 22.02, av(BF, 5.4, 'ciclista: YOUR BODY NEEDS IT'), GAB)
-toma('13', 22.02, 24.44, av(FAM, 7.6, 'familia llegando a casa', [BAJO]), GAB)
+toma('13', 22.02, 24.44, av(FAM, 7.35, 'familia llegando a casa', [BAJO]), GAB)
 usar('grafico: la cocina (ilustrativo)')
 toma('14', 24.44, 27.30, Grafico(lambda tl, T: g_cocina(tl + 1.02, T)), GAB)
 toma('15', 27.30, 29.42, av(BF, 8.8, 'agua que salpica', [BAJO], vel=0.6), GAB,
      T_(['Muchos desastres'], 200, 70, t0=1.12, clave={'desastres'}))                      # "desastres" (28.42)
-toma('16', 29.42, 30.24, av(DAK, 14.0, 'peleadora agotada', [BAJO]), GAB)
-toma('17', 30.24, 32.86, av(DAK, 15.55, 'sobre que se vacia en el vaso', [(330, 250, 580, 760), BAJO], vel=0.6), GAB)
+toma('16', 29.42, 30.24, av(DAK, 13.8, 'peleadora agotada', [BAJO], vel=0.8), GAB)
+toma('17', 30.24, 32.86, Serie([(0.00, av(DAK, 15.65, 'sobre que se vacia en el vaso (camara lenta)', [(0, 0, 780, 1020), BAJO], vel=0.55)),
+                              (1.36, av(FAM, 13.55, 'sobre que se vacia en el frasco (otra toma)', [(120, 0, 860, 1150), BAJO], vel=0.7))]), GAB)
 toma('18', 32.92 - 0.06, 34.66, av(BF, 26.52, 'logo de LMNT', subir=520), GAB)
 toma('19', 34.66, 37.16, lienzo(N_SHE, *VISTA, [('sub', cSHE(r), 1.50) for r in R_206], nombre='sherwood.news: US$206 M en 2023 (tarjeta)'), GAB,
      varios(contador_toma(200, 1.20, cy=200, prefijo='+US$', sufijo=' M', tam=96, dur=0.9)))
-toma('20', 37.16, 41.66, av(COF, 29.6, 'cofundador en el auto: mix your own version', [(120, 1000, 840, 200)]), GAB)
+toma('20', 37.16, 41.66, av(COF, 29.6, 'cofundador en el auto: mix your own version', [(100, 1400, 880, 240)]), GAB)
 usar('grafico: pesar, mezclar, ensuciar (ilustrativo)')
 toma('21', 41.66, 43.42, Grafico(g_pesar), GAB)
-toma('22', 43.42, 45.96, av(COF2, 0.0, 'la caja que llega a la puerta', [(220, 100, 640, 160), (120, 1050, 840, 200)], vel=0.8), GAB)
+toma('22', 43.42, 45.96, av(COF2, 0.0, 'la caja que llega a la puerta', [(150, 110, 780, 260), (100, 1420, 880, 220)], vel=0.6), GAB)
 toma('23', 45.96, 47.06, av(BF, 15.3, 'el sobre en el vaso de agua'), GAB)
-toma('24', 47.06, 49.60, av(BF, 17.5, '1000 mg / 200 mg / 60 mg', vel=0.67), GAB)
+toma('24', 47.06, 49.60, av(BF, 17.5, '1000 mg / 200 mg / 60 mg', vel=0.67, subir=480), GAB)
 usar('grafico: la formula tachada')
 toma('25', 49.60, 51.44, Grafico(g_formula), GAB)
-toma('26', 51.44, 53.56, Serie([(0.00, av(BF, 20.2, 'clienta tomando su vaso')), (1.06, av(BF, 11.0, 'hombre tomando una lata'))]), GAB,
+toma('26', 51.44, 53.56, Serie([(0.00, av(BF, 19.95, 'clienta tomando su vaso')), (1.06, av(BF, 11.0, 'hombre tomando una lata'))]), GAB,
      T_(['No pensar'], 200, 70, t0=1.26, clave={'pensar'}))                                # "pensar" (52.70)
 toma('27', 53.56, 55.74, av(DAK, 18.3, 'clienta tomando su shaker', vel=0.63), GAB,
      T_(['Confiar'], 200, 70, t0=0.18, clave={'Confiar'}))                                 # "confiar" (53.74)

@@ -12,7 +12,6 @@ EVENTOS = [
     plano(2.54, 'tarjeta: la receta en gramos'), clic(4.38, MG13, 'recuadro: 2,500 mg'),
     plano(5.00, 'clienta en su casa'),
     tr(6.94, SLOW, AIRE_BOT, 'grafico: receta = sobre'), bop(7.94, O1, 'signo ='),
-    plano(8.86, 'sobre en la botella'),
     tr(9.98, MOMO, AIRE_DEEP, 'capitulo: el fundador'),
     foto(11.76, 'libro The Paleo Solution'),
     plano(13.00, 'campo'), plano(14.50, 'entrenando'),

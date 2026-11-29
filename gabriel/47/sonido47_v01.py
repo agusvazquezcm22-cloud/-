@@ -8,7 +8,7 @@ A = os.environ.get('GAB_ASSETS', '/tmp/claude-0/-home-user--/5179dee2-39cd-5dce-
 SON = os.environ.get('GAB_SONIDOS', os.path.join(A, '..', 'sonidos'))
 DUR = 81.42
 EVENTOS = [
-    foto(0.72, 'hook: Times Square'), foto(1.42, 'soplete'),
+    foto(1.42, 'soplete'),
     tr(3.10, SLOW, AIRE_BOT, 'capitulo: quien es'),
     foto(4.50, 'RXBAR'), bop(5.14, O1, "Kellogg's"),
     plano(5.54, 'Entrepreneur: US$600 M'), clic(5.72, MG13, 'recuadro: $600 Million'), bop(5.84, CUENTA, 'contador'), bop(6.74, MONEDA, 'llega a 600'),
@@ -28,7 +28,7 @@ EVENTOS = [
     plano(35.24, 'filete'), bop(35.30, L1, '4 filetes'), bop(36.36, MONEDA, 'US$55'),
     tr(37.64, MOMO, AIRE_DEEP, 'capitulo: las vallas'),
     plano(39.20, 'Fortune'), clic(39.45, MG10, 'recuadro: la frase de las vallas'), clic(41.10, CUR, 'subrayado: Nueva York'),
-    plano(43.06, 'Times Square'), bop(43.30, O2, 'peces'), bop(43.80, L2, 'peces'), bop(44.40, O1, 'peces'),
+    plano(43.06, 'grafico: Nueva York con peces'), bop(43.30, O2, 'peces'), bop(43.80, L2, 'peces'), bop(44.40, O1, 'peces'),
     plano(45.56, 'grafico: pez vs barra'), bop(46.56, L1, '?'),
     plano(47.12, 'creador'),
     plano(48.60, 'filete'), bop(49.50, MONEDA, '92 %'),
