@@ -389,7 +389,7 @@ usar('grafico: pesar, mezclar, ensuciar (ilustrativo)')
 toma('21', 41.66, 43.42, Grafico(g_pesar), GAB)
 toma('22', 43.42, 45.96, av(COF2, 0.0, 'la caja que llega a la puerta', [(150, 110, 780, 260), (100, 1420, 880, 220)], vel=0.6), GAB)
 toma('23', 45.96, 47.06, av(BF, 15.3, 'el sobre en el vaso de agua'), GAB)
-toma('24', 47.06, 49.60, av(BF, 17.5, '1000 mg / 200 mg / 60 mg', vel=0.67, subir=480), GAB)
+toma('24', 47.06, 49.60, av(BF, 17.5, '1000 mg / 200 mg / 60 mg', vel=0.67, subir=640), GAB)
 usar('grafico: la formula tachada')
 toma('25', 49.60, 51.44, Grafico(g_formula), GAB)
 toma('26', 51.44, 53.56, Serie([(0.00, av(BF, 19.95, 'clienta tomando su vaso')), (1.06, av(BF, 11.0, 'hombre tomando una lata'))]), GAB,
