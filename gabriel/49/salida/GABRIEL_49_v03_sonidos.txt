@@ -1,0 +1,60 @@
+  1.30s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la guia en el celular
+  2.54s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | tarjeta: la receta en gramos
+  4.38s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | recuadro: 2,500 mg
+  5.00s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta en su casa
+  6.94s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | grafico: receta = sobre
+  7.94s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | signo =
+  9.98s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: el fundador
+ 11.76s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | libro The Paleo Solution
+ 13.00s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | campo
+ 14.50s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | entrenando
+ 16.82s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | MORE SALT
+ 17.92s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | tarjeta: Our Story
+ 19.60s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | subrayado: too high in sugar
+ 20.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | ciclista
+ 22.02s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | familia en casa
+ 24.44s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la cocina
+ 24.72s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | ano 1
+ 24.97s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | ano 2
+ 25.22s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | ano 3
+ 25.47s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | ano 4
+ 27.30s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | agua que salpica
+ 28.42s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | muchos desastres
+ 29.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | agotada
+ 30.24s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | el sobre
+ 32.86s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: la marca se llama LMNT
+ 34.66s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | tarjeta: Sherwood
+ 35.86s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador
+ 36.16s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | subrayado: $206 million
+ 36.76s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 200 M
+ 37.16s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | el porque
+ 41.66s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: pesar
+ 42.14s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | mezclar
+ 42.62s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | ensuciar todo
+ 43.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la caja en la puerta
+ 45.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | sobre en el vaso
+ 47.06s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | las cantidades
+ 48.26s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | el sobre
+ 49.60s transicion 19.7 dB bajo la voz ( -21.2 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la leccion
+ 51.02s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se tacha la formula
+ 51.05s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: no paga por la formula
+ 51.44s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clientes tomando
+ 52.70s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | no pensar
+ 53.74s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | confiar
+ 55.74s transicion 20.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | la boveda
+ 56.62s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | tu formula
+ 57.94s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | receta secreta
+ 58.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | caja de sobres
+ 59.82s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | la copia
+ 60.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la copia
+ 60.52s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | tu cliente
+ 61.34s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | signo ?
+ 62.86s transicion 19.1 dB bajo la voz ( -20.6 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | cierre: clientes tomando LMNT
+ 63.06s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | aparece Sígueme
+
+Sonidos: 53 en 66.0 s · archivos distintos: 16 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x26, slow woosh.mp3 x4, Mini list (one shot).wav x4, Mini list down _1.wav x4, Momo WOOSH 3.mp3 x3, Mini list (one shot)_2.wav x3, Mini list down _2.wav x3, Magnetic, Button (13).wav x2, camera shutter sfx (1).mp3 x2, Magnetic, Button (7).wav x2, Fast Glitch 1.mp3 x2, Hit Impact (No FX) (4).wav x2, Granular, Button, Select (6).wav x2, Countdown, List, Numbers (5).wav x1, Coin Flip (Spin, Rotation) (1).wav x1, Button, Cursor, Select (5).wav x1
+Voz: -14.1 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -18.9 dBFS (17.4 dB bajo el pico de la voz)
+Mezcla final: -14.1 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
