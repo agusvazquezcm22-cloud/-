@@ -272,8 +272,8 @@ def _boveda(c, cx, cy, r=250):
 
 def g_boveda(tl, T):                  # "...como si fuera la receta secreta de Coca-Cola" (55.74-58.96)
     im = fondo_grafico().convert('RGBA'); _boveda(im, 540, 480, 245)
-    if tl > 0.88: pegar(im, pastilla('tu fórmula', 46, fondo=TINTA, pad=(28, 14)), 540, 150, pop(tl, 0.88))      # "formula" (56.62)
-    if tl > 2.2: pegar(im, pastilla('receta secreta', 46, fondo=ROJO, pad=(28, 14)), 540, 760, pop(tl, 2.2))     # "secreta" (57.94)
+    if 0.88 < tl < 2.2: pegar(im, pastilla('tu fórmula', 46, fondo=TINTA, pad=(28, 14)), 540, 150, pop(tl, 0.88))   # "formula" (56.62)
+    if tl > 2.2: pegar(im, pastilla('receta secreta', 46, fondo=ROJO, pad=(28, 14)), 540, 150, pop(tl, 2.2))      # "secreta" (57.94): arriba, fuera de los subtitulos
     ilustrativo(im); return im.convert('RGB')
 
 
