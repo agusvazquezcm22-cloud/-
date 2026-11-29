@@ -215,7 +215,7 @@ def g_estante(tl, T):                 # "o en tiendas al lado del skincare" (32.
 
 def g_barras(tl, T):                  # "Y en el segundo mas de 28 millones" (37.98-40.08), primer ano 4 M
     im = fondo_grafico(); d = ImageDraw.Draw(im); base = 690
-    pegar(im, pastilla('Ventas por año', 54, fondo=TINTA, pad=(34, 16)), 540, 170, 1.0)
+    pegar(im, pastilla('Ventas por año', 54, fondo=TINTA, pad=(34, 16)), 300, 170, 1.0)
     d.line([(150, base), (930, base)], fill=TINTA, width=8)
     for k, (v, t0, du, et, h) in enumerate([(4, 0.0, 0.35, 'Año 1', 70), (28, 0.52, 0.9, 'Año 2', 330)]):
         if tl < t0: continue
@@ -229,10 +229,10 @@ def g_barras(tl, T):                  # "Y en el segundo mas de 28 millones" (37
 
 
 def _jolie_png():
-    """El handheld rojo de Jolie recortado de su anuncio (fondo gris claro -> transparente). Despues de la revelacion."""
-    f = frame_ad(LINEA, 1.0).resize((1080, 1920)).crop((280, 520, 760, 1700))
-    a = np.asarray(f).astype(int); m = (np.abs(a - a[5, 5]).sum(2) > 46).astype(np.uint8) * 255
-    m = cv2.GaussianBlur(m, (0, 0), 1.2); rgba = f.convert('RGBA'); rgba.putalpha(Image.fromarray(m)); return rgba
+    """Foto del handheld rojo de Jolie (cuadro de su anuncio, sobre su fondo gris claro). Despues de la revelacion."""
+    f = frame_ad(LINEA, 1.0).resize((1080, 1920)).crop((170, 500, 910, 1880))
+    m = Image.new('L', f.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, f.width - 1, f.height - 1], radius=40, fill=255)
+    rgba = f.convert('RGBA'); rgba.putalpha(m); return rgba
 
 
 JOLIE_ROJA = None
@@ -247,9 +247,9 @@ def g_caro(tl, T):                    # "Al lado de una ducha de ferreteria, 165
     pegar(im, pastilla('Ferretería · US$19', 40, fondo=GRIS, pad=(24, 12)), 285, 660, pop(tl, 0.0))
     if tl > 0.0:
         d.rounded_rectangle([560, 190, 1030, 730], radius=34, fill=(255, 255, 255, 255), outline=TINTA + (255,), width=7)
-        j = JOLIE_ROJA.resize((int(JOLIE_ROJA.width * 0.38), int(JOLIE_ROJA.height * 0.38)), Image.LANCZOS)
-        pegar(im, j, 795, 410, lerp(0.85, 1, pop(tl, 0.0)))
-    if tl > 1.54: contador(165, 1.54, dur=0.6, prefijo='US$', tam=64, color=TINTA)(im, tl, 795, 660)   # "165" (56.86)
+        j = JOLIE_ROJA.resize((int(JOLIE_ROJA.width * 0.33), int(JOLIE_ROJA.height * 0.33)), Image.LANCZOS)
+        pegar(im, j, 795, 405, lerp(0.85, 1, pop(tl, 0.0)))
+    if tl > 1.54: contador(165, 1.54, dur=0.6, prefijo='US$', tam=64, color=TINTA)(im, tl, 795, 678)   # "165" (56.86)
     if tl > 2.64:                                                                        # "carisimo" (57.96)
         pegar(im, pastilla('CARÍSIMO', 58, fondo=ROJO, pad=(34, 16)), 795, 170, pop(tl, 2.64))
     return im.convert('RGB')
@@ -328,7 +328,7 @@ toma('03', 2.22, 3.48, av(UGC_RUBIA, 21.0, 'clienta bajo la ducha'), GAB)
 toma('04', 3.48, 4.82, av(MANO_DOR, 0.8, 'la ducha dorada de cerca', [(0, 1450, 1080, 200)]), GAB)
 toma('05', 4.82, 6.90, av(PLATA, 8.0, 'el handheld plateado con agua', [(580, 780, 210, 210)]), GAB,
      contador_toma(165, 0.34, cy=230, prefijo='US$', tam=120, dur=0.7))                    # "165" (5.16)
-toma('06', 6.90, 8.42, av(UGC_BATA, 9.5, 'creadora en bata, gesto de duda', [(140, 470, 800, 180)]), GAB)
+toma('06', 6.90, 8.42, av(UGC_RUBIA, 9.0, 'la ducha en la mano: eso'), GAB)
 usar('grafico: ferreteria (ilustrativo)')
 toma('07', 8.42, 10.36, Grafico(g_ferreteria), GAB)
 usar('grafico: Nueva York en invierno (ilustrativo)')
@@ -355,9 +355,8 @@ toma('19', 34.08, 37.98, Serie([(0.00, av(PLATA2, 0.0, 'handheld plateado con ag
             T_(['Rentable desde el inicio'], 200, 66, t0=2.76, clave={'Rentable'})))        # "rentables" (36.84)
 usar('grafico: ventas por ano 4 M / 28 M')
 toma('20', 37.98, 40.08, Grafico(g_barras), GAB)
-toma('21', 40.08, 41.08, av(PLATA, 15.2, 'logo de Jolie', recorte=(540, 960, 90, 340)), GAB)
-toma('22', 41.08, 43.98, av(LINEA, 0.0, 'los 4 colores de la ducha', vel=0.86), GAB,
-     T_(['3 empleados'], 450, 80, t0=0.88, clave={'empleados'}))                 # "3 empleados" (41.96)
+toma('21', 40.08, 41.08, av(PLATA, 15.2, 'logo de Jolie', subir=420), GAB)
+toma('22', 41.08, 43.98, av(LINEA, 0.0, 'los 4 colores de la ducha', vel=0.86), GAB)    # "3 empleados" ya lo dice el subtitulo grande
 RAF = [(UGC_INST, 21.4, 'instalando'), (UGC_BANO, 56.5, 'instalando la ducha nueva'), (PLANTA, 13.6, 'pelo con espuma bajo la ducha'),
        (UGC_RUBIA, 14.6, 'en su bano'), (UGC_PELO, 28.6, 'se cepilla el pelo'), (UGC_BATA, 19.2, 'el handheld dorado con agua'),
        (UGC_BANO, 83.5, 'la ducha dorada abierta'), (ROJA_H, 2.6, 'el handheld rojo')]
@@ -379,8 +378,8 @@ toma('29', 61.76, 64.96, Grafico(g_balanza), GAB)
 toma('30', 64.96, 66.88, av(ROJA_C, 4.3, 'la Classic roja con agua', [(40, 1100, 1000, 470)]), GAB)
 usar('grafico: la farmacia (ilustrativo)')
 toma('31', 66.88, 69.22, Grafico(g_farmacia), GAB)
-toma('32', 69.22, DUR, Serie([(0.00, av(GRILLA, 0.0, 'el handheld de frente')), (1.30, av(MANO_DOR, 13.2, 'el emblema de Jolie'))]), GAB,
-     tarjeta_seguir(t0=0.1, cy=470, toque=1.2))
+toma('32', 69.22, DUR, Serie([(0.00, av(GRILLA, 0.0, 'el handheld de frente')), (1.30, av(ROJA_H, 5.0, 'el handheld rojo con el logo', vel=0.8))]), GAB,
+     tarjeta_seguir(t0=0.1, cy=530, toque=1.2))
 
 # Gabriel cambia de lugar toma a toma (izquierda / derecha / centro)
 LUGARES = ['CI', 'CD', 'C']
