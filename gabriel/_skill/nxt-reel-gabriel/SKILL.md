@@ -57,6 +57,10 @@ Las frases textuales de Gabriel y cómo se resolvió cada una están en `referen
 - **Cada video o anuncio una sola vez**: si se reusa un clip, ponerle su nombre real de fuente para que `--control` lo detecte.
 - Si la marca no tiene ningún video (Bio.me: sin anuncios activos ni videos en su sitio), se avisa en la entrega.
 
+## Cierre con "Sígueme 👇" (SIEMPRE)
+
+Agus, 2026-11-29: "necesito aplicar el vector de seguirlo, como venimos haciendo con los otros videos". Todo video termina con la etiqueta `T_(['Sígueme'], 620, 80, t0=0.1, emo='👇')` sobre la última toma (la del llamado: "compártelo", "dime si quieres aprender", "sígueme"…), con un `bop` cuando aparece. Plantilla: toma 31 de `50/gabriel50_v01.py` y de `49/gabriel49_v03.py`. El 47 y el 49 v02 salieron sin ella; no se rehacen los ya entregados salvo que lo pidan.
+
 ## Base para los próximos videos (Agus, 2026-11-23: "top, seguir así, el cliente va a renovar 30 videos más… quiero que sea una base")
 
 El enfoque del 38, 39 y 40 es la base: todo lo de esta skill se aplica igual en cada video nuevo, y se va mejorando de a poco.
