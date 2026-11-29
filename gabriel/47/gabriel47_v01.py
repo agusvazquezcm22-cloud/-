@@ -355,17 +355,13 @@ toma('32', 59.40, 61.54, Grafico(g_conversion), GAB)
 toma('33', 61.54, 63.10, lienzo(panel(COD_PAQ, ancla=(0.5, 0.6)), (0, 0, W), (60, 80, W - 120), nombre='instagram.com/p/DMJdlqNsIgL: el bacalao de David en su empaque'), GAB)
 toma('34', 63.10, 64.44, lienzo(N_BOLD, *VISTA, [('caja', cNBOLD(r), 0.15) for r in ENM['bold']], nombre='entrepreneur.com: "something bold that sparks the conversation"'), GAB)
 toma('35', 64.44, 66.10, clip('1442312757464234', 20.0, nombre='anuncio-video:1442312757464234 s20 (creador con las cajas de David)'), GAB)
-toma('36', 66.10, 68.02, Grafico(g_cualquiera), GAB)
+toma('36', 66.10, 67.48, Grafico(g_cualquiera), GAB)
 S[-1]['fuentes'] = ['amazon.com: barras de proteina de otras marcas']
-def zoom_a(conv, r, ancho=700):
-    x, y, w, h = conv(r); cx = x + w / 2
-    return (0, 60, W), (min(max(cx - ancho / 2, 0), W - ancho), max(0, y - 330 * ancho / W), ancho)
-
-
-R_CAP = FBF['1074895492237569']['frases']['la mejor fórmula'][0]; R_VAL = FBF['1484093039958333']['frases']['la mejor fórmula'][0]
-toma('37', 68.02, 71.12, Serie([(0.00, lienzo(F_CAP, *zoom_a(cFCAP, R_CAP), [('sub', cFCAP(R_CAP), 0.6)], nombre='facebook.com/ads/library: 1074895492237569 (marca tapada)', dur_mov=0.6)),
-                                (1.82, lienzo(F_VAL, *zoom_a(cFVAL, R_VAL), [('caja', cFVAL(R_VAL), 0.6)], nombre='facebook.com/ads/library: 1484093039958333 (marca tapada)', dur_mov=0.5))]), GAB)
-toma('38', 71.12, 72.44, Grafico(g_formula), GAB)
+toma('37', 67.48, 72.44, Serie([
+    (0.00, (usar('anuncio-video:2172214806701617 s1 (vendedor en espanol habla a camara; su logo desenfocado)'),
+            ClipZonas(ad('2172214806701617', 'mp4'), 0.8, zonas=[(690, 280, 390, 540), (280, 1050, 520, 420)]))[1]),   # "Seguramente tu llevas meses repitiendo"
+    (2.36, clip('1137425515560889', 9.5, nombre='anuncio-video:1137425515560889 s9 (anuncio en espanol: "¿El NAD+ mas caro es el mejor?")')),   # "en cada anuncio que tu formula es la mejor"
+]), GAB, entre(2.36, 9.0, T_(['La mejor fórmula'], 190, 70)))
 toma('39', 72.44, 74.62, clip('1631070815463073', 6.0, nombre='anuncio-video:1631070815463073 s6 (creador con las cajas de David)'), GAB)
 toma('40', 74.62, 77.44, Serie([(0.00, clip('4154300268197248', 0.2, nombre='anuncio-video:4154300268197248 (s0: abre la caja)')),
                                 (1.48, clip('3453707394928513', 5.0, nombre='anuncio-video:3453707394928513 s5 (los batidos de David)'))]), GAB)
