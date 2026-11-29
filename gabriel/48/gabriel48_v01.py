@@ -261,7 +261,8 @@ def g_barras(tl, T):                  # "4 mil dolares ese mes, el siguiente 8 m
         col = VERDE_B if k == 3 else (140, 196, 160)
         d.rounded_rectangle([x - 85, max(-40, top), x + 85, base], radius=18, fill=col)
         _txt(d, (x, base + 32), mes, 44, GRIS)
-        if k < 3: contador(v, t0, dur=du, tam=52 if k < 2 else 60, color=TINTA)(im, tl, x, top - 46)
+        ult = max(j for j, b in enumerate(BARRAS[:3]) if tl >= b[1] - 0.05)              # v01b: solo la cifra de la barra que esta contando
+        if k < 3 and k == ult and tl < 4.40: contador(v, t0, dur=du, tam=60, color=TINTA)(im, tl, x, top - 48)
     if tl > 4.40:                                                          # el millon: la barra se sale del cuadro y llueven billetes
         d.rounded_rectangle([110, 190, 970, 380], radius=40, fill=(255, 255, 255), outline=VERDE_B, width=8)
         contador(1000000, 4.44, dur=0.55, tam=108, color=VERDE_OSC)(im, tl, 540, 285)
@@ -470,8 +471,11 @@ S[-1]['fuentes'] = ['grafico: tarjeta "no tienes que hacer nada a cambio"']
 toma('19', 29.82, 32.44, Grafico(g_publica), GAB)                                                                     # "Una persona cercana... lo publico"
 S[-1]['fuentes'] = ['grafico: publicacion con me gusta (foto anuncio-imagen:2815222345516186)']
 toma('20', 32.44, 33.54, cz('1450720093707803', 14.5, 's14.5: prepara su bebida; caja con el logo desenfocada', [(160, 1180, 300, 320)]), GAB)   # "Con eso nomas lograron vender"
-toma('21', 33.54, 38.86, Grafico(g_barras), GAB)                                                                      # 4 mil / 8 mil / 40 mil / un millon
+toma('21', 33.54, 36.84, Grafico(g_barras), GAB)                                                                      # 4 mil / 8 mil / 40 mil
 S[-1]['fuentes'] = ['grafico: barras de ventas']
+toma('21b', 36.84, 37.62, clip('1606806057665110', 0.3, nombre='anuncio-video:1606806057665110 (s0.3: la fabrica de gomitas, sin logo)'), GAB)   # "y al octavo mes" (v01b: corta el grafico)
+toma('21c', 37.62, 38.86, Grafico(lambda tl, T: g_barras(tl + 4.08, T)), GAB)                                     # "ya iban por un millon"
+S[-1]['fuentes'] = ['grafico: barras de ventas (el millon)']
 toma('22', 38.86, 39.92, Grafico(g_logo), GAB)                                                                        # "La marca se llama Arrae"
 S[-1]['fuentes'] = ['logo de Arrae (anuncio-imagen:1144146098332021)']
 toma('23', 39.92, 41.68, Nota(f'{A}/capm/fb_t.png', (540, cen(F_100)[1] - 60, 1060), (540, cen(F_100)[1] - 20, 1040), [('caja', F_100, 0.25)], FONDO_N), GAB,
@@ -494,7 +498,8 @@ toma('31', 55.42, 56.88, clip('1030125323433107', 15.0, nombre='anuncio-video:10
 toma('32', 56.88, 59.16, clip('30236390272629707', 10.5, nombre='anuncio-video:30236390272629707 (s10: las cajas de Arrae)'), GAB)   # "tu marca tiene que estar"
 toma('33', 59.16, 61.82, Grafico(g_logos), GAB)                                                                       # Instagram, TikTok, Mercado Libre, todos lados
 S[-1]['fuentes'] = ['commons.wikimedia.org: logos de Instagram, TikTok, Mercado Libre, Amazon, Facebook, WhatsApp, YouTube, Shopify']
-toma('34', 61.82, 63.82, Grafico(g_caminos), GAB)                                                                     # "no todo canal que vende te sirve"
+toma('33b', 61.82, 62.68, clip('1292928849686970', 28.4, nombre='anuncio-video:1292928849686970 (s28: clienta con su sobre de Arrae)'), GAB)   # "Pero no todo canal" (v01b: corta los graficos)
+toma('34', 62.68, 63.82, Grafico(lambda tl, T: g_caminos(tl + 0.86, T)), GAB)                                     # "que vende te sirve"
 S[-1]['fuentes'] = ['grafico: camino que vende una vez']
 toma('35', 63.82, 65.62, clip('4454208674842847', 45.0, nombre='anuncio-video:4454208674842847 (s45: clienta en su cocina)'), GAB)   # "te conviene mucho mas centrarte"
 toma('36', 65.62, 67.44, Grafico(g_vuelve), GAB)                                                                      # "que tu cliente vuelva solito"
