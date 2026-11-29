@@ -213,6 +213,12 @@ def g_registro(tl, T):                # "no podrian registrar el nombre Mother c
     return im
 
 
+def g_mother_completa(tl, T):         # rafaga del cierre: la botella a pantalla completa
+    im = Image.new('RGB', (W, H), CREMA); d = ImageDraw.Draw(im)
+    pegar(im, _botella(1.1), 540, 520); pegar(im, MANZANA, 280, 700); pegar(im, MANZANA, 800, 660)
+    txt(d, (1040, 40), 'ILUSTRATIVO', 26, color=(150, 150, 146), peso='SemiBold', ancla='rm'); return im
+
+
 def g_cambio(tl, T):                  # "Asi que de la mano de Rohan decidieron cambiarlo."
     im = lienzo_panel(0); d = ImageDraw.Draw(im)
     pegar(im, _botella(0.85), 330, 480)
@@ -274,7 +280,7 @@ ENTP = f'{A}/press/ent_allison.jpg'         # Entrepreneur: retrato de Allison E
 ESTANTE = f'{A}/press/ent_estante.jpg'      # Entrepreneur (Getty): latas de Poppi en una tienda de Nueva York
 ROHAN = f'{A}/press/yahoo_og.webp'          # Yahoo Finance: Rohan Oza (a la derecha; a la izquierda una lata: se recorta)
 
-N_VIDA, cVIDA = tarjeta_nota(f'{A}/capm/fm_vida.png', 268, 342, 'Fortune', frame_de(p('ads_st', '881608028276483'), 6.5))
+N_VIDA, cVIDA = tarjeta_nota(f'{A}/capm/fm_vida.png', 273, 334, 'Fortune', frame_de(p('ads_st', '881608028276483'), 6.5))
 N_MED, cMED = tarjeta_nota(f'{A}/capm/em_medicos.png', 268, 437, 'Entrepreneur', Image.open(ENTP).convert('RGB'))
 VISTA = ((0, 0, W), (16, 28, W - 32))
 
@@ -284,7 +290,7 @@ ST_H = '642542481419558'       # Shark Tank (Lucy), apaisado HD: Lori, set, Kevi
 KID_A = '1383116399837421'     # Shark Tank (Kid Coffee) 1
 KID_B = '1154560243245548'     # Shark Tank (Kid Coffee) 2: "Congratulations"
 CAP_V = (0, 1400, W, 240)      # franja de subtitulos quemados de ST_V (pantalla completa)
-CAP_K = (0, 1080, W, 240)      # franja de subtitulos quemados de Kid Coffee (pantalla completa)
+CAP_K = (0, 1060, W, 360)      # franja de subtitulos quemados de Kid Coffee (pantalla completa)
 
 # ------------------------------------------------------------ tomas
 # 1-5 · llega a Shark Tank
@@ -292,7 +298,7 @@ toma('01', 0.00, 1.26, vc('ads_st', ST_V, 0.2, 'shark-tank:pho-licious s0 (entra
      varios(T_(['Shark Tank'], 190, 80), ilus))
 toma('02', 1.26, 2.52, foto_panel(FORT, 'fortune.com: Allison Ellsworth en el set de Shark Tank', ancla=(0.0, 0.3)), 'DIV',
      varios(T_(['Allison Ellsworth'], 110, 62), entre(0.3, 9, T_(['9 meses de embarazo'], 230, 66, clave={'9', 'meses'}))))
-toma('03', 2.52, 3.84, vp('ads_st', ST_V, 21.0, 'shark-tank:pho-licious s21 (la pareja frente a los tiburones)', av=0.42), 'DIV',
+toma('03', 2.52, 3.84, vp('ads_st', ST_V, 19.2, 'shark-tank:pho-licious s19 (la pareja frente a los tiburones)', av=0.42), 'DIV',
      varios(T_(['Con su esposo'], 150, 66), ilus))
 toma('04', 3.84, 6.26, GP(g_mother), 'DIV')
 toma('05', 6.26, 7.92, vc('ads_st', ST_V, 6.0, 'shark-tank:pho-licious s6 (camina hacia los tiburones)', zonas=[CAP_V]), None,
@@ -303,7 +309,7 @@ toma('07', 9.86, 11.72, vp('ads_kw', '2002469933726175', 1.0, 'anuncio-video:200
      T_(['Su propio problema'], 1110, 62))
 toma('08', 11.72, 13.60, lienzo(N_MED, *VISTA, [('sub', cMED(r), 0.35) for r in JE['medicos']], nombre='entrepreneur.com: doctors for seven years'), None)
 toma('09', 13.60, 15.50, GP(g_medicos), 'DIV')
-toma('10', 15.50, 17.42, vp('ads_kw', '2610371559419366', 2.4, 'anuncio-video:2610371559419366 s2 (sin respuestas)', av=0.3, zonas=[(0, 560, W, 200)]), 'DIV',
+toma('10', 15.50, 17.42, vp('ads_kw', '2610371559419366', 2.4, 'anuncio-video:2610371559419366 s2 (sin respuestas)', av=0.3, zonas=[(0, 620, W, 280)]), 'DIV',
      T_(['¿Qué tenía?'], 150, 70))
 # 11-16 · los tiburones
 toma('11', 17.42, 18.68, Serie([(0.00, vp('ads_st', ST_H, 0.3, 'shark-tank:lucy s0 (Lori Greiner)')),
@@ -315,8 +321,8 @@ toma('12', 18.68, 19.20, vp('ads_st', ST_V, 9.0, 'shark-tank:pho-licious s9 (Mar
 toma('13', 19.20, 20.72, vp('ads_st', ST_H, 31.9, "shark-tank:lucy s32 (Kevin O'Leary)", zonas=[(0, 730, W, 230)]), 'DIV',
      varios(T_(["Kevin O'Leary"], 150, 70), entre(0.8, 9, T_(['No'], 290, 80, clave={'No'})), ilus))
 toma('14', 20.72, 24.06, Serie([(0.00, vc('ads_st', ST_V, 43.0, 'shark-tank:pho-licious s43 (Lori Greiner)', zonas=[CAP_V])),
-                                (1.54, vc('ads_st', KID_A, 15.0, 'shark-tank:kid-coffee s15 (Lori Greiner)', zonas=[CAP_K]))]), None,
-     varios(T_(['Lori Greiner'], 190, 74), entre(1.6, 9, T_(['Clienta sí, socia no'], 320, 70, clave={'sí,'})), ilus))
+                                (1.84, vc('ads_st', KID_A, 15.45, 'shark-tank:kid-coffee s15 (Lori Greiner)', zonas=[CAP_K]))]), None,
+     varios(T_(['Lori Greiner'], 190, 74), entre(1.9, 9, T_(['Clienta sí, socia no'], 320, 70, clave={'sí,'})), ilus))
 toma('15', 24.06, 27.22, vp('ads_st', KID_B, 53.6, 'shark-tank:kid-coffee s54 (un tiburon hace su oferta)', av=0.15), 'ARR',
      varios(contador_toma(400000, 0.9, cy=1140, prefijo='US$', tam=110, dur=0.9), ilus_abajo))
 toma('16', 27.22, 30.38, foto_panel(ROHAN, 'finance.yahoo.com: Rohan Oza', recorte=(900, 0, 1200, 659), encaje=True), 'ARR',
@@ -325,18 +331,22 @@ toma('16', 27.22, 30.38, foto_panel(ROHAN, 'finance.yahoo.com: Rohan Oza', recor
 toma('17', 30.38, 32.96, Serie([(0.00, vc('ads_st', KID_B, 42.6, 'shark-tank:kid-coffee s43 (un tiburon pide su parte)', zonas=[CAP_K])),
                                 (1.18, GC(g_cuarto))]), None,
      entre(0.0, 1.18, ilus))
-toma('18', 32.96, 35.40, vp('ads_st', KID_B, 58.4, 'shark-tank:kid-coffee s58 (aceptan: "Congratulations")', av=0.15), 'DIV',
-     varios(T_(['¡Aceptaron!'], 150, 74), entre(1.44, 9, T_(['10 días después nació su bebé'], 290, 58)), ilus))
-toma('19', 35.40, 39.00, GP(g_registro), 'DIV')
-toma('20', 39.00, 42.24, Serie([(0.00, vc('ads_kw', '1346015050492158', 4.0, 'anuncio-video:1346015050492158 s4 (7-Eleven)')),
-                                (1.08, vc('ads_kw', '1752363442442445', 8.0, 'anuncio-video:1752363442442445 s8 (7-Eleven)')),
-                                (2.16, vc('ads_kw', '985626901188556', 3.2, 'anuncio-video:985626901188556 s3 (7-Eleven)'))]), None,
+toma('18', 32.96, 34.40, vp('ads_st', KID_B, 58.9, 'shark-tank:kid-coffee s59 (aceptan: "Congratulations")', av=0.15), 'DIV',
+     varios(T_(['¡Aceptaron!'], 150, 74), ilus))
+toma('19', 34.40, 35.40, foto_panel(ENTP, 'entrepreneur.com: Allison Ellsworth', ancla=(0.5, 0.3)), 'DIV',
+     T_(['10 días después nació su bebé'], 150, 58))
+toma('19b', 35.40, 36.70, vp('ads_st', ST_V, 56.0, "shark-tank:pho-licious s56 (Kevin O'Leary serio)", av=0.2), 'DIV',
+     varios(T_(['El problema'], 150, 70), ilus))
+toma('19c', 36.70, 39.00, GP(g_registro), 'DIV')
+toma('20', 39.00, 42.24, Serie([(0.00, vc('ads_kw', '1346015050492158', 3.75, 'anuncio-video:1346015050492158 s4 (7-Eleven)', zonas=[(0, 500, W, 260)])),
+                                (1.00, vc('ads_kw', '1752363442442445', 7.5, 'anuncio-video:1752363442442445 s8 (7-Eleven)')),
+                                (1.95, vc('ads_kw', '985626901188556', 2.95, 'anuncio-video:985626901188556 s3 (7-Eleven)', zonas=[(0, 520, W, 260), (0, 1340, W, 200)]))]), None,
      T_(['Tiendas que querían venderlos'], 190, 62))
 # 21-25 · el cambio y Pepsi
 toma('21', 42.24, 44.88, GP(g_cambio), 'ARR',
      entre(0.5, 9, T_(['De la mano de Rohan'], 1110, 60)))
 toma('22', 44.88, 46.72, vp('ads_pepsi', '2163204647639387', 0.0, 'anuncio-video:2163204647639387 s0 (PepsiCo)', av=0.5), 'ARR',
-     entre(0.9, 9, T_(['2025'], 1110, 74)))
+     entre(0.9, 9, T_(['2025'], 1820, 74)))
 toma('23', 46.72, 49.84, Serie([(0.00, vc('ads_pepsi', '1628453255140128', 0.3, 'anuncio-video:1628453255140128 (latas de Pepsi)')),
                                 (1.50, vc('ads_pepsi', '1435692968719857', 4.4, 'anuncio-video:1435692968719857 s4 (lata de Pepsi)'))]), None,
      varios(T_(['Pepsi la compró'], 190, 74), contador_toma(1950, 0.9, cy=420, prefijo='US$', sufijo=' millones', tam=96, dur=1.0)))
@@ -370,7 +380,7 @@ def _rafaga():
     parts = [(0.00, foto_completa(FORT, 'rafaga: Allison en Shark Tank', ancla=(0.15, 0.3))),
              (0.36, vc('ads_st', ST_V, 9.3, 'rafaga: Mark Cuban', zonas=[CAP_V])),
              (0.72, foto_completa(ROHAN, 'rafaga: Rohan Oza', recorte=(900, 0, 1200, 659))),
-             (1.08, GC(lambda tl, T: _en_panel(g_mother(9, T)))),
+             (1.08, GC(g_mother_completa)),
              (1.44, vc('ads', '1622748079402008', 3.0, 'rafaga: latas de Poppi')),
              (1.80, vc('ads', '1643304357157164', 5.0, 'rafaga: latas en la mano'))]
     return Serie(parts)
@@ -380,9 +390,7 @@ toma('35', 82.62, DUR, vp('ads', '1623035375817143', 8.0, 'anuncio-video:1623035
      tarjeta_seguir(t0=0.1, cy=470, toque=1.2))
 
 SHOTS = S
-REPETICION_PERMITIDA = {
-    'grafico:<lambda>': 'rafaga del cierre (la guia pide las imagenes clave del video)',
-}
+REPETICION_PERMITIDA = {}
 
 GUION = [
  'Llegó a Shark *Tank', 'con nueve meses de *embarazo.',
