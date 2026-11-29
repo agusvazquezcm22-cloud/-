@@ -288,15 +288,15 @@ toma('01', 0.00, 1.42, Serie([(0.00, lienzo(panel(COD_PLATO, ancla=(0.5, 0.62)),
      T_(['¿Bacalao en Nueva York?'], 180, 70, t0=-1.0, emo='🐟'))
 toma('02', 1.42, 3.10, Serie([(0.00, clip('1506361597975466', 0.8, nombre='anuncio-video:1506361597975466 (s1: le pasa un soplete a la barra)')),
                               (0.92, lienzo(panel(COD1), (0, 0, W), (50, 80, W - 100), nombre='commons.wikimedia.org: Frozen cod fillet'))]), GAB)
-toma('03', 3.10, 4.50, lienzo(panel(RAHAL, ancla=(0.5, 0.3)), (0, 0, W), (60, 50, W - 120), nombre='commons.wikimedia.org: Peter Rahal (2022)'), GAB,
+toma('03', 3.10, 4.50, lienzo(np.asarray(RAHAL), (40, 255, 1200), (110, 290, 1060), nombre='commons.wikimedia.org: Peter Rahal (2022)'), GAB,
      T_(['Peter Rahal'], 190, 70))
 toma('04', 4.50, 5.14, lienzo(blanco(RX, y=230, ancho=1000), (0, 0, W), (30, 40, W - 60), nombre='amazon.com: RXBAR (variety pack)'), GAB)
 toma('05', 5.14, 5.54, Grafico(g_kellogg), GAB)
 S[-1]['fuentes'] = ["logo de Kellogg's (commons.wikimedia.org)"]
-toma('06', 5.54, 7.10, lienzo(N_RX, *VISTA, [('caja', cNRX(_une(RXM['m600'])), 0.18)], nombre='entrepreneur.com: RXBar, acquired by Kellogg for $600 million'), GAB,
+toma('06', 5.54, 7.10, lienzo(N_RX, *VISTA, [('caja', cNRX(r), 0.18) for r in RXM['m600']], nombre='entrepreneur.com: RXBar, acquired by Kellogg for $600 million'), GAB,
      contador_toma(600, 0.30, cy=1100, prefijo='US$', sufijo=' M', tam=96))
 toma('07', 7.10, 9.08, Grafico(g_retiro), GAB)
-toma('08', 9.08, 11.34, lienzo(panel(FUNDADORES, ancla=(0.62, 0.3)), (0, 0, W), (80, 40, W - 160), nombre='entrepreneur.com: fundadores de RXBar'), GAB,
+toma('08', 9.08, 11.34, lienzo(np.asarray(FUNDADORES), (1018, -46, 982), (1060, -20, 900), nombre='entrepreneur.com: Peter Rahal en RXBar'), GAB,
      T_(['Volver a empezar'], 190, 66, t0=1.40))
 toma('09', 11.34, 12.62, clip('1847956213175349', 10.0, nombre='anuncio-video:1847956213175349 (s10: la barra abierta)'), GAB)
 def subida(im, dy):
@@ -310,8 +310,8 @@ toma('12', 16.80, 19.18, clip('2339897646798863', 0.5, nombre='anuncio-video:233
 toma('13', 19.18, 21.80, clip('1459161689674675', 6.0, nombre='anuncio-video:1459161689674675 (s6: la barra vs un taper de comida)'), GAB)
 toma('14', 21.80, 24.94, Grafico(g_encuesta), GAB)
 S[-1]['fuentes'] = ['grafico: la encuesta (dato de la guia: galletas con crema 36,6 %, ultimo el bacalao)']
-toma('15', 24.94, 26.70, (usar('anuncio-video:1908438643664549 s4 (gente en Washington Square; la caja de la mesa desenfocada)'),
-                          ClipZonas(ad('1908438643664549', 'mp4'), 4.0, zonas=[(150, 1380, 760, 330)]))[1], GAB)
+toma('15', 24.94, 26.70, (usar('anuncio-video:1908438643664549 s4 (gente en Washington Square; la caja de la mesa y su subtitulo desenfocados)'),
+                          ClipZonas(ad('1908438643664549', 'mp4'), 4.0, zonas=[(40, 1060, 520, 320), (0, 880, 1080, 150)]))[1], GAB)
 toma('16', 26.70, 29.10, clip('2696883980768576', 0.2, nombre='anuncio-video:2696883980768576 (s0: la barra abierta, de cerca)'), GAB,
      contador_toma(36.6, 0.72, cy=300, prefijo='', sufijo=' %', dec=1, tam=110))
 toma('17', 29.10, 31.72, Grafico(g_ultimo), GAB)
