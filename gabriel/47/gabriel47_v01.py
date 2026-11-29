@@ -116,7 +116,7 @@ N_RX, cNRX = tarjeta_nota(f'{A}/capm/rx_m600.png', 196, 370, 'Entrepreneur', FUN
 N_NY, cNNY = tarjeta_nota(f'{A}/capm/fo_ny.png', 0, 130, 'Fortune', TS2)
 N_FISH, cNFISH = tarjeta_nota(f'{A}/capm/en_fish.png', 196, 368, 'Entrepreneur', COD_PLATO)
 N_FD, cNFD = tarjeta_nota(f'{A}/capm/fd_tit.png', 232, 356, 'Fortune', TS3, tapas=[(278, 236, 72, 32)])
-N_BOLD, cNBOLD = tarjeta_nota(f'{A}/capm/en_bold.png', 196, 372, 'Entrepreneur', TS4)
+N_BOLD, cNBOLD = tarjeta_nota(f'{A}/capm/en_bold.png', 240, 372, 'Entrepreneur', TS4)
 
 
 # ------------------------------------------------------------ graficos propios
@@ -258,6 +258,13 @@ def g_formula(tl, T):                 # "...que tu formula es la mejor esperando
     return im
 
 
+def g_hablaron(tl, T):                # "que hablaran de el": la publicacion del bacalao (3.344 me gusta, 209 comentarios)
+    im = fondo_grafico()
+    pegar(im, emoji('❤️', 140), 300, 300, pop(tl, 0.05)); contador(3344, 0.1, dur=0.8, prefijo='', tam=110, color=TINTA)(im, tl, 640, 300)
+    pegar(im, emoji('💬', 140), 300, 540, pop(tl, 0.3)); contador(209, 0.35, dur=0.7, prefijo='', tam=110, color=TINTA)(im, tl, 640, 540)
+    return im
+
+
 def peces(pil, tl, T):                # "Imaginate Nueva York con publicidad de pescado por todos lados"
     for k in range(12):
         t0 = 0.15 + k * 0.17
@@ -296,8 +303,7 @@ S[-1]['fuentes'] = ["logo de Kellogg's (commons.wikimedia.org)"]
 toma('06', 5.54, 7.10, lienzo(N_RX, *VISTA, [('caja', cNRX(r), 0.18) for r in RXM['m600']], nombre='entrepreneur.com: RXBar, acquired by Kellogg for $600 million'), GAB,
      contador_toma(600, 0.30, cy=1100, prefijo='US$', sufijo=' M', tam=96))
 toma('07', 7.10, 9.08, Grafico(g_retiro), GAB)
-toma('08', 9.08, 11.34, lienzo(np.asarray(FUNDADORES), (1018, -46, 982), (1060, -20, 900), nombre='entrepreneur.com: Peter Rahal en RXBar'), GAB,
-     T_(['Volver a empezar'], 190, 66, t0=1.40))
+toma('08', 9.08, 11.34, lienzo(np.asarray(FUNDADORES), (1018, -46, 982), (1060, -20, 900), nombre='entrepreneur.com: Peter Rahal en RXBar'), GAB)
 toma('09', 11.34, 12.62, clip('1847956213175349', 10.0, nombre='anuncio-video:1847956213175349 (s10: la barra abierta)'), GAB)
 def subida(im, dy):
     c = panel(im); out = Image.new('RGB', (W, H), c.getpixel((W // 2, H - 4))); out.paste(c, (0, -dy)); return out
@@ -311,14 +317,14 @@ toma('13', 19.18, 21.80, clip('1459161689674675', 6.0, nombre='anuncio-video:145
 toma('14', 21.80, 24.94, Grafico(g_encuesta), GAB)
 S[-1]['fuentes'] = ['grafico: la encuesta (dato de la guia: galletas con crema 36,6 %, ultimo el bacalao)']
 toma('15', 24.94, 26.70, (usar('anuncio-video:1908438643664549 s4 (gente en Washington Square; la caja de la mesa y su subtitulo desenfocados)'),
-                          ClipZonas(ad('1908438643664549', 'mp4'), 4.0, zonas=[(40, 1060, 520, 320), (0, 880, 1080, 150)]))[1], GAB)
+                          ClipZonas(ad('1908438643664549', 'mp4'), 4.0, zonas=[(0, 1040, 1080, 330), (0, 880, 1080, 150)]))[1], GAB)
 toma('16', 26.70, 29.10, clip('2696883980768576', 0.2, nombre='anuncio-video:2696883980768576 (s0: la barra abierta, de cerca)'), GAB,
      contador_toma(36.6, 0.72, cy=300, prefijo='', sufijo=' %', dec=1, tam=110))
 toma('17', 29.10, 31.72, Grafico(g_ultimo), GAB)
 toma('18', 31.72, 34.18, Grafico(g_contrario), GAB)
 toma('19', 34.18, 35.24, lienzo(panel(COD_PAQ_TAPADO, ancla=(0.5, 0.6)), (0, 0, W), (60, 80, W - 120), nombre='instagram.com/p/DMJdlqNsIgL: el bacalao en su empaque (rotulo desenfocado)'), GAB)
 toma('20', 35.24, 37.64, lienzo(panel(COD2), (0, 0, W), (60, 60, W - 120), nombre='commons.wikimedia.org: Frozen cod fillet (2024)'), GAB,
-     varios(T_(['4 filetes'], 190, 70, t0=0.05), contador_toma(55, 1.12, cy=420, prefijo='US$', tam=120)))
+     contador_toma(55, 1.12, cy=300, prefijo='US$', tam=120))
 toma('21', 37.64, 39.20, lienzo(panel(TS2), (0, 0, W), (60, 40, W - 120), nombre='commons.wikimedia.org: Times Square 2019'), GAB)
 toma('22', 39.20, 43.06, lienzo(N_NY, *VISTA, [('caja', cNNY(r), 0.25) for r in FOM['ny']] + [('sub', cNNY(r), 1.9) for r in FOM['ny_1']],
                                 nombre='fortune.com: "slightly more protein per calorie than our bars" en Nueva York'), GAB)
@@ -330,25 +336,32 @@ toma('26', 48.60, 50.94, lienzo(panel(COD3), (0, 0, W), (60, 60, W - 120), nombr
 toma('27', 50.94, 52.88, Grafico(g_proteina), GAB)
 S[-1]['fuentes'] = ['grafico: 23 g de proteina en 100 cal (rotulo del bacalao) vs 28 g en 150 cal (anuncios de la barra)']
 toma('28', 52.88, 54.70, lienzo(N_FISH, *VISTA, [('sub', cNFISH(r), 0.3) for r in ENM['fish']], nombre='entrepreneur.com: "Selling... Raw Fish"'), GAB)
-toma('29', 54.70, 56.88, lienzo(N_FD, *VISTA, nombre='fortune.com: titular (la marca desenfocada)'), GAB)
-toma('30', 56.88, 58.06, clip('1653404016286572', 4.30, nombre='anuncio-video:1653404016286572 s4 (la caja de David a la camara)'), GAB)
-toma('31', 58.06, 59.40, lienzo(blanco(BARRA_DAVID, y=120, ancho=1080), (0, 0, W), (60, 80, W - 120), nombre='anuncio-imagen:1792553671857091 (la barra de David)'), GAB)
+toma('29', 54.70, 56.16, lienzo(N_FD, *VISTA, nombre='fortune.com: titular (la marca desenfocada)'), GAB)
+toma('30', 56.16, 57.64, Grafico(g_hablaron), GAB)
+S[-1]['fuentes'] = ['grafico: me gusta y comentarios de la publicacion del bacalao (instagram.com/p/DMJdlqNsIgL)']
+toma('31', 57.64, 59.40, Serie([(0.00, clip('1653404016286572', 5.0, nombre='anuncio-video:1653404016286572 s5 (la caja de David a la camara)')),
+                                (0.42, lienzo(blanco(BARRA_DAVID, y=120, ancho=1080), (0, 0, W), (60, 80, W - 120), nombre='anuncio-imagen:1792553671857091 (la barra de David)'))]), GAB)
 toma('32', 59.40, 61.54, Grafico(g_conversion), GAB)
 toma('33', 61.54, 63.10, lienzo(panel(COD_PAQ, ancla=(0.5, 0.6)), (0, 0, W), (60, 80, W - 120), nombre='instagram.com/p/DMJdlqNsIgL: el bacalao de David en su empaque'), GAB)
 toma('34', 63.10, 64.44, lienzo(N_BOLD, *VISTA, [('caja', cNBOLD(r), 0.15) for r in ENM['bold']], nombre='entrepreneur.com: "something bold that sparks the conversation"'), GAB)
 toma('35', 64.44, 66.10, clip('1442312757464234', 20.0, nombre='anuncio-video:1442312757464234 s20 (creador con las cajas de David)'), GAB)
 toma('36', 66.10, 68.02, Grafico(g_cualquiera), GAB)
 S[-1]['fuentes'] = ['amazon.com: barras de proteina de otras marcas']
-toma('37', 68.02, 71.12, Serie([(0.00, lienzo(F_CAP, *VISTA, [('sub', cFCAP(FBF['1074895492237569']['frases']['la mejor fórmula'][0]), 0.6)], nombre='facebook.com/ads/library: 1074895492237569 (marca tapada)')),
-                                (1.82, lienzo(F_VAL, *VISTA, [('caja', cFVAL(FBF['1484093039958333']['frases']['la mejor fórmula'][0]), 0.6)], nombre='facebook.com/ads/library: 1484093039958333 (marca tapada)'))]), GAB)
+def zoom_a(conv, r, ancho=760):
+    x, y, w, h = conv(r); cx = x + w / 2
+    return (0, 0, W), (min(max(cx - ancho / 2, 0), W - ancho), max(0, y - 190), ancho)
+
+
+R_CAP = FBF['1074895492237569']['frases']['la mejor fórmula'][0]; R_VAL = FBF['1484093039958333']['frases']['la mejor fórmula'][0]
+toma('37', 68.02, 71.12, Serie([(0.00, lienzo(F_CAP, *zoom_a(cFCAP, R_CAP), [('sub', cFCAP(R_CAP), 0.6)], nombre='facebook.com/ads/library: 1074895492237569 (marca tapada)', dur_mov=0.6)),
+                                (1.82, lienzo(F_VAL, *zoom_a(cFVAL, R_VAL), [('caja', cFVAL(R_VAL), 0.6)], nombre='facebook.com/ads/library: 1484093039958333 (marca tapada)', dur_mov=0.5))]), GAB)
 toma('38', 71.12, 72.44, Grafico(g_formula), GAB)
 toma('39', 72.44, 74.62, clip('1631070815463073', 6.0, nombre='anuncio-video:1631070815463073 s6 (creador con las cajas de David)'), GAB)
 toma('40', 74.62, 77.44, Serie([(0.00, clip('4154300268197248', 0.2, nombre='anuncio-video:4154300268197248 (s0: abre la caja)')),
                                 (1.48, clip('3453707394928513', 5.0, nombre='anuncio-video:3453707394928513 s5 (los batidos de David)'))]), GAB)
 toma('41', 77.44, 81.42, Serie([(0.00, clip('3180790105457435', 3.0, nombre='anuncio-video:3180790105457435 s3')),
                                 (1.30, clip('1135577532686900', 4.0, nombre='anuncio-video:1135577532686900 s4 (batidos)')),
-                                (2.60, clip('4012225838919571', 4.0, nombre='anuncio-video:4012225838919571 s4 (una clienta con su caja)'))]), GAB,
-     T_(['Compártelo con ese amigo'], 180, 62, t0=0.2, emo='👇'))
+                                (2.60, clip('4012225838919571', 4.0, nombre='anuncio-video:4012225838919571 s4 (una clienta con su caja)'))]), GAB)
 LUGARES = ['CI', 'CD', 'C']
 for _k, _sh in enumerate(S): _sh['gab'] = LUGARES[_k % 3]
 SHOTS = S
