@@ -86,7 +86,7 @@ FOLLETO = '1114936917812049'   # clienta abre la caja y el folleto "Welcome to f
 CAPSULA = '1498672585518380'   # clienta con la capsula en la mano
 
 # ------------------------------------------------------------ zonas desenfocadas (px de pantalla)
-Z_FOLL = [(220, 260, 600, 380), (340, 1040, 560, 400)]      # el "fatty" del folleto y el "Welcome to fatty15" (antes de la revelacion)
+Z_FOLL = [(280, 330, 500, 280), (400, 1140, 470, 290)]      # el "fatty" del folleto y el "Welcome to fatty15" (antes de la revelacion)
 Z_CAJA = [(200, 1000, 620, 420)]                             # el rotulo del frasco dentro de la caja
 Z_CAJA2 = [(360, 1500, 460, 420)]                            # el frasco abajo cuando abren la caja
 Z_ROT_FRASCO = [(220, 1030, 700, 190)]                       # "Essential to replenishing and strengthening cells" (promesa)
@@ -98,23 +98,14 @@ PAREJA = f'{A}/press/pareja.jpg'                                                
 STEPH = foto(PAREJA, ancla=(0.5, 0.2), recorte=(40, 120, 960, 1756))
 STEPH_C = foto(PAREJA, ancla=(0.5, 0.15), recorte=(230, 150, 880, 1306))
 ERIC_Y_STEPH = foto(PAREJA, ancla=(0.5, 0.25))
-SALTO = vertical(nav(0), 1010, 330)                                             # delfin saltando junto al bote (Marina)
+SALTO = vertical(nav(0), 560, 400)                                             # delfin saltando junto al bote (Marina)
 SALTO_B = vertical(f'{A}/wiki/cc.jpg', 820, 330, 0.8)                            # delfin saltando en la bahia
 SALTO_B2 = vertical(nav(0), 600, 380, 0.75)                                     # el salto junto al bote, mas cerca
 VETE = vertical(f'{A}/wiki/come2.jpg', 640)                                      # revisando a un delfin
 
 
-def tiene(n): return os.path.exists(nav(n)) and os.path.getsize(nav(n)) > 20000
-
-
-# Fotos que pueden faltar (Commons responde 429): cada toma cae a una alternativa real si no estan.
-F_100 = vertical(nav(1), None) if tiene(1) else vertical(f'{A}/wiki/cc.jpg', 300, 330, 0.9)
-N_100 = 'commons: entrenador con un delfin de la Marina (2023)' if tiene(1) else 'commons: delfin de la Marina saltando en la bahia (otro encuadre)'
-
-
 # ------------------------------------------------------------ graficos propios (sin marca)
-DELF = emoji('🐬', 260)
-FLE_UP = None
+DELF = emoji('🐬', 300)
 
 
 def _flecha_v(d, cx, y0, y1, color, ancho=22):
@@ -178,17 +169,17 @@ def _frasco_generico(etq, alto=360, col=(232, 232, 228)):
 
 
 ETQ = ['PREMIUM', 'CALIDAD', 'PREMIUM']
-FRASCOS = [_frasco_generico(e) for e in ETQ]
+FRASCOS = [_frasco_generico(e, 420) for e in ETQ]
 
 
 def g_iguales(tl, T):                 # "La gran mayoria te salen con formula premium, ingredientes de calidad y suenan igual"
     im = fondo_grafico(); d = ImageDraw.Draw(im)
     pegar(im, pastilla('Casi todas las marcas', 58, fondo=TINTA), 540, 110, pop(tl, 0.0))
     for k, (x, t0) in enumerate(((250, 1.12), (540, 2.72), (830, 2.9))):  # "premium" 55.90 / "calidad" 57.50
-        if tl > t0: pegar(im, FRASCOS[k], x, 420, pop(tl, t0))
+        if tl > t0: pegar(im, FRASCOS[k], x, 390, pop(tl, t0))
     if tl > 3.32:                                               # "suenan igual"
-        for x in (395, 685): txt(d, (x, 420), '=', 110, color=ROJO_G)
-        pegar(im, pastilla('Todas suenan igual', 62, fondo=ROJO_G), 540, 720, pop(tl, 3.32))
+        for x in (395, 685): txt(d, (x, 390), '=', 110, color=ROJO_G)
+        pegar(im, pastilla('Todas suenan igual', 62, fondo=ROJO_G), 540, 640, pop(tl, 3.32))
     return im
 
 
@@ -213,10 +204,19 @@ def tarjeta_nota(png, y0, y1, medio, fondo, ytop=150, ybot=730, x0=36, ancho=100
 
 
 N_SEIS, cSEIS = tarjeta_nota(f'{A}/capm/m23_seis.png', 268, 364, 'NutraIngredients · 2023', frame_ad(MESA, 6.0))
-N_95, c95 = tarjeta_nota(f'{A}/capm/m23_seis.png', 268, 364, 'NutraIngredients · 2023', frame_ad(CAJA, 17.0))
+N_95, c95 = tarjeta_nota(f'{A}/capm/m23_seis.png', 268, 394, 'NutraIngredients · 2023', frame_ad(CAJA, 17.0))
 N_ORIG, cORIG = tarjeta_nota(f'{A}/capm/m20_origen.png', 268, 330, 'NutraIngredients · 2020', SALTO_B)
 
 # ------------------------------------------------------------ tomas
+def _dorso():
+    im = frame_ad(MESA, 10.0).resize((W, H), Image.LANCZOS); a = np.array(im)
+    for x, y, w, h in [(50, 280, 340, 240), (150, 610, 170, 100)]:          # cartel de oferta y la promesa del sobre
+        m = np.zeros(a.shape[:2], np.float32); m[y:y + h, x:x + w] = 1; m = cv2.GaussianBlur(m, (0, 0), 30)[..., None]
+        a = (a * (1 - m) + cv2.GaussianBlur(a, (0, 0), 28) * m).astype(np.uint8)
+    return Image.fromarray(a)
+
+
+DORSO = _dorso()
 LOCATOR = vertical(f'{A}/wiki/locator.jpeg', 1120)                              # delfin de la Marina saltando junto a su entrenador
 KONA = vertical(f'{A}/wiki/kona.jpg', 640)                                       # le dan pescado de un balde
 BOTE = vertical(f'{A}/wiki/cc.jpg', 300, 330, 0.9)                               # bote de la Marina en la bahia
@@ -267,13 +267,12 @@ toma('20', 40.16, 42.54, lienzo(N_SEIS, *VISTA, [('caja', cSEIS(r), 0.30) for r 
                                 nombre='nutraingredients.com 2023: agotado en seis semanas, meses de espera'), GAB)
 toma('21', 42.54, 43.42, zclip(MESA, 2.0, Z_OFERTA, 'anuncio-video:1640801837258827 s2 ("Your fatty15 is here!"; oferta desenfocada)'), GAB,
      T_(['Lista de espera'], 190, 70))
-toma('22', 43.42, 45.74, lienzo(N_95, *VISTA, [('caja', c95(r), 0.70) for r in J23['seis_2']], nombre='nutraingredients.com 2023: 95 % de retencion'), GAB,
-     contador_toma(95, 0.70, cy=1180, prefijo='', sufijo=' %', tam=110, dur=0.8))
+toma('22', 43.42, 45.74, lienzo(N_95, *VISTA, [('caja', c95(r), 0.70) for r in J23['seis_2']], nombre='nutraingredients.com 2023: 95 % de retencion'), GAB)
 toma('23', 45.74, 47.14, zclip(POUCH, 8.0, [], 'anuncio-video:1514430493862078 s8 (los sobres de recarga)'), GAB,
      T_(['Mes a mes'], 190, 74))
 toma('24', 47.14, 49.78, zclip(CAJA, 15.6, [], 'anuncio-video:1696043505546899 s16 (cliente con los sobres)'), GAB,
      entre(0.3, 9, T_(['¿Cómo vende tanto?'], 190, 66)))
-toma('25', 49.78, 52.88, zclip('1393164076083094', 35.4, [(0, 120, 1080, 200)], 'anuncio-video:1393164076083094 s35 (el folleto con el delfin; palabras del anuncio desenfocadas)'), GAB,
+toma('25', 49.78, 52.88, zclip('1393164076083094', 35.4, [(0, 200, 1080, 190)], 'anuncio-video:1393164076083094 s35 (el folleto con el delfin; palabras del anuncio desenfocadas)'), GAB,
      entre(0.8, 9, T_(['Esa historia'], 330, 70)))
 toma('26', 52.88, 54.78, lienzo(N_ORIG, *VISTA, [('sub', cORIG(r), 0.30) for r in J20['origen']], nombre='nutraingredients.com 2020: "It\'s not your average origin story"'), GAB)
 toma('27', 54.78, 58.74, Grafico(g_iguales), GAB)
@@ -282,12 +281,13 @@ toma('28', 58.74, 62.76, Serie([(0.00, lienzo(SALTO_B2, *VISTA_F, nombre='common
      entre(2.70, 9, T_(['Nadie te la puede copiar'], 190, 62)))
 toma('29', 62.76, 64.56, zclip(CAJA, 18.6, [], 'anuncio-video:1696043505546899 s19 (cliente feliz con el sobre)'), GAB,
      T_(['Tu marca'], 190, 74))
-toma('30', 64.56, 67.90, zclip(MESA, 9.4, Z_OFERTA + [(40, 640, 420, 140)], 'anuncio-video:1640801837258827 s9 (el dorso del sobre: los ingredientes)'), GAB,
+toma('30', 64.56, 67.90, lienzo(DORSO, (0, 0, W), (60, 330, 600), nombre='anuncio-video:1640801837258827 s10 (el dorso del sobre: los ingredientes; cuadro fijo con acercamiento)'), GAB,
      entre(2.30, 9, T_(['Lista de ingredientes'], 190, 64)))
 toma('31', 67.90, DUR, Serie([(0.00, lienzo(LOCATOR, *VISTA_F, nombre='commons: delfin de la Marina saltando junto a su entrenador (NMMP)')),
                               (0.40, lienzo(STEPH, *VISTA_F, nombre='prensa: Stephanie Venn-Watson')),
                               (0.80, lienzo(KONA, *VISTA_F, nombre='commons: le dan pescado a un delfin de la Marina (US Navy 060116-N-5169H-059)')),
-                              (1.20, zclip(MESA, 11.0, Z_OFERTA, 'anuncio-video:1640801837258827 s11 (el frasco con el logo junto al folleto del delfin)'))]), GAB,
+                              (1.20, zclip(MESA, 0.0, Z_OFERTA, 'anuncio-video:1640801837258827 s0 (el frasco y los sobres junto al folleto del delfin)')),
+                              (3.10, zclip('1393164076083094', 30.0, [(0, 200, 1080, 180), (140, 980, 800, 260)], 'anuncio-video:1393164076083094 s30 (el frasco con el logo; palabras del anuncio desenfocadas)'))]), GAB,
      tarjeta_seguir(t0=0.1, cy=470, toque=1.2))
 LUGARES = ['CI', 'CD', 'C']
 for _k, _sh in enumerate(S): _sh['gab'] = LUGARES[_k % 3]
