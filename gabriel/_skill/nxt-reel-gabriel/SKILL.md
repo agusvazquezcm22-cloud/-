@@ -96,6 +96,8 @@ Y al entregar: decir en dos líneas qué se hizo con cada cosa que pidió, y avi
 Agus (2026-11-23). Le pasa al cliente un link propio de NXT donde ve sus videos y deja el feedback por segundo:
 **https://nxt-revision.netlify.app/#gabriel**
 
+La página de Gabriel es **https://nxt-revision.netlify.app/gabriel** (lista en `entregas/gabriel.json` del sitio). Desde el 2026-11-29 muestra solo del Video 40 en adelante (Agus: "dejame de 40 en adelante"). El campo `n` de cada video NO se renumera: los comentarios de la planilla quedan atados a ese `n` (Video 40 = 10, 41 = 11 … 50 = 20, es decir n = número − 30). Archivo nuevo: `videos/gabriel/video-NN-v01.mp4`.
+
 Regla de oro: la página NUNCA queda vacía ni pierde videos. Cada video nuevo se SUMA (Video 1, 2, 3…). Una corrección del mismo video reemplaza solo ese video y conserva su número.
 
 Pasos (PC Windows de Agus, carpeta `NXT_CLIENTES\_REVISION\_local`; desde una sesión en la nube hay que pedir esa carpeta con `request_computer_folder`):
