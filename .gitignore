@@ -9,3 +9,4 @@ gabriel/*/salida/*.jpg
 gabriel/*/salida/hoja/
 gabriel/*/__pycache__/
 gabriel/*/salida/*.log
+gabriel/*/salida/*.wav
