@@ -5,6 +5,7 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 ## 2026-11-29 · Tanda 3: videos 47 a 56 (v01) · de a 4, uno por agente
 
 Crudos en Drive (carpeta "Vídeos crudos tanda 3", id `1B8n1NRwQoXzUqmgMAq7l3yrK4y2UOHxa`). Guías del documento del 29/11 (`scratchpad/guia_29nov.txt`). 55 y 56 van en pantalla dividida.
+- **48** Arrae (72,5 s). Página real de Arrae en la Biblioteca: 108401623899597 (la primera búsqueda daba una marca de almohadas). Forbes Argentina (US$100 M) en tarjeta; contadores de ventas por mes (solo se ve la cifra de la barra que cuenta, para que no se pisen); gráficos largos cortados con un anuncio en el medio (≤ 3,3 s seguidos). Smart Marketer, The Zoe Report y arrae.com bloqueados: "#1 en TikTok Shop" como gráfico con fuente.
 - **50** Cymbiotika, "El frasco a medio terminar" (74,8 s). Marca oculta hasta 47,1 s (solo se desenfoca el logo o la franja del texto de cada anuncio). Fortune en tarjeta con 3 marcas rojas; US$3 M en 90 días como contador (Beauty Independent bloquea bots). Sin foto familiar ni entrevista de Durana (solo YouTube): gráficos simples. Se pidió permiso para cymbiotika.com y stream.mux.com (aprobado). Aviso: más gráficos de lo normal entre 5 y 22 s porque casi todos los anuncios muestran el logo en el sobre.
 
 ## 2026-11-24 · 45 v02 (9 notas) y 46 v02 (1 nota) de Gabriel en la web

@@ -369,9 +369,9 @@ toma('38', 71.12, 72.44, Grafico(g_formula), GAB)
 toma('39', 72.44, 74.62, clip('1631070815463073', 6.0, nombre='anuncio-video:1631070815463073 s6 (creador con las cajas de David)'), GAB)
 toma('40', 74.62, 77.44, Serie([(0.00, clip('4154300268197248', 0.2, nombre='anuncio-video:4154300268197248 (s0: abre la caja)')),
                                 (1.48, clip('3453707394928513', 5.0, nombre='anuncio-video:3453707394928513 s5 (los batidos de David)'))]), GAB)
-toma('41', 77.44, 81.42, Serie([(0.00, clip('3180790105457435', 3.0, nombre='anuncio-video:3180790105457435 s3')),
+toma('41', 77.44, 81.42, Serie([(0.00, clip('4012225838919571', 12.8, nombre='anuncio-video:4012225838919571 s13 (una clienta cuenta)')),
                                 (1.30, clip('1135577532686900', 4.0, nombre='anuncio-video:1135577532686900 s4 (batidos)')),
-                                (2.60, clip('4012225838919571', 4.0, nombre='anuncio-video:4012225838919571 s4 (una clienta con su caja)'))]), GAB)
+                                (2.60, clip('3180790105457435', 3.0, nombre='anuncio-video:3180790105457435 s3 (creador con las cajas de David)'))]), GAB)
 LUGARES = ['CI', 'CD', 'C']
 for _k, _sh in enumerate(S): _sh['gab'] = LUGARES[_k % 3]
 SHOTS = S
