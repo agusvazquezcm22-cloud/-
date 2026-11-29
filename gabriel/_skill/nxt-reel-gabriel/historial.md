@@ -2,6 +2,11 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-11-29 · Tanda 3: videos 47 a 56 (v01) · de a 4, uno por agente
+
+Crudos en Drive (carpeta "Vídeos crudos tanda 3", id `1B8n1NRwQoXzUqmgMAq7l3yrK4y2UOHxa`). Guías del documento del 29/11 (`scratchpad/guia_29nov.txt`). 55 y 56 van en pantalla dividida.
+- **50** Cymbiotika, "El frasco a medio terminar" (74,8 s). Marca oculta hasta 47,1 s (solo se desenfoca el logo o la franja del texto de cada anuncio). Fortune en tarjeta con 3 marcas rojas; US$3 M en 90 días como contador (Beauty Independent bloquea bots). Sin foto familiar ni entrevista de Durana (solo YouTube): gráficos simples. Se pidió permiso para cymbiotika.com y stream.mux.com (aprobado). Aviso: más gráficos de lo normal entre 5 y 22 s porque casi todos los anuncios muestran el logo en el sobre.
+
 ## 2026-11-24 · 45 v02 (9 notas) y 46 v02 (1 nota) de Gabriel en la web
 
 - **45:** todo a pantalla completa y en video: góndola de supermercado (anuncio de Mondelēz) en "300 tiendas"; Ollie hablando a cámara (su anuncio 985135284619460, único video que existe de él: 360×640, se ve algo blando) en "Ollie Puddick", "anuncios" y "contando su historia"; bomberos y surf de Wikimedia Commons; "dejó su trabajo de bombero" con un clip de Commons de un bombero poniéndose el equipo **pasado al revés** (no hay video libre de alguien sacándoselo): avisar.
