@@ -97,6 +97,28 @@ def poner_gabriel(dst, fr, lay):
     dst[y:y + h, x0:x0 + nw] = reg.astype(np.uint8)
 
 
+# ---------------------------------------------------------------- pantalla dividida (crudos SIN pantalla verde: 55, 56)
+# Gabriel 2026-11-29: "55 y 56 son pantalla dividida". Arriba el video de la marca, abajo Gabriel tal cual sale en el crudo
+# (su cuarto, sin recortar el fondo), separados por una linea blanca fina. Los subtitulos van sobre esa linea.
+#   'DIV' = arriba la fuente de la toma (recorte al centro, o DIV_ANCLA del config), abajo Gabriel.
+#   'GAB' = Gabriel a pantalla completa (el crudo tal cual).
+#   None  = la fuente a pantalla completa, sin Gabriel.
+# El config puede fijar: DIV_Y (alto de la mitad de arriba, 960), DIV_CRUDO_Y (fila del crudo donde empieza la mitad de abajo, 720),
+# DIV_ANCLA (0..1, que parte vertical de la fuente se ve arriba; 0.5 = centro).
+def dividida(fr, crudo, lay, cfg):
+    if lay == 'GAB':
+        return np.ascontiguousarray(crudo if crudo.shape[:2] == (H, W) else cv2.resize(crudo, (W, H), interpolation=cv2.INTER_AREA))
+    yd = getattr(cfg, 'DIV_Y', 960); cy0 = getattr(cfg, 'DIV_CRUDO_Y', 720); anc = getattr(cfg, 'DIV_ANCLA', 0.5)
+    out = np.empty((H, W, 3), np.uint8)
+    s0 = int(round((H - yd) * anc))
+    out[:yd] = fr[s0:s0 + yd]
+    hb = H - yd
+    cy0 = max(0, min(cy0, crudo.shape[0] - hb))
+    out[yd:] = crudo[cy0:cy0 + hb, :W]
+    out[yd - 3:yd + 3] = 255
+    return out
+
+
 # ---------------------------------------------------------------- fuentes de imagen
 def cubrir(im, w=W, h=H, ancla=(0.5, 0.5)):
     """PIL -> np 'cover' w x h."""
@@ -475,7 +497,8 @@ def componer(cfg, shot, t, crudo, seq=True):
         if shot.get('antes'): shot['antes'](pil, tl, T)
         fr = np.asarray(pil).copy()
     lay = shot['gab'](tl) if callable(shot['gab']) else shot['gab']
-    if lay: poner_gabriel(fr, crudo, lay)
+    if lay in ('DIV', 'GAB'): fr = dividida(fr, crudo, lay, cfg)
+    elif lay: poner_gabriel(fr, crudo, lay)
     subs = getattr(cfg, 'SUBS', None)
     if shot.get('texto') or subs:
         pil = Image.fromarray(fr)
