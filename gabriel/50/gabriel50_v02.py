@@ -375,11 +375,10 @@ toma('16', 33.32, 36.44, Serie([(0.00, clip('1612783627097063', 16.6, nombre='an
 toma('17', 36.44, 40.72, Serie([(0.00, clip('2145839622672203', 8.6, nombre='anuncio-video:2145839622672203 s9 ("I quit all of it")')),
                                 (2.40, clip('2145839622672203', 18.9, nombre='anuncio-video:2145839622672203 s19 (rutina frente al espejo)'))]), GAB,
      entre(3.64, 9, T_(['Ritual diario'], 330, 80)))
-toma('18', 40.72, 44.34, Serie([(0.00, clip('1680800950445315', 3.0, nombre='anuncio-video:1680800950445315 s3 (gimnasio)')),
-                                (0.92, zclip('921593030945967', 5.05, [(440, 660, 320, 260), (160, 620, 340, 420), (690, 620, 360, 420), (0, 1040, 1080, 260), (0, 1300, 1080, 620)], 'anuncio-video:921593030945967 s5 (se toma el sobre; logos y rotulo desenfocados)')),
-                                (2.00, ClipZonas(ad('1136700519140585', 'mp4'), 4.6, recorte=(440, 780, 80, 500), zonas=[(520, 860, 360, 420), (0, 1770, 1080, 150)]))]), GAB,
+toma('18', 40.72, 44.34, Serie([(0.00, zclip('1680800950445315', 3.0, [(0, 1340, 1080, 240)], 'anuncio-video:1680800950445315 s3 (gimnasio; su texto con la marca desenfocado)')),
+                                (1.75, zclip('921593030945967', 5.05, [(440, 640, 320, 300), (0, 1040, 1080, 260), (0, 1300, 1080, 620)], 'anuncio-video:921593030945967 s5 (se toma el sobre; logo y rotulo desenfocados)')),
+                                (2.65, zclip('921593030945967', 9.1, [(0, 1040, 1080, 260), (0, 1300, 1080, 620)], 'anuncio-video:921593030945967 s9 (se lo toma en el vaso)'))]), GAB,
      contador_toma(200, 2.08, cy=420, prefijo='+', sufijo=' millones de sobres', tam=80))
-usar('anuncio-video:1136700519140585 s4.6 (clienta tomando el sobre; encabezado recortado, logo desenfocado)')
 toma('19', 44.34, 47.14, Grafico(g_sofi), GAB)
 S[-1]['fuentes'] = ['commons.wikimedia.org: SoFi Stadium']
 # LA REVELACION: el logo nitido por primera vez (la barra de busqueda con el beneficio, desenfocada)

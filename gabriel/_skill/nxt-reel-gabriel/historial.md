@@ -6,6 +6,7 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 
 - **Arrae** (carpeta 48, lugar "Video 48") v02: la costilla pasó a dos tomas, un hombre tosiendo (anuncio sobre asma de la Biblioteca, ILUSTRATIVA) y una radiografía real de costillas rotas (Commons, CC BY-SA) con la fractura en rojo. Cierre "Sígueme" con `tarjeta_seguir` en cy 290 y el logo de Arrae subido a cy 105, para no tapar las caras de los fundadores.
 - **LMNT** (carpeta 49, lugar "Video 49") v05: botella real de Coca-Cola (Commons) que entra en la caja fuerte y la puerta se cierra en "Coca-Cola"; cierre "Compártelo" sin perfil, con la nueva `tarjeta_compartir` (avión de Enviar → "✓ Enviado").
+- **Cymbiotika** (carpeta 50, lugar "Video 47") v02: 8 notas. Hospital (anuncio de clínica, ILUSTRATIVA) en vez de la tarjeta de Fortune; foto real de Durana y Shahab (Inc) con "Padres de dos hijas" (no hay foto pública con las hijas; tampoco del papá/abuelo: quedaron los gráficos, como permitió Gabriel); anuncio con sobres en vez del "?"; el producto en vez del yogur; los 3 famosos entrando uno tras otro; frascos a medio terminar en el estante en vez de la cocina; `tarjeta_seguir` en "Sígueme".
 - **David Protein** (carpeta 47, lugar "Video 50" de la web) v03: única nota, la foto real de Instagram en la tarjeta de seguir.
 
 ## 2026-11-29 · Tanda 3: videos 47 a 56 (v01) · de a 4, uno por agente
