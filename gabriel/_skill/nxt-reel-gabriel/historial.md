@@ -2,6 +2,10 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-11-30 · Correcciones de Gabriel en la web, 47–56 (de a 2)
+
+- **David Protein** (carpeta 47, lugar "Video 50" de la web) v03: única nota, la foto real de Instagram en la tarjeta de seguir.
+
 ## 2026-11-29 · Tanda 3: videos 47 a 56 (v01) · de a 4, uno por agente
 
 Crudos en Drive (carpeta "Vídeos crudos tanda 3", id `1B8n1NRwQoXzUqmgMAq7l3yrK4y2UOHxa`). Guías del documento del 29/11 (`scratchpad/guia_29nov.txt`). 55 y 56 van en pantalla dividida.
