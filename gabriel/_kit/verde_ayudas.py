@@ -288,3 +288,66 @@ def tarjeta_seguir(t0=0.0, cy=470, toque=0.72, nombre='Gabriel Monsalve', usuari
         pil.paste(capa, (px, py), capa)
     f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
     return f
+
+
+def _avion(d, cx, cy, s, color, ancho=None):
+    """Avion de papel de 'Enviar' de Instagram (contorno), centrado en (cx, cy), tamano s."""
+    p = [(cx - s * 0.55, cy - s * 0.42), (cx + s * 0.55, cy - s * 0.42), (cx - s * 0.05, cy + s * 0.55)]
+    d.line(p + [p[0]], fill=color, width=ancho or max(3, int(s * 0.11)), joint='curve')
+    d.line([(cx - s * 0.55, cy - s * 0.42), (cx - s * 0.12, cy + s * 0.02), (cx + s * 0.55, cy - s * 0.42)], fill=color, width=ancho or max(3, int(s * 0.09)))
+    d.line([(cx - s * 0.12, cy + s * 0.02), (cx - s * 0.05, cy + s * 0.55)], fill=color, width=ancho or max(3, int(s * 0.09)))
+
+
+def _avion_img(s, color, ancho=None):
+    """Avion de papel apuntando arriba a la derecha, como el icono de Enviar de Instagram."""
+    c = Image.new('RGBA', (int(s * 1.8), int(s * 1.8)), (0, 0, 0, 0))
+    _avion(ImageDraw.Draw(c), c.width / 2, c.height / 2, s, color, ancho)
+    return c.rotate(-100, resample=Image.BICUBIC)
+
+
+def tarjeta_compartir(t0=0.0, cy=470, toque=1.2, titulo='Compártelo', sub='Envíaselo a quien lo necesita'):
+    """Cierre cuando el llamado es COMPARTIR ("compártelo", "envíale este video", "mándaselo"). Gabriel 2026-11-30: con ese
+    llamado no va su perfil; va algo que refleje que lo compartan. Misma pildora blanca que `tarjeta_seguir`, SIN foto ni @:
+    circulo con el avion de papel de Enviar de Instagram, `titulo` + `sub` en gris, y boton azul "Enviar". Entra subiendo
+    26 px con fundido de 0,18 s; en `toque` el boton se hunde, el avion sale volando hacia arriba a la derecha y el boton
+    pasa a "✓ Enviado" gris. Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque. Uso: toma(..., GAB, tarjeta_compartir(t0=0.1))."""
+    Wc, Hc, R = 900, 170, 85
+    AZUL = (0, 149, 246)
+    def f(pil, tl, T):
+        t = tl - t0
+        if t < 0: return
+        a = min(1.0, t / 0.18); dy = int(26 * (1 - ease(a)))
+        capa = Image.new('RGBA', (Wc + 40, Hc + 40), (0, 0, 0, 0))
+        sh = Image.new('RGBA', capa.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((20, 26, 20 + Wc, 26 + Hc), R, fill=(0, 0, 0, 90))
+        capa.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        d = ImageDraw.Draw(capa); x0, y0 = 20, 20
+        d.rounded_rectangle((x0, y0, x0 + Wc, y0 + Hc), R, fill=(255, 255, 255, 250))
+        av = 128; ax, ay = x0 + 22, y0 + (Hc - av) // 2; acx, acy = ax + av / 2, ay + av / 2
+        d.ellipse((ax, ay, ax + av, ay + av), fill=(240, 242, 245))
+        hecho = t >= toque
+        if not hecho:
+            ic = _avion_img(66, TINTA + (255,)); capa.alpha_composite(ic, (int(acx - ic.width / 2), int(acy - ic.height / 2)))
+        tx = ax + av + 26
+        d.text((tx, y0 + 58), titulo, font=font(44), fill=TINTA, anchor='lm')
+        d.text((tx, y0 + 112), sub, font=font(30, 'SemiBold'), fill=(110, 110, 115), anchor='lm')
+        bw, bh = 220, 86; bx1 = x0 + Wc - 34; bx0 = bx1 - bw; by0 = y0 + (Hc - bh) // 2
+        k = math.sin((t - toque) / 0.16 * math.pi) if toque <= t < toque + 0.16 else 0.0
+        s = 1 - 0.07 * k; cxb, cyb = (bx0 + bx1) / 2, by0 + bh / 2
+        b = (cxb - bw / 2 * s, cyb - bh / 2 * s, cxb + bw / 2 * s, cyb + bh / 2 * s)
+        if hecho:
+            d.rounded_rectangle(b, 22, fill=(232, 232, 236))
+            fb = font(33); lab = 'Enviado'; lw = fb.getlength(lab) + 38
+            _check(d, cxb - lw / 2 + 12, cyb, 10, (70, 70, 75)); d.text((cxb - lw / 2 + 38, cyb), lab, font=fb, fill=(40, 40, 45), anchor='lm')
+            _check(d, acx, acy, 26, (30, 150, 90))
+        else:
+            d.rounded_rectangle(b, 22, fill=AZUL); d.text((cxb, cyb), 'Enviar', font=font(36), fill=(255, 255, 255), anchor='mm')
+        if a < 1: capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
+        px, py = (W - capa.width) // 2, int(cy - capa.height / 2 + dy)
+        pil.paste(capa, (px, py), capa)
+        if toque <= t < toque + 0.6:                     # el avion sale volando desde el boton hacia arriba a la derecha
+            p = (t - toque) / 0.6; e = ease(p)
+            vx = px + cxb + 40 + 260 * e; vy = py + cyb - 30 - 300 * e
+            vuelo = _avion_img(72, AZUL + (int(255 * (1 - p)),), ancho=8)
+            pil.paste(vuelo, (int(vx - vuelo.width / 2), int(vy - vuelo.height / 2)), vuelo)
+    f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
+    return f
