@@ -325,7 +325,7 @@ toma('31', 59.96, 61.96, Serie([(0.00, clip('1557331362825452', 12.8, nombre='an
                                 (1.26, clip('1068418292889610', 13.6, nombre='anuncio-video:1068418292889610 s14 (boxeo en la playa)'))]), GAB,
      T_(['Para quién es'], 190, 70))
 # CIERRE: rafaga con lo clave y la portada con el logo; la tarjeta Seguir -> Siguiendo entra en "Sigueme" y sigue en la toma 33
-SEGUIR = tarjeta_seguir(t0=0.1, cy=470, toque=1.2)
+SEGUIR = tarjeta_seguir(t0=0.1, cy=600, toque=1.2)   # v02: debajo de las caras de los 3 famosos
 toma('32', 61.96, 62.80, Serie([(0.00, lienzo(LEBRON, *VISTA_F)), (0.17, lienzo(CR7, *VISTA_F)), (0.34, lienzo(foto(NIALL_A, ancla=(0.5, 0.2)), *VISTA_F)),
                                 (0.51, lienzo(Image.fromarray(cubrir(frame_ad('1541282523954885', 3.0))), *VISTA_F)), (0.68, lienzo(logo_pantalla(), *VISTA_F))]), GAB, SEGUIR)
 S[-1]['fuentes'] = ['rafaga de cierre (repite a proposito lo clave del video, regla 4 de la guia)']
