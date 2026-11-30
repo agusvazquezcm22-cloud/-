@@ -1,0 +1,74 @@
+  0.40s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | 10 a 20 tazas
+  1.46s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | tazas de latte
+  2.50s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | mujer tomando cafe
+  3.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | tres bolsas
+  4.12s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el deposito
+  4.82s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 300 M
+  5.82s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 300 millones
+  6.46s transicion 19.8 dB bajo la voz ( -21.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: Kraft Heinz
+  6.46s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Rashad Hossain
+  6.96s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | trabajaba en Kraft Heinz
+  8.20s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: cafe tradicional
+  9.60s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | Estados Unidos
+ 10.34s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | sale por la puerta
+ 10.62s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | renuncio
+ 12.50s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | los hongos
+ 12.90s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | cafe con hongos
+ 14.36s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | too good to be true
+ 16.10s transicion 20.9 dB bajo la voz ( -22.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: de donde viene
+ 16.60s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | la cama
+ 17.00s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | 1 habitacion
+ 18.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Forbes: papas de Bangladesh
+ 20.88s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | subrayado: la comida escaseaba
+ 21.34s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | en la casa
+ 22.30s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Rashad y Andree
+ 22.90s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | su mejor amiga
+ 24.88s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: ahorros
+ 25.68s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 15.000
+ 26.66s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | alcancia
+ 27.28s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta con la caja
+ 28.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la familia
+ 29.46s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 70.000
+ 30.26s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 70.000
+ 31.22s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la caja del ritual
+ 32.50s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: eso vale oro
+ 34.08s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Andree Werner
+ 35.90s transicion 19.8 dB bajo la voz ( -21.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: el arranque
+ 37.08s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Forbes: super desorganizados
+ 37.88s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | recuadro: desorganizados
+ 39.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: telefonos
+ 40.80s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | llamadas
+ 41.30s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el celular
+ 42.96s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | a cada cliente
+ 43.60s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: la marca se llama RYZE
+ 44.66s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | las bolsas en la caja
+ 46.38s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: Forbes
+ 46.78s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 120.000
+ 49.06s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la cinta llena de bolsas
+ 49.16s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 300 M
+ 50.06s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 300 millones
+ 50.78s transicion 20.9 dB bajo la voz ( -22.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: la comunidad
+ 53.28s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | amigos con sus tazas
+ 53.40s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | grupo privado
+ 54.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Forbes: 500.000
+ 55.26s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | recuadro: 500.000
+ 55.28s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 500.000
+ 56.88s transicion 19.8 dB bajo la voz ( -21.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: la leccion
+ 57.00s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | mas clientes
+ 59.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | creamer de regalo
+ 60.80s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | vaso de regalo
+ 62.10s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | todos los regalos
+ 63.56s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta con todos los productos
+ 65.32s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | clienta con su taza
+ 65.88s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | bailando
+ 66.44s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | bailando 2
+ 67.00s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | otra clienta
+ 67.58s transicion 20.9 dB bajo la voz ( -22.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | cierre
+ 69.08s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta con la bolsa
+
+Sonidos: 67 en 70.6 s · archivos distintos: 16 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x31, camera shutter sfx (1).mp3 x9, Countdown, List, Numbers (5).wav x6, Mini list (one shot).wav x3, Coin Flip (Spin, Rotation) (1).wav x3, slow woosh.mp3 x3, Magnetic, Button (7).wav x3, Magnetic, Button (13).wav x3, Momo WOOSH 3.mp3 x3, Mini list down _2.wav x2, Granular, Button, Select (1).wav x2, Mini list down _1.wav x2, Hit Impact (No FX) (4).wav x2, Mini list (one shot)_2.wav x1, Button, Cursor, Select (5).wav x1, Magnetic, Button (10).wav x1
+Voz: -14.2 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -17.0 dBFS (15.5 dB bajo el pico de la voz)
+Mezcla final: -14.2 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
