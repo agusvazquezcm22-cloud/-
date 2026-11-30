@@ -1,0 +1,81 @@
+  0.20s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | 3 personas
+  1.06s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la ducha dorada
+  2.22s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta bajo la ducha
+  3.48s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la ducha de cerca
+  4.82s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el handheld plateado
+  5.16s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador US$165
+  5.86s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 165
+  6.90s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la ducha en la mano
+  8.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la ferreteria
+  9.68s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | ferreteria
+ 10.36s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: el origen (Nueva York)
+ 11.78s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Ryan Babenzien, el fundador
+ 11.88s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | etiqueta fundador
+ 13.64s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la piel
+ 15.52s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la ducha de cerca
+ 17.60s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el agua
+ 19.46s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | zapatillas GREATS
+ 20.96s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | etiqueta GREATS
+ 21.78s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | tienda de Steve Madden
+ 21.92s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | Steve Madden
+ 22.52s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | brushing
+ 23.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | vanidad
+ 24.22s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | pelo mojado
+ 26.00s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: la jugada
+ 28.28s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se tacha plomeria
+ 28.56s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | productos de belleza
+ 29.84s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | belleza
+ 30.24s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | ruleros
+ 31.62s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | peluquerias
+ 32.10s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: el estante
+ 32.45s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | la ducha
+ 33.56s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | skincare
+ 34.08s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | handheld plateado
+ 35.46s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 4 M
+ 36.06s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 4 M
+ 36.06s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta instalando
+ 36.84s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | rentable
+ 37.98s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: ventas por ano
+ 38.70s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 28 M
+ 39.60s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 28 M
+ 40.08s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: la marca se llama Jolie
+ 41.08s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | los 4 colores
+ 43.98s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la pregunta
+ 44.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | rafaga 2
+ 45.01s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | rafaga 3
+ 45.53s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | rafaga 4
+ 46.04s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | rafaga 5
+ 46.56s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | rafaga 6
+ 47.07s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | rafaga 7
+ 47.59s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | rafaga 8
+ 48.10s transicion 21.0 dB bajo la voz ( -22.5 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: el ticket de entrada
+ 48.96s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | ticket de entrada
+ 49.80s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el filtro de repuesto
+ 49.92s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | cada 3 meses
+ 51.52s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador US$33
+ 52.02s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a 33
+ 52.40s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el filtro dorado
+ 53.08s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 80 %
+ 54.40s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | suscritos
+ 55.32s transicion 19.9 dB bajo la voz ( -21.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la leccion: caro
+ 56.86s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador US$165
+ 57.96s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: carisimo
+ 58.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | crema en la mano
+ 61.34s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | barato
+ 61.76s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la balanza
+ 62.58s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | percepcion
+ 63.38s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | se inclina la balanza
+ 64.96s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la Classic roja
+ 66.88s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: la farmacia
+ 68.24s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | el mas barato
+ 68.76s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | farmacia
+ 69.22s transicion 19.3 dB bajo la voz ( -20.8 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | cierre: la ducha de Jolie
+ 69.32s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | entra la tarjeta Compartir
+ 70.42s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | toque: Enviar -> Enviado
+
+Sonidos: 74 en 72.7 s · archivos distintos: 16 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x33, Mini list (one shot).wav x6, Countdown, List, Numbers (5).wav x6, Mini list down _1.wav x6, Mini list down _2.wav x6, Coin Flip (Spin, Rotation) (1).wav x4, slow woosh.mp3 x4, Magnetic, Button (7).wav x3, Momo WOOSH 3.mp3 x3, Mini list (one shot)_2.wav x3, Fast Glitch 1.mp3 x2, Hit Impact (No FX) (4).wav x2, Magnetic, Button (13).wav x2, Granular, Button, Select (1).wav x1, Granular, Button, Select (6).wav x1, Button, Cursor, Select (5).wav x1
+Voz: -14.3 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -19.7 dBFS (18.2 dB bajo el pico de la voz)
+Mezcla final: -14.2 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
