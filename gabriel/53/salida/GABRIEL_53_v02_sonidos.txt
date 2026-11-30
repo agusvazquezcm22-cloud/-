@@ -1,0 +1,80 @@
+  0.30s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | delfines de la Marina
+  1.26s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | delfin saltando junto al bote
+  1.40s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | U.S. Navy
+  2.56s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | la caja con el frasco
+  2.86s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | un suplemento?
+  4.24s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | bote en la bahia
+  4.79s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 100 delfines
+  5.84s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | San Diego
+  6.40s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Stephanie Venn-Watson
+  6.90s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | veterinaria de la Marina
+  8.66s transicion 19.8 dB bajo la voz ( -21.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: algo raro
+  8.66s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | delfin con su entrenador
+  9.56s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | algo raro
+ 10.80s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | delfin en la bahia
+ 12.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: dos delfines
+ 13.17s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | mejor
+ 14.32s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot)_2.wav | peor
+ 15.12s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | que tenian distinto?
+ 16.50s transicion 20.9 dB bajo la voz ( -22.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: la pista
+ 16.75s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | sangre
+ 17.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | encontro la pista
+ 18.36s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | pescado en el balde
+ 18.56s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | una grasa del pescado
+ 21.26s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | le dan pescado
+ 22.16s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | mas pescado
+ 23.70s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: examenes
+ 24.05s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | flecha 1
+ 24.41s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | flecha 2
+ 24.70s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | mejoraron
+ 25.20s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Stephanie de cerca
+ 25.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador 3 anos
+ 27.60s transicion 19.8 dB bajo la voz ( -21.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: el giro
+ 27.60s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: medicamento
+ 28.50s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | medicamento
+ 29.62s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | clienta con la capsula
+ 30.58s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Countdown, List, Numbers (5).wav | contador +10 anos
+ 31.48s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | llega a +10
+ 33.06s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | Stephanie y Eric
+ 33.96s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (10).wav | medico de la Marina
+ 35.28s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | abren la caja
+ 37.30s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe clave 1 de 2: la marca se llama Fatty15
+ 40.16s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | NutraIngredients: agotado
+ 40.46s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (1).wav | recuadro: seis semanas
+ 42.06s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | subrayado: meses de espera
+ 42.54s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | Your fatty15 is here
+ 43.42s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | NutraIngredients: 95 %
+ 44.12s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | recuadro: 95 %
+ 45.74s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | sobres de recarga
+ 46.44s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | mes a mes
+ 47.14s transicion 20.9 dB bajo la voz ( -22.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | capitulo: el porque
+ 47.44s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (13).wav | como vende tanto?
+ 49.78s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el folleto con el delfin
+ 50.58s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | esa historia
+ 52.88s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | NutraIngredients: origin story
+ 53.18s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | subrayado: not your average origin story
+ 54.78s transicion 19.8 dB bajo la voz ( -21.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | capitulo: la leccion
+ 54.78s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | grafico: todas iguales
+ 55.90s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | premium
+ 57.50s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _2.wav | calidad
+ 58.10s glitch     19.7 dB bajo la voz ( -21.2 dBFS)  Fast Glitch 1.mp3 | suenan igual
+ 58.74s golpe      19.0 dB bajo la voz ( -20.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe clave 2 de 2: la historia real
+ 58.74s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | el salto junto al bote
+ 60.50s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el frasco y los sobres
+ 61.44s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Magnetic, Button (7).wav | nadie te la puede copiar
+ 62.76s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | cliente feliz
+ 62.86s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list down _1.wav | tu marca
+ 64.56s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | el dorso del sobre
+ 66.86s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Granular, Button, Select (6).wav | lista de ingredientes
+ 67.90s transicion 20.9 dB bajo la voz ( -22.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | cierre
+ 68.00s bop        22.7 dB bajo la voz ( -24.2 dBFS)  Mini list (one shot).wav | entra la tarjeta Compartir
+ 68.70s foto       20.2 dB bajo la voz ( -21.7 dBFS)  camera shutter sfx (1).mp3 | rafaga 2
+ 69.10s clic       20.2 dB bajo la voz ( -21.7 dBFS)  Button, Cursor, Select (5).wav | toque: Enviar -> Enviado
+ 71.00s plano      22.0 dB bajo la voz ( -23.5 dBFS)  Granular Combo (13).wav | el frasco con el logo
+
+Sonidos: 73 en 73.9 s · archivos distintos: 18 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x22, camera shutter sfx (1).mp3 x12, Mini list (one shot).wav x6, Magnetic, Button (7).wav x5, Mini list down _2.wav x5, Magnetic, Button (13).wav x4, Button, Cursor, Select (5).wav x4, Countdown, List, Numbers (5).wav x3, slow woosh.mp3 x3, Momo WOOSH 3.mp3 x3, Magnetic, Button (10).wav x2, Granular, Button, Select (1).wav x2, Fast Glitch 1.mp3 x2, Mini list down _1.wav x2, Granular, Button, Select (6).wav x2, Hit Impact (No FX) (4).wav x2, Mini list (one shot)_2.wav x1, Coin Flip (Spin, Rotation) (1).wav x1
+Voz: -14.2 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -17.0 dBFS (15.5 dB bajo el pico de la voz)
+Mezcla final: -14.2 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
