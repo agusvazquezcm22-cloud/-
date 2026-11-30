@@ -454,9 +454,9 @@ toma('07', 8.26, 10.60, cz('1796657248298422', 25.0, 's25: Siff hablando; caja c
 def ilus(pil, tl, T):
     d = ImageDraw.Draw(pil); s_ = 'IMAGEN ILUSTRATIVA'; f = font(26, 'SemiBold'); w = f.getlength(s_)
     d.rounded_rectangle([W - w - 52, 26, W - 22, 70], 12, fill=(0, 0, 0)); d.text((W - 37, 48), s_, font=f, fill=(255, 255, 255), anchor='rm')
-toma('08', 10.60, 12.50, cz('1130792392553401', 14.0, 's14: hombre tosiendo en el puno (anuncio sobre asma); texto del anuncio desenfocado', [(0, 1180, 1080, 420)]), GAB,
+toma('08', 10.60, 12.50, cz('1130792392553401', 14.0, 's14: hombre tosiendo en el puno (anuncio sobre asma); texto del anuncio desenfocado', [(0, 960, 1080, 660)]), GAB,
      varios(ilus, T_(['De tanto toser'], 190, 70, t0=0.0)))                                                       # "de tanto toser"
-toma('08b', 12.50, 13.68, foto(f'{A}/cap/costilla_rx.jpg', (0, 0, W), (60, 110, W - 120), 'commons.wikimedia.org: Fracturedribsmarked.jpg (CC BY-SA 3.0), radiografia con la fractura marcada', ancla=(0.82, 0.5)), GAB,
+toma('08b', 12.50, 13.68, foto(f'{A}/cap/costilla_rx.jpg', (0, 0, W), (40, 60, W - 80), 'commons.wikimedia.org: Fracturedribsmarked.jpg (CC BY-SA 3.0), radiografia con la fractura marcada', ancla=(0.95, 0.5)), GAB,
      varios(ilus, T_(['Costilla fracturada'], 190, 70, t0=0.0)))                                                 # "se fracturo una costilla"
 toma('09', 13.68, 16.10, cz('1155208260286613', 12.0, 's12: Siff hablando y Nish detras; cajas con el logo desenfocadas', [(0, 1330, 1080, 590)]), GAB)   # "Ella no entendia..."
 toma('10', 16.10, 18.16, Grafico(g_quejas), GAB)                                                                      # "los problemas de los que todos nos quejamos"
