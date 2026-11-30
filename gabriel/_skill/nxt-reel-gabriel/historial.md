@@ -5,6 +5,7 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 ## 2026-11-30 · Correcciones de Gabriel en la web, 47–56 (de a 2)
 
 - **Arrae** (carpeta 48, lugar "Video 48") v02: la costilla pasó a dos tomas, un hombre tosiendo (anuncio sobre asma de la Biblioteca, ILUSTRATIVA) y una radiografía real de costillas rotas (Commons, CC BY-SA) con la fractura en rojo. Cierre "Sígueme" con `tarjeta_seguir` en cy 290 y el logo de Arrae subido a cy 105, para no tapar las caras de los fundadores.
+- **LMNT** (carpeta 49, lugar "Video 49") v05: botella real de Coca-Cola (Commons) que entra en la caja fuerte y la puerta se cierra en "Coca-Cola"; cierre "Compártelo" sin perfil, con la nueva `tarjeta_compartir` (avión de Enviar → "✓ Enviado").
 - **David Protein** (carpeta 47, lugar "Video 50" de la web) v03: única nota, la foto real de Instagram en la tarjeta de seguir.
 
 ## 2026-11-29 · Tanda 3: videos 47 a 56 (v01) · de a 4, uno por agente

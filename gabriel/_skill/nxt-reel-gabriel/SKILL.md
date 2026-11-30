@@ -60,7 +60,7 @@ Las frases textuales de Gabriel y cómo se resolvió cada una están en `referen
 ## Cierre según el llamado (feedback de Gabriel en la web, 2026-11-30, videos 47–56)
 
 - **Solo si el llamado es "sígueme"** va la tarjeta `tarjeta_seguir(t0=0.1, cy=470, toque=1.2)` (`_kit/verde_ayudas.py`): píldora blanca, su **foto real de Instagram** (`_kit/avatar_gabriel_ig.png`, la de la Torre Eiffel; "tenemos que ponerle la foto real de mi perfil de instagram"), "Gabriel Monsalve" + verificado, `@gabriel.growthp`, "Seguir" → toque → "✓ Siguiendo". Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque.
-- **Si el llamado es compartir** ("compártelo", "envíale este video", "mándaselo"): NO va su perfil ("el perfil se muestra cuando el CTA es sígueme"). Va algo que muestre compartir (p. ej. el botón de enviar/compartir de Reels que se toca y sale hacia un contacto).
+- **Si el llamado es compartir** ("compártelo", "envíale este video", "mándaselo"): NO va su perfil ("el perfil se muestra cuando el CTA es sígueme"). Va `tarjeta_compartir(t0=0.1, cy=…, toque=1.2)` (`_kit/verde_ayudas.py`): píldora blanca con el avión de Enviar, "Compártelo", botón azul "Enviar" → toque → "✓ Enviado", sin foto ni @. Plantilla: `49/gabriel49_v05.py`.
 - **Si no hay llamado**: nada ("tiene que estar alineado cuando hay CTA y cuando no").
 - Gabriel es la excepción en el 47: pidió dejar la tarjeta y solo cambiar la foto.
 
