@@ -57,14 +57,22 @@ Las frases textuales de Gabriel y cómo se resolvió cada una están en `referen
 - **Cada video o anuncio una sola vez**: si se reusa un clip, ponerle su nombre real de fuente para que `--control` lo detecte.
 - Si la marca no tiene ningún video (Bio.me: sin anuncios activos ni videos en su sitio), se avisa en la entrega.
 
-## Cierre con la tarjeta "Seguir → Siguiendo" (SIEMPRE)
+## Cierre según el llamado (feedback de Gabriel en la web, 2026-11-30, videos 47–56)
 
-Agus, 2026-11-29: "necesito que me hagas el vector de seguirme como venimos haciendo con todos los clientes, agarra su foto de perfil". Todo video termina con `tarjeta_seguir(t0=0.1, cy=470, toque=1.2)` (en `_kit/verde_ayudas.py`) sobre la última toma, la del llamado ("compártelo", "dime si quieres aprender", "sígueme"…), en lugar de la etiqueta "Sígueme 👇".
-- Píldora blanca con sombra, avatar redondo con aro verde, "Gabriel Monsalve" + verificado azul, `@gabriel.growthp`, botón verde bosque "Seguir". Sin logo de Instagram ni cursor.
-- Entra subiendo 26 px con fundido de 0,18 s. En `toque` hay una onda blanca, el botón se hunde y pasa a "✓ Siguiendo" gris. Queda hasta el final.
-- Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque.
-- Avatar: `_kit/avatar_gabriel.png`, un cuadro del crudo 49 (37,5 s) con el verde quitado. Instagram responde 429 sin sesión. Si Agus pasa la foto de perfil real, reemplazar ese archivo (cuadrado, ≥ 400 px).
-- Plantilla: toma 31 de `49/gabriel49_v04.py`. El 47 y el 49 ya la llevan; el 48 y el 50 salieron sin ella y no se rehacen salvo que lo pidan.
+- **Solo si el llamado es "sígueme"** va la tarjeta `tarjeta_seguir(t0=0.1, cy=470, toque=1.2)` (`_kit/verde_ayudas.py`): píldora blanca, su **foto real de Instagram** (`_kit/avatar_gabriel_ig.png`, la de la Torre Eiffel; "tenemos que ponerle la foto real de mi perfil de instagram"), "Gabriel Monsalve" + verificado, `@gabriel.growthp`, "Seguir" → toque → "✓ Siguiendo". Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque.
+- **Si el llamado es compartir** ("compártelo", "envíale este video", "mándaselo"): NO va su perfil ("el perfil se muestra cuando el CTA es sígueme"). Va algo que muestre compartir (p. ej. el botón de enviar/compartir de Reels que se toca y sale hacia un contacto).
+- **Si no hay llamado**: nada ("tiene que estar alineado cuando hay CTA y cuando no").
+- Gabriel es la excepción en el 47: pidió dejar la tarjeta y solo cambiar la foto.
+
+## Otras reglas del feedback 47–56 (2026-11-30)
+
+- **Ningún b-roll / creador repetido** en el mismo video ("tenemos que usar variedad"): ni el mismo clip ni la misma persona de otro anuncio en varias escenas.
+- **Las etiquetas nunca tapan la cara** de la persona que se quiere mostrar.
+- **Cuando nombra personas, mejor video que foto** (los famosos del 54), y fotos distintas cada vez (no repetir la misma foto del fundador).
+- **Nada de imágenes que no dicen nada** (un signo de pregunta solo, un boceto raro, un emoji que no va): un anuncio llamativo de la marca con el producto.
+- **No adelantar el producto en el gancho** si la historia arranca por otra cosa (54: empezar por los famosos, no por la pulsera).
+- **Las metáforas, en imagen literal**: "receta de Coca-Cola" → una Coca-Cola entrando a una caja fuerte; "se fracturó una costilla" → alguien tosiendo + radiografía de costilla rota; delfín que envejece mejor/peor → uno sano y otro con bastón; "solo se cuida cuando ya está enferma" → gente esperando en el hospital, no un texto.
+- **Fotos de los fundadores con su familia** cuando la historia habla de la familia, antes que gráficos.
 
 ## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
 

@@ -226,7 +226,7 @@ def contador_toma(valor, t0, cy=420, caja=True, **kw):
 
 
 # ------------------------------------------------------------ cierre "Seguir -> Siguiendo" (Agus, 2026-11-29: "el vector de seguirme como venimos haciendo con todos los clientes")
-AVATAR_GABRIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avatar_gabriel.png')
+AVATAR_GABRIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avatar_gabriel_ig.png')   # su foto real de Instagram (Torre Eiffel), pedido de Gabriel 2026-11-30
 _av_cache = {}
 
 
