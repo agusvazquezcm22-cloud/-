@@ -11,6 +11,8 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 - **Jolie** (carpeta 51, lugar "Video 51") v02: video real de Ryan Babenzien (reel público del podcast Unfinished Biz, por su embed); GREATS (anuncio real con el logo) → Steve Madden (anuncio de su tienda) en vez del boceto; 23 anuncios nuevos de Jolie para que ninguna persona se repita; "Envíale este video" con `tarjeta_compartir`.
 - **Fatty15** (carpeta 53, lugar "Video 54") v02: abre con Stephanie (su única foto pública, usada una sola vez); delfín "Sano" vs "Envejecido" con bastón; foto nueva de Eric de uniforme con su hijo (post de Fatty15, Día de los Veteranos); etiquetas debajo de las caras; "Compártelo" con `tarjeta_compartir`. No hay más fotos/videos de Stephanie accesibles (prensa bloqueada, ningún anuncio con ella).
 - **Whoop** (carpeta 54, lugar "Video 53") v02: gancho sin la pulsera (arranca con los 3 famosos); videos de los 3: LeBron (Nike "Athletes Salute Kobe", Commons CC BY), Cristiano (Real Madrid, Commons CC BY), Niall (anuncio de la Biblioteca); tarjeta de seguir con la foto real, en cy 600.
+- **Climatic** (carpeta 55, lugar "Video 55") v02: el llamado es mandarlo → `tarjeta_compartir` en vez de su perfil.
+- **Poppi** (carpeta 56, lugar "Video 56") v02: única nota, la foto real de Instagram en la tarjeta de seguir.
 - **David Protein** (carpeta 47, lugar "Video 50" de la web) v03: única nota, la foto real de Instagram en la tarjeta de seguir.
 
 ## 2026-11-29 · Tanda 3: videos 47 a 56 (v01) · de a 4, uno por agente

@@ -11,3 +11,4 @@ gabriel/*/__pycache__/
 gabriel/*/salida/*.log
 gabriel/*/salida/*.wav
 gabriel/entregas/*_sonidos.txt
+gabriel/entregas/*.wav
