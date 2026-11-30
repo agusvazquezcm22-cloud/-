@@ -64,6 +64,10 @@ Las frases textuales de Gabriel y cómo se resolvió cada una están en `referen
 - **Si no hay llamado**: nada ("tiene que estar alineado cuando hay CTA y cuando no").
 - Gabriel es la excepción en el 47: pidió dejar la tarjeta y solo cambiar la foto.
 
+## Numeración de la web (Agus, 2026-11-30)
+
+En la web de revisión quedaron cruzados: el lugar "Video 47" (n 17) tiene el Cymbiotika (carpeta 50) y "Video 50" (n 20) tiene el David Protein (carpeta 47); "Video 53" (n 23) tiene Whoop (carpeta 54) y "Video 54" (n 24) tiene Fatty15 (carpeta 53). Agus: "déjalo así tal cual… y para lo próximo, si ves que estoy cruzando algo, avísamelo". Las correcciones se aplican por contenido y la versión corregida vuelve al mismo lugar de la web donde está hoy. Antes de entregar, comparar lo que hay en cada lugar de la web con lo que se entrega y avisar si algo se cruza.
+
 ## Otras reglas del feedback 47–56 (2026-11-30)
 
 - **Ningún b-roll / creador repetido** en el mismo video ("tenemos que usar variedad"): ni el mismo clip ni la misma persona de otro anuncio en varias escenas.
