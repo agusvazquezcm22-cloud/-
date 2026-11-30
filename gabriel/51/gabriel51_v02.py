@@ -353,8 +353,8 @@ toma('10', 13.64, 15.52, av(UGC_BANO, 20.3, 'se senala la piel de la cara'), GAB
 toma('11', 15.52, 17.60, av(A_ROJA, 9.0, 'la ducha de cerca'), GAB)
 toma('12', 17.60, 19.46, av(VERDE_H, 4.9, 'el agua que sale de la ducha', Z_VERDE), GAB)
 usar('grafico: Greats -> Steve Madden')
-toma('13', 19.46, 22.52, Serie([(0.00, av(GREATS, 21.0, 'zapatilla blanca con el logo GREATS', [(0, 900, 1080, 260)])),
-                               (1.44, av(GREATS, 29.2, 'zapatillas GREATS caminando + logo GREATS Brooklyn')),
+toma('13', 19.46, 22.52, Serie([(0.00, av(GREATS, 25.0, 'zapatilla blanca con el logo GREATS', [(0, 900, 1080, 260)])),
+                               (1.44, av(GREATS, 17.0, 'zapatilla GREATS de cerca', [(0, 900, 1080, 260)])),
                                (2.32, av(SMADDEN, 1.5, 'tienda de Steve Madden con su logo', [(0, 700, 1080, 560)]))]), GAB,
      varios(entre(0.0, 2.32, T_(['Su marca anterior: GREATS'], 200, 62, t0=1.50, clave={'GREATS'})),
             entre(2.32, 9.0, T_(['Se la vendió a Steve Madden'], 420, 62, t0=0.0, clave={'Steve', 'Madden'}))))
