@@ -516,9 +516,9 @@ toma('37', 67.44, 70.44, Serie([(0.0, clip('2219919382293378', 5.7, nombre='anun
                                 (1.5, clip('1853225802564720', 13.2, nombre='anuncio-video:1853225802564720 (s13)')),
                                 (2.0, clip('1520225566815245', 9.0, nombre='anuncio-video:1520225566815245 (s9)')),
                                 (2.5, clip('1383834670304336', 21.8, nombre='anuncio-video:1383834670304336 (s21)'))]), GAB,
-     tarjeta_seguir(t0=0.1, cy=470, toque=1.2))   # rafaga de clientas
+     tarjeta_seguir(t0=0.1, cy=290, toque=1.2))   # rafaga de clientas
 toma('38', 70.44, 72.53, cz('1583930306703402', 6.5, 's6.5: Siff y Nish (cierre: vuelve la portada)', FUND_Z, recorte=FUND_REC), GAB,
-     varios(logo_arriba(200), tarjeta_seguir(t0=-2.9, cy=470, toque=1.2)))   # la tarjeta ya entro en la toma 37 ('Sigueme')
+     varios(logo_arriba(105), tarjeta_seguir(t0=-2.9, cy=290, toque=1.2)))   # la tarjeta ya entro en la toma 37 ('Sigueme')
 LUGARES = ['CI', 'CD', 'C']
 for _k, _sh in enumerate(S): _sh['gab'] = LUGARES[_k % 3]
 SHOTS = S
