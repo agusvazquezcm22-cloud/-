@@ -97,6 +97,19 @@ Qué tan firme es cada dato:
 - **Visto**: observado en las otras 15 referencias a 1 cuadro por segundo. Sirve como regla, pero los números finos faltan medir.
 - **Sin verificar**: el audio. Medí volumen, pero no puedo escuchar, así que no sé qué música ni qué efectos de sonido usa.
 
+## Web de revisión (Netlify)
+
+- La página de Amy es **https://nxt-revision.netlify.app/amy/**. La lista de videos está en `entregas/amy.json` del sitio y los archivos en `videos/amy/video-N-vNN.mp4`.
+  - `n` es la posición en la página: nunca se renumera.
+  - Una corrección reemplaza el archivo y sube la versión, conservando `n`.
+- Formato de los archivos: 1080×1920, H.264 en dos pasadas a 2,5 Mbps + AAC 128 kbps (unos 13 MB para 40 s).
+- **Publicar desde una sesión de Claude**: `python3 -I herramientas/netlify_publicar.py <carpeta> "<título>"`.
+  - La carpeta lleva solo lo nuevo, con las mismas rutas que en la web (`videos/amy/…`, `entregas/amy.json`). Correrlo primero con `--seco`.
+  - Lee la lista completa de archivos publicados y sube solo lo nuevo, así no se pierde nada de los otros clientes.
+  - El token de Netlify lo pone el proxy (credencial del entorno «amy»). Si da 401, pedirlo con el formulario de credenciales.
+- **Ojo**: Agus también publica el sitio entero desde la carpeta de su PC. Lo que se sube desde acá tiene que estar en esa carpeta; si no, su próxima publicación lo borra.
+- Primera publicación así: 03/12, videos 4 y 5 (deploy «Amy: videos 4 y 5»).
+
 ## 1. Tipografía
 
 | Uso | Fuente | Interletra |
