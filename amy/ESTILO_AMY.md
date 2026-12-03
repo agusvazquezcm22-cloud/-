@@ -25,7 +25,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - El final no se recorta: la última palabra entra completa y después hay cierre.
 - **Respiraciones**: cada toma arranca unos 60 ms antes del primer sonido de voz. Si el corte arranca antes, se oye la inhalación (pasó en «y estas fueron», video 3). Medir el arranque real, no fiarse del tiempo de la transcripción.
 - **Enumeraciones**: cuando Amy dice primero / segundo / número 3, va el número grande en verde (SemiBold 250 px) sobre el subtítulo.
-- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3).
+- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. Sin usar todavía: IMG_8755 (Amy en el espejo, carpeta Crudos), IMG_1718 e IMG_1719 (stock de la Tanda 2).
 - **Ropa clara**: si Amy lleva musculosa blanca, reforzar la sombra del texto (opacidad 0,8, ganancia 3).
 - Antes de entregar: transcribir el audio del resultado y comparar con el guion, y medir el nivel en cada unión. Si una unión cae sobre voz, se corrige.
 
@@ -47,14 +47,30 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 
 | Cuándo | Sonido | Pico |
 |---|---|---|
-| Aparece una palabra clave en verde | Magnetic, Button (10) — clic de 17 ms | −10 dBFS |
+| Aparece una palabra clave en verde | Magnetic, Button (10) — clic de 17 ms | −17 dBFS (antes −10) |
 | Cada renglón de una lista | Mini list (one shot) — tic de 11 ms | −11 dBFS |
 | Entra la tarjeta de una foto | Deep, Mini, Whoosh (11) | −15 dBFS |
-| Entra la tarjeta Seguir | Button, Cursor, Select (5) | −11 dBFS |
-| Toque del botón Seguir | Magnetic, Button (7) | −10 dBFS |
+| Entra la tarjeta Seguir | Button, Cursor, Select (5) | −15 dBFS |
+| Toque del botón Seguir | Magnetic, Button (7) | −14 dBFS |
 
-- Ruido de fondo del gimnasio: reductor de voz (RNNoise, modelo `bd`) al 80 %. Baja el fondo unos 12 dB y la voz casi no cambia. No pasarlo al 100 %: la voz pierde cuerpo.
-- Voz final a −14 LUFS.
+- Voz final a −14 LUFS, normalizada en dos pasadas (lineal: sube o baja todo por igual, sin bombeo). Está en `kit/amy_audio.py`.
+- Ruido del gimnasio: ver «Que no se note IA». El reductor fuerte queda descartado.
+
+**Que no se note IA** (Amy, 03/12: «parece que lo hacemos con IA»)
+
+Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
+
+- **Voz**: el reductor de ruido al 80 % dejaba silencios muertos entre frases y la voz sonaba procesada. Ahora:
+  - voz sin reductor, o como mucho suave;
+  - la voz en off va con el ambiente real de la toma por debajo, unos 20 dB más bajo;
+  - nunca silencio digital;
+  - uniones con fundido de 30 ms, siempre en lo más silencioso de la pausa.
+- **Pausas**: se respetan como las dice Amy. Solo se acortan las de más de 0,55 s, y quedan en unos 0,4 s.
+- **Verde y clics**: 27 claves con clic en 67 s es la firma de los subtítulos automáticos. Máximo una clave cada 5 a 7 segundos (6 o 7 en un video de 40 s), clic solo en esas y suave.
+- **Insertos**: sin whoosh en cada uno; se cortan en seco.
+- **Encuadres**: cada cambio de plano tiene un motivo (lo que se está explicando). Se alterna entero, medio y cerrado. Sin zoom automático en cada corte.
+- **Repetición en cámara lenta**: para mostrar un error, se repite el gesto cerrado al 75 % (los crudos vienen a 60 cps). Es un recurso de editor, no de plantilla.
+- **Texto**: en la altura habitual. Si algo impreso de la escena cae detrás (por ejemplo, números en una caja), se corre el encuadre o se refuerza la sombra.
 
 **Entre clientes**
 

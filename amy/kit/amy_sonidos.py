@@ -19,10 +19,12 @@ def sfx(path, pico):
 def main():
     vid, evj, carpeta, out = sys.argv[1:5]
     ev = json.load(open(evj)); fps = ev.get("fps", 30)
+    niveles = ev.get("niveles", {})      # pico por tipo para este video (p. ej. clics más suaves)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", vid, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     mix = np.frombuffer(raw, np.float32).reshape(-1, 2).copy(); cache = {}
     for e in ev["eventos"]:
         arch, pico, adel = MAPA[e["tipo"]]
+        pico = niveles.get(e["tipo"], pico)
         s = cache.setdefault(e["tipo"], sfx(f"{carpeta}/{arch}", pico))
         i = max(int(round((e["f"] / fps - adel) * SR)), 0); j = min(i + len(s), len(mix))
         if j > i: mix[i:j] += s[:j - i, None]
