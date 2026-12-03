@@ -41,6 +41,19 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - Cortar en las pausas del movimiento, con repeticiones enteras.
 - Alternar plano entero y plano cerrado en cada corte.
 
+**Marcas de técnica: correcto / incorrecto** (pedido del 03/12; modelo: T2 V4 y T2 V7 de su editor anterior)
+
+- Cuando se muestra una técnica bien o mal hecha, va una etiqueta arriba a la izquierda, sobre una píldora oscura translúcida:
+  - «✓ correcto» en verde salvia (#BCCD9D, el de «MÉTODO» en su portada);
+  - «✗ incorrecto» en crema (#F6E8CC, el de «MI»).
+  - Nada de verde neón ni rojo: son los colores de su marca.
+- **Congelado con líneas**: en lo alto de la repetición el cuadro se congela unos 2,4 s y aparecen líneas blancas con brillo que crecen sobre el cuerpo (primero la tibia, después el muslo), como en T2 V4.
+  - En lo correcto: el ángulo («90°» en verde) y un brillo verde suave sobre el músculo que trabaja.
+  - En lo incorrecto: una guía punteada crema que muestra cómo debería quedar.
+- **Pantalla partida**: con tomas horizontales, mal arriba y bien abajo, con el cuerpo casi entero, una franja oscura en el medio y el subtítulo dentro de la franja.
+- **Puntos de las líneas**: se miden sobre el cuadro exacto (tobillo, rodilla, cadera). Antes de afirmar qué está mal, comparar los contornos de una repetición de cada parte. Solo se marca lo que se ve de verdad.
+- Las funciones están en `kit/amy_marcas.py`.
+
 **Sonido**
 
 - Efectos de la carpeta «sonidos» de NXT, siempre cortos y suaves. La mezcla está en `kit/amy_sonidos.py`.
