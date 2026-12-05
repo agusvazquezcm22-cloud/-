@@ -109,6 +109,8 @@ Qué tan firme es cada dato:
   - El token de Netlify lo pone el proxy (credencial del entorno «amy»). Si da 401, pedirlo con el formulario de credenciales.
 - **Ojo**: Agus también publica el sitio entero desde la carpeta de su PC. Lo que se sube desde acá tiene que estar en esa carpeta; si no, su próxima publicación lo borra.
 - Primera publicación así: 03/12, videos 4 y 5 (deploy «Amy: videos 4 y 5»).
+- **Leer lo que deja Amy**: `curl -sL "<NXT_FEEDBACK_URL>?entrega=amy"` (la dirección está en `assets/config.js` del sitio) devuelve `{"comentarios": [...]}` con `video` (= `n`), `version`, `segundo` (vacío = general), `tipo` (`nota` / `aprobado`), `nombre`, `texto`, `adjunto` y `fecha`. Es lo mismo que muestra la página.
+  - Ojo: una aprobación firmada «NXT Media» no es de Amy.
 
 ## 1. Tipografía
 
