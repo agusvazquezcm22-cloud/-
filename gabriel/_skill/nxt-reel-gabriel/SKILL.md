@@ -101,6 +101,13 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 
 "Sí, es el mismo video pero desde distintos ángulos, es esa línea que quiere". Las carpetas traen un gancho nuevo (Hook1, a veces Video2) y el mismo cuerpo que el 57. Es a propósito: no hace falta buscar b-roll nuevo para el cuerpo. Cada versión cambia el formato según la referencia que manda Agus (57: reel con cafeteras; 58: entrevistas en la calle con tarjetas; 59: anuncio de la Biblioteca 885282951248557), siempre con el dinamismo de Gabriel.
 
+## Variantes del mismo anuncio: que NO se vean repetidas (Agus, 2026-12-09, sobre el 59)
+
+"El hook está atrasado y quiero que sea más variado que los otros, siento que quedan repetitivos". En cada variante (57, 58, 59…):
+- **Ningún clip ni gráfico de las variantes anteriores**: antes de armar, listar lo usado en los configs anteriores y elegir otros anuncios/personas; gráficos rediseñados (otra composición y colores), film burns distintos.
+- **El gancho en sincronía**: cortar audio y video con el mismo tiempo exacto, ajustar los inicios de palabra con la energía del audio (whisper puede correrse) y cortar apenas ANTES de la palabra; que hable desde el primer cuadro.
+- **Gancho limpio**: nada de textos quemados del anuncio peleando con los subtítulos.
+
 ## Estilo del 58 (segunda referencia de Agus, 2026-12-09)
 
 Gabriel: "impactos así seguidos, pero sin pantalla dividida, más impactos visuales y b-rolls, los subtítulos como venimos haciendo, ese dinamismo". Solo dos vistas: Gabriel a pantalla completa con golpes de zoom (`GABZ`) y b-roll a pantalla completa, más una "tarjeta" para marcas y productos (el b-roll dentro de una tarjeta redondeada sobre una copia desenfocada y oscura del mismo clip, con el logo arriba). Ráfagas de 3–5 cortes de 0,4–0,7 s en las enumeraciones; algo nuevo cada ≤ 1,5 s. Nada de `DIV` ni `BUR`. Llamado con botón y cursor que lo toca (`tarjeta_agenda` si es "agenda").
