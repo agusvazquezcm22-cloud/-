@@ -514,7 +514,7 @@ t('30', 26.80, 27.9667, NADA, 'GABZ', z=1.6)                                    
 t('10', 27.9667, 28.8733, Grafico(g_num(3)), None)                                                               # "La más engañosa"
 t('11', 28.8733, 29.7333, vid('n37', 18.0, 'anuncio-video: una creadora con su anuncio'), None)                 # "tienes un anuncio"
 t('12', 29.7333, 31.0333, vid('n67', 12.0, 'anuncio-video: arrastrando todo el peso'), None)                    # "que está arrastrando todas las ventas"
-t('13', 31.0333, 32.60, vid('n145', 10.5, 'anuncio-video: un hombre agobiado'), None)                           # "y vives con el miedo de que se caiga"
+t('13', 31.0333, 32.60, propio('frustrado.mov', 6.0, 'propio: Gabriel preocupado junto al Sena (carpeta del 61, "16 - Frustrado y perdido"; no lo usan el 57 ni el 58)', recorte=(1215, 2160, 1900, 0)), None)                           # "y vives con el miedo de que se caiga"
 t('15', 32.60, 33.4534, vid('n25', 24.0, 'anuncio-video: cuatro versiones del mismo anuncio'), None)            # "No pruebas variaciones"
 t('16', 33.4534, 34.7667, vid('n44', 13.2, 'anuncio-video: el contenido que funcionó'), None)                   # "del contenido que ya funcionó"
 t('17', 34.7667, 35.4333, NADA, 'GABZ', z=1.2)                                                                   # "y justo eso"
