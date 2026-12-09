@@ -246,7 +246,7 @@ t('17b', V(29.10), V(30.04), v('17 - Audifonos en cafe.MOV', 1.4, 'propio: 17 ca
 t('18', V(30.04), V(31.02), v('18 - Trabajando en casa.MOV', 7.5, 'propio: 18 casa s7 (el 57 usa s3, el 58 s1-2)'))     # "más sentido tenía."
 t('19a', V(31.02), V(31.82), v('19 - Outlets multitud 1.MOV', 1.0, 'propio: 19 outlets 1 s1'))                        # "Descubrí que detrás de"
 t('19b', V(31.82), V(32.62), v('19 - Outlets multitud 2.MOV', 1.0, 'propio: 19 outlets 2 s1', recorte=(1620, 2880, 270, 960)))                        # "muchas decisiones que"
-t('19c', V(32.62), V(33.36), v('19 - Outlets multitud 1.MOV', 7.0, 'propio: 19 outlets 1 s7'))                        # "creemos nuestras"
+t('19c', V(32.62), V(33.36), v('19 - Outlets multitud 1.MOV', 7.0, 'propio: 19 outlets 1 s7 (más cerca: el de la camisa de flores sobre los subtítulos)', recorte=(1440, 2560, 360, 1280)))                        # "creemos nuestras"
 t('20a', V(33.36), V(34.10), v('20 - Suplementos Gruns 2.mp4', 0.3, 'anuncio: 20 Grüns 2 s0 (la bolsa; texto de arriba desenfocado)', zonas=[(0, 0, 1080, 300, 30)], recorte=(720, 820, 0, 0)))  # "hay algo mucho"
 t('20b', V(34.10), V(34.98), v('20 - Suplementos Gruns 1.mp4', 7.6, 'anuncio: 20 Grüns 1 s8 (la gomita en la mano; texto desenfocado)', zonas=[(0, 1240, 1080, 300, 30)], recorte=(720, 760, 0, 0)))  # "más profundo."
 t('21a', V(34.98), V(35.86), v('21 - Terminando llamada.mp4', 0.0, 'propio: 21 llamada s0 (el 57 usa s1, el 58 s1,4)'))  # "Pasaron tres meses"
@@ -262,7 +262,7 @@ t('25a', V(42.74), V(43.50), v('25 - Ese dia en Madrid.MOV', 0.5, 'propio: 25 es
 t('25b', V(43.50), V(44.42), v('25 - Ese dia en Madrid.MOV', 3.0, 'propio: 25 ese día en Madrid s3'))                 # "que no era el curso en sí."
 t('26a', V(44.42), V(45.26), v('26 - Jaime evento Hotmart.mp4', 0.40, 'video: 26 Jaime en Hotmart s0,4 (centrado en el escenario rojo, cámara lenta; su subtítulo desenfocado)', vel=0.65, zonas=[(0, 1430, 1080, 240, 36)]))                # "Veía en esa persona"
 t('26b', V(45.26), V(46.10), v('26 - Jaime evento Hotmart.mp4', 1.6, 'video: 26 Jaime en Hotmart s2', recorte=(675, 1200, 265, 420)))    # "cualidades y habilidades"
-t('26c', V(46.10), V(47.38), v('26 - Jaime evento Hotmart.mp4', 2.95, 'video: 26 Jaime en Hotmart s3', vel=0.85, recorte=(675, 1200, 265, 240)))     # "que me gustaban."
+t('26c', V(46.10), V(47.38), v('26 - Jaime evento Hotmart.mp4', 2.95, 'video: 26 Jaime en Hotmart s3 (más cerca)', vel=0.85, recorte=(600, 1067, 300, 500)))     # "que me gustaban."
 t('27', V(47.38), V(49.40), Collage('27 - Foto con Jaime 1.HEIC', [(0.00, '27 - Foto con Jaime 1.HEIC', ((540, 430), (600, 640)), -2),
                                                                   (0.94, '27 - Foto con Jaime 2.HEIC', ((540, 1000), (600, 470)), 3)]))       # "Básicamente confiaba en quien estaba detrás."
 t('28', V(49.40), V(50.34), v('28 - Dando consultoria.MOV', 0.0, 'propio: 28 consultoría s0 (el 57 usa s1, el 58 s2,6)'))  # "Hoy tenemos una consultoría"
@@ -274,9 +274,9 @@ M = '31 - Collage mentores %d %s.mp4'
 t('31', V(54.20), V(58.06), Cuadricula([(0.00, v(M % (1, 'Jaime'), 10.0, 'video: 31 mentor Jaime'), 0, 0, 0),
                                         (0.90, v(M % (2, 'Felipe'), 10.0, 'video: 31 mentor Felipe'), W // 2, 0, 640),
                                         (1.60, v(M % (3, 'Julio'), 10.0, 'video: 31 mentor Julio'), 0, 1, 375),
-                                        (2.30, v(M % (4, 'Hanah'), 10.0, 'video: 31 mentor Hanah'), W // 2, 1, 250)]))   # v04: "9 marcas" va como clave del subtítulo                                                  # "Con lo que aprendí de ese mentor y los que vinieron después, hoy acompañamos a nueve marcas."
-t('32a', V(58.06), V(59.00), v('32 - Perfil de Instagram.mp4', 0.3, 'propio: 32 perfil de IG s0', encaje=(0.6, 90)))                   # "Y por fin puedo explicar"
-t('32b', V(59.00), V(60.18), v('32 - Perfil de Instagram.mp4', 2.0, 'propio: 32 perfil de IG s2 (la grilla)', encaje=(0.6, 90)))       # "qué es lo que estoy construyendo"
+                                        (2.30, v(M % (4, 'Hanah'), 10.0, 'video: 31 mentor Hanah'), W // 2, 1, 360)]))   # v04: "9 marcas" va como clave del subtítulo                                                  # "Con lo que aprendí de ese mentor y los que vinieron después, hoy acompañamos a nueve marcas."
+t('32a', V(58.06), V(59.00), v('32 - Perfil de Instagram.mp4', 0.3, 'propio: 32 perfil de IG s0', encaje=(0.58, 80)))                   # "Y por fin puedo explicar"
+t('32b', V(59.00), V(60.18), v('32 - Perfil de Instagram.mp4', 2.0, 'propio: 32 perfil de IG s2 (la grilla)', encaje=(0.58, 80)))       # "qué es lo que estoy construyendo"
 t('33', V(60.18), V(61.28), v('33 - Etretat hacia atras.MOV', 0.0, 'propio: 33 Étretat'))                              # "y el propósito detrás."
 t('34a', V(61.28), V(61.94), v('34 - Create cortes rapidos.mp4', 17.5, 'anuncio: 34 Create, el logo del final (sin el 30% OFF)', subir=420))   # "Ayudar a las marcas"
 t('34b', V(61.94), V(62.52), v('34 - Create piscina.mp4', 3.0, 'anuncio: 34 Create piscina s3 (la oferta desenfocada)', zonas=[(250, 250, 580, 740, 34)]))  # "de salud"
