@@ -2,6 +2,15 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · Video 61 v01 · "Video personal 1" (la historia de Gabriel) · B-roll con voz en off
+- Crudo `scratchpad/v61/armar61.py`: gancho 01-02 + voz en off (tomas 3-35; ya venía sin pausas, no se cortó) + 36 + 37-38 = 75,13 s, cada parte a -16 LUFS.
+- Gancho y cierre: sus tomas 4K alternando plano normal / más cerca (recortes sin pérdida); "2.000 €" detrás de él; tarjeta de seguir en "Sígueme".
+- Tomas 3-35: imagen nueva cada <= 1,5 s, a la palabra; collages (`Collage` del config: fotos con borde y sombra que entran de a una) y los 4 mentores en cuadrícula (`Cuadricula`) + "9 MARCAS".
+- Anuncios (Grüns, Amorasana, Pure, Create): solo producto; textos de oferta y "GLP-1" desenfocados o fuera del recorte.
+- Subtítulos de 3 palabras como máximo (guía del 61): con su ritmo (~4,2 palabras/s) el mínimo de lectura quedó en 0,45 s (0,5 la clave). "ni yo" en "porque ni yo lo tenía claro" (whisper oye "yo").
+- Caras: 55 tarjetas movidas, 4 sin lugar (rozan una foto del niño, a Jaime en la laptop, una miniatura del perfil de IG y el arranque de "Sígueme"). Sonidos: receta 3 (16 pedidos, 15 quedan).
+- Visto en la hoja a 2 fps, para una v02 si hace falta: "Ayudar a" cae encima del logo de Create (34a: `subir=420` al clip); en la 24 (selfie en el aeropuerto) se le ve la boca moverse; del subtítulo propio de Jaime 1 (13b) queda legible "inteligencia" (agrandar la zona).
+
 ## 2026-12-09 · Video 60 v01 + sonidos nuevos del 57, 58 y 59 (receta 3)
 
 - 60 v01 entregado (`GABRIEL_60.mp4`, web `video-60-v01.mp4`, n 30): palabras grandes detrás de Gabriel, gráficos 3D propios, clips y anuncios que no usan 57–59, 20 efectos de sonido.
