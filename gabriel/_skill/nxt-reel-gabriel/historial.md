@@ -2,6 +2,14 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · Video 57 · ESTILO NUEVO, dinámico (referencia de Agus)
+
+Agus mandó un reel de referencia (cafeteras de lujo: hablado a cámara con acercamientos en cada frase y apoyos cada 1–3 s en tres formatos) y pidió para el 57: "solo imágenes de apoyo (no habla de cifras), más impactos, cortes más rápidos, dinamismo dopamínico full".
+- Crudo: carpeta de Drive "Video 57" (Hook1 + Video2–13, sin pantalla verde, Gabriel en jardines de París; Video9 = Video10). Unidos y sin pausas en `scratchpad/v57/dl/crudo57.mp4`. Es un anuncio de su consultora ("3 señales… da click y agenda"). Sin guía en el documento.
+- v02 (52,2 s): 52 tomas, un cambio en pantalla cada 0,68 s, nunca más de 1,67 s sin cambio. Vistas `GABZ` (Gabriel a pantalla completa con golpes de zoom), `DIV`, `BUR` (apoyo a pantalla completa con Gabriel en burbuja) y apoyo solo. X rojas, cliente que pasa a gris, gráficos simples. Cierre "agenda" con la nueva `tarjeta_agenda` (calendario → "✓ Agendado").
+- v01 se devolvió antes de entregar por desenfoques grandes (media pantalla borrosa en "nadie compró un suplemento"): ninguna zona desenfocada pasa del ~7 % del cuadro.
+- Usa 6 tomas propias de Gabriel de la carpeta del 61 (llamada, preocupado, laptop, consultoría, mentoría, infografía "Rayos X"): se le preguntó a Agus si se dejan o se guardan para el 61.
+
 ## 2026-11-30 · Correcciones de Gabriel en la web, 47–56 (de a 2)
 
 - **Arrae** (carpeta 48, lugar "Video 48") v02: la costilla pasó a dos tomas, un hombre tosiendo (anuncio sobre asma de la Biblioteca, ILUSTRATIVA) y una radiografía real de costillas rotas (Commons, CC BY-SA) con la fractura en rojo. Cierre "Sígueme" con `tarjeta_seguir` en cy 290 y el logo de Arrae subido a cy 105, para no tapar las caras de los fundadores.

@@ -1,0 +1,92 @@
+  0.00s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | abre: la videollamada
+  0.30s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Magnetic, Button (13).wav | X sobre la llamada (cambiar de agencia)
+  0.66s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: tus ventas
+  1.21s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Granular, Button, Select (6).wav | la flecha roja
+  1.62s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | rafaga 1
+  2.01s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | rafaga 2
+  2.41s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _1.wav | rafaga 3
+  2.80s transicion 17.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | golpe de zoom
+  3.60s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Magnetic, Button (7).wav | aparece "3 señales"
+  4.33s golpe      19.0 dB bajo la voz ( -23.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe: señal 1, la más engañosa
+  5.24s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | el anuncio (burbuja)
+  6.10s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: el anuncio arrastra las ventas
+  6.40s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot)_2.wav | todas las ventas
+  7.40s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | manos a la cabeza
+  8.62s glitch     19.7 dB bajo la voz ( -24.2 dBFS)  Fast Glitch 1.mp3 | se caiga
+  8.97s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: variaciones
+  9.07s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _1.wav | lugar vacio 1
+  9.17s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | lugar vacio 2
+  9.27s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | lugar vacio 3
+  9.82s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | el anuncio que funciono
+ 10.57s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Granular, Button, Select (1).wav | tilde: ya funciono
+ 11.13s transicion 17.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | golpe de zoom
+ 11.80s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | zoom mas cerca
+ 12.45s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: patrones
+ 12.55s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Magnetic, Button (10).wav | recuadros rojos
+ 13.10s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | cinta de produccion
+ 14.00s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | un sobre por dia
+ 14.97s golpe      19.0 dB bajo la voz ( -23.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe: señal 2, la mas comun
+ 15.66s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | zoom afuera
+ 16.28s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | oferta 1
+ 16.69s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | oferta 2
+ 17.10s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _1.wav | oferta 3
+ 17.50s transicion 17.5 dB bajo la voz ( -22.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | golpe de zoom
+ 17.75s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Magnetic, Button (13).wav | aparece "Vender primero"
+ 18.70s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | la medica (confianza)
+ 19.73s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | el desconocido
+ 20.03s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot)_2.wav | aparece "Desconocido"
+ 20.60s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Button, Cursor, Select (5).wav | pago en el celular
+ 21.34s transicion 17.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | golpe de zoom
+ 22.30s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | frascos
+ 22.40s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Magnetic, Button (7).wav | X: nadie compro
+ 23.40s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | la clienta que duda
+ 24.40s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | zoom afuera
+ 25.10s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | gomitas de cerca
+ 25.76s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Magnetic, Button (13).wav | X: por mas bueno que sea el anuncio
+ 26.10s golpe      19.0 dB bajo la voz ( -23.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | golpe: señal 3, la que impacta
+ 26.82s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: tus ingresos
+ 27.05s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | las monedas caen
+ 27.90s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | llega la caja
+ 28.50s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | la abre
+ 29.10s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: tu margen
+ 29.84s glitch     19.7 dB bajo la voz ( -24.2 dBFS)  Fast Glitch 1.mp3 | te come el margen
+ 30.77s transicion 17.5 dB bajo la voz ( -22.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | golpe de zoom
+ 31.50s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | la clienta que ya compro
+ 32.25s foco       21.7 dB bajo la voz ( -26.2 dBFS)  Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 | se apaga a gris
+ 33.00s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | mercado 1
+ 33.21s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | mercado 2
+ 33.42s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _1.wav | mercado 3
+ 34.40s golpe      19.0 dB bajo la voz ( -23.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (7).wav | golpe: tiburones
+ 35.57s transicion 17.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | la oferta: auditar
+ 36.40s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | rafaga marcas 1
+ 36.80s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | rafaga 2
+ 37.20s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _1.wav | rafaga 3
+ 37.60s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot)_2.wav | rafaga 4
+ 38.00s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | rafaga 5
+ 38.40s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | rafaga 6
+ 38.60s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | zoom
+ 39.50s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | 10 marcas 1
+ 39.75s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _2.wav | 10 marcas 2
+ 40.00s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list down _1.wav | 10 marcas 3
+ 40.30s transicion 17.5 dB bajo la voz ( -22.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | tira de anuncios
+ 41.40s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | zoom afuera
+ 42.40s transicion 17.8 dB bajo la voz ( -22.3 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | el cierre: 20 minutos
+ 43.55s foto       20.2 dB bajo la voz ( -24.7 dBFS)  camera shutter sfx (1).mp3 | consultoria
+ 44.25s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | grafico: el embudo
+ 44.60s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Granular, Button, Select (6).wav | la lupa
+ 45.67s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | infografia: se ven igual de bien
+ 46.55s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | infografia: por dentro, no
+ 47.85s transicion 17.5 dB bajo la voz ( -22.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | golpe de zoom
+ 48.65s plano      22.0 dB bajo la voz ( -26.5 dBFS)  Granular Combo (13).wav | mentoria
+ 49.67s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Granular, Button, Select (1).wav | tilde 1
+ 49.89s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Granular, Button, Select (1).wav | tilde 2
+ 50.11s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Granular, Button, Select (1).wav | tilde 3
+ 50.58s bop        22.7 dB bajo la voz ( -27.2 dBFS)  Mini list (one shot).wav | entra la tarjeta Agendar
+ 51.28s clic       20.2 dB bajo la voz ( -24.7 dBFS)  Button, Cursor, Select (5).wav | toque: Agendar -> Agendado
+
+Sonidos: 85 en 52.2 s · archivos distintos: 18 (todos del paquete de Naza)
+Veces que se usa cada archivo: Granular Combo (13).wav x32, Mini list (one shot).wav x8, Mini list down _2.wav x7, camera shutter sfx (1).mp3 x7, Mini list down _1.wav x6, Magnetic, Button (13).wav x5, Momo WOOSH 3.mp3 x5, Magnetic, Button (7).wav x4, Hit Impact (No FX) (4).wav x4, Granular, Button, Select (1).wav x4, slow woosh.mp3 x4, Mini list (one shot)_2.wav x3, Granular, Button, Select (6).wav x2, Fast Glitch 1.mp3 x2, Button, Cursor, Select (5).wav x2, Magnetic, Button (10).wav x1, Coin Flip (Spin, Rotation) (1).wav x1, Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 x1
+Voz: -14.1 LUFS, pico -4.5 dBFS
+Pico de toda la pista de efectos: -19.6 dBFS (15.1 dB bajo el pico de la voz)
+Mezcla final: -14.1 LUFS, pico -3.7 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

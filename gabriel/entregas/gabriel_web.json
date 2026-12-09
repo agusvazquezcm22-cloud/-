@@ -1,7 +1,7 @@
 {
   "cliente": "Gabriel Monsalve",
   "titulo": "Videos",
-  "fecha": "2026-11-29",
+  "fecha": "2026-12-09",
   "videos": [
     {
       "n": 10,
@@ -104,6 +104,12 @@
       "titulo": "Video 56",
       "version": "v01",
       "archivo": "videos/gabriel/video-56-v01.mp4"
+    },
+    {
+      "n": 27,
+      "titulo": "Video 57",
+      "version": "v01",
+      "archivo": "videos/gabriel/video-57-v01.mp4"
     }
   ]
 }

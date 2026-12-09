@@ -80,6 +80,10 @@ Correcciones: se entregan con el número del LUGAR de la web, `GABRIEL_NN_correc
 - **Las metáforas, en imagen literal**: "receta de Coca-Cola" → una Coca-Cola entrando a una caja fuerte; "se fracturó una costilla" → alguien tosiendo + radiografía de costilla rota; delfín que envejece mejor/peor → uno sano y otro con bastón; "solo se cuida cuando ya está enferma" → gente esperando en el hospital, no un texto.
 - **Fotos de los fundadores con su familia** cuando la historia habla de la familia, antes que gráficos.
 
+## Estilo dinámico "dopamínico" (video 57, crudos hablados sin pantalla verde)
+
+Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápidos… dinamismo más dopamínico full". Algo nuevo en pantalla cada ≤ 1,7 s (promedio ~0,7 s): golpe de zoom, cambio de vista, apoyo nuevo, X roja, sonido. Vistas en `sh['gab']`: `'GABZ'` (Gabriel a pantalla completa, alterna 1,15× normal / 1,45× cerrado, la cara arriba de los subtítulos), `'DIV'` (apoyo arriba, Gabriel abajo), `'BUR'` (apoyo a pantalla completa, Gabriel en burbuja redonda) y `None` (apoyo solo). Sin cifras: solo imágenes que muestran lo que dice. Desenfoques siempre chicos (≤ ~7 % del cuadro). Llamado "agenda/reserva" → `tarjeta_agenda`. Plantilla: `57/gabriel57_v02.py`.
+
 ## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
 
 Gabriel, 2026-11-29: "55 y 56 son pantalla dividida". Esos crudos no tienen verde: Gabriel está en su cuarto con la tele detrás. En `sh['gab']`: `'DIV'` = una mitad con el video de la marca y la otra con Gabriel tal cual (línea blanca fina en y 960, subtítulos sobre la línea con `SUB.update(...)`); `'GAB'` = Gabriel a pantalla completa; `None` = el video a pantalla completa (revelación, momentos fuertes). `DIV_CRUDO_Y` elige qué filas del crudo se ven abajo (55: el valor por defecto; 56: 430). Se turnan video arriba / Gabriel arriba / pantalla completa. No se usa la rotación CI/CD/C. Plantillas: `55/gabriel55_v01.py`, `56/gabriel56_v01.py`.
