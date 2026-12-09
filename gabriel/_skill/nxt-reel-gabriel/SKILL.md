@@ -84,6 +84,10 @@ Correcciones: se entregan con el número del LUGAR de la web, `GABRIEL_NN_correc
 
 Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápidos… dinamismo más dopamínico full". Algo nuevo en pantalla cada ≤ 1,7 s (promedio ~0,7 s): golpe de zoom, cambio de vista, apoyo nuevo, X roja, sonido. Vistas en `sh['gab']`: `'GABZ'` (Gabriel a pantalla completa, alterna 1,15× normal / 1,45× cerrado, la cara arriba de los subtítulos), `'DIV'` (apoyo arriba, Gabriel abajo), `'BUR'` (apoyo a pantalla completa, Gabriel en burbuja redonda) y `None` (apoyo solo). Sin cifras: solo imágenes que muestran lo que dice. Desenfoques siempre chicos (≤ ~7 % del cuadro). Llamado "agenda/reserva" → `tarjeta_agenda`. Plantilla: `57/gabriel57_v02.py`.
 
+## Tiempo: 30 minutos por video (Agus, 2026-12-09)
+
+"Necesito que tardes 30 minutos por video, estás yéndote por las nubes". Presupuesto fijo: ~10 min material (Biblioteca de Anuncios + lo que ya está bajado en `scratchpad/v*/ads`; nada de búsquedas largas en prensa ni pedidos de red), ~10 min config, un render, una hoja a 2 fps, entregar. Si algo no se consigue rápido, va un gráfico simple o el mejor anuncio disponible y se avisa en una línea. Correcciones: solo lo que pidió, un render.
+
 ## Feedback de Agus sobre el 57 (2026-12-09): "que no vuelva a pasar"
 
 "Las palabras en negro con el fondo sacarlo, hay partes que en la burbuja sale mal y los subtítulos tapan la cara del chico… que no vuelva a pasar… y agregar overlays film".

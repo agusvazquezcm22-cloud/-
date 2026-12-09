@@ -30,6 +30,7 @@ def main():
     cfg = rv.cargar(sys.argv[1]); out = sys.argv[2]
     for k in ('CABEZA', 'Y0', 'CENTRO'):
         if hasattr(cfg, k): setattr(rv, k, getattr(cfg, k))
+    rv.preparar(cfg, sys.argv[1])            # 57 v03: los cuadros con los subtitulos y la burbuja donde de verdad van (pasada de caras)
     items = []
     for sh in cfg.SHOTS:
         T = sh['t1'] - sh['t0']; src = sh['fondo']
