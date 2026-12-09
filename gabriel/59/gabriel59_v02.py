@@ -515,7 +515,7 @@ t('30', 26.80, 27.9667, NADA, 'GABZ', z=1.6)                                    
 t('10', 27.9667, 28.8733, Grafico(g_num(3)), None)                                                               # "La más engañosa"
 t('11', 28.8733, 29.7333, vid('n37', 18.0, 'anuncio-video: una creadora con su anuncio (subtítulo en inglés desenfocado)', zonas=[(215, 1410, 660, 180, 40)]), None)                 # "tienes un anuncio"
 t('12', 29.7333, 31.0333, vid('n67', 12.0, 'anuncio-video: arrastrando todo el peso (subtítulo en inglés desenfocado)', zonas=[(250, 1475, 580, 110, 40)]), None)                    # "que está arrastrando todas las ventas"
-t('13', 31.0333, 32.64, propio('frustrado.mov', 6.0, 'propio: Gabriel preocupado junto al Sena (carpeta del 61, "16 - Frustrado y perdido"; no lo usan el 57 ni el 58)', recorte=(1215, 2160, 1900, 0)), None)                           # "y vives con el miedo de que se caiga"
+t('13', 31.0333, 32.64, vid(f'{SP}/v59/dl/multinacional.mov', 8.8, 'propio: Gabriel preocupado frente a la laptop, mano al cuello (carpeta del 61, "06 - Trabajando multinacional"; no lo usan el 57 v04 ni el 58 v02)'), None)                           # "y vives con el miedo de que se caiga"
 t('15', 32.64, 33.4534, vid('n25', 24.0, 'anuncio-video: cuatro versiones del mismo anuncio'), None)            # "No pruebas variaciones"
 t('16', 33.4534, 34.7667, vid('n44', 13.2, 'anuncio-video: el contenido que funcionó'), None)                   # "del contenido que ya funcionó"
 t('17', 34.7667, 35.4333, NADA, 'GABZ', z=1.2)                                                                   # "y justo eso"
