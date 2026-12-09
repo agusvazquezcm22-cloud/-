@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '_kit'))
 from verde_ayudas import *
 from render_verde import _perimetro
 from caras import pista
+from cta3d import cta3d                      # CTA en 3D (estilo After Effects), escrito aparte en _kit/cta3d.py
 
 SP = '/tmp/claude-0/-home-user--/5179dee2-39cd-5dce-b326-2d7a39fe506b/scratchpad'
 A = os.environ.get('GAB_ASSETS', f'{SP}/v59')
@@ -514,8 +515,8 @@ t('30', 26.80, 27.9667, NADA, 'GABZ', z=1.6)                                    
 t('10', 27.9667, 28.8733, Grafico(g_num(3)), None)                                                               # "La más engañosa"
 t('11', 28.8733, 29.7333, vid('n37', 18.0, 'anuncio-video: una creadora con su anuncio'), None)                 # "tienes un anuncio"
 t('12', 29.7333, 31.0333, vid('n67', 12.0, 'anuncio-video: arrastrando todo el peso'), None)                    # "que está arrastrando todas las ventas"
-t('13', 31.0333, 32.60, propio('frustrado.mov', 6.0, 'propio: Gabriel preocupado junto al Sena (carpeta del 61, "16 - Frustrado y perdido"; no lo usan el 57 ni el 58)', recorte=(1215, 2160, 1900, 0)), None)                           # "y vives con el miedo de que se caiga"
-t('15', 32.60, 33.4534, vid('n25', 24.0, 'anuncio-video: cuatro versiones del mismo anuncio'), None)            # "No pruebas variaciones"
+t('13', 31.0333, 32.64, propio('frustrado.mov', 6.0, 'propio: Gabriel preocupado junto al Sena (carpeta del 61, "16 - Frustrado y perdido"; no lo usan el 57 ni el 58)', recorte=(1215, 2160, 1900, 0)), None)                           # "y vives con el miedo de que se caiga"
+t('15', 32.64, 33.4534, vid('n25', 24.0, 'anuncio-video: cuatro versiones del mismo anuncio'), None)            # "No pruebas variaciones"
 t('16', 33.4534, 34.7667, vid('n44', 13.2, 'anuncio-video: el contenido que funcionó'), None)                   # "del contenido que ya funcionó"
 t('17', 34.7667, 35.4333, NADA, 'GABZ', z=1.2)                                                                   # "y justo eso"
 t('18', 35.4333, 36.0833, NADA, 'GABZ', z=1.5, z1=1.58)                                                          # "es lo que te permite"
@@ -538,7 +539,7 @@ t('53', 49.5834, 50.8834, Grafico(g_123(frena=True)), None)                     
 t('54', 50.8834, 51.6834, NADA, 'GABZ', z=1.4)                                                                   # "para que te lleves"
 t('55', 51.6834, 52.5834, vid('n26', 17.3, 'anuncio-video: el plan en la pizarra'), None)                       # "un plan de acción"
 t('56', 52.5834, 53.5667, vid('n120', 17.6, 'anuncio-video: implementando la rutina'), None)                    # "listo para implementar"
-t('57', 53.5667, DUR, NADA, 'GABZ', tarjeta_agenda(t0=0.05, cy=250, toque=0.75), z=1.12, z1=1.22)               # "Da click y agenda ahora mismo"
+t('57', 53.5667, DUR, NADA, 'GABZ', cta3d(t0=0.05, cy=250, toque=0.75, texto='Agenda tu auditoría', hecho='Agendado'), z=1.12, z1=1.22)               # "Da click y agenda ahora mismo"
 S.sort(key=lambda sh: sh["t0"])
 for _a, _b in zip(S, S[1:]): _a["t1"] = _b["t0"]          # sin huecos por redondeo al reordenar
 SHOTS = S
