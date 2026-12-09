@@ -2,6 +2,13 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · Video 59 · tercer ángulo del mismo anuncio (referencia: Biblioteca 885282951248557, Felipe Vergara)
+
+- Carpeta "Video 59": Hook1 y Video2 nuevos ("Mis anuncios llegan a todo el mundo, menos a la gente que sí puede comprar…"); el resto = cuerpo del 57 (orden: la más común, la que impacta, la más engañosa).
+- No se pudo ver el video de la referencia: Facebook lo sirve desde `video-iad6-1` / `video-iad3-1` / `video-iad3-2.xx.fbcdn.net` y la red de la sesión los bloquea (el servicio de entornos rechazó agregarlos). Se armó con lo que muestra la Biblioteca (cabeza parlante frente a micrófono, subtítulos cortos al centro del pecho, botón "Registrarse").
+- v01 (55,9 s): Gabriel a cámara manda con golpes de zoom; apoyos a pantalla completa (los gráficos en tarjeta); 56 tomas; 6 film burns; `tarjeta_agenda`. Antes de entregar: se sacó una presentadora repetida, un anuncio con "Black Friday 30% OFF + código" y se desenfocó "Bryan Johnson's".
+- Pendiente: si Agus manda la grabación de la referencia, ajustar el formato.
+
 ## 2026-12-09 · Video 58 · variante del 57 con la segunda referencia (sin pantalla dividida)
 
 - Carpeta "Video 58": Hook1 y Video2 nuevos ("si cada vez que tus ventas bajan, tu agencia te dice que hay que subir el presupuesto…"); Video3–13 = los mismos archivos del 57, en otro orden ("La que impacta" segunda, "La más común" tercera). Se le avisó a Agus.
