@@ -2,6 +2,12 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · 61 v02 (revisión de la v01 a 2 fps) · `61/gabriel61_v02.py`, mismos sonidos (`sonido61_v01.py`)
+- Aeropuerto (24): solo el tramo en que sonríe (0,3-1,2 s del clip), en 3 encuadres (normal, 1,35x, 1,7x). Cruza con el 60, que usa s0,6.
+- Segundo momento con otro encuadre: multinacional, gym (más claro y menos azul), avión (la punta del ala), mentoría (las manos), café.
+- Llamada (21c) en un momento quieto; Hotmart (26) recortado arriba, sin sus subtítulos ni el zócalo; Jaime 1 con la zona desenfocada en y 780-1180.
+- Logo de Create subido 420 px; Grüns recortado abajo (texto legal de la FDA); gomitas gigantes sin el "LIVE"; primer plano sin la "S" de "Sweet tooth".
+
 ## 2026-12-09 · Video 61 v01 · "Video personal 1" (la historia de Gabriel) · B-roll con voz en off
 - Crudo `scratchpad/v61/armar61.py`: gancho 01-02 + voz en off (tomas 3-35; ya venía sin pausas, no se cortó) + 36 + 37-38 = 75,13 s, cada parte a -16 LUFS.
 - Gancho y cierre: sus tomas 4K alternando plano normal / más cerca (recortes sin pérdida); "2.000 €" detrás de él; tarjeta de seguir en "Sígueme".
