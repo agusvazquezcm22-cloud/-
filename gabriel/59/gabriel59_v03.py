@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '_kit'))
 from verde_ayudas import *
 from render_verde import _perimetro
 from caras import pista
-from cta3d import cta3d                      # CTA en 3D (estilo After Effects), escrito aparte en _kit/cta3d.py
+from cta3d import cta3d
+from icono_sub import icono_en_subtitulo      # iconos 3D pegados al subtítulo (59 v03)                      # CTA en 3D (estilo After Effects), escrito aparte en _kit/cta3d.py
 
 SP = '/tmp/claude-0/-home-user--/5179dee2-39cd-5dce-b326-2d7a39fe506b/scratchpad'
 A = os.environ.get('GAB_ASSETS', f'{SP}/v59')
@@ -359,6 +360,7 @@ def t(i, t0, t1, fondo, vista, texto=None, z=None, z1=None, anc=None):
     """v03: 'GABZ' solo lleva el zoom (el motor lo encuadra con la cara arriba de los subtítulos) y 'BUR' nada (el motor
     centra la burbuja en su cara y elige la esquina). En 'DIV' su frente queda 210 px debajo de la línea."""
     toma(i, t0, t1, fondo, vista, texto)
+    if getattr(texto, 'pegado_al_sub', False): texto.t0_toma = t0    # el icono busca su tarjeta en tiempo global
     sh = S[-1]
     if vista == 'GABZ':
         sh['zoom'] = z or 1.2; sh['zoom1'] = z1 or (sh['zoom'] * 1.04)
@@ -497,101 +499,10 @@ def _rellenar(mask, c1, c2):
     return Image.fromarray(np.dstack([_degr(w, h, c1, c2), np.array(mask)]), 'RGBA')
 
 
-def _icono_cara(kind, s):
-    """Cara frontal del ícono (s x s, dibujada a 3x): forma con degradado, glifo blanco y brillo arriba."""
-    K = 3; Q = s * K
-    m = Image.new('L', (Q, Q), 0); dm = ImageDraw.Draw(m)
-    gl = Image.new('RGBA', (Q, Q), (0, 0, 0, 0)); dg = ImageDraw.Draw(gl)
-    B = (255, 255, 255, 255); N = (31, 41, 55, 255)
-    if kind == 'ads':
-        dm.rounded_rectangle((0, 0, Q - 1, Q - 1), int(Q * 0.24), fill=255); c1, c2 = (96, 165, 250), (29, 78, 216)
-        dg.text((Q / 2, Q * 0.52), 'Ads', font=font(int(Q * 0.37)), fill=B, anchor='mm')
-    elif kind == 'alerta':
-        r = int(Q * 0.09); pts = [(Q / 2, Q * 0.08), (Q * 0.95, Q * 0.88), (Q * 0.05, Q * 0.88)]
-        dm.polygon(pts, fill=255); dm.line(pts + [pts[0]], fill=255, width=2 * r)
-        for x, y in pts: dm.ellipse((x - r, y - r, x + r, y + r), fill=255)
-        c1, c2 = (253, 224, 71), (234, 88, 12)
-        dg.rounded_rectangle((Q * 0.455, Q * 0.33, Q * 0.545, Q * 0.66), int(Q * 0.045), fill=N)
-        dg.ellipse((Q * 0.45, Q * 0.71, Q * 0.55, Q * 0.81), fill=N)
-    elif kind == 'carrito':
-        dm.rounded_rectangle((0, 0, Q - 1, Q - 1), int(Q * 0.24), fill=255); c1, c2 = (74, 222, 128), (21, 128, 61)
-        dg.line([(Q * 0.14, Q * 0.25), (Q * 0.26, Q * 0.25), (Q * 0.36, Q * 0.63), (Q * 0.78, Q * 0.63)], fill=B, width=int(Q * 0.055), joint='curve')
-        dg.polygon([(Q * 0.29, Q * 0.32), (Q * 0.86, Q * 0.32), (Q * 0.78, Q * 0.56), (Q * 0.35, Q * 0.56)], fill=B)
-        for x in (0.41, 0.72): dg.ellipse((Q * (x - 0.065), Q * 0.68, Q * (x + 0.065), Q * 0.81), fill=B)
-    elif kind == 'tag':
-        dm.polygon([(Q * 0.03, Q * 0.5), (Q * 0.3, Q * 0.14), (Q * 0.97, Q * 0.14), (Q * 0.97, Q * 0.86), (Q * 0.3, Q * 0.86)], fill=255)
-        dm.ellipse((Q * 0.17, Q * 0.44, Q * 0.29, Q * 0.56), fill=0); c1, c2 = (251, 113, 133), (190, 18, 60)
-        dg.text((Q * 0.63, Q * 0.51), '%', font=font(int(Q * 0.42)), fill=B, anchor='mm')
-    elif kind == 'frasco':
-        dm.rounded_rectangle((Q * 0.2, Q * 0.22, Q * 0.8, Q * 0.99), int(Q * 0.13), fill=255)
-        dm.rounded_rectangle((Q * 0.27, Q * 0.01, Q * 0.73, Q * 0.21), int(Q * 0.05), fill=255); c1, c2 = (255, 255, 255), (203, 213, 225)
-        dg.rounded_rectangle((Q * 0.27, Q * 0.01, Q * 0.73, Q * 0.21), int(Q * 0.05), fill=(124, 58, 237, 255))
-        dg.rectangle((Q * 0.2, Q * 0.45, Q * 0.8, Q * 0.77), fill=(139, 92, 246, 255))
-        dg.rounded_rectangle((Q * 0.37, Q * 0.54, Q * 0.63, Q * 0.68), int(Q * 0.07), fill=B)
-        dg.line([(Q * 0.5, Q * 0.54), (Q * 0.5, Q * 0.68)], fill=(139, 92, 246, 255), width=int(Q * 0.02))
-    elif kind == 'lupa':
-        dm.ellipse((Q * 0.03, Q * 0.03, Q * 0.71, Q * 0.71), fill=255)
-        a = math.radians(45); u, v = math.cos(a), math.sin(a); w2 = Q * 0.085
-        p0 = (Q * 0.37 + u * Q * 0.3, Q * 0.37 + v * Q * 0.3); p1 = (Q * 0.97, Q * 0.97)
-        dm.polygon([(p0[0] - v * w2, p0[1] + u * w2), (p0[0] + v * w2, p0[1] - u * w2), (p1[0] + v * w2, p1[1] - u * w2), (p1[0] - v * w2, p1[1] + u * w2)], fill=255)
-        dm.ellipse((p1[0] - w2, p1[1] - w2, p1[0] + w2, p1[1] + w2), fill=255); c1, c2 = (56, 189, 248), (3, 105, 161)
-        dg.ellipse((Q * 0.13, Q * 0.13, Q * 0.61, Q * 0.61), fill=(224, 242, 254, 255))
-        dg.arc((Q * 0.2, Q * 0.2, Q * 0.54, Q * 0.54), 200, 260, fill=B, width=int(Q * 0.04))
-    elif kind == 'reloj':
-        dm.ellipse((Q * 0.06, Q * 0.13, Q * 0.94, Q * 0.99), fill=255)
-        dm.rounded_rectangle((Q * 0.41, 0, Q * 0.59, Q * 0.15), int(Q * 0.04), fill=255); c1, c2 = (248, 113, 113), (185, 28, 28)
-        dg.ellipse((Q * 0.17, Q * 0.24, Q * 0.83, Q * 0.88), fill=B)
-        c = (Q * 0.5, Q * 0.56)
-        dg.line([c, (Q * 0.5, Q * 0.33)], fill=N, width=int(Q * 0.05)); dg.line([c, (Q * 0.68, Q * 0.64)], fill=(220, 38, 38, 255), width=int(Q * 0.04))
-        dg.ellipse((c[0] - Q * 0.045, c[1] - Q * 0.045, c[0] + Q * 0.045, c[1] + Q * 0.045), fill=N)
-    cara = _rellenar(m, c1, c2); cara.alpha_composite(gl)
-    hl = Image.new('L', (Q, Q), 0); ImageDraw.Draw(hl).ellipse((-Q * 0.25, -Q * 0.62, Q * 1.25, Q * 0.4), fill=95)
-    hl = Image.fromarray((np.array(hl.filter(ImageFilter.GaussianBlur(Q * 0.03))).astype(np.float32) * np.array(m) / 255).astype(np.uint8))
-    brillo = Image.new('RGBA', (Q, Q), (255, 255, 255, 0)); brillo.putalpha(hl); cara.alpha_composite(brillo)
-    cara = cara.resize((s, s), Image.LANCZOS); m = m.resize((s, s), Image.LANCZOS)
-    arr = np.array(cara); fuera = np.array(m) < 8; arr[fuera, :3] = c2            # sin bordes negros al deformar
-    return arr, np.array(m), tuple(int(c * 0.55) for c in c2)
-
-
-def _proy(s, ang, z0, cx, cy, esc, f=1500.0):
-    a = math.radians(ang); ca, sa = math.cos(a), math.sin(a); h = s / 2; out = []
-    for x, y in ((-h, -h), (h, -h), (h, h), (-h, h)):
-        X = x * ca + z0 * sa; Z = -x * sa + z0 * ca; k = f / (f + Z)
-        out.append((cx + X * k * esc, cy + y * k * esc))
-    return np.float32(out)
-
-
-def icono3d(kind, a, b=None, cx=540, cy=1540, s=280):
-    """Ícono 3D con canto (extruido), brillo que barre y sombra: entra girando con rebote y queda flotando."""
-    cara, m, lado = _icono_cara(kind, s)
-    n = 9; dep = s * 0.17; L = 2 * s
-    lados = [np.dstack([np.full((s, s, 3), [int(c * (0.7 + 0.3 * k / n)) for c in lado], np.uint8), m]) for k in range(n + 1)]
-    src = np.float32([(0, 0), (s, 0), (s, s), (0, s)])
-    sombra = Image.new('L', (L, L // 3), 0); ImageDraw.Draw(sombra).ellipse((L * 0.22, L * 0.07, L * 0.78, L * 0.26), fill=140)
-    sombra = sombra.filter(ImageFilter.GaussianBlur(14))
-    banda = np.zeros((s, 3 * s), np.float32); xx = np.arange(3 * s)[None, :] + np.arange(s)[:, None] * 0.45
-    banda = np.clip(1 - np.abs(xx - 1.5 * s) / (s * 0.16), 0, 1) * 0.55
-    warp = lambda img, M: cv2.warpPerspective(img, M, (L, L), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-
-    def f(pil, tl, T):
-        u = tl - a
-        if u < 0 or (b is not None and tl > b): return
-        p = min(u / 0.36, 1.0); e = _c3m._ease_out(p); esc = max(_c3m._ease_out_back(p), 0.03)
-        ang = 80 * (1 - e) + 14 * math.sin(2 * math.pi * 0.55 * u) * e
-        dy = -10 * math.sin(2 * math.pi * 0.7 * u) * e
-        lien = Image.new('RGBA', (L, L), (0, 0, 0, 0))
-        sw, sh_ = max(1, int(L * esc)), max(1, int(L / 3 * esc)); sm = sombra.resize((sw, sh_))
-        so = Image.new('RGBA', (sw, sh_), (0, 0, 0, 0)); so.putalpha(sm)
-        lien.alpha_composite(so, (int(L / 2 - sw / 2), int(L / 2 + s * 0.46 * esc - sh_ * 0.3 - dy)))
-        for k in range(n, 0, -1):
-            z0 = -dep / 2 + dep * k / n
-            lien.alpha_composite(Image.fromarray(warp(lados[k], cv2.getPerspectiveTransform(src, _proy(s, ang, z0, L / 2, L / 2, esc))), 'RGBA'))
-        x0 = int(np.clip(s * (0.35 + ang / 75.0), 0, 2 * s)); bb = banda[:, x0:x0 + s]
-        c = cara.astype(np.float32); al = c[..., 3:4] / 255
-        c[..., :3] = c[..., :3] + (255 - c[..., :3]) * (bb[..., None] * al)
-        lien.alpha_composite(Image.fromarray(warp(c.astype(np.uint8), cv2.getPerspectiveTransform(src, _proy(s, ang, -dep / 2, L / 2, L / 2, esc))), 'RGBA'))
-        pil.paste(lien, (int(cx - L / 2), int(cy - L / 2 + dy)), lien)
-    return f
+def icono3d(kind, a, *_, **__):
+    """v03 (Agus): el icono 3D va PEGADO al subtítulo que se ve (a la derecha, entre la línea chica y la palabra verde);
+    lo hace _kit/icono_sub.py con la tarjeta ya ubicada por las caras. cx/cy/s viejos se ignoran."""
+    return icono_en_subtitulo(kind, a, tarjetas=lambda: SUBS)
 
 
 def g_hex(palabra='SEÑALES'):

@@ -108,7 +108,7 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 
 ## Íconos 3D pegados al subtítulo (Agus, 2026-12-09)
 
-"Los emojis que aplicaste están muy bien… que estén abajo del texto, la clave… en un costadito a la derecha, entre medio de priorizas y vender… en conjunto al texto, que no quede en el aire". Cada ícono 3D va pegado al bloque del subtítulo: a la derecha de la línea más ancha, a la altura del espacio entre la línea chica y la palabra clave verde, del tamaño de la clave. Si no entra a la derecha, a la izquierda. Nunca flotando en otro lugar de la pantalla.
+"Los emojis que aplicaste están muy bien… que estén abajo del texto, la clave… en un costadito a la derecha, entre medio de priorizas y vender… en conjunto al texto, que no quede en el aire". Cada ícono 3D va pegado al bloque del subtítulo: a la derecha de la línea más ancha, a la altura del espacio entre la línea chica y la palabra clave verde, del tamaño de la clave. Si no entra a la derecha, a la izquierda. Nunca flotando en otro lugar de la pantalla. Lo hace `_kit/icono_sub.py` (usa la tarjeta de subtítulo que se ve en ese momento, ya acomodada por las caras; tamaño 0,9× la palabra clave; entra girando con la palabra verde y se va con el subtítulo).
 
 ## Estilo del 59 v03 (referencia de Agus: anuncio de Felipe Vergara, 2026-12-09)
 
