@@ -8,6 +8,7 @@ Agus mandó un reel de referencia (cafeteras de lujo: hablado a cámara con acer
 - Crudo: carpeta de Drive "Video 57" (Hook1 + Video2–13, sin pantalla verde, Gabriel en jardines de París; Video9 = Video10). Unidos y sin pausas en `scratchpad/v57/dl/crudo57.mp4`. Es un anuncio de su consultora ("3 señales… da click y agenda"). Sin guía en el documento.
 - v02 (52,2 s): 52 tomas, un cambio en pantalla cada 0,68 s, nunca más de 1,67 s sin cambio. Vistas `GABZ` (Gabriel a pantalla completa con golpes de zoom), `DIV`, `BUR` (apoyo a pantalla completa con Gabriel en burbuja) y apoyo solo. X rojas, cliente que pasa a gris, gráficos simples. Cierre "agenda" con la nueva `tarjeta_agenda` (calendario → "✓ Agendado").
 - v01 se devolvió antes de entregar por desenfoques grandes (media pantalla borrosa en "nadie compró un suplemento"): ninguna zona desenfocada pasa del ~7 % del cuadro.
+- v03 (feedback de Agus): sin cajas negras; subtítulos a la altura del pecho en los zooms y corridos solos cuando hay una cara (detector `_kit/caras.py`, `salida/caras.log`); burbuja centrada en su cara y del mismo tamaño; 6 film burns de Agus en los cambios de sección con whoosh de Naza.
 - Usa 6 tomas propias de Gabriel de la carpeta del 61 (llamada, preocupado, laptop, consultoría, mentoría, infografía "Rayos X"): se le preguntó a Agus si se dejan o se guardan para el 61.
 
 ## 2026-11-30 · Correcciones de Gabriel en la web, 47–56 (de a 2)

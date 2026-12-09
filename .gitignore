@@ -12,3 +12,4 @@ gabriel/*/salida/*.log
 gabriel/*/salida/*.wav
 gabriel/entregas/*_sonidos.txt
 gabriel/entregas/*.wav
+gabriel/*/salida/caras_*.json

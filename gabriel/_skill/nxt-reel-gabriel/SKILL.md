@@ -94,6 +94,7 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 - **Nada de palabras sobre caja negra** (las etiquetas `T_` y las pastillas oscuras de los gráficos). Los subtítulos ya dicen la palabra. Si hace falta nombrar a alguien, texto sin caja.
 - **Los subtítulos nunca tapan una cara** (ni la de Gabriel ni la de la gente del b-roll). El motor los ubica solo, tarjeta por tarjeta, lejos de las caras detectadas; mirar `salida/caras.log` antes de entregar.
 - **La burbuja** siempre con la cara de Gabriel centrada y entera, mismo tamaño en todo el video, en una esquina que no tape otra cara ni el subtítulo.
+- **Cómo lo hace el motor** (desde el 57 v03): `_kit/caras.py` (detector de caras sin internet, modelo `_kit/modelos/centerface.onnx`, MIT). Antes de renderizar, `render_verde.py` acomoda los zooms de Gabriel, la burbuja y el lugar de cada tarjeta de subtítulos; deja el detalle en `salida/caras.log` y `--control` falla si una tarjeta tapa una cara. Film burns con la lista `FILM` del config y `quemado()` en el sonido.
 - **Film overlays** (film burns reales de Agus) en los cambios de sección, variados, cortos, con el pico de luz en el corte y debajo de los subtítulos. IDs de Drive: 16mm_Film_Burn_1/4/11/14, Film_Burn_No_Sprocket_4/5/7, Film_Burn_7_h, Film_Burn_8_h (ver historial del 57).
 
 ## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
