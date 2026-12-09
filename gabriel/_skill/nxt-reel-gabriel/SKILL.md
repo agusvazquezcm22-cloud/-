@@ -116,7 +116,13 @@ Gabriel manda una guía propia por video personal (`00 - GUÍA DE EDICIÓN` en l
 - Él a cámara solo al principio y al final (tomas "HABLADO", con su audio); el medio es voz en off sobre b-roll a pantalla completa, nunca él hablando (si el clip asignado lo muestra hablando, usar el tramo en que sonríe o calla).
 - Imagen nueva cada 1,5 s como máximo: el segundo momento de una toma tiene que verse distinto (otro encuadre ~1,35× u otro instante), no el mismo plano cortado. Collages con composición nueva cada 2 s, fotos que entran de a una.
 - ~~Corte seco; subtítulos de máximo 3 palabras~~ → **cambiado por Agus en la v04** (2026-12-09): "sale todo muy rápido. Las palabras en el medio, después abajo, después arriba, no queda bien. Hacelo tipo más film overlays… me refiero a las transiciones… mismo subtítulo… pero en las palabras claves esa como iluminación… este mismo color, pero que tenga ese brillo (como con Antonio y otros clientes)". En los videos personales:
-  - **Subtítulos SIEMPRE en el mismo lugar** (abajo, `SUB.update(y_sola=1390, y_clave=1415)` y `SUB_LUGARES = [None]`): si una tarjeta toca una cara se reencuadra el b-roll, nunca se mueve el texto.
+  - **Subtítulos SIEMPRE en el mismo lugar** (abajo, `SUB.update(y_sola=1390, y_clave=1415)` y `SUB_LUGARES = [None]`): si una tarjeta toca una cara se reencuadra el b-roll, nunca se mueve el texto. La franja ocupada va de y 1257 a 1499 (con el margen, las caras tienen que terminar antes de 1227). Cómo se resolvió en el 61 (18 choques → 0):
+    - Clips 4K de él (2160x3840): `recorte=(1800, 3200, 180, 640)` o `(1500, 2667, 330, 1173)` (zoom 1,2–1,45x con la ventana más abajo: la cara sube).
+    - Collages: las fotos arriba (`ARRIBA_I/ARRIBA_D` ~y 400–470, la tercera al medio ~y 930), la franja de abajo queda sobre el fondo desenfocado.
+    - Cuadrícula de 4 videos: celdas de 540x640 en y 0–1280 (cada video recortado desde su y0) y abajo fondo oscuro con los subtítulos.
+    - Grabaciones de pantalla (perfil de IG): `encaje=(0.6, 90)`, la pantalla flotando sobre su versión desenfocada.
+    - Un título grande que chocaba ("9 MARCAS" sobre los mentores) pasa a ser la clave del subtítulo (`'a ~ *9_marcas.'`).
+    - Chequeo rápido sin la pasada completa: `python3 _kit/chequeo_caras.py <config> <t1,t2,...> <hoja.jpg>` (caras vs. subtítulos en esos instantes + hoja).
   - **Tarjetas normales de Gabriel** (línea blanca + clave al final, 4–6 palabras), mínimo 0,7 s y la clave 0,8 s.
   - **Brillo en las claves**: `SUB['brillo'] = 0.85` (resplandor del mismo VERDE en mezcla 'screen', la letra encima con el color exacto, late al entrar). También `detras(..., brillo=0.9)` y `texto_con_brillo()` para los textos grandes verdes. Con 1,2 la letra se ve borrosa en fondos claros.
   - **Film burns en cada cambio de sección** (14 en 75 s, `FILM`), con un whoosh suave en cada uno.

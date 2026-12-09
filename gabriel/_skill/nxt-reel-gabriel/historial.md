@@ -8,6 +8,7 @@ Agus sobre la v03: "sale todo muy rápido. Las palabras en el medio, después ab
 - Brillo verde en las claves (`SUB['brillo'] = 0.85`, motor nuevo: `brillo_de`, `pantalla`, `texto_con_brillo`), en "2.000 €" detrás de él (`detras(brillo=0.9)`) y en el "9" de "9 MARCAS".
 - 14 film burns reales en los cambios de sección, cada uno con un whoosh suave (slow woosh / Momo alternados).
 - Tarjeta de seguir arriba de los subtítulos (cy 1110).
+- Con el lugar fijo, 18 tarjetas tocaban caras: se reencuadraron balcón, Jaime en la laptop, café, multitud 2 y Hotmart (recortes con la ventana más abajo), los collages pasaron a tener las fotos arriba, la cuadrícula de mentores a celdas de 540x640 en la mitad de arriba, el perfil de IG flotando (`encaje`) y "9 MARCAS" quedó como clave del subtítulo. Chequeo: 0 choques.
 
 ## 2026-12-09 · 61 v03 · `61/gabriel61_v03.py`
 - Aeropuerto, tercer encuadre: 1,3x con la cara arriba, para que "tan fácil?" vaya sobre la campera y no en el mentón (regla de Agus: el subtítulo nunca en la boca o el mentón).
