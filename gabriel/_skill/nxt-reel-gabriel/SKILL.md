@@ -110,6 +110,15 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 
 "Los emojis que aplicaste están muy bien… que estén abajo del texto, la clave… en un costadito a la derecha, entre medio de priorizas y vender… en conjunto al texto, que no quede en el aire". Cada ícono 3D va pegado al bloque del subtítulo: a la derecha de la línea más ancha, a la altura del espacio entre la línea chica y la palabra clave verde, del tamaño de la clave. Si no entra a la derecha, a la izquierda. Nunca flotando en otro lugar de la pantalla. Lo hace `_kit/icono_sub.py` (usa la tarjeta de subtítulo que se ve en ese momento, ya acomodada por las caras; tamaño 0,9× la palabra clave; entra girando con la palabra verde y se va con el subtítulo).
 
+## Video personal (orgánico, b-roll con voz en off): el 61 (2026-12-09)
+
+Gabriel manda una guía propia por video personal (`00 - GUÍA DE EDICIÓN` en la carpeta, archivos numerados por toma) y la voz en off aparte (`VOZ EN OFF.MP4`). Lo que pide la guía manda sobre el estilo de siempre:
+- Él a cámara solo al principio y al final (tomas "HABLADO", con su audio); el medio es voz en off sobre b-roll a pantalla completa, nunca él hablando (si el clip asignado lo muestra hablando, usar el tramo en que sonríe o calla).
+- Imagen nueva cada 1,5 s como máximo: el segundo momento de una toma tiene que verse distinto (otro encuadre ~1,35× u otro instante), no el mismo plano cortado. Collages con composición nueva cada 2 s, fotos que entran de a una.
+- Corte seco, sin film burns ni transiciones. Subtítulos de máximo 3 palabras, centrados y sin tapar caras (mínimo de lectura 0,5 s).
+- Anuncios solo en partes de producto: sin precios, descuentos, "GLP-1" ni promesas de salud; los subtítulos o zócalos quemados de otros videos (Jaime, Hotmart) se desenfocan para que no choquen con los nuestros.
+- Armado: `61/armar61.py` junta gancho + voz en off + cierre en un crudo sintético (negro + audio, cada parte a −16 LUFS) y el config usa GAB/GABZ para las tomas habladas y `None` para el b-roll. Ejemplo completo: `61/gabriel61_v03.py`.
+
 ## Estilo del 60 (referencia de Agus, 2026-12-09)
 
 Mismo anuncio que 57–59 desde otro ángulo (Hook1 nuevo "Vender suplementos es de los negocios más rentables…", Video2–13 = archivos del 57; orden de la carpeta del 60: señal 1 ingresos y margen, señal 2 la más común, señal 3 la más engañosa).
