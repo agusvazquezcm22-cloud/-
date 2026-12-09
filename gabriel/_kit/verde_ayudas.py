@@ -351,3 +351,61 @@ def tarjeta_compartir(t0=0.0, cy=470, toque=1.2, titulo='Compártelo', sub='Env�
             pil.paste(vuelo, (int(vx - vuelo.width / 2), int(vy - vuelo.height / 2)), vuelo)
     f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
     return f
+
+
+def _calendario(d, cx, cy, s, color):
+    """Icono de calendario (contorno) centrado en (cx, cy), tamano s."""
+    w = s * 1.0; h = s * 0.92; x0, y0 = cx - w / 2, cy - h / 2 + s * 0.06; lw = max(3, int(s * 0.09))
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=int(s * 0.16), outline=color, width=lw)
+    d.line([(x0, y0 + h * 0.30), (x0 + w, y0 + h * 0.30)], fill=color, width=lw)
+    for k in (0.3, 0.7):
+        d.line([(x0 + w * k, y0 - s * 0.12), (x0 + w * k, y0 + s * 0.08)], fill=color, width=lw)
+    for i in range(3):
+        for j in range(2):
+            px = x0 + w * (0.25 + 0.25 * i); py = y0 + h * (0.55 + 0.24 * j); r = s * 0.05
+            d.ellipse((px - r, py - r, px + r, py + r), fill=color)
+
+
+def tarjeta_agenda(t0=0.0, cy=470, toque=1.2, titulo='Agenda tu auditoría', sub='Análisis de tu embudo de ventas', boton='Agendar', hecho_txt='Agendado'):
+    """Cierre cuando el llamado es AGENDAR ("da click y agenda", video 57, 2026-12-09). Misma pildora blanca que
+    `tarjeta_compartir` (sin foto ni @): circulo con un calendario, `titulo` + `sub` en gris y boton verde `boton`. Entra
+    subiendo 26 px con fundido de 0,18 s; en `toque` hay una onda blanca, el boton se hunde y pasa a "✓ `hecho_txt`" gris
+    y el calendario se vuelve un check verde. Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque."""
+    Wc, Hc, R = 900, 170, 85
+    def f(pil, tl, T):
+        t = tl - t0
+        if t < 0: return
+        a = min(1.0, t / 0.18); dy = int(26 * (1 - ease(a)))
+        capa = Image.new('RGBA', (Wc + 40, Hc + 40), (0, 0, 0, 0))
+        sh = Image.new('RGBA', capa.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((20, 26, 20 + Wc, 26 + Hc), R, fill=(0, 0, 0, 90))
+        capa.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        d = ImageDraw.Draw(capa); x0, y0 = 20, 20
+        d.rounded_rectangle((x0, y0, x0 + Wc, y0 + Hc), R, fill=(255, 255, 255, 250))
+        av = 128; ax, ay = x0 + 22, y0 + (Hc - av) // 2; acx, acy = ax + av / 2, ay + av / 2
+        hecho = t >= toque
+        d.ellipse((ax, ay, ax + av, ay + av), fill=(232, 246, 238) if hecho else (240, 242, 245))
+        if hecho: _check(d, acx, acy, 30, VERDE_OSC)
+        else: _calendario(d, acx, acy, 64, TINTA)
+        tx = ax + av + 26
+        d.text((tx, y0 + 58), titulo, font=font(42), fill=TINTA, anchor='lm')
+        d.text((tx, y0 + 112), sub, font=font(30, 'SemiBold'), fill=(110, 110, 115), anchor='lm')
+        bw, bh = 230, 86; bx1 = x0 + Wc - 34; bx0 = bx1 - bw; by0 = y0 + (Hc - bh) // 2
+        k = math.sin((t - toque) / 0.16 * math.pi) if toque <= t < toque + 0.16 else 0.0
+        s = 1 - 0.07 * k; cxb, cyb = (bx0 + bx1) / 2, by0 + bh / 2
+        b = (cxb - bw / 2 * s, cyb - bh / 2 * s, cxb + bw / 2 * s, cyb + bh / 2 * s)
+        if hecho:
+            d.rounded_rectangle(b, 22, fill=(232, 232, 236))
+            fb = font(33); lw = fb.getlength(hecho_txt) + 38
+            _check(d, cxb - lw / 2 + 12, cyb, 10, (70, 70, 75)); d.text((cxb - lw / 2 + 38, cyb), hecho_txt, font=fb, fill=(40, 40, 45), anchor='lm')
+        else:
+            d.rounded_rectangle(b, 22, fill=(44, 110, 73)); d.text((cxb, cyb), boton, font=font(36), fill=(255, 255, 255), anchor='mm')
+        if toque <= t < toque + 0.45:                      # onda blanca del toque
+            p = (t - toque) / 0.45; rr = 20 + 90 * p
+            onda = Image.new('RGBA', capa.size, (0, 0, 0, 0))
+            ImageDraw.Draw(onda).ellipse((cxb - rr, cyb - rr, cxb + rr, cyb + rr), outline=(255, 255, 255, int(230 * (1 - p))), width=8)
+            capa.alpha_composite(onda)
+        if a < 1: capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
+        px, py = (W - capa.width) // 2, int(cy - capa.height / 2 + dy)
+        pil.paste(capa, (px, py), capa)
+    f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
+    return f

@@ -105,12 +105,65 @@ def poner_gabriel(dst, fr, lay):
 #   None  = la fuente a pantalla completa, sin Gabriel.
 # El config puede fijar: DIV_Y (alto de la mitad de arriba, 960), DIV_CRUDO_Y (fila del crudo donde empieza la mitad de abajo, 720),
 # DIV_ANCLA (0..1, que parte vertical de la fuente se ve arriba; 0.5 = centro).
-def dividida(fr, crudo, lay, cfg, shot=None):
+def _cara_recorte(crudo, cx, cy, lado):
+    """Cuadrado del crudo (lado px) centrado en (cx, cy), sin salirse del cuadro."""
+    hh, ww = crudo.shape[:2]; lado = int(min(lado, ww, hh))
+    x0 = int(min(max(cx - lado / 2, 0), ww - lado)); y0 = int(min(max(cy - lado / 2, 0), hh - lado))
+    return crudo[y0:y0 + lado, x0:x0 + lado]
+
+
+_MASC = {}
+
+
+def _mascara_circulo(d):
+    if d not in _MASC:
+        m = np.zeros((d * 4, d * 4), np.uint8); cv2.circle(m, (d * 2, d * 2), d * 2 - 2, 255, -1)
+        _MASC[d] = cv2.resize(m, (d, d), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255.0
+    return _MASC[d]
+
+
+def dividida(fr, crudo, lay, cfg, shot=None, tl=0.0):
+    """Video 57 (crudo sin verde, estilo "talking head" con golpes; 2026-12-09) suma dos vistas, sin cambiar las del 55/56:
+    'GABZ' = Gabriel a pantalla completa ACERCADO (golpe de zoom): shot['zc'] = (x, y) centro de su cara en el crudo,
+             shot['zoom'] = factor (1.35) y shot['zoom1'] = factor al final de la toma (empuje lento; por defecto igual).
+    'BUR'  = la fuente a pantalla completa y Gabriel en un circulo (burbuja) arriba a la derecha (o shot['bur'] = (cx, cy, d)),
+             recortado de su cara (shot['zc']) con aro blanco.
+    Ademas, en 'DIV'/'ARR' cada toma puede fijar shot['cy0'] (fila del crudo donde empieza su mitad) en vez de DIV_CRUDO_Y."""
+    sh = shot or {}
+    if lay == 'GABZ':
+        z0 = sh.get('zoom', 1.35); z1 = sh.get('zoom1', z0); T = max(sh['t1'] - sh['t0'], 1e-6) if 't1' in sh else 1.0
+        z = z0 + (z1 - z0) * min(max(tl / T, 0.0), 1.0)
+        cx, cy = sh.get('zc', (W / 2, H * 0.4))
+        cw, ch = W / z, H / z
+        zy = sh.get('zy', 0.42)                                        # altura (0..1) a la que queda su cara en pantalla
+        x0 = min(max(cx - cw / 2, 0), crudo.shape[1] - cw); y0 = min(max(cy - ch * zy, 0), crudo.shape[0] - ch)
+        M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
+        return cv2.warpAffine(crudo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    if lay == 'BUR':
+        out = np.ascontiguousarray(fr).copy()
+        bx, by, d = sh.get('bur', (W - 250, 330, 380))
+        cx, cy = sh.get('zc', (W / 2, H * 0.4))
+        lado = sh.get('bur_lado', 620)
+        cara = cv2.resize(_cara_recorte(crudo, cx, cy + lado * 0.12, lado), (d, d), interpolation=cv2.INTER_AREA).astype(np.float32)
+        m = _mascara_circulo(d); x0, y0 = int(bx - d / 2), int(by - d / 2)
+        ar = 9; D = d + 2 * ar; ma = _mascara_circulo(D)                     # aro blanco + sombra suave
+        xs, ys = x0 - ar, y0 - ar
+        reg = out[ys:ys + D, xs:xs + D].astype(np.float32)
+        sombra = cv2.GaussianBlur(ma[..., 0], (0, 0), 10)[..., None] * 0.35
+        reg = reg * (1 - sombra); reg = reg * (1 - ma) + 255 * ma
+        out[ys:ys + D, xs:xs + D] = reg.astype(np.uint8)
+        reg = out[y0:y0 + d, x0:x0 + d].astype(np.float32)
+        out[y0:y0 + d, x0:x0 + d] = (reg * (1 - m) + cara * m).astype(np.uint8)
+        return out
+    return _dividida_55(fr, crudo, lay, cfg, shot)
+
+
+def _dividida_55(fr, crudo, lay, cfg, shot=None):
     """'ARR' = Gabriel arriba y la fuente abajo (la vista "YO ARRIBA" de la guia del 55/56). Cada toma puede fijar
     shot['ancla'] (0..1: que franja vertical de la fuente se ve en su mitad; 0 = la de arriba) en vez de DIV_ANCLA."""
     if lay == 'GAB':
         return np.ascontiguousarray(crudo if crudo.shape[:2] == (H, W) else cv2.resize(crudo, (W, H), interpolation=cv2.INTER_AREA))
-    yd = getattr(cfg, 'DIV_Y', 960); cy0 = getattr(cfg, 'DIV_CRUDO_Y', 720)
+    yd = getattr(cfg, 'DIV_Y', 960); cy0 = (shot or {}).get('cy0', getattr(cfg, 'DIV_CRUDO_Y', 720))
     anc = (shot or {}).get('ancla', getattr(cfg, 'DIV_ANCLA', 0.5))
     out = np.empty((H, W, 3), np.uint8)
     hb = H - yd
@@ -502,7 +555,7 @@ def componer(cfg, shot, t, crudo, seq=True):
         if shot.get('antes'): shot['antes'](pil, tl, T)
         fr = np.asarray(pil).copy()
     lay = shot['gab'](tl) if callable(shot['gab']) else shot['gab']
-    if lay in ('DIV', 'ARR', 'GAB'): fr = dividida(fr, crudo, lay, cfg, shot)
+    if lay in ('DIV', 'ARR', 'GAB', 'GABZ', 'BUR'): fr = dividida(fr, crudo, lay, cfg, shot, tl)
     elif lay: poner_gabriel(fr, crudo, lay)
     subs = getattr(cfg, 'SUBS', None)
     if shot.get('texto') or subs:
