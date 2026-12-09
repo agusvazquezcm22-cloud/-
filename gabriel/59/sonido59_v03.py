@@ -12,6 +12,7 @@ EVENTOS += [
     bop(13.03, O2, 'icono 3D: carrito'), bop(16.86, L1, 'icono 3D: frasco'), bop(19.28, O1, 'icono 3D: alerta senal 2'),
     bop(31.28, L2, 'icono 3D: alerta senal 3'), bop(35.49, O2, 'icono 3D: lupa'), bop(44.49, L1, 'icono 3D: Ads'),
     bop(45.49, O1, 'icono 3D: reloj'),
+    bop(32.91, L1, 'version 2 del mismo anuncio'), bop(33.18, O2, 'version 3 del mismo anuncio'),
 ]
 EVENTOS.sort(key=lambda e: e['t'])
 if __name__ == '__main__':

@@ -9,6 +9,7 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 - Cierre nuevo `cta3d` (`_kit/cta3d.py`): botón verde con volumen que entra en perspectiva (~62°) con rebote, brillo, cursor tipo Mac con estela que lo hunde, doble onda y destello, vuelta a "✓ Agendado" con partículas.
 
 ## 2026-12-09 · Video 59 · tercer ángulo del mismo anuncio (referencia: Biblioteca 885282951248557, Felipe Vergara)
+- v03 (nueva referencia de Agus: el anuncio de Felipe Vergara en video): 10 íconos 3D propios sobre Gabriel (Ads, alertas por señal, %, carrito, frasco, lupa, reloj), tarjeta tecno "SEÑALES" en hexágono, feed de anuncios que se desplaza en "más de 120 marcas", `cta3d` con mano que toca. Antes de entregar se cambió un clip con primer plano bajo el subtítulo (por la toma de Amorasana de la carpeta del 61, 0,6 s) y un clip con bikinis y "after turning 40" en "No pruebas variaciones" (ahora Clear Protein+ en tres versiones).
 
 - Carpeta "Video 59": Hook1 y Video2 nuevos ("Mis anuncios llegan a todo el mundo, menos a la gente que sí puede comprar…"); el resto = cuerpo del 57 (orden: la más común, la que impacta, la más engañosa).
 - No se pudo ver el video de la referencia: Facebook lo sirve desde `video-iad6-1` / `video-iad3-1` / `video-iad3-2.xx.fbcdn.net` y la red de la sesión los bloquea (el servicio de entornos rechazó agregarlos). Se armó con lo que muestra la Biblioteca (cabeza parlante frente a micrófono, subtítulos cortos al centro del pecho, botón "Registrarse").

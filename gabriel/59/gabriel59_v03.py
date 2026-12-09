@@ -632,7 +632,7 @@ def g_hex(palabra='SEÑALES'):
     return fn
 
 
-def g_feed(rutas, cols=3, vel=560, y0=60):
+def g_feed(rutas, cols=3, vel=400, y0=60):
     """Pantalla real que scrollea sin parar: el feed de anuncios de suplementos (frames reales de la Biblioteca)."""
     gap = 14; tw = (W - gap * (cols + 1)) // cols; th = int(tw * 16 / 9); filas = math.ceil(len(rutas) / cols)
     Ht = gap + filas * (th + gap); lien = Image.new('RGB', (W, Ht), (236, 239, 243))
@@ -643,7 +643,7 @@ def g_feed(rutas, cols=3, vel=560, y0=60):
     arr = np.array(lien)
 
     def fn(tl, T):
-        y = int(min(y0 + vel * tl + 100 * tl * tl, Ht - H))
+        y = int(min(y0 + vel * tl + 50 * tl * tl, Ht - H))
         return Image.fromarray(arr[y:y + H])
     return fn
 
@@ -665,7 +665,7 @@ def _mano(escala=1.3):
 
 
 _c3m._cursor = _mano                               # el CTA 3D sigue igual, pero toca con la mano de la referencia
-_FEED = [f'{SP}/v59/grid/{n:03d}.jpg' for n in (3, 13, 29, 49, 34, 50, 56, 58, 75, 76, 78, 88, 107, 108, 119, 1)]   # solo producto: sin caras
+_FEED = [f'{SP}/v59/grid/{n:03d}.jpg' for n in (3, 13, 29, 49, 34, 50, 56, 58, 75, 78, 88, 107, 108, 119, 1)]   # solo producto: sin caras
 
 
 t('h01', 0.00, 0.53, NADA, 'GABZ', icono3d('ads', 0.06, cx=800, cy=1600), z=1.3, z1=1.4)                                                              # "Mis anuncios"
@@ -706,7 +706,7 @@ t('10', 27.9667, 28.8733, Grafico(g_num(3)), None)                              
 t('11', 28.8733, 29.7333, vid('n37', 18.0, 'anuncio-video: una creadora con su anuncio (subtítulo en inglés desenfocado)', zonas=[(215, 1410, 660, 180, 40)]), None)                 # "tienes un anuncio"
 t('12', 29.7333, 31.0333, vid('n67', 12.0, 'anuncio-video: arrastrando todo el peso (subtítulo en inglés desenfocado)', zonas=[(250, 1475, 580, 110, 40)]), None)                    # "que está arrastrando todas las ventas"
 t('13', 31.0333, 32.64, vid(f'{SP}/v59/dl/multinacional.mov', 8.8, 'propio: Gabriel preocupado frente a la laptop, mano al cuello (carpeta del 61, "06 - Trabajando multinacional"; no lo usan el 57 v04 ni el 58 v02)'), None, icono3d('alerta', 0.25, cx=830, cy=290, s=230))                           # "y vives con el miedo de que se caiga"
-t('15', 32.64, 33.4534, vid('n25', 24.0, 'anuncio-video: cuatro versiones del mismo anuncio'), None)            # "No pruebas variaciones"
+t('15', 32.64, 33.4534, rafaga([('n66', 0.35, 'anuncio-video: Clear Protein+ versión lima'), ('n66', 1.35, 'anuncio-video: el mismo anuncio, versión maracuyá'), ('n66', 2.35, 'anuncio-video: el mismo anuncio, versión frambuesa')], 0.27), None)            # "No pruebas variaciones"
 t('16', 33.4534, 34.7667, vid('n44', 13.2, 'anuncio-video: el contenido que funcionó'), None)                   # "del contenido que ya funcionó"
 t('17', 34.7667, 35.4333, NADA, 'GABZ', z=1.2)                                                                   # "y justo eso"
 t('18', 35.4333, 36.0833, NADA, 'GABZ', icono3d('lupa', 0.06, cx=780), z=1.5, z1=1.58)                                                          # "es lo que te permite"
