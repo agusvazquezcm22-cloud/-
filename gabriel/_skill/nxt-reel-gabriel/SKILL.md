@@ -97,6 +97,11 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 - **Cómo lo hace el motor** (desde el 57 v03): `_kit/caras.py` (detector de caras sin internet, modelo `_kit/modelos/centerface.onnx`, MIT). Antes de renderizar, `render_verde.py` acomoda los zooms de Gabriel, la burbuja y el lugar de cada tarjeta de subtítulos; deja el detalle en `salida/caras.log` y `--control` falla si una tarjeta tapa una cara. Film burns con la lista `FILM` del config y `quemado()` en el sonido.
 - **Film overlays** (film burns reales de Agus) en los cambios de sección, variados, cortos, con el pico de luz en el corte y debajo de los subtítulos. IDs de Drive: 16mm_Film_Burn_1/4/11/14, Film_Burn_No_Sprocket_4/5/7, Film_Burn_7_h, Film_Burn_8_h (ver historial del 57).
 
+## Estilo del 58 (segunda referencia de Agus, 2026-12-09)
+
+Gabriel: "impactos así seguidos, pero sin pantalla dividida, más impactos visuales y b-rolls, los subtítulos como venimos haciendo, ese dinamismo". Solo dos vistas: Gabriel a pantalla completa con golpes de zoom (`GABZ`) y b-roll a pantalla completa, más una "tarjeta" para marcas y productos (el b-roll dentro de una tarjeta redondeada sobre una copia desenfocada y oscura del mismo clip, con el logo arriba). Ráfagas de 3–5 cortes de 0,4–0,7 s en las enumeraciones; algo nuevo cada ≤ 1,5 s. Nada de `DIV` ni `BUR`. Llamado con botón y cursor que lo toca (`tarjeta_agenda` si es "agenda").
+- El 58 es una variante del 57: Hook1 y Video2 son nuevos y Video3–13 son los mismos archivos que el 57 (otro gancho, mismo cuerpo). Se avisa a Agus cuando una carpeta repite tomas de otra.
+
 ## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
 
 Gabriel, 2026-11-29: "55 y 56 son pantalla dividida". Esos crudos no tienen verde: Gabriel está en su cuarto con la tele detrás. En `sh['gab']`: `'DIV'` = una mitad con el video de la marca y la otra con Gabriel tal cual (línea blanca fina en y 960, subtítulos sobre la línea con `SUB.update(...)`); `'GAB'` = Gabriel a pantalla completa; `None` = el video a pantalla completa (revelación, momentos fuertes). `DIV_CRUDO_Y` elige qué filas del crudo se ven abajo (55: el valor por defecto; 56: 430). Se turnan video arriba / Gabriel arriba / pantalla completa. No se usa la rotación CI/CD/C. Plantillas: `55/gabriel55_v01.py`, `56/gabriel56_v01.py`.
