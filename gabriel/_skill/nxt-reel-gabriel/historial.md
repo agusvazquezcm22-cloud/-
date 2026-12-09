@@ -9,6 +9,7 @@ Agus sobre la v03: "sale todo muy rápido. Las palabras en el medio, después ab
 - 14 film burns reales en los cambios de sección, cada uno con un whoosh suave (slow woosh / Momo alternados).
 - Tarjeta de seguir arriba de los subtítulos (cy 1110).
 - Con el lugar fijo, 18 tarjetas tocaban caras: se reencuadraron balcón, Jaime en la laptop, café, multitud 2 y Hotmart (recortes con la ventana más abajo), los collages pasaron a tener las fotos arriba, la cuadrícula de mentores a celdas de 540x640 en la mitad de arriba, el perfil de IG flotando (`encaje`) y "9 MARCAS" quedó como clave del subtítulo. Chequeo: 0 choques.
+- Entregado: `entregas/GABRIEL_61.mp4` (75,13 s) y web `video-61-v02.mp4` (n 31, 12 MB). Render 11 min (con la pasada de caras); sonido: 24 efectos, la pista de efectos 24 dB bajo la voz, sin pitidos. Revisado a 2 fps + los 14 picos de film burn + el texto blanco sobre el logo de Create (se lee por la sombra).
 
 ## 2026-12-09 · 61 v03 · `61/gabriel61_v03.py`
 - Aeropuerto, tercer encuadre: 1,3x con la cara arriba, para que "tan fácil?" vaya sobre la campera y no en el mentón (regla de Agus: el subtítulo nunca en la boca o el mentón).
