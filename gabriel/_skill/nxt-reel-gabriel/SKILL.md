@@ -106,6 +106,10 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 - "Un b-roll que está mal puesto": Gabriel en el gimnasio con las manos en la boca NO va en "miedo de que se caiga" (el anuncio). Sus tomas tienen que mostrar lo que dice (preocupado mirando la laptop/el celular). Sus b-rolls propios tampoco se repiten entre variantes (57, 58, 59 usan tomas distintas de él).
 - El llamado final ("hacé click", "agendá"): animación estilo After Effects 3D, premium, "no tan Claude": botón/tarjeta con volumen que entra en perspectiva, luz que la recorre, cursor realista que la presiona en profundidad, destello y cambio a "✓ Agendado". Va en `_kit/cta3d.py` (`cta3d`), en lugar de la `tarjeta_agenda` plana.
 
+## Estilo del 59 v03 (referencia de Agus: anuncio de Felipe Vergara, 2026-12-09)
+
+"Para el 59 quiere esta onda pero con nuestros subtítulos y el mismo dinamismo". La referencia: cabeza parlante como base; íconos/logos 3D que aparecen y flotan delante de él cuando los nombra; grabaciones de pantalla que se desplazan (paneles, páginas, artículos) a pantalla completa; una tarjeta de gráfico "tech" con una palabra grande (hexágono brillante); b-roll de manos con el celular para "comunidad"; cortes cada ~1,5–2,5 s; llamado con una mano/cursor animado que toca. En Gabriel: `GABZ` de base, íconos 3D propios (sin logos ajenos inventados), capturas reales desplazándose, nuestros subtítulos y `cta3d`.
+
 ## Variantes del mismo anuncio: que NO se vean repetidas (Agus, 2026-12-09, sobre el 59)
 
 "El hook está atrasado y quiero que sea más variado que los otros, siento que quedan repetitivos". En cada variante (57, 58, 59…):
