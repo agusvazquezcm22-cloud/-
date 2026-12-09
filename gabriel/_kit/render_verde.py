@@ -839,6 +839,7 @@ def _clips(f):
     if isinstance(f, Clip): return [f]
     if isinstance(f, Serie): return [c for _, g in f.partes for c in _clips(g)]
     if isinstance(f, Mitades): return _clips(f.izq) + _clips(f.der)
+    if hasattr(f, 'fuente'): return _clips(f.fuente)          # envoltorios (Carta del 58)
     return []
 
 
@@ -846,7 +847,7 @@ def _fuente(cfg, shot, t, seq=True):
     """La fuente de la toma (con sus marcas y su `antes`), sin Gabriel ni textos."""
     tl = t - shot['t0']; T = shot['t1'] - shot['t0']
     src = shot['fondo']
-    if isinstance(src, (Clip, Serie, Mitades)):
+    if isinstance(src, (Clip, Serie, Mitades)) or hasattr(src, 'fuente'):
         fr, tr = src.frame(tl, T, seq=seq)
     else:
         fr, tr = src.frame(tl, T)
