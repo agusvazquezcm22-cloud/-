@@ -94,8 +94,8 @@ def propio(arch, ss, nombre, **k):
 
 
 def rafaga(items, paso):
-    """Cortes rápidos: [(key, ss, nombre), ...] cada `paso` s."""
-    return Serie([(i * paso, vid(k, ss, n)) for i, (k, ss, n) in enumerate(items)])
+    """Cortes rápidos: [(key, ss, nombre[, zonas]), ...] cada `paso` s."""
+    return Serie([(i * paso, vid(it[0], it[1], it[2], zonas=(it[3] if len(it) > 3 else ()))) for i, it in enumerate(items)])
 
 
 _cc = {}
@@ -526,7 +526,7 @@ t('21', 37.6333, 38.60, vid('n118', 25.4, 'anuncio-video: 1, 2, 3, 4 en orden (s
 # LA OFERTA
 t('43', 38.60, 39.4334, vid('n92', 29.5, 'anuncio-video: revisando marcas en el escritorio'), None)             # "Después de auditar"
 t('44', 39.4334, 41.6334, rafaga([('n39', 51.8, 'anuncio-video: una marca'), ('n66', 2.1, 'anuncio-video: otra marca (Clear Protein+, frambuesa)'),
-                                  ('n68', 9.6, 'anuncio-video: otra marca'), ('n47', 5.4, 'anuncio-video: otra marca')], 0.55), None)  # "más de 120 marcas"
+                                  ('n68', 9.6, 'anuncio-video: otra marca'), ('n47', 5.4, 'anuncio-video: otra marca (titular "Goodbye Creatine Belly" desenfocado)', [(60, 240, 960, 440, 80)])], 0.55), None)  # "más de 120 marcas"
 t('45', 41.6334, 42.5334, NADA, 'GABZ', z=1.4)                                                                   # "este mes vamos"
 t('46', 42.5334, 43.3334, Grafico(g_num(10)), None)                                                              # "a tomar 10 marcas"
 t('47', 43.3334, 44.4334, vid('n112', 22.7, 'anuncio-video: una marca que invierte'), None)                     # "que ya invierten más de mil dólares"

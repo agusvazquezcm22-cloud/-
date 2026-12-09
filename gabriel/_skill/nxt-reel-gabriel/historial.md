@@ -14,6 +14,7 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 - No se pudo ver el video de la referencia: Facebook lo sirve desde `video-iad6-1` / `video-iad3-1` / `video-iad3-2.xx.fbcdn.net` y la red de la sesión los bloquea (el servicio de entornos rechazó agregarlos). Se armó con lo que muestra la Biblioteca (cabeza parlante frente a micrófono, subtítulos cortos al centro del pecho, botón "Registrarse").
 - v01 (55,9 s): Gabriel a cámara manda con golpes de zoom; apoyos a pantalla completa (los gráficos en tarjeta); 56 tomas; 6 film burns; `tarjeta_agenda`. Antes de entregar: se sacó una presentadora repetida, un anuncio con "Black Friday 30% OFF + código" y se desenfocó "Bryan Johnson's".
 - Pendiente: si Agus manda la grabación de la referencia, ajustar el formato.
+- v02 (feedback "el hook está atrasado… más variado"): el gancho no estaba desfasado: sobraban 0,45 s al arranque y whisper adelantaba las palabras → recorte por energía del audio, habla desde el primer cuadro. Ningún clip ni gráfico del 57/58: números gigantes 1-2-3 de colores, círculos 1-2-3, film burns distintos, b-roll de otras marcas. "Miedo de que se caiga": "06 - Trabajando multinacional" (laptop, mano al cuello). Cierre `cta3d`. Desenfocados: subtítulos en inglés de 3 clips y "Goodbye Creatine Belly, Hello Toned Abs".
 
 ## 2026-12-09 · Video 58 · variante del 57 con la segunda referencia (sin pantalla dividida)
 
