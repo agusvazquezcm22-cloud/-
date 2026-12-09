@@ -448,7 +448,51 @@ def _capa_texto(s, f, color):
     corta = t.filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(min(255, v * 2.2) * 0.9))
     capa = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     capa.paste((0, 0, 0), (0, 0), halo); capa.paste((0, 0, 0), (0, 3), corta); capa.paste(color, (0, 0), t)
+    capa.info['tinta'] = t                      # la tinta sola (para el brillo de las claves)
     return capa, bb[3] - bb[1]
+
+
+# ---------------------------------------------------------------- brillo de las claves (61 v04, 2026-12-09; vale para todos)
+# Agus sobre el 61 v03: "en las palabras claves... esa como iluminación... con esta misma fuente... el color que tenga las
+# palabras claves, este mismo color, pero que tenga ese brillo que busco". SUB['brillo'] = fuerza (0 = sin brillo, como antes).
+# Orden: sombra oscura -> resplandor verde (mezcla 'screen', un radio corto y uno ancho) -> la letra en VERDE exacto encima
+# (el color de la clave no cambia). Al entrar la clave el brillo late: 1,6x -> 1x en 0,35 s.
+BRILLO_PAD = 90
+_brillo_cache = {}
+
+
+def brillo_de(tinta, r1=8, r2=26, a1=0.95, a2=0.75):
+    """Mascara float (0..1) del resplandor de una tinta L, con BRILLO_PAD px de aire alrededor."""
+    k = id(tinta)
+    if k not in _brillo_cache:
+        t = np.pad(np.asarray(tinta, np.float32) / 255.0, BRILLO_PAD)
+        g = 1 - (1 - cv2.GaussianBlur(t, (0, 0), r1) * a1) * (1 - cv2.GaussianBlur(t, (0, 0), r2) * a2)
+        _brillo_cache[k] = (np.clip(g * 1.2, 0, 1), tinta)       # (guarda la tinta para que su id no se reuse)
+    return _brillo_cache[k][0]
+
+
+def pantalla(pil, x0, y0, g, color=VERDE, fuerza=1.0):
+    """Mezcla 'screen' de color * g * fuerza sobre pil (RGB), con la esquina de g en (x0, y0)."""
+    h, w = g.shape
+    X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(pil.width, x0 + w), min(pil.height, y0 + h)
+    if X1 <= X0 or Y1 <= Y0 or fuerza <= 0: return
+    reg = np.asarray(pil.crop((X0, Y0, X1, Y1)), np.float32) / 255.0
+    gg = np.clip(g[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * fuerza, 0, 1) * (np.array(color, np.float32) / 255.0)
+    pil.paste(Image.fromarray((np.clip(1 - (1 - reg) * (1 - gg), 0, 1) * 255 + 0.5).astype(np.uint8)), (X0, Y0))
+
+
+def texto_con_brillo(pil, xy, s, fnt, color=VERDE, fuerza=0.85, anchor='mm'):
+    """Texto con resplandor de su color (para textos grandes de los configs: '9 MARCAS', etc.). La sombra la pone el que llama."""
+    bb = fnt.getbbox(s, anchor=anchor); P = BRILLO_PAD
+    k = ('txt', s, getattr(fnt, 'path', ''), fnt.size, anchor)
+    if k not in _brillo_cache:
+        t = Image.new('L', (bb[2] - bb[0] + 2, bb[3] - bb[1] + 2), 0)
+        ImageDraw.Draw(t).text((-bb[0] + 1, -bb[1] + 1), s, font=fnt, fill=255, anchor=anchor)
+        _brillo_cache[k] = (t, brillo_de(t))
+    t, g = _brillo_cache[k]
+    x0, y0 = int(xy[0] + bb[0] - 1), int(xy[1] + bb[1] - 1)
+    pantalla(pil, x0 - P, y0 - P, g, color, fuerza)
+    pil.paste(color, (x0, y0), t)
 
 
 def _ajustada(s, tam, peso, color):
@@ -522,7 +566,17 @@ def subtitulos(pil, t, tarjetas):
                 capa = kc
                 if e < 0.999: capa = kc.resize((int(kc.width * e), int(kc.height * e)), Image.LANCZOS)
                 if a < 1: capa = capa.copy(); capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
-                pil.paste(capa, (int((W - capa.width) / 2), int(yc - capa.height / 2)), capa)
+                x0, y0 = int((W - capa.width) / 2), int(yc - capa.height / 2)
+                pil.paste(capa, (x0, y0), capa)
+                if SUB.get('brillo', 0) > 0:                   # resplandor verde + la letra otra vez encima (color exacto)
+                    g = brillo_de(kc.info['tinta']); tinta = kc.info['tinta']
+                    if e < 0.999:
+                        g = cv2.resize(g, (int(g.shape[1] * e), int(g.shape[0] * e)), interpolation=cv2.INTER_AREA)
+                        tinta = tinta.resize(capa.size, Image.LANCZOS)
+                    late = 1 + 0.6 * (1 - ease((t - tk) / 0.35))
+                    P = int(BRILLO_PAD * e)
+                    pantalla(pil, x0 - P, y0 - P, g, VERDE, SUB['brillo'] * a * late)
+                    pil.paste(VERDE, (x0, y0), tinta if a >= 1 else tinta.point(lambda v: int(v * a)))
         else:
             sc, hs = _ajustada(c['simples'], SUB['tam'], 'SemiBold', (255, 255, 255))
             pil.paste(sc, (int((W - sc.width) / 2), int(ys - sc.height / 2)), sc)

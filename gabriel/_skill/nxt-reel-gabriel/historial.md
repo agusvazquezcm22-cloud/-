@@ -2,6 +2,13 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · 61 v04 · `61/gabriel61_v04.py` + `sonido61_v02.py`
+Agus sobre la v03: "sale todo muy rápido. Las palabras en el medio, después abajo, después arriba, no queda bien. Hacelo tipo más film overlays (las transiciones)… mismo subtítulo, pero en las palabras claves esa como iluminación, con esta misma fuente y este mismo color, como con Antonio y otros clientes".
+- Subtítulos en un solo lugar (abajo, 1390/1415, `SUB_LUGARES = [None]`) y tarjetas normales de Gabriel: 135 → 77 tarjetas, mínimo 0,7 s y la clave 0,8 s; líneas blancas largas partidas para que ninguna baje de 79 px.
+- Brillo verde en las claves (`SUB['brillo'] = 0.85`, motor nuevo: `brillo_de`, `pantalla`, `texto_con_brillo`), en "2.000 €" detrás de él (`detras(brillo=0.9)`) y en el "9" de "9 MARCAS".
+- 14 film burns reales en los cambios de sección, cada uno con un whoosh suave (slow woosh / Momo alternados).
+- Tarjeta de seguir arriba de los subtítulos (cy 1110).
+
 ## 2026-12-09 · 61 v03 · `61/gabriel61_v03.py`
 - Aeropuerto, tercer encuadre: 1,3x con la cara arriba, para que "tan fácil?" vaya sobre la campera y no en el mentón (regla de Agus: el subtítulo nunca en la boca o el mentón).
 - Hotmart, primera toma: Jaime centrado en el escenario rojo (s0,4-0,95 del clip, cámara lenta, antes del corte) con su subtítulo quemado desenfocado; el recorte de la v02 le cortaba la cabeza abajo.

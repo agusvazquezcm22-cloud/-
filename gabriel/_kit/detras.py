@@ -47,8 +47,9 @@ def _coronilla(m):
     return int(filas[0]) if len(filas) else int(H * 0.30)
 
 
-def detras(lineas, entra=0.20, deriva=0.035, solape=0.30, y_min=150):
-    """Lineas grandes detras de el. solape = cuanto de la ultima linea queda tapado por su cabeza (0..1 de su alto)."""
+def detras(lineas, entra=0.20, deriva=0.035, solape=0.30, y_min=150, brillo=0.0):
+    """Lineas grandes detras de el. solape = cuanto de la ultima linea queda tapado por su cabeza (0..1 de su alto).
+    brillo (61 v04): resplandor verde de las lineas verdes ('screen', tambien por detras de el), como las claves con SUB['brillo']."""
     est = {}
 
     def f(pil, tl, T):
@@ -59,6 +60,7 @@ def detras(lineas, entra=0.20, deriva=0.035, solape=0.30, y_min=150):
         # capa de texto (centrada), apilada hacia arriba desde la coronilla
         capa = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
         sombra = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(sombra)
+        verde = Image.new('L', (W, H), 0); dv = ImageDraw.Draw(verde)
         medidas = []
         for s, t0, col, tam in lineas:
             fnt = font(tam)
@@ -86,18 +88,25 @@ def detras(lineas, entra=0.20, deriva=0.035, solape=0.30, y_min=150):
                 ds.text((W / 2, cy), s, font=fnt, fill=int(150 * p), anchor='mm')
                 c = COLORES.get(col, col)
                 d.text((W / 2, cy), s, font=fnt, fill=c + (al,), anchor='mm')
+                if brillo and col == 'v': dv.text((W / 2, cy), s, font=fnt, fill=al, anchor='mm')
             y = y_top - 18
         if esc != 1.0:                                              # deriva lenta (se agranda apenas), anclada en su cabeza
             cx, cy = W / 2, y_base
             A = (1 / esc, 0, cx - cx / esc, 0, 1 / esc, cy - cy / esc)
             capa = capa.transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR)
             sombra = sombra.transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR)
+            if brillo: verde = verde.transform((W, H), Image.AFFINE, A, resample=Image.BILINEAR)
         tx = np.asarray(capa, np.float32)
         al = tx[..., 3:4] / 255.0
         sh = cv2.GaussianBlur(np.asarray(sombra, np.float32) / 255.0, (0, 0), 16)[..., None] * 0.45
         fuera = (1.0 - m)[..., None]                               # solo donde NO esta el (el texto pasa por detras)
         out = fr.astype(np.float32)
         out = out * (1 - sh * fuera)
+        if brillo:
+            v = np.asarray(verde, np.float32) / 255.0
+            g = 1 - (1 - cv2.GaussianBlur(v, (0, 0), 12) * 0.95) * (1 - cv2.GaussianBlur(v, (0, 0), 38) * 0.75)
+            g = (np.clip(g * 1.2 * brillo, 0, 1)[..., None] * fuera) * (np.array(VERDE, np.float32) / 255.0)
+            out = 255.0 * (1 - (1 - out / 255.0) * (1 - g))
         out = out * (1 - al * fuera) + tx[..., :3] * al * fuera
         pil.paste(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)))
     f.detras = True

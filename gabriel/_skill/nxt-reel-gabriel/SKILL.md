@@ -115,9 +115,14 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 Gabriel manda una guía propia por video personal (`00 - GUÍA DE EDICIÓN` en la carpeta, archivos numerados por toma) y la voz en off aparte (`VOZ EN OFF.MP4`). Lo que pide la guía manda sobre el estilo de siempre:
 - Él a cámara solo al principio y al final (tomas "HABLADO", con su audio); el medio es voz en off sobre b-roll a pantalla completa, nunca él hablando (si el clip asignado lo muestra hablando, usar el tramo en que sonríe o calla).
 - Imagen nueva cada 1,5 s como máximo: el segundo momento de una toma tiene que verse distinto (otro encuadre ~1,35× u otro instante), no el mismo plano cortado. Collages con composición nueva cada 2 s, fotos que entran de a una.
-- Corte seco, sin film burns ni transiciones. Subtítulos de máximo 3 palabras, centrados y sin tapar caras (mínimo de lectura 0,5 s).
+- ~~Corte seco; subtítulos de máximo 3 palabras~~ → **cambiado por Agus en la v04** (2026-12-09): "sale todo muy rápido. Las palabras en el medio, después abajo, después arriba, no queda bien. Hacelo tipo más film overlays… me refiero a las transiciones… mismo subtítulo… pero en las palabras claves esa como iluminación… este mismo color, pero que tenga ese brillo (como con Antonio y otros clientes)". En los videos personales:
+  - **Subtítulos SIEMPRE en el mismo lugar** (abajo, `SUB.update(y_sola=1390, y_clave=1415)` y `SUB_LUGARES = [None]`): si una tarjeta toca una cara se reencuadra el b-roll, nunca se mueve el texto.
+  - **Tarjetas normales de Gabriel** (línea blanca + clave al final, 4–6 palabras), mínimo 0,7 s y la clave 0,8 s.
+  - **Brillo en las claves**: `SUB['brillo'] = 0.85` (resplandor del mismo VERDE en mezcla 'screen', la letra encima con el color exacto, late al entrar). También `detras(..., brillo=0.9)` y `texto_con_brillo()` para los textos grandes verdes. Con 1,2 la letra se ve borrosa en fondos claros.
+  - **Film burns en cada cambio de sección** (14 en 75 s, `FILM`), con un whoosh suave en cada uno.
+  - La tarjeta de seguir va arriba de los subtítulos (cy 1110), no abajo.
 - Anuncios solo en partes de producto: sin precios, descuentos, "GLP-1" ni promesas de salud; los subtítulos o zócalos quemados de otros videos (Jaime, Hotmart) se desenfocan para que no choquen con los nuestros.
-- Armado: `61/armar61.py` junta gancho + voz en off + cierre en un crudo sintético (negro + audio, cada parte a −16 LUFS) y el config usa GAB/GABZ para las tomas habladas y `None` para el b-roll. Ejemplo completo: `61/gabriel61_v03.py`.
+- Armado: `61/armar61.py` junta gancho + voz en off + cierre en un crudo sintético (negro + audio, cada parte a −16 LUFS) y el config usa GAB/GABZ para las tomas habladas y `None` para el b-roll. Ejemplo completo: `61/gabriel61_v04.py` (+ `sonido61_v02.py`).
 
 ## Estilo del 60 (referencia de Agus, 2026-12-09)
 
