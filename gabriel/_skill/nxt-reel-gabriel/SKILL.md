@@ -135,6 +135,12 @@ Agus (2026-11-21): "el cliente suele pedir muchos detalles, así que cada vez qu
 
 Y al entregar: decir en dos líneas qué se hizo con cada cosa que pidió, y avisar lo que no se pudo conseguir. Gabriel numera los videos distinto que las carpetas: identificar el video por lo que se ve en su captura.
 
+## Web de revisión, estado al 2026-12-09
+
+- La web que usa Agus ahora es la de **Cloudflare Pages** (`nxt-revision.pages.dev`, proyecto `nxt-revision`), publicada desde su Mac con `publicar.py`. El repo `agusvazquezcm22-cloud/agusvazquezcm22-cloud.github.io` solo la copia a GitHub Pages (por los bloqueos de LaLiga en España); no guarda videos.
+- **Netlify** (`nxt-revision.netlify.app`) quedó vieja: la API responde "Account credit usage exceeded – new deploys are blocked until credits are added".
+- Desde la nube no se llega a `nxt-revision.pages.dev` (la red lo bloquea y el servicio de entornos rechazó agregarlo) y la llave de Cloudflare guardada da "Invalid format for Authorization header" (hace falta un API Token con Cloudflare Pages: Edit). Mientras tanto: entregar el video en formato web (H.264 1080×1920, ~1,15 Mbps, AAC 128k, faststart; ~8–14 MB) con el nombre `video-NN-v01.mp4` y la línea para su lista: `{"n": NN−30, "titulo": "Video NN", "version": "v01", "archivo": "videos/gabriel/video-NN-v01.mp4"}`. No mandarle un `gabriel.json` armado con la lista de Netlify: la de Cloudflare tiene las correcciones.
+
 ## Al terminar cada video: subirlo a la web de revisión (SIEMPRE, sin que Agus lo pida)
 
 Agus (2026-11-23). Le pasa al cliente un link propio de NXT donde ve sus videos y deja el feedback por segundo:
