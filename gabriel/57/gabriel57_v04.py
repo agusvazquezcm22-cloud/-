@@ -397,7 +397,7 @@ t('04', 2.80, 4.333, NADA, 'GABZ', z=1.45, z1=1.62)             # "tiene alguna 
 t('05', 4.333, 5.24, NADA, 'GABZ', z=1.75)
 t('06', 5.24, 6.10, vid('chica_stitch', 13.0, 'anuncio-video:2735339296860660 s13 (creadora con su anuncio)'), 'DIV', anc=0.25)
 t('07', 6.10, 7.40, Grafico(g_arrastre), 'DIV', anc=0.0)                                                        # "que está arrastrando todas las ventas"
-t('08', 7.40, 8.30, propio('cafe.mov', 4.5, 'propio: Gabriel de noche frente a las pantallas (v04: reemplaza el gimnasio)'), None)                    # "y vives con el miedo"
+t('08', 7.40, 8.30, propio('cafe.mov', 4.15, 'propio: Gabriel de noche frente a las pantallas (v04: reemplaza el gimnasio)'), None)                    # "y vives con el miedo"
 t('09', 8.30, 8.933, propio('frustrado.mov', 7.0, 'propio: Gabriel pensativo junto al río (más cerca)', recorte=(1100, 1956, 1050, 600)), None)  # "de que se caiga"
 t('10', 8.933, 9.82, Grafico(g_variaciones), None)                                                     # "No pruebas variaciones"
 t('11', 9.82, 11.133, vid('create_v1', 4.0, 'anuncio-video:c17 s4 (la presentadora de rojo: el anuncio que funcionó)'), 'DIV',
