@@ -2,6 +2,12 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · 57 v04 y 58 v02 (feedback de Agus)
+
+- Fuera la toma de Gabriel en el gimnasio en "miedo de que se caiga": 57 → de noche frente a sus pantallas + primer plano pensativo junto al río; 58 → serio mirando la laptop + acercamiento a su cara preocupada.
+- Tomas propias de Gabriel distintas entre 57 y 58 en todas las posiciones (videollamada, pantallas de noche, mentoría, infografía, consultoría con trípode).
+- Cierre nuevo `cta3d` (`_kit/cta3d.py`): botón verde con volumen que entra en perspectiva (~62°) con rebote, brillo, cursor tipo Mac con estela que lo hunde, doble onda y destello, vuelta a "✓ Agendado" con partículas.
+
 ## 2026-12-09 · Video 59 · tercer ángulo del mismo anuncio (referencia: Biblioteca 885282951248557, Felipe Vergara)
 
 - Carpeta "Video 59": Hook1 y Video2 nuevos ("Mis anuncios llegan a todo el mundo, menos a la gente que sí puede comprar…"); el resto = cuerpo del 57 (orden: la más común, la que impacta, la más engañosa).
