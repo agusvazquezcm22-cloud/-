@@ -436,10 +436,10 @@ t('h01', 0.00, 0.95, NADA, 'GABZ', z=1.35, z1=1.45)                             
 t('h02', 0.95, 1.61, rafaga([('pareja_cel', 2.0, 'anuncio-video: pareja mirando el celular'), ('create_mujer', 3.0, 'anuncio-video: mujer con el celular'),
                              ('gruns_cielo', 2.0, 'anuncio-video: gente al aire libre')], 0.22), None)          # "llegan a todo el mundo"
 t('h03', 1.61, 2.27, NADA, 'GABZ', z=1.7)                                                                        # "menos a la gente"
-t('h04', 2.27, 3.4667, vid('hombre_bolsa', 2.0, 'anuncio-video: un cliente con su compra'), None)                # "que sí puede comprar"
+t('h04', 2.27, 3.4667, vid('hombre_bolsa', 2.0, 'anuncio-video: un cliente con su compra (texto "Bryan Johnson\'s" y "paid partnership" desenfocados)', zonas=[(280, 1195, 520, 110, 40), (410, 1350, 260, 60, 30)]), None)                # "que sí puede comprar"
 t('h05', 3.4667, 4.57, rafaga([('fatty_jar2', 1.0, 'anuncio-video: frasco'), ('tone_gomitas', 1.0, 'anuncio-video: gomitas'),
-                               ('liv_sticks', 1.0, 'anuncio-video: sobres')], 0.37), None)                         # "Si tu marca de suplementos"
-t('h06', 4.57, 5.47, vid('create_v2', 2.0, 'anuncio-video: un anuncio de suplementos'), None)                    # "ya invierte en anuncios"
+                               ('liv_pack2', 2.0, 'anuncio-video: sobres de Liquid I.V. (sin oferta ni código)')], 0.37), None)                         # "Si tu marca de suplementos"
+t('h06', 4.57, 5.47, vid('goli_frutas', 2.0, 'anuncio-video: una pieza de anuncio de suplementos (otra marca, sin persona)'), None)                    # "ya invierte en anuncios"
 t('h07', 5.47, 6.51, NADA, 'GABZ', z=1.75)                                                                       # "y te sientes así"
 t('h08', 6.51, 8.0333, Carta(Grafico(g_tres), mitad=True), None)                                                  # "tienes que revisar estas tres señales"
 t('10', 28.6333, 29.54, NADA, 'GABZ', z=1.75)                                                                    # "La más engañosa"
