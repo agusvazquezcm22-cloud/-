@@ -2,6 +2,10 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · 61 v03 · `61/gabriel61_v03.py`
+- Aeropuerto, tercer encuadre: 1,3x con la cara arriba, para que "tan fácil?" vaya sobre la campera y no en el mentón (regla de Agus: el subtítulo nunca en la boca o el mentón).
+- Hotmart, primera toma: Jaime centrado en el escenario rojo (s0,4-0,95 del clip, cámara lenta, antes del corte) con su subtítulo quemado desenfocado; el recorte de la v02 le cortaba la cabeza abajo.
+
 ## 2026-12-09 · 61 v02 (revisión de la v01 a 2 fps) · `61/gabriel61_v02.py`, mismos sonidos (`sonido61_v01.py`)
 - Aeropuerto (24): solo el tramo en que sonríe (0,3-1,2 s del clip), en 3 encuadres (normal, 1,35x, 1,7x). Cruza con el 60, que usa s0,6.
 - Segundo momento con otro encuadre: multinacional, gym (más claro y menos azul), avión (la punta del ala), mentoría (las manos), café.
