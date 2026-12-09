@@ -127,7 +127,7 @@ def fondo_foto(arch, oscuro=0.45):
     return _FONDOS[arch]
 
 
-ARRIBA_I, ARRIBA_D, ABAJO = ((290, 500), (470, 700)), ((800, 560), (470, 700)), ((540, 1460), (640, 700))   # (centro, caja)
+ARRIBA_I, ARRIBA_D, ABAJO = ((300, 400), (460, 600)), ((785, 470), (460, 600)), ((540, 930), (600, 560))   # (centro, caja) · v04: todo arriba de los subtítulos fijos
 
 
 class Collage:
@@ -154,17 +154,19 @@ class Collage:
 
 class Cuadricula:
     """Los 4 mentores: cada video a medio tamaño en su cuadrante, entrando de a uno sobre fondo oscuro."""
+    # v04: celdas de 540x640 en dos filas (0-1280); abajo queda el fondo oscuro para los subtitulos fijos.
+    CH = 640
     def __init__(self, items):
-        self.items = items                          # [(t, clip, x, y)]
-        self.fuente = Serie([(t, c) for t, c, x, y in items])
+        self.items = items                          # [(t, clip, x, fila, y0)]: y0 = desde donde se recorta su cuadro (1080x1920)
+        self.fuente = Serie([(t, c) for t, c, *_ in items])
 
     def frame(self, tl, T, seq=True):
-        out = np.zeros((H, W, 3), np.uint8); out[:] = (12, 13, 17)
-        for t, c, x, y in self.items:
+        out = np.zeros((H, W, 3), np.uint8); out[:] = (12, 13, 17); ch = self.CH; alto = W * ch // (W // 2)
+        for t, c, x, fila, y0 in self.items:
             if tl < t - 1e-6: continue
-            fr = np.asarray(c.frame(tl - t, T - t, seq=seq)[0])
-            out[y:y + H // 2, x:x + W // 2] = cv2.resize(fr, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
-        out[H // 2 - 4:H // 2 + 4] = (12, 13, 17); out[:, W // 2 - 4:W // 2 + 4] = (12, 13, 17)
+            fr = np.asarray(c.frame(tl - t, T - t, seq=seq)[0])[y0:y0 + alto]
+            out[fila * ch:(fila + 1) * ch, x:x + W // 2] = cv2.resize(fr, (W // 2, ch), interpolation=cv2.INTER_AREA)
+        out[ch - 4:ch + 4, :] = (12, 13, 17); out[:2 * ch, W // 2 - 4:W // 2 + 4] = (12, 13, 17)
         return out, None
 
 
@@ -218,7 +220,7 @@ t('07', V(6.56), V(7.84), Collage('07 - Collage Nissan 1.HEIC', [(0.00, '07 - Co
                                                                 (0.84, '07 - Collage Nissan 3.JPG', ABAJO, -2)]))         # "aprendiendo la vida corporativa"
 t('08', V(7.84), V(9.54), Collage(v('08 - Estadio PSG (fondo).MOV', 2.0, 'propio: 08 estadio del PSG (fondo)'),
                                   [(0.40, '08 - Collage amigos 1.heic', ARRIBA_I, -3), (0.95, '08 - Collage amigos 2.heic', ABAJO, 2)], oscuro=0.80))  # "y disfrutando la experiencia parisina."
-t('09a', V(9.54), V(10.62), v('09 - Balcon con cafe.MOV', 3.0, 'propio: 09 balcón s3 (el 60 usa s12)'))              # "Pero honestamente no me dejaba"
+t('09a', V(9.54), V(10.62), v('09 - Balcon con cafe.MOV', 3.0, 'propio: 09 balcón s3 (el 60 usa s12)', recorte=(1800, 3200, 180, 640)))              # "Pero honestamente no me dejaba"
 t('09b', V(10.62), V(11.62), v('09 - Balcon con cafe.MOV', 22.0, 'propio: 09 balcón s22'))                             # "tranquilo la pregunta"
 t('10a', V(11.62), V(12.72), v('10 - Gym de mañana.mp4', 1.0, 'propio: 10 gym s1', filtro='eq=brightness=0.10:gamma=1.55:saturation=0.3,colorbalance=rs=0.15:rm=0.15:bs=-0.25:bm=-0.25'))  # "si eso era realmente"
 t('10b', V(12.72), V(13.80), v('10 - Gym de mañana.mp4', 5.5, 'propio: 10 gym s5 (más cerca)', filtro='eq=brightness=0.10:gamma=1.55:saturation=0.3,colorbalance=rs=0.15:rm=0.15:bs=-0.25:bm=-0.25', recorte=(533, 948, 94, 140)))  # "lo que quería construir."
@@ -228,7 +230,7 @@ t('11c', V(15.62), V(16.24), v('11 - Avion.MOV', 36.0, 'propio: 11 avión s36 (l
 t('12', V(16.24), V(17.68), Collage('12 - Collage familia Navidad 2.HEIC', [(0.00, '12 - Collage familia Navidad 1.HEIC', ARRIBA_I, -3),
                                                                            (0.46, '12 - Collage familia Navidad 3.HEIC', ARRIBA_D, 3),
                                                                            (0.92, '12 - Collage familia Navidad 2.HEIC', ABAJO, -2)]))   # "a ver a mi familia para Navidad."
-t('13a', V(17.68), V(18.80), v('13 - Videos de Jaime 2.mov', 0.5, 'propio: 13 Jaime en la laptop s0'))                 # "Estando allá me escribió"
+t('13a', V(17.68), V(18.80), v('13 - Videos de Jaime 2.mov', 0.5, 'propio: 13 Jaime en la laptop s0', recorte=(1500, 2667, 330, 1173)))                 # "Estando allá me escribió"
 t('13b', V(18.80), V(19.90), v('13 - Videos de Jaime 1.mp4', 0.3, 'video: 13 Jaime 1 (sus subtítulos desenfocados)', zonas=[(0, 780, 1080, 400, 34)]))  # "el equipo de una persona"
 t('13c', V(19.90), V(20.78), v('13 - Videos de Jaime 2.mov', 3.4, 'propio: 13 Jaime en la laptop s3'))                 # "que yo seguía y admiraba mucho."
 t('14a', V(20.78), V(21.88), v('14 - Evento Madrid 1.MOV', 2.0, 'propio: 14 evento Madrid 1 s2'))                     # "Me mostraron una idea de negocio,"
@@ -239,11 +241,11 @@ t('15b', V(24.60), V(25.72), v('15 - Dando mentoria.mov', 7.2, 'propio: 15 mento
 t('16a', V(25.72), V(26.68), v('16 - Frustrado y perdido.MOV', 1.0, 'propio: 16 frustrado s1 (el 57 usa s7)'))         # "y la verdad no sabía"
 t('16b', V(26.68), V(27.44), v('16 - Frustrado y perdido.MOV', 4.3, 'propio: 16 frustrado s4'))                       # "qué decirles porque"
 t('16c', V(27.44), V(28.34), v('16 - Frustrado y perdido.MOV', 11.0, 'propio: 16 frustrado s11'))                     # "ni yo lo tenía claro."
-t('17a', V(28.34), V(29.10), v('17 - Audifonos en cafe.MOV', 0.2, 'propio: 17 café s0 (el 57 usa s4, el 58 s3)'))      # "Pero entre más avanzaba"
+t('17a', V(28.34), V(29.10), v('17 - Audifonos en cafe.MOV', 0.2, 'propio: 17 café s0 (el 57 usa s4, el 58 s3)', recorte=(1800, 3200, 0, 640)))      # "Pero entre más avanzaba"
 t('17b', V(29.10), V(30.04), v('17 - Audifonos en cafe.MOV', 1.4, 'propio: 17 café s1 (más cerca)', recorte=(1600, 2844, 400, 500)))                              # "en el curso,"
 t('18', V(30.04), V(31.02), v('18 - Trabajando en casa.MOV', 7.5, 'propio: 18 casa s7 (el 57 usa s3, el 58 s1-2)'))     # "más sentido tenía."
 t('19a', V(31.02), V(31.82), v('19 - Outlets multitud 1.MOV', 1.0, 'propio: 19 outlets 1 s1'))                        # "Descubrí que detrás de"
-t('19b', V(31.82), V(32.62), v('19 - Outlets multitud 2.MOV', 1.0, 'propio: 19 outlets 2 s1'))                        # "muchas decisiones que"
+t('19b', V(31.82), V(32.62), v('19 - Outlets multitud 2.MOV', 1.0, 'propio: 19 outlets 2 s1', recorte=(1620, 2880, 270, 960)))                        # "muchas decisiones que"
 t('19c', V(32.62), V(33.36), v('19 - Outlets multitud 1.MOV', 7.0, 'propio: 19 outlets 1 s7'))                        # "creemos nuestras"
 t('20a', V(33.36), V(34.10), v('20 - Suplementos Gruns 2.mp4', 0.3, 'anuncio: 20 Grüns 2 s0 (la bolsa; texto de arriba desenfocado)', zonas=[(0, 0, 1080, 300, 30)], recorte=(720, 820, 0, 0)))  # "hay algo mucho"
 t('20b', V(34.10), V(34.98), v('20 - Suplementos Gruns 1.mp4', 7.6, 'anuncio: 20 Grüns 1 s8 (la gomita en la mano; texto desenfocado)', zonas=[(0, 1240, 1080, 300, 30)], recorte=(720, 760, 0, 0)))  # "más profundo."
@@ -259,23 +261,22 @@ t('24c', V(41.82), V(42.74), v('24 - Aeropuerto rumbo a Madrid.MOV', 0.3, 'propi
 t('25a', V(42.74), V(43.50), v('25 - Ese dia en Madrid.MOV', 0.5, 'propio: 25 ese día en Madrid s0'))                 # "Y ahí entendí"
 t('25b', V(43.50), V(44.42), v('25 - Ese dia en Madrid.MOV', 3.0, 'propio: 25 ese día en Madrid s3'))                 # "que no era el curso en sí."
 t('26a', V(44.42), V(45.26), v('26 - Jaime evento Hotmart.mp4', 0.40, 'video: 26 Jaime en Hotmart s0,4 (centrado en el escenario rojo, cámara lenta; su subtítulo desenfocado)', vel=0.65, zonas=[(0, 1430, 1080, 240, 36)]))                # "Veía en esa persona"
-t('26b', V(45.26), V(46.10), v('26 - Jaime evento Hotmart.mp4', 1.6, 'video: 26 Jaime en Hotmart s2', recorte=(675, 1200, 265, 240)))    # "cualidades y habilidades"
+t('26b', V(45.26), V(46.10), v('26 - Jaime evento Hotmart.mp4', 1.6, 'video: 26 Jaime en Hotmart s2', recorte=(675, 1200, 265, 420)))    # "cualidades y habilidades"
 t('26c', V(46.10), V(47.38), v('26 - Jaime evento Hotmart.mp4', 2.95, 'video: 26 Jaime en Hotmart s3', vel=0.85, recorte=(675, 1200, 265, 240)))     # "que me gustaban."
-t('27', V(47.38), V(49.40), Collage('27 - Foto con Jaime 1.HEIC', [(0.00, '27 - Foto con Jaime 1.HEIC', ((540, 520), (620, 760)), -2),
-                                                                  (0.94, '27 - Foto con Jaime 2.HEIC', ABAJO, 3)]))       # "Básicamente confiaba en quien estaba detrás."
+t('27', V(47.38), V(49.40), Collage('27 - Foto con Jaime 1.HEIC', [(0.00, '27 - Foto con Jaime 1.HEIC', ((540, 430), (600, 640)), -2),
+                                                                  (0.94, '27 - Foto con Jaime 2.HEIC', ((540, 1000), (600, 470)), 3)]))       # "Básicamente confiaba en quien estaba detrás."
 t('28', V(49.40), V(50.34), v('28 - Dando consultoria.MOV', 0.0, 'propio: 28 consultoría s0 (el 57 usa s1, el 58 s2,6)'))  # "Hoy tenemos una consultoría"
 t('29a', V(50.34), V(51.56), v('29 - Amorasana.mp4', 3.4, 'anuncio: 29 Amorasana s3 (su texto desenfocado; el 59 usa s0,5)', zonas=[(120, 840, 840, 220, 30)]))  # "que ayuda a marcas de suplementos"
 t('29b', V(51.56), V(52.82), v('29 - Pure.mp4', 6.3, 'anuncio: 29 Pure s6 (la doctora con el producto; sus palabras desenfocadas)', zonas=[(140, 1400, 800, 200, 30)]))  # "a ganarse la misma confianza"
 t('30a', V(52.82), V(53.50), v('30 - Infografia.mp4', 1.0, 'propio: 30 infografía s1 ("Se ven igual de bien")'))      # "para que sus"
 t('30b', V(53.50), V(54.20), v('30 - Infografia.mp4', 9.0, 'propio: 30 infografía s9 ("Por dentro, no.")'))          # "clientes los elijan."
 M = '31 - Collage mentores %d %s.mp4'
-t('31', V(54.20), V(58.06), Cuadricula([(0.00, v(M % (1, 'Jaime'), 10.0, 'video: 31 mentor Jaime'), 0, 0),
-                                        (0.90, v(M % (2, 'Felipe'), 10.0, 'video: 31 mentor Felipe'), W // 2, 0),
-                                        (1.60, v(M % (3, 'Julio'), 10.0, 'video: 31 mentor Julio'), 0, H // 2),
-                                        (2.30, v(M % (4, 'Hanah'), 10.0, 'video: 31 mentor Hanah'), W // 2, H // 2)]),
-  grande([('9', 3.18, 'v', 330), ('MARCAS', 3.18, 'b', 150)], y0=330))                                                  # "Con lo que aprendí de ese mentor y los que vinieron después, hoy acompañamos a nueve marcas."
-t('32a', V(58.06), V(59.00), v('32 - Perfil de Instagram.mp4', 0.3, 'propio: 32 perfil de IG s0'))                   # "Y por fin puedo explicar"
-t('32b', V(59.00), V(60.18), v('32 - Perfil de Instagram.mp4', 2.0, 'propio: 32 perfil de IG s2 (la grilla)'))       # "qué es lo que estoy construyendo"
+t('31', V(54.20), V(58.06), Cuadricula([(0.00, v(M % (1, 'Jaime'), 10.0, 'video: 31 mentor Jaime'), 0, 0, 0),
+                                        (0.90, v(M % (2, 'Felipe'), 10.0, 'video: 31 mentor Felipe'), W // 2, 0, 640),
+                                        (1.60, v(M % (3, 'Julio'), 10.0, 'video: 31 mentor Julio'), 0, 1, 375),
+                                        (2.30, v(M % (4, 'Hanah'), 10.0, 'video: 31 mentor Hanah'), W // 2, 1, 250)]))   # v04: "9 marcas" va como clave del subtítulo                                                  # "Con lo que aprendí de ese mentor y los que vinieron después, hoy acompañamos a nueve marcas."
+t('32a', V(58.06), V(59.00), v('32 - Perfil de Instagram.mp4', 0.3, 'propio: 32 perfil de IG s0', encaje=(0.6, 90)))                   # "Y por fin puedo explicar"
+t('32b', V(59.00), V(60.18), v('32 - Perfil de Instagram.mp4', 2.0, 'propio: 32 perfil de IG s2 (la grilla)', encaje=(0.6, 90)))       # "qué es lo que estoy construyendo"
 t('33', V(60.18), V(61.28), v('33 - Etretat hacia atras.MOV', 0.0, 'propio: 33 Étretat'))                              # "y el propósito detrás."
 t('34a', V(61.28), V(61.94), v('34 - Create cortes rapidos.mp4', 17.5, 'anuncio: 34 Create, el logo del final (sin el 30% OFF)', subir=420))   # "Ayudar a las marcas"
 t('34b', V(61.94), V(62.52), v('34 - Create piscina.mp4', 3.0, 'anuncio: 34 Create piscina s3 (la oferta desenfocada)', zonas=[(250, 250, 580, 740, 34)]))  # "de salud"
@@ -312,7 +313,7 @@ GUION = [                                     # v04: tarjetas normales (más lar
  'Veía en esa *persona', 'cualidades y *habilidades', 'que me *gustaban.',
  'Básicamente *confiaba', 'en quien estaba *detrás.',
  'Hoy tenemos una *consultoría', 'que ayuda a marcas de *suplementos', 'a ganarse la misma *confianza', 'para que sus clientes los *elijan.',
- 'Con lo que *aprendí', 'de ese *mentor', 'y los que vinieron *después,', 'hoy *acompañamos', 'a nueve marcas.',
+ 'Con lo que *aprendí', 'de ese *mentor', 'y los que vinieron *después,', 'hoy *acompañamos', 'a ~ *9_marcas.',
  'Y por fin puedo *explicar', 'qué es lo que estoy *construyendo', 'y el propósito *detrás.',
  'Ayudar a las marcas de *salud', 'a generar un gran *impacto', 'con sus *productos.',
  # cierre
