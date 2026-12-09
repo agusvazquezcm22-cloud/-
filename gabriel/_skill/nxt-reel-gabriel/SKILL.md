@@ -84,6 +84,14 @@ Correcciones: se entregan con el número del LUGAR de la web, `GABRIEL_NN_correc
 
 Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápidos… dinamismo más dopamínico full". Algo nuevo en pantalla cada ≤ 1,7 s (promedio ~0,7 s): golpe de zoom, cambio de vista, apoyo nuevo, X roja, sonido. Vistas en `sh['gab']`: `'GABZ'` (Gabriel a pantalla completa, alterna 1,15× normal / 1,45× cerrado, la cara arriba de los subtítulos), `'DIV'` (apoyo arriba, Gabriel abajo), `'BUR'` (apoyo a pantalla completa, Gabriel en burbuja redonda) y `None` (apoyo solo). Sin cifras: solo imágenes que muestran lo que dice. Desenfoques siempre chicos (≤ ~7 % del cuadro). Llamado "agenda/reserva" → `tarjeta_agenda`. Plantilla: `57/gabriel57_v02.py`.
 
+## Feedback de Agus sobre el 57 (2026-12-09): "que no vuelva a pasar"
+
+"Las palabras en negro con el fondo sacarlo, hay partes que en la burbuja sale mal y los subtítulos tapan la cara del chico… que no vuelva a pasar… y agregar overlays film".
+- **Nada de palabras sobre caja negra** (las etiquetas `T_` y las pastillas oscuras de los gráficos). Los subtítulos ya dicen la palabra. Si hace falta nombrar a alguien, texto sin caja.
+- **Los subtítulos nunca tapan una cara** (ni la de Gabriel ni la de la gente del b-roll). El motor los ubica solo, tarjeta por tarjeta, lejos de las caras detectadas; mirar `salida/caras.log` antes de entregar.
+- **La burbuja** siempre con la cara de Gabriel centrada y entera, mismo tamaño en todo el video, en una esquina que no tape otra cara ni el subtítulo.
+- **Film overlays** (film burns reales de Agus) en los cambios de sección, variados, cortos, con el pico de luz en el corte y debajo de los subtítulos. IDs de Drive: 16mm_Film_Burn_1/4/11/14, Film_Burn_No_Sprocket_4/5/7, Film_Burn_7_h, Film_Burn_8_h (ver historial del 57).
+
 ## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
 
 Gabriel, 2026-11-29: "55 y 56 son pantalla dividida". Esos crudos no tienen verde: Gabriel está en su cuarto con la tele detrás. En `sh['gab']`: `'DIV'` = una mitad con el video de la marca y la otra con Gabriel tal cual (línea blanca fina en y 960, subtítulos sobre la línea con `SUB.update(...)`); `'GAB'` = Gabriel a pantalla completa; `None` = el video a pantalla completa (revelación, momentos fuertes). `DIV_CRUDO_Y` elige qué filas del crudo se ven abajo (55: el valor por defecto; 56: 430). Se turnan video arriba / Gabriel arriba / pantalla completa. No se usa la rotación CI/CD/C. Plantillas: `55/gabriel55_v01.py`, `56/gabriel56_v01.py`.
