@@ -4,24 +4,6 @@
   "fecha": "2026-12-09",
   "videos": [
     {
-      "n": 10,
-      "titulo": "Video 40",
-      "version": "corrección",
-      "archivo": "videos/gabriel/video-40-correccion.mp4"
-    },
-    {
-      "n": 11,
-      "titulo": "Video 41",
-      "version": "corrección",
-      "archivo": "videos/gabriel/video-41-correccion.mp4"
-    },
-    {
-      "n": 12,
-      "titulo": "Video 42",
-      "version": "v01",
-      "archivo": "videos/gabriel/video-42-v01.mp4"
-    },
-    {
       "n": 13,
       "titulo": "Video 43",
       "version": "v01",
@@ -46,7 +28,7 @@
       "archivo": "videos/gabriel/video-46-correccion.mp4"
     },
     {
-      "n": 17,
+      "n": 20,
       "titulo": "Video 47",
       "version": "v01",
       "archivo": "videos/gabriel/video-47-v01.mp4"
@@ -64,7 +46,7 @@
       "archivo": "videos/gabriel/video-49-v01.mp4"
     },
     {
-      "n": 20,
+      "n": 17,
       "titulo": "Video 50",
       "version": "v01",
       "archivo": "videos/gabriel/video-50-v01.mp4"
@@ -82,13 +64,13 @@
       "archivo": "videos/gabriel/video-52-v01.mp4"
     },
     {
-      "n": 23,
+      "n": 24,
       "titulo": "Video 53",
       "version": "v01",
       "archivo": "videos/gabriel/video-53-v01.mp4"
     },
     {
-      "n": 24,
+      "n": 23,
       "titulo": "Video 54",
       "version": "v01",
       "archivo": "videos/gabriel/video-54-v01.mp4"
@@ -111,5 +93,6 @@
       "version": "v01",
       "archivo": "videos/gabriel/video-57-v01.mp4"
     }
-  ]
+  ],
+  "grupo": "https://chat.whatsapp.com/GrLyGArEOiQ2ezX7a37M7c"
 }
