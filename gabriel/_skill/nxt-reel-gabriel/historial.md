@@ -2,6 +2,11 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · Video 58 · variante del 57 con la segunda referencia (sin pantalla dividida)
+
+- Carpeta "Video 58": Hook1 y Video2 nuevos ("si cada vez que tus ventas bajan, tu agencia te dice que hay que subir el presupuesto…"); Video3–13 = los mismos archivos del 57, en otro orden ("La que impacta" segunda, "La más común" tercera). Se le avisó a Agus.
+- v01 (55,5 s, ~22 min de trabajo): 22 tomas `GABZ`, 13 en "tarjeta" (clase `Carta` en el config: apoyo en tarjeta redondeada sobre copia desenfocada y oscura), el resto apoyo a pantalla completa; 57 tomas, promedio 0,97 s; 6 film burns; `tarjeta_agenda`. Reutiliza los segundos de anuncios del 57 (se va a notar parecido). Versión web en `scratchpad/web_subir/nuevos/video-58-v01.mp4`.
+
 ## 2026-12-09 · Video 57 · ESTILO NUEVO, dinámico (referencia de Agus)
 
 Agus mandó un reel de referencia (cafeteras de lujo: hablado a cámara con acercamientos en cada frase y apoyos cada 1–3 s en tres formatos) y pidió para el 57: "solo imágenes de apoyo (no habla de cifras), más impactos, cortes más rápidos, dinamismo dopamínico full".
