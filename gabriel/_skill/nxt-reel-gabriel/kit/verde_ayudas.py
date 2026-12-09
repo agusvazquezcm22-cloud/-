@@ -223,3 +223,189 @@ def contador_toma(valor, t0, cy=420, caja=True, **kw):
         c(pil, tl, 540, cy)
     f.caja_titulo = (540 - 500, cy - tam, 540 + 500, cy + tam)
     return f
+
+
+# ------------------------------------------------------------ cierre "Seguir -> Siguiendo" (Agus, 2026-11-29: "el vector de seguirme como venimos haciendo con todos los clientes")
+AVATAR_GABRIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avatar_gabriel_ig.png')   # su foto real de Instagram (Torre Eiffel), pedido de Gabriel 2026-11-30
+_av_cache = {}
+
+
+def _avatar(d):
+    if d not in _av_cache:
+        a = Image.open(AVATAR_GABRIEL).convert('RGBA').resize((d, d), Image.LANCZOS)
+        bg = Image.new('RGBA', (d, d), (236, 236, 231, 255)); bg.alpha_composite(a)
+        m = Image.new('L', (d * 4, d * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, d * 4 - 1, d * 4 - 1), fill=255)
+        bg.putalpha(m.resize((d, d), Image.LANCZOS)); _av_cache[d] = bg
+    return _av_cache[d]
+
+
+def _check(d, cx, cy, r, color):
+    d.line([(cx - r, cy), (cx - r * 0.3, cy + r * 0.7), (cx + r, cy - r * 0.7)], fill=color, width=max(3, int(r * 0.42)), joint='curve')
+
+
+def tarjeta_seguir(t0=0.0, cy=470, toque=0.72, nombre='Gabriel Monsalve', usuario='@gabriel.growthp'):
+    """Tarjeta de perfil (sin logo de Instagram, sin cursor): pildora blanca, avatar redondo con aro verde, nombre + verificado,
+    @usuario y boton verde "Seguir". Entra subiendo 26 px con fundido de 0,18 s; a los `toque` s hay un toque (onda blanca, el boton se hunde)
+    y pasa a "✓ Siguiendo" gris. Queda hasta el final de la toma. Uso: toma(..., GAB, tarjeta_seguir(t0=0.1))."""
+    Wc, Hc, R = 900, 170, 85
+    def f(pil, tl, T):
+        t = tl - t0
+        if t < 0: return
+        a = min(1.0, t / 0.18); dy = int(26 * (1 - ease(a)))
+        capa = Image.new('RGBA', (Wc + 40, Hc + 40), (0, 0, 0, 0))
+        sh = Image.new('RGBA', capa.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((20, 26, 20 + Wc, 26 + Hc), R, fill=(0, 0, 0, 90))
+        capa.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        d = ImageDraw.Draw(capa); x0, y0 = 20, 20
+        d.rounded_rectangle((x0, y0, x0 + Wc, y0 + Hc), R, fill=(255, 255, 255, 250))
+        av = 128; ax, ay = x0 + 22, y0 + (Hc - av) // 2
+        d.ellipse((ax - 6, ay - 6, ax + av + 6, ay + av + 6), fill=VERDE)
+        d.ellipse((ax - 2, ay - 2, ax + av + 2, ay + av + 2), fill=(255, 255, 255))
+        capa.alpha_composite(_avatar(av), (ax, ay))
+        tx = ax + av + 26
+        fn = font(40); d.text((tx, y0 + 52), nombre, font=fn, fill=TINTA, anchor='lm')
+        vx = tx + fn.getlength(nombre) + 26; vy = y0 + 52
+        d.ellipse((vx - 15, vy - 15, vx + 15, vy + 15), fill=(0, 149, 246)); _check(d, vx - 1, vy + 1, 8, (255, 255, 255))
+        d.text((tx, y0 + 108), usuario, font=font(34, 'SemiBold'), fill=(110, 110, 115), anchor='lm')
+        hecho = t >= toque
+        bw, bh = 250, 86; bx1 = x0 + Wc - 34; bx0 = bx1 - bw; by0 = y0 + (Hc - bh) // 2
+        k = 0.0
+        if toque <= t < toque + 0.16: k = math.sin((t - toque) / 0.16 * math.pi)
+        s = 1 - 0.07 * k; cxb, cyb = (bx0 + bx1) / 2, by0 + bh / 2
+        b = (cxb - bw / 2 * s, cyb - bh / 2 * s, cxb + bw / 2 * s, cyb + bh / 2 * s)
+        if hecho:
+            d.rounded_rectangle(b, 22, fill=(232, 232, 236))
+            fb = font(33); lab = 'Siguiendo'; lw = fb.getlength(lab) + 38
+            _check(d, cxb - lw / 2 + 12, cyb, 10, (70, 70, 75)); d.text((cxb - lw / 2 + 38, cyb), lab, font=fb, fill=(40, 40, 45), anchor='lm')
+        else:
+            d.rounded_rectangle(b, 22, fill=(44, 110, 73)); d.text((cxb, cyb), 'Seguir', font=font(36), fill=(255, 255, 255), anchor='mm')
+        if toque <= t < toque + 0.45:                      # onda blanca del toque
+            p = (t - toque) / 0.45; rr = 20 + 90 * p
+            onda = Image.new('RGBA', capa.size, (0, 0, 0, 0))
+            ImageDraw.Draw(onda).ellipse((cxb - rr, cyb - rr, cxb + rr, cyb + rr), outline=(255, 255, 255, int(230 * (1 - p))), width=8)
+            capa.alpha_composite(onda)
+        if a < 1: capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
+        px, py = (W - capa.width) // 2, int(cy - capa.height / 2 + dy)
+        pil.paste(capa, (px, py), capa)
+    f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
+    return f
+
+
+def _avion(d, cx, cy, s, color, ancho=None):
+    """Avion de papel de 'Enviar' de Instagram (contorno), centrado en (cx, cy), tamano s."""
+    p = [(cx - s * 0.55, cy - s * 0.42), (cx + s * 0.55, cy - s * 0.42), (cx - s * 0.05, cy + s * 0.55)]
+    d.line(p + [p[0]], fill=color, width=ancho or max(3, int(s * 0.11)), joint='curve')
+    d.line([(cx - s * 0.55, cy - s * 0.42), (cx - s * 0.12, cy + s * 0.02), (cx + s * 0.55, cy - s * 0.42)], fill=color, width=ancho or max(3, int(s * 0.09)))
+    d.line([(cx - s * 0.12, cy + s * 0.02), (cx - s * 0.05, cy + s * 0.55)], fill=color, width=ancho or max(3, int(s * 0.09)))
+
+
+def _avion_img(s, color, ancho=None):
+    """Avion de papel apuntando arriba a la derecha, como el icono de Enviar de Instagram."""
+    c = Image.new('RGBA', (int(s * 1.8), int(s * 1.8)), (0, 0, 0, 0))
+    _avion(ImageDraw.Draw(c), c.width / 2, c.height / 2, s, color, ancho)
+    return c.rotate(-100, resample=Image.BICUBIC)
+
+
+def tarjeta_compartir(t0=0.0, cy=470, toque=1.2, titulo='Compártelo', sub='Envíaselo a quien lo necesita'):
+    """Cierre cuando el llamado es COMPARTIR ("compártelo", "envíale este video", "mándaselo"). Gabriel 2026-11-30: con ese
+    llamado no va su perfil; va algo que refleje que lo compartan. Misma pildora blanca que `tarjeta_seguir`, SIN foto ni @:
+    circulo con el avion de papel de Enviar de Instagram, `titulo` + `sub` en gris, y boton azul "Enviar". Entra subiendo
+    26 px con fundido de 0,18 s; en `toque` el boton se hunde, el avion sale volando hacia arriba a la derecha y el boton
+    pasa a "✓ Enviado" gris. Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque. Uso: toma(..., GAB, tarjeta_compartir(t0=0.1))."""
+    Wc, Hc, R = 900, 170, 85
+    AZUL = (0, 149, 246)
+    def f(pil, tl, T):
+        t = tl - t0
+        if t < 0: return
+        a = min(1.0, t / 0.18); dy = int(26 * (1 - ease(a)))
+        capa = Image.new('RGBA', (Wc + 40, Hc + 40), (0, 0, 0, 0))
+        sh = Image.new('RGBA', capa.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((20, 26, 20 + Wc, 26 + Hc), R, fill=(0, 0, 0, 90))
+        capa.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        d = ImageDraw.Draw(capa); x0, y0 = 20, 20
+        d.rounded_rectangle((x0, y0, x0 + Wc, y0 + Hc), R, fill=(255, 255, 255, 250))
+        av = 128; ax, ay = x0 + 22, y0 + (Hc - av) // 2; acx, acy = ax + av / 2, ay + av / 2
+        d.ellipse((ax, ay, ax + av, ay + av), fill=(240, 242, 245))
+        hecho = t >= toque
+        if not hecho:
+            ic = _avion_img(66, TINTA + (255,)); capa.alpha_composite(ic, (int(acx - ic.width / 2), int(acy - ic.height / 2)))
+        tx = ax + av + 26
+        d.text((tx, y0 + 58), titulo, font=font(44), fill=TINTA, anchor='lm')
+        d.text((tx, y0 + 112), sub, font=font(30, 'SemiBold'), fill=(110, 110, 115), anchor='lm')
+        bw, bh = 220, 86; bx1 = x0 + Wc - 34; bx0 = bx1 - bw; by0 = y0 + (Hc - bh) // 2
+        k = math.sin((t - toque) / 0.16 * math.pi) if toque <= t < toque + 0.16 else 0.0
+        s = 1 - 0.07 * k; cxb, cyb = (bx0 + bx1) / 2, by0 + bh / 2
+        b = (cxb - bw / 2 * s, cyb - bh / 2 * s, cxb + bw / 2 * s, cyb + bh / 2 * s)
+        if hecho:
+            d.rounded_rectangle(b, 22, fill=(232, 232, 236))
+            fb = font(33); lab = 'Enviado'; lw = fb.getlength(lab) + 38
+            _check(d, cxb - lw / 2 + 12, cyb, 10, (70, 70, 75)); d.text((cxb - lw / 2 + 38, cyb), lab, font=fb, fill=(40, 40, 45), anchor='lm')
+            _check(d, acx, acy, 26, (30, 150, 90))
+        else:
+            d.rounded_rectangle(b, 22, fill=AZUL); d.text((cxb, cyb), 'Enviar', font=font(36), fill=(255, 255, 255), anchor='mm')
+        if a < 1: capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
+        px, py = (W - capa.width) // 2, int(cy - capa.height / 2 + dy)
+        pil.paste(capa, (px, py), capa)
+        if toque <= t < toque + 0.6:                     # el avion sale volando desde el boton hacia arriba a la derecha
+            p = (t - toque) / 0.6; e = ease(p)
+            vx = px + cxb + 40 + 260 * e; vy = py + cyb - 30 - 300 * e
+            vuelo = _avion_img(72, AZUL + (int(255 * (1 - p)),), ancho=8)
+            pil.paste(vuelo, (int(vx - vuelo.width / 2), int(vy - vuelo.height / 2)), vuelo)
+    f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
+    return f
+
+
+def _calendario(d, cx, cy, s, color):
+    """Icono de calendario (contorno) centrado en (cx, cy), tamano s."""
+    w = s * 1.0; h = s * 0.92; x0, y0 = cx - w / 2, cy - h / 2 + s * 0.06; lw = max(3, int(s * 0.09))
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=int(s * 0.16), outline=color, width=lw)
+    d.line([(x0, y0 + h * 0.30), (x0 + w, y0 + h * 0.30)], fill=color, width=lw)
+    for k in (0.3, 0.7):
+        d.line([(x0 + w * k, y0 - s * 0.12), (x0 + w * k, y0 + s * 0.08)], fill=color, width=lw)
+    for i in range(3):
+        for j in range(2):
+            px = x0 + w * (0.25 + 0.25 * i); py = y0 + h * (0.55 + 0.24 * j); r = s * 0.05
+            d.ellipse((px - r, py - r, px + r, py + r), fill=color)
+
+
+def tarjeta_agenda(t0=0.0, cy=470, toque=1.2, titulo='Agenda tu auditoría', sub='Análisis de tu embudo de ventas', boton='Agendar', hecho_txt='Agendado'):
+    """Cierre cuando el llamado es AGENDAR ("da click y agenda", video 57, 2026-12-09). Misma pildora blanca que
+    `tarjeta_compartir` (sin foto ni @): circulo con un calendario, `titulo` + `sub` en gris y boton verde `boton`. Entra
+    subiendo 26 px con fundido de 0,18 s; en `toque` hay una onda blanca, el boton se hunde y pasa a "✓ `hecho_txt`" gris
+    y el calendario se vuelve un check verde. Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque."""
+    Wc, Hc, R = 900, 170, 85
+    def f(pil, tl, T):
+        t = tl - t0
+        if t < 0: return
+        a = min(1.0, t / 0.18); dy = int(26 * (1 - ease(a)))
+        capa = Image.new('RGBA', (Wc + 40, Hc + 40), (0, 0, 0, 0))
+        sh = Image.new('RGBA', capa.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((20, 26, 20 + Wc, 26 + Hc), R, fill=(0, 0, 0, 90))
+        capa.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        d = ImageDraw.Draw(capa); x0, y0 = 20, 20
+        d.rounded_rectangle((x0, y0, x0 + Wc, y0 + Hc), R, fill=(255, 255, 255, 250))
+        av = 128; ax, ay = x0 + 22, y0 + (Hc - av) // 2; acx, acy = ax + av / 2, ay + av / 2
+        hecho = t >= toque
+        d.ellipse((ax, ay, ax + av, ay + av), fill=(232, 246, 238) if hecho else (240, 242, 245))
+        if hecho: _check(d, acx, acy, 30, VERDE_OSC)
+        else: _calendario(d, acx, acy, 64, TINTA)
+        tx = ax + av + 26
+        d.text((tx, y0 + 58), titulo, font=font(42), fill=TINTA, anchor='lm')
+        d.text((tx, y0 + 112), sub, font=font(30, 'SemiBold'), fill=(110, 110, 115), anchor='lm')
+        bw, bh = 230, 86; bx1 = x0 + Wc - 34; bx0 = bx1 - bw; by0 = y0 + (Hc - bh) // 2
+        k = math.sin((t - toque) / 0.16 * math.pi) if toque <= t < toque + 0.16 else 0.0
+        s = 1 - 0.07 * k; cxb, cyb = (bx0 + bx1) / 2, by0 + bh / 2
+        b = (cxb - bw / 2 * s, cyb - bh / 2 * s, cxb + bw / 2 * s, cyb + bh / 2 * s)
+        if hecho:
+            d.rounded_rectangle(b, 22, fill=(232, 232, 236))
+            fb = font(33); lw = fb.getlength(hecho_txt) + 38
+            _check(d, cxb - lw / 2 + 12, cyb, 10, (70, 70, 75)); d.text((cxb - lw / 2 + 38, cyb), hecho_txt, font=fb, fill=(40, 40, 45), anchor='lm')
+        else:
+            d.rounded_rectangle(b, 22, fill=(44, 110, 73)); d.text((cxb, cyb), boton, font=font(36), fill=(255, 255, 255), anchor='mm')
+        if toque <= t < toque + 0.45:                      # onda blanca del toque
+            p = (t - toque) / 0.45; rr = 20 + 90 * p
+            onda = Image.new('RGBA', capa.size, (0, 0, 0, 0))
+            ImageDraw.Draw(onda).ellipse((cxb - rr, cyb - rr, cxb + rr, cyb + rr), outline=(255, 255, 255, int(230 * (1 - p))), width=8)
+            capa.alpha_composite(onda)
+        if a < 1: capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
+        px, py = (W - capa.width) // 2, int(cy - capa.height / 2 + dy)
+        pil.paste(capa, (px, py), capa)
+    f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
+    return f

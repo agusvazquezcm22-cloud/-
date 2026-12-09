@@ -3,8 +3,12 @@
 Gabriel recortado del verde, pegado abajo, sobre imagen/video/grafico a pantalla
 completa. Corte seco, marcas rojas, sin subtitulos propios.
 
-Uso:  python3 render_verde.py <config.py> [--prev t1,t2,... [--cols 4 --ancho 540]] [--out archivo.mp4]
+Uso:  python3 render_verde.py <config.py> [--prev t1,t2,... [--cols 4 --ancho 540]] [--out archivo.mp4] [--control] [--rehacer]
 El config define RAW, DUR y SHOTS (ver gabriel/32/gabriel32_v01.py).
+Desde el 57 v03 (2026-12-09), antes de renderizar / --prev / --control corre la PASADA DE CARAS (ver "caras" mas abajo):
+ninguna tarjeta de subtitulos tapa una cara (se corre de lugar o --control falla), 'GABZ' se encuadra solo con la cara arriba
+de los subtitulos y 'BUR' centra la burbuja en su cara y la pone en una esquina libre. Detalle en <video>/salida/caras.log;
+se guarda en salida/caras_<config>.json (--rehacer la fuerza). FILM = [(t_pico, archivo, dur, ganancia)] suma film burns.
 """
 import subprocess, sys, math, os, importlib.util
 import numpy as np, cv2
@@ -95,6 +99,90 @@ def poner_gabriel(dst, fr, lay):
     reg *= (1 - sh[..., None])
     reg = reg * (1 - a[..., None]) + rgb.astype(np.float32) * a[..., None]
     dst[y:y + h, x0:x0 + nw] = reg.astype(np.uint8)
+
+
+# ---------------------------------------------------------------- pantalla dividida (crudos SIN pantalla verde: 55, 56)
+# Gabriel 2026-11-29: "55 y 56 son pantalla dividida". Arriba el video de la marca, abajo Gabriel tal cual sale en el crudo
+# (su cuarto, sin recortar el fondo), separados por una linea blanca fina. Los subtitulos van sobre esa linea.
+#   'DIV' = arriba la fuente de la toma (recorte al centro, o DIV_ANCLA del config), abajo Gabriel.
+#   'GAB' = Gabriel a pantalla completa (el crudo tal cual).
+#   None  = la fuente a pantalla completa, sin Gabriel.
+# El config puede fijar: DIV_Y (alto de la mitad de arriba, 960), DIV_CRUDO_Y (fila del crudo donde empieza la mitad de abajo, 720),
+# DIV_ANCLA (0..1, que parte vertical de la fuente se ve arriba; 0.5 = centro).
+def _cara_recorte(crudo, cx, cy, lado):
+    """Cuadrado del crudo (lado px) centrado en (cx, cy), sin salirse del cuadro."""
+    hh, ww = crudo.shape[:2]; lado = int(min(lado, ww, hh))
+    x0 = int(min(max(cx - lado / 2, 0), ww - lado)); y0 = int(min(max(cy - lado / 2, 0), hh - lado))
+    return crudo[y0:y0 + lado, x0:x0 + lado]
+
+
+_MASC = {}
+
+
+def _mascara_circulo(d):
+    if d not in _MASC:
+        m = np.zeros((d * 4, d * 4), np.uint8); cv2.circle(m, (d * 2, d * 2), d * 2 - 2, 255, -1)
+        _MASC[d] = cv2.resize(m, (d, d), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255.0
+    return _MASC[d]
+
+
+def dividida(fr, crudo, lay, cfg, shot=None, tl=0.0):
+    """Video 57 (crudo sin verde, estilo "talking head" con golpes; 2026-12-09) suma dos vistas, sin cambiar las del 55/56:
+    'GABZ' = Gabriel a pantalla completa ACERCADO (golpe de zoom): shot['zc'] = (x, y) centro de su cara en el crudo,
+             shot['zoom'] = factor (1.35) y shot['zoom1'] = factor al final de la toma (empuje lento; por defecto igual).
+    'BUR'  = la fuente a pantalla completa y Gabriel en un circulo (burbuja) arriba a la derecha (o shot['bur'] = (cx, cy, d)),
+             recortado de su cara (shot['zc']) con aro blanco.
+    Ademas, en 'DIV'/'ARR' cada toma puede fijar shot['cy0'] (fila del crudo donde empieza su mitad) en vez de DIV_CRUDO_Y."""
+    sh = shot or {}
+    if lay == 'GABZ':
+        z0 = sh.get('zoom', 1.35); z1 = sh.get('zoom1', z0); T = max(sh['t1'] - sh['t0'], 1e-6) if 't1' in sh else 1.0
+        z = z0 + (z1 - z0) * min(max(tl / T, 0.0), 1.0)
+        cx, cy = sh.get('zc', (W / 2, H * 0.4))
+        cw, ch = W / z, H / z
+        zy = sh.get('zy', 0.42)                                        # altura (0..1) a la que queda su cara en pantalla
+        x0 = min(max(cx - cw / 2, 0), crudo.shape[1] - cw); y0 = min(max(cy - ch * zy, 0), crudo.shape[0] - ch)
+        M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
+        return cv2.warpAffine(crudo, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    if lay == 'BUR':
+        out = np.ascontiguousarray(fr).copy()
+        bx, by, d = sh.get('bur', BURBUJA_LUGARES[0] + (getattr(cfg, 'BURBUJA_D', BURBUJA_D),))
+        pista = getattr(cfg, '_pista', None)
+        if pista is not None and 'bur_lado' not in sh:          # 57 v03: centrada en su cara, que ocupa la mitad del circulo
+            b = pista.caja(sh['t0'] + tl); lado = sh.get('_bur_lado') or (b[3] - b[1]) / BURBUJA_CARA
+            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + BURBUJA_BAJAR * lado
+        else:
+            cx, cy = sh.get('zc', (W / 2, H * 0.4)); lado = sh.get('bur_lado', 620); cy += lado * 0.12
+        cara = cv2.resize(_cara_recorte(crudo, cx, cy, lado), (d, d), interpolation=cv2.INTER_AREA if lado >= d else cv2.INTER_CUBIC).astype(np.float32)
+        m = _mascara_circulo(d); x0, y0 = int(bx - d / 2), int(by - d / 2)
+        ar = 9; D = d + 2 * ar; ma = _mascara_circulo(D)                     # aro blanco + sombra suave
+        xs, ys = x0 - ar, y0 - ar
+        reg = out[ys:ys + D, xs:xs + D].astype(np.float32)
+        sombra = cv2.GaussianBlur(ma[..., 0], (0, 0), 10)[..., None] * 0.35
+        reg = reg * (1 - sombra); reg = reg * (1 - ma) + 255 * ma
+        out[ys:ys + D, xs:xs + D] = reg.astype(np.uint8)
+        reg = out[y0:y0 + d, x0:x0 + d].astype(np.float32)
+        out[y0:y0 + d, x0:x0 + d] = (reg * (1 - m) + cara * m).astype(np.uint8)
+        return out
+    return _dividida_55(fr, crudo, lay, cfg, shot)
+
+
+def _dividida_55(fr, crudo, lay, cfg, shot=None):
+    """'ARR' = Gabriel arriba y la fuente abajo (la vista "YO ARRIBA" de la guia del 55/56). Cada toma puede fijar
+    shot['ancla'] (0..1: que franja vertical de la fuente se ve en su mitad; 0 = la de arriba) en vez de DIV_ANCLA."""
+    if lay == 'GAB':
+        return np.ascontiguousarray(crudo if crudo.shape[:2] == (H, W) else cv2.resize(crudo, (W, H), interpolation=cv2.INTER_AREA))
+    yd = getattr(cfg, 'DIV_Y', 960); cy0 = (shot or {}).get('cy0', getattr(cfg, 'DIV_CRUDO_Y', 720))
+    anc = (shot or {}).get('ancla', getattr(cfg, 'DIV_ANCLA', 0.5))
+    out = np.empty((H, W, 3), np.uint8)
+    hb = H - yd
+    cy0 = max(0, min(cy0, crudo.shape[0] - hb))
+    if lay == 'DIV':
+        s0 = int(round((H - yd) * anc)); out[:yd] = fr[s0:s0 + yd]; out[yd:] = crudo[cy0:cy0 + hb, :W]
+    else:                                                  # 'ARR': mismo tamano de mitades, invertidas
+        s0 = int(round((H - hb) * anc)); out[:yd] = crudo[cy0:cy0 + yd, :W] if yd == hb else cv2.resize(crudo[cy0:cy0 + hb, :W], (W, yd))
+        out[yd:] = fr[s0:s0 + hb]
+    out[yd - 3:yd + 3] = 255
+    return out
 
 
 # ---------------------------------------------------------------- fuentes de imagen
@@ -419,9 +507,10 @@ def armar_tarjetas(palabras, guion, dur=None, min_tarjeta=0.7, min_clave=0.8, ma
 def subtitulos(pil, t, tarjetas):
     for c in tarjetas:
         if not (c['t0'] <= t < c['t1']): continue
+        ys = c.get('y_sola', SUB['y_sola']); yc = c.get('y_clave', SUB['y_clave'])     # 57 v03: cada tarjeta puede ir en otro lugar (caras)
         if c['clave']:
             kc, hk = _ajustada(c['clave'], SUB['tam_clave'], 'ExtraBold', VERDE)
-            top_clave = SUB['y_clave'] - hk / 2
+            top_clave = yc - hk / 2
             if c['simples']:
                 sc, hs = _ajustada(c['simples'], SUB['tam'], 'SemiBold', (255, 255, 255))
                 cy = top_clave + SUB['solape'] - hs / 2
@@ -433,11 +522,309 @@ def subtitulos(pil, t, tarjetas):
                 capa = kc
                 if e < 0.999: capa = kc.resize((int(kc.width * e), int(kc.height * e)), Image.LANCZOS)
                 if a < 1: capa = capa.copy(); capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
-                pil.paste(capa, (int((W - capa.width) / 2), int(SUB['y_clave'] - capa.height / 2)), capa)
+                pil.paste(capa, (int((W - capa.width) / 2), int(yc - capa.height / 2)), capa)
         else:
             sc, hs = _ajustada(c['simples'], SUB['tam'], 'SemiBold', (255, 255, 255))
-            pil.paste(sc, (int((W - sc.width) / 2), int(SUB['y_sola'] - sc.height / 2)), sc)
+            pil.paste(sc, (int((W - sc.width) / 2), int(ys - sc.height / 2)), sc)
         return
+
+
+# ---------------------------------------------------------------- caras (57 v03, 2026-12-09; vale para todos los videos)
+# Agus sobre el 57 v02: "los subtitulos tapan la cara del chico… intentar sacar todo eso y que no vuelva a pasar" y "hay partes que
+# en la burbuja sale mal". Antes de renderizar (y en --control y --prev) el motor:
+#   1. sigue la cara de Gabriel en el crudo (caras.pista; solo si hay vistas 'GABZ' o 'BUR');
+#   2. 'GABZ': encuadra el zoom para que su cara quede ARRIBA de la franja de subtitulos (sube el zoom si hace falta);
+#   3. 'BUR': burbuja de diametro fijo (BURBUJA_D) centrada en su cara (la cara ~ la mitad del circulo, con hombros) y
+#      puesta en la primera esquina (BURBUJA_LUGARES) que no tapa ninguna cara del video de apoyo ni los subtitulos;
+#   4. subtitulos: arma cada tarjeta SIN subtitulos en varios instantes (cada 0,25 s, cada corte), busca caras y deja la tarjeta
+#      en el primer lugar de SUB_LUGARES donde la linea y la clave (con CARA_MARGEN px de aire) no tocan ninguna cara, ni la
+#      burbuja, ni una tarjeta (caja_titulo). Lo que movio y lo que no pudo ubicar queda en salida/caras.log; si una tarjeta no
+#      tiene lugar libre, --control falla y el render avisa fuerte.
+# Todo se guarda en salida/caras_<config>.json y se rehace solo si cambia el config, el motor o el crudo.
+SUB_LUGARES = [None, (1390, 1415), (1470, 1495), (380, 405), (300, 325)]   # None = (SUB['y_sola'], SUB['y_clave']), el de siempre
+CARA_MARGEN = 30
+CARA_MIN = 56                       # caras mas chicas que esto (gente lejos, al fondo de un anuncio) no cuentan
+BURBUJA_D = 380                     # el mismo diametro en todo el video
+BURBUJA_CARA = 0.50                 # alto de la cara / diametro de la burbuja
+BURBUJA_BAJAR = 0.08                # el recorte baja un poco (entran los hombros)
+BURBUJA_LUGARES = [(W - 236, 336), (236, 336), (W - 236, 1530), (236, 1530)]   # arriba der., arriba izq., abajo der., abajo izq.
+_KIT = os.path.dirname(os.path.abspath(__file__))
+
+
+def _cajas_sub(c, ys=None, yc=None):
+    """Rectangulos (x0, y0, x1, y1) de la tinta de la tarjeta c con la linea en ys / la clave en yc."""
+    ys = SUB['y_sola'] if ys is None else ys; yc = SUB['y_clave'] if yc is None else yc
+    out = []
+    if c['clave']:
+        kc, hk = _ajustada(c['clave'], SUB['tam_clave'], 'ExtraBold', VERDE); kw = kc.width - 120
+        out.append((W / 2 - kw / 2, yc - hk / 2, W / 2 + kw / 2, yc + hk / 2))
+        if c['simples']:
+            sc, hs = _ajustada(c['simples'], SUB['tam'], 'SemiBold', (255, 255, 255)); sw = sc.width - 120
+            b = yc - hk / 2 + SUB['solape']; out.append((W / 2 - sw / 2, b - hs, W / 2 + sw / 2, b))
+    elif c['simples']:
+        sc, hs = _ajustada(c['simples'], SUB['tam'], 'SemiBold', (255, 255, 255)); sw = sc.width - 120
+        out.append((W / 2 - sw / 2, ys - hs / 2, W / 2 + sw / 2, ys + hs / 2))
+    return out
+
+
+def _inter(a, b, m=0.0):
+    """Area de interseccion de a (agrandado m px) con b."""
+    w = min(a[2] + m, b[2]) - max(a[0] - m, b[0]); h = min(a[3] + m, b[3]) - max(a[1] - m, b[1])
+    return max(0.0, w) * max(0.0, h)
+
+
+def _cara_obst(c):
+    """Caja de una cara detectada (la del detector va de la frente al menton), con un poco de aire arriba y en el menton."""
+    w, h = c[2] - c[0], c[3] - c[1]
+    return (c[0] - 0.05 * w, c[1] - 0.10 * h, c[2] + 0.05 * w, c[3] + 0.06 * h)
+
+
+def _caja_burbuja(b, ar=9):
+    bx, by, d = b; r = d / 2 + ar
+    return (bx - r, by - r, bx + r, by + r)
+
+
+def _tarjetas_en(cfg, t0, t1):
+    return [c for c in getattr(cfg, 'SUBS', None) or [] if c['t0'] < t1 and c['t1'] > t0]
+
+
+def _encuadre_gabz(cfg, s):
+    """'GABZ' sin 'zy' en el config: su cara (todo lo que se mueve en la toma) queda arriba de la franja de subtitulos."""
+    p = cfg._pista
+    u = p.union(s['t0'], s['t1']); m = p.mediana(s['t0'], s['t1'])
+    cajas = [b for c in _tarjetas_en(cfg, s['t0'], s['t1']) for b in _cajas_sub(c)] or _cajas_sub(dict(clave='Xg', simples='Xg'))
+    ybot = min(b[1] for b in cajas) - CARA_MARGEN - 20          # donde puede terminar su menton (px de pantalla)
+    ytop = 150                                                  # su frente no sube mas que esto
+    h = u[3] - u[1]; pt, pb = u[1] - 0.06 * h, u[3] + 0.06 * h
+    cx = float((m[0] + m[2]) / 2); cy = float((u[1] + u[3]) / 2)
+    z0 = s.get('zoom', 1.2); z1 = s.get('zoom1', z0); yc = 0.31 * H
+    for _ in range(12):
+        zmax, zmin = max(z0, z1), min(z0, z1)
+        if (pb - pt) * zmax > ybot - ytop:                      # no entra arriba de los subtitulos: menos zoom
+            k = (ybot - ytop) / ((pb - pt) * zmax); z0 *= k; z1 *= k; continue
+        yc = min(0.31 * H, ybot - (pb - cy) * zmax)             # centro de su cara en pantalla
+        yc = max(yc, ytop + (cy - pt) * zmax)
+        zneed = (H - yc) / max(H - cy, 1.0)                     # el recorte no puede salirse del crudo por abajo
+        if zmin < zneed - 1e-3:
+            k = zneed / zmin; z0 *= k; z1 *= k; continue
+        break
+    s.update(zc=(cx, cy), zy=float(yc / H), zoom=float(z0), zoom1=float(z1))
+    return ybot + 8                                             # limite para el menton que mide el detector (8 px de aire)
+
+
+def _ajustar_gabz(cfg, s, limite):
+    """Con el detector sobre el cuadro ya armado (la caja del detector crece con el zoom mas que la de la pista): si su
+    menton (caja de cara agrandada) pasa `limite`, la cara sube lo que falta; si el recorte se sale del crudo, mas zoom."""
+    import caras
+    T = s['t1'] - s['t0']; tls = sorted(set([round(x, 3) for x in np.arange(0.03, T - 0.04, 0.2)] + [max(0.03, T - 0.04)]))   # cada 0,2 s
+    crudos = [np.frombuffer(subprocess.run(leer_crudo(cfg.RAW, s['t0'] + tl, 1), capture_output=True).stdout, np.uint8).reshape(H, W, 3) for tl in tls]
+    for _ in range(6):
+        fondo = []
+        for tl, cr in zip(tls, crudos):
+            fr = dividida(None, cr, 'GABZ', cfg, s, tl)
+            cs = caras.detectar(fr, umbral=0.45, min_alto=60)
+            if cs: fondo.append(max(_cara_obst(c)[3] for c in cs))
+        sobra = max(fondo) - limite if fondo else 0
+        if sobra <= 0: return
+        z0, z1 = s['zoom'], s['zoom1']; yc = s['zy'] * H - sobra - 4
+        cy = s['zc'][1]; zneed = (H - yc) / max(H - cy, 1.0)
+        if min(z0, z1) < zneed:
+            k = zneed / min(z0, z1); z0 *= k; z1 *= k
+        s.update(zy=float(yc / H), zoom=float(z0), zoom1=float(z1))
+
+
+class _Lector:
+    """Cuadros del crudo en orden (para la pasada de caras): un solo ffmpeg que avanza."""
+
+    def __init__(self, raw):
+        self.p = subprocess.Popen(leer_crudo(raw), stdout=subprocess.PIPE); self.k = -1; self.fr = None
+
+    def cuadro(self, k):
+        while self.k < k:
+            b = self.p.stdout.read(W * H * 3)
+            if len(b) < W * H * 3: break
+            self.fr = np.frombuffer(b, np.uint8).reshape(H, W, 3); self.k += 1
+        return self.fr
+
+    def cerrar(self): self.p.kill()
+
+
+def _shot_en(cfg, t):
+    return [s for s in cfg.SHOTS if s['t0'] <= t < s['t1']][0]
+
+
+def _salida(ruta):
+    d = os.environ.get('GAB_SALIDA') or os.path.join(os.path.dirname(os.path.abspath(ruta)), 'salida')
+    os.makedirs(d, exist_ok=True); return d
+
+
+def _clave_prep(cfg, ruta):
+    import hashlib
+    h = hashlib.sha1()
+    for f in (ruta, os.path.join(_KIT, 'render_verde.py'), os.path.join(_KIT, 'verde_ayudas.py'), os.path.join(_KIT, 'caras.py')):
+        h.update(open(f, 'rb').read())
+    st = os.stat(cfg.RAW); h.update(f'{st.st_size}-{int(st.st_mtime)}'.encode())
+    h.update(repr([(c['t0'], c['t1'], c['simples'], c['clave']) for c in getattr(cfg, 'SUBS', None) or []]).encode())
+    h.update(repr([(s['id'], s['t0'], s['t1'], str(s['gab'])) for s in cfg.SHOTS]).encode())
+    h.update(repr((SUB, getattr(cfg, 'SUB_LUGARES', SUB_LUGARES), getattr(cfg, 'BURBUJA_LUGARES', BURBUJA_LUGARES),
+                   getattr(cfg, 'BURBUJA_D', BURBUJA_D))).encode())
+    return h.hexdigest()
+
+
+def preparar(cfg, ruta, forzar=False):
+    """Encuadres por la cara y lugar de cada subtitulo (ver arriba). Devuelve la cantidad de tarjetas sin lugar libre."""
+    import json
+    shots = cfg.SHOTS; subs = getattr(cfg, 'SUBS', None) or []
+    fijas = [s for s in shots if not callable(s['gab'])]
+    usa = {s['gab'] for s in fijas}
+    if usa & {'GABZ', 'BUR'}:
+        import caras
+        cfg._pista = caras.pista(cfg.RAW)
+    sal = _salida(ruta); nombre = os.path.splitext(os.path.basename(ruta))[0]
+    cache = os.path.join(sal, f'caras_{nombre}.json'); clave = _clave_prep(cfg, ruta)
+    d = None
+    if not forzar and os.path.exists(cache):
+        try:
+            d = json.load(open(cache))
+            if d.get('clave') != clave: d = None
+        except Exception:
+            d = None
+    if d is None:
+        d = _pasada_caras(cfg, ruta, clave)
+        json.dump(d, open(cache, 'w'))
+        open(os.path.join(sal, 'caras.log'), 'w').write('\n'.join(d['log']) + '\n')
+    por_id = {s['id']: s for s in shots}
+    for i, v in d['shots'].items():
+        por_id[i].update({k: (tuple(x) if isinstance(x, list) else x) for k, x in v.items()})
+    for c, (ys, yc, lugar) in zip(subs, d['subs']):
+        c['y_sola'], c['y_clave'], c['lugar'] = ys, yc, lugar
+    cfg._caras = d
+    movidas = sum(1 for c in subs if c.get('lugar'))
+    burs = ', '.join('%s %s' % (i, tuple(v['bur'][:2])) for i, v in d['shots'].items() if 'bur' in v)
+    print(f"CARAS: {movidas} tarjetas movidas para no tapar caras, {d['sin_lugar']} sin lugar libre"
+          + (f" · burbujas: {burs}" if burs else '') + f"  (detalle: {os.path.join(sal, 'caras.log')})", flush=True)
+    if d['sin_lugar']:
+        print('!' * 70 + f"\n!!  {d['sin_lugar']} TARJETA(S) TAPAN UNA CARA Y NO HAY LUGAR LIBRE: ver caras.log\n" + '!' * 70, flush=True)
+    return d['sin_lugar']
+
+
+def _pasada_caras(cfg, ruta, clave):
+    import caras
+    shots = cfg.SHOTS; subs = getattr(cfg, 'SUBS', None) or []
+    log = [f'Pasada de caras · {os.path.basename(ruta)}']; res = {}
+    # 2. GABZ: encuadre
+    for s in shots:
+        if s['gab'] == 'GABZ' and 'zy' not in s and getattr(cfg, '_pista', None) is not None:
+            z_cfg = (s.get('zoom'), s.get('zoom1'))
+            _ajustar_gabz(cfg, s, _encuadre_gabz(cfg, s))
+            res[s['id']] = dict(zc=list(s['zc']), zy=s['zy'], zoom=s['zoom'], zoom1=s['zoom1'])
+            if z_cfg[0] and abs(s['zoom'] - z_cfg[0]) > 0.01:
+                log.append(f"GABZ {s['id']}: zoom {z_cfg[0]:.2f} -> {s['zoom']:.2f} para que la cara quede arriba de los subtitulos")
+    # 3. BUR: tamano del recorte y esquina
+    dbur = getattr(cfg, 'BURBUJA_D', BURBUJA_D)
+    for s in shots:
+        if s['gab'] != 'BUR': continue
+        v = {}
+        if getattr(cfg, '_pista', None) is not None and 'bur_lado' not in s:
+            m = cfg._pista.mediana(s['t0'], s['t1']); v['_bur_lado'] = float((m[3] - m[1]) / BURBUJA_CARA)
+        if 'bur' not in s:
+            T = s['t1'] - s['t0']; obst = []
+            for tl in sorted({0.03, T * 0.33, T * 0.66, max(0.03, T - 0.04)}):
+                fr = _fuente(cfg, s, s['t0'] + tl, seq=False)
+                obst += [_cara_obst(c) for c in caras.detectar(fr, umbral=0.45, min_alto=CARA_MIN)]
+            obst += [b for c in _tarjetas_en(cfg, s['t0'], s['t1']) for b in _cajas_sub(c)]
+            if getattr(s.get('texto'), 'caja_titulo', None): obst.append(s['texto'].caja_titulo)
+            mejor = None
+            for n, (bx, by) in enumerate(s.get('bur_lugares') or getattr(cfg, 'BURBUJA_LUGARES', BURBUJA_LUGARES)):   # la toma puede traer los suyos
+                ch = sum(_inter(_caja_burbuja((bx, by, dbur)), o, CARA_MARGEN) for o in obst)
+                if mejor is None or ch < mejor[0] - 1e-6: mejor = (ch, (bx, by, dbur), n)
+                if ch == 0: break
+            v['bur'] = list(mejor[1])
+            if mejor[0] > 0: log.append(f"BUR {s['id']}: NINGUNA esquina libre; la que menos tapa: {mejor[1][:2]}")
+            elif mejor[2] > 0: log.append(f"BUR {s['id']}: burbuja en {mejor[1][:2]} (la primera esquina tapaba una cara o los subtitulos)")
+        s.update({k: (tuple(x) if isinstance(x, list) else x) for k, x in v.items()})
+        if v: res.setdefault(s['id'], {}).update(v)
+    # 4. subtitulos
+    sin_lugar = 0; lugares_sub = []
+    if subs:
+        ks = set(); paso = 0.25; t = 0.03
+        while t < cfg.DUR: ks.add(int(round(t * FPS))); t += paso
+        for s in shots:
+            ks.add(int(round((s['t0'] + 0.03) * FPS))); ks.add(int(round((s['t1'] - 0.04) * FPS)))
+            if isinstance(s['fondo'], Serie):
+                for p0, _ in s['fondo'].partes[1:]:
+                    ks.add(int(round((s['t0'] + p0 + 0.03) * FPS))); ks.add(int(round((s['t0'] + p0 - 0.04) * FPS)))
+        for c in subs: ks.add(int(round((c['t0'] + 0.03) * FPS))); ks.add(int(round((c['t1'] - 0.04) * FPS)))
+        ks = sorted(k for k in ks if 0 <= k < int(round(cfg.DUR * FPS)))
+        print(f'caras: buscando caras en {len(ks)} cuadros sin subtitulos...', flush=True)
+        obst = {}; lector = _Lector(cfg.RAW)
+        for k in ks:
+            t = k / FPS; s = _shot_en(cfg, t); crudo = lector.cuadro(k)
+            fr = componer(cfg, s, t, crudo, seq=False, con_subs=False, con_film=False)
+            o = [('cara', _cara_obst(c)) for c in caras.detectar(fr, umbral=0.45, min_alto=CARA_MIN)]
+            if vista_de(s, t - s['t0']) == 'BUR': o.append(('burbuja', _caja_burbuja(s.get('bur', BURBUJA_LUGARES[0] + (dbur,)))))
+            if getattr(s.get('texto'), 'caja_titulo', None): o.append(('tarjeta', s['texto'].caja_titulo))
+            obst[k] = o
+        lector.cerrar()
+        cand = getattr(cfg, 'SUB_LUGARES', SUB_LUGARES)
+        for c in subs:
+            kk = [k for k in ks if c['t0'] <= k / FPS < c['t1']]
+            mejor = None
+            for n, lg in enumerate(cand):
+                ys, yc = (SUB['y_sola'], SUB['y_clave']) if lg is None else lg
+                cb = _cajas_sub(c, ys, yc)
+                ch = [(k / FPS, q, o) for k in kk for q, o in obst[k] if any(_inter(b, o, CARA_MARGEN) > 0 for b in cb)]
+                area = sum(_inter(b, o, CARA_MARGEN) for k in kk for _, o in obst[k] for b in cb)
+                if mejor is None or area < mejor[0] - 1e-6: mejor = (area, n, ys, yc, ch)
+                if not ch: break
+                if n == 0: primero = ch
+            area, n, ys, yc, ch = mejor
+            txt = f"{c['t0']:6.2f}-{c['t1']:5.2f}  \"{c['simples']} {c['clave'] or ''}\""
+            if area > 0:
+                sin_lugar += 1
+                log.append(f"SIN LUGAR {txt}: tapa {ch[0][1]} en t={ch[0][0]:.2f} {tuple(int(v) for v in ch[0][2])} (se deja en {ys}/{yc})")
+            elif n > 0:
+                log.append(f"movida    {txt}: lugar {n} ({ys}/{yc}) · en el de siempre tapaba {primero[0][1]} en t={primero[0][0]:.2f} {tuple(int(v) for v in primero[0][2])}")
+            lugares_sub.append([ys, yc, n])
+    log.append(f"{sum(1 for x in lugares_sub if x[2])} tarjetas movidas, {sin_lugar} sin lugar libre")
+    return dict(clave=clave, shots=res, subs=lugares_sub, sin_lugar=sin_lugar, log=log)
+
+
+# ---------------------------------------------------------------- film burn (57 v03)
+# FILM = [(t_pico, archivo, dur, ganancia), ...] en el config: quemados de pelicula reales (overlays) en los cambios de seccion.
+# El cuadro mas brillante del archivo cae en t_pico (el corte); entra en 0,35 * dur, sale en el resto, con curva suave;
+# mezcla 'screen' por DEBAJO de los textos y los subtitulos. Si el archivo es mas corto que la ventana, va y vuelve.
+class _Quemado:
+    def __init__(self, t, path, dur, gan, antes=0.35):
+        self.t, self.path, self.dur, self.gan = t, path, dur, gan
+        self.a = dur * antes; self.b = dur - self.a; self.fr = None
+
+    def _cargar(self):
+        w, h = W // 2, H // 2
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', self.path, '-vf', f'fps={FPS},scale={w}:{h}', '-an', '-f', 'rawvideo',
+                              '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        n = len(raw) // (w * h * 3); assert n > 0, f'film burn vacio: {self.path}'
+        self.fr = np.frombuffer(raw[:n * w * h * 3], np.uint8).reshape(n, h, w, 3)
+        self.pico = int(np.argmax(self.fr.reshape(n, -1).mean(1)))
+
+    def aplicar(self, fr, t):
+        if not (self.t - self.a <= t < self.t + self.b):
+            if t >= self.t + self.b: self.fr = None
+            return fr
+        if self.fr is None: self._cargar()
+        n = len(self.fr); per = max(1, 2 * (n - 1)); k = (self.pico + int(round((t - self.t) * FPS))) % per
+        k = k if k < n else per - k
+        e = (t - (self.t - self.a)) / self.a if t < self.t else 1 - (t - self.t) / self.b
+        e = math.sin(min(max(e, 0.0), 1.0) * math.pi / 2) ** 2
+        ov = cv2.resize(self.fr[k], (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) * (self.gan * e / 255.0)
+        a = fr.astype(np.float32) / 255.0
+        return np.clip((1 - (1 - a) * (1 - ov)) * 255.0, 0, 255).astype(np.uint8)
+
+
+def quemar(cfg, t, fr):
+    if not hasattr(cfg, '_film'): cfg._film = [_Quemado(*f) for f in cfg.FILM]
+    for q in cfg._film: fr = q.aplicar(fr, t)
+    return fr
 
 
 # ---------------------------------------------------------------- render
@@ -452,13 +839,15 @@ def _clips(f):
     if isinstance(f, Clip): return [f]
     if isinstance(f, Serie): return [c for _, g in f.partes for c in _clips(g)]
     if isinstance(f, Mitades): return _clips(f.izq) + _clips(f.der)
+    if hasattr(f, 'fuente'): return _clips(f.fuente)          # envoltorios (Carta del 58)
     return []
 
 
-def componer(cfg, shot, t, crudo, seq=True):
+def _fuente(cfg, shot, t, seq=True):
+    """La fuente de la toma (con sus marcas y su `antes`), sin Gabriel ni textos."""
     tl = t - shot['t0']; T = shot['t1'] - shot['t0']
     src = shot['fondo']
-    if isinstance(src, (Clip, Serie, Mitades)):
+    if isinstance(src, (Clip, Serie, Mitades)) or hasattr(src, 'fuente'):
         fr, tr = src.frame(tl, T, seq=seq)
     else:
         fr, tr = src.frame(tl, T)
@@ -474,11 +863,24 @@ def componer(cfg, shot, t, crudo, seq=True):
         if marcas: dibujar_marcas(pil, marcas, tl_m, lambda r: base.a_pantalla(r, tr))
         if shot.get('antes'): shot['antes'](pil, tl, T)
         fr = np.asarray(pil).copy()
-    lay = shot['gab'](tl) if callable(shot['gab']) else shot['gab']
-    if lay: poner_gabriel(fr, crudo, lay)
-    subs = getattr(cfg, 'SUBS', None)
+    return fr
+
+
+def vista_de(shot, tl=0.0):
+    return shot['gab'](tl) if callable(shot['gab']) else shot['gab']
+
+
+def componer(cfg, shot, t, crudo, seq=True, con_subs=True, con_film=True):
+    """con_subs / con_film = False: el cuadro sin subtitulos ni film burn (la pasada de caras mira ese cuadro)."""
+    tl = t - shot['t0']; T = shot['t1'] - shot['t0']
+    fr = _fuente(cfg, shot, t, seq)
+    lay = vista_de(shot, tl)
+    if lay in ('DIV', 'ARR', 'GAB', 'GABZ', 'BUR'): fr = dividida(fr, crudo, lay, cfg, shot, tl)
+    elif lay: poner_gabriel(fr, crudo, lay)
+    if con_film and getattr(cfg, 'FILM', None): fr = quemar(cfg, t, fr)
+    subs = getattr(cfg, 'SUBS', None) if con_subs else None
     if shot.get('texto') or subs:
-        pil = Image.fromarray(fr)
+        pil = Image.fromarray(np.ascontiguousarray(fr))
         if shot.get('texto'): shot['texto'](pil, tl, T)
         if subs: subtitulos(pil, t, subs)
         fr = np.asarray(pil)
@@ -520,7 +922,10 @@ def control(cfg):
     for f, t in usos.items():
         if len(t) > 1 and f in perm: print('  repeticion permitida:', f, t, '-', perm[f])
     print('fuentes distintas:', len(usos), ' tomas:', len(cfg.SHOTS))
-    return not rep and not faltan
+    film = getattr(cfg, 'FILM', None) or []
+    fl = [f for f in film if not os.path.exists(f[1])]
+    if film: print('FILM BURN: %d (%s)' % (len(film), ', '.join('%.2f %s' % (f[0], os.path.basename(f[1])) for f in film)) + (' · NO EXISTEN: %s' % fl if fl else ''))
+    return not rep and not faltan and not fl
 
 
 def leer_crudo(raw, ss=None, n=None):
@@ -539,7 +944,11 @@ def main():
     for a, b in zip(shots, shots[1:]):
         assert abs(a['t1'] - b['t0']) < 1e-6, (a['id'], b['id'])
     if '--control' in sys.argv:
-        sys.exit(0 if control(cfg) else 1)
+        ok = control(cfg)
+        if ok: ok = preparar(cfg, sys.argv[1], forzar='--rehacer' in sys.argv) == 0     # 57 v03: ninguna tarjeta tapa una cara
+        else: print('CARAS: no se revisan (faltan clips)')
+        sys.exit(0 if ok else 1)
+    preparar(cfg, sys.argv[1], forzar='--rehacer' in sys.argv)
     if '--prev' in sys.argv:
         ts = [float(x) for x in sys.argv[sys.argv.index('--prev') + 1].split(',')]
         out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'prev.jpg'

@@ -110,6 +110,15 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 
 "Los emojis que aplicaste están muy bien… que estén abajo del texto, la clave… en un costadito a la derecha, entre medio de priorizas y vender… en conjunto al texto, que no quede en el aire". Cada ícono 3D va pegado al bloque del subtítulo: a la derecha de la línea más ancha, a la altura del espacio entre la línea chica y la palabra clave verde, del tamaño de la clave. Si no entra a la derecha, a la izquierda. Nunca flotando en otro lugar de la pantalla. Lo hace `_kit/icono_sub.py` (usa la tarjeta de subtítulo que se ve en ese momento, ya acomodada por las caras; tamaño 0,9× la palabra clave; entra girando con la palabra verde y se va con el subtítulo).
 
+## Estilo del 60 (referencia de Agus, 2026-12-09)
+
+Mismo anuncio que 57–59 desde otro ángulo (Hook1 nuevo "Vender suplementos es de los negocios más rentables…", Video2–13 = archivos del 57; orden de la carpeta del 60: señal 1 ingresos y margen, señal 2 la más común, señal 3 la más engañosa).
+- **Palabras grandes DETRÁS de Gabriel** (`_kit/detras.py`, recorte de persona con `_kit/modelos/selfie_segmenter.tflite`, Apache 2.0): "3 SEÑALES", "SEÑAL 1/2/3" como capítulos, "20 MINUTOS" en la oferta. En esas tomas el plano se abre para que la cabeza no tape las letras y los subtítulos bajan.
+- **Gráficos 3D propios** sobre fondo noche: pilares que crecen y se hunden en rojo (margen), grilla de frascos donde se encienden las 10 marcas del mes, esfera que escanea el embudo (Anuncio → Página → Compra → Recompra).
+- Tomas propias de Gabriel y anuncios que NO usan 57, 58 ni 59; marca desenfocada en las ofertas agresivas; film burns solo en los 4 cambios de sección; cierre `cta3d`.
+- Sonidos: receta 3 con 20 eventos (ver Sonido).
+- Para renderizar: `pip install mediapipe` y `apt-get install -y libegl1 libgles2` (el recorte de persona).
+
 ## Estilo del 59 v03 (referencia de Agus: anuncio de Felipe Vergara, 2026-12-09)
 
 "Para el 59 quiere esta onda pero con nuestros subtítulos y el mismo dinamismo". La referencia: cabeza parlante como base; íconos/logos 3D que aparecen y flotan delante de él cuando los nombra; grabaciones de pantalla que se desplazan (paneles, páginas, artículos) a pantalla completa; una tarjeta de gráfico "tech" con una palabra grande (hexágono brillante); b-roll de manos con el celular para "comunidad"; cortes cada ~1,5–2,5 s; llamado con una mano/cursor animado que toca. En Gabriel: `GABZ` de base, íconos 3D propios (sin logos ajenos inventados), capturas reales desplazándose, nuestros subtítulos y `cta3d`.
@@ -258,6 +267,12 @@ Agus: "los sonidos, clave". Van siempre, con el estilo del video 31.
   - **Todo 3 dB más bajo** que la receta del 31: cada efecto queda entre 19 y 23 dB por debajo del pico de la voz (`BAJAR = 3.0` en `sonido_verde.py`; `montar(..., bajar=0)` reproduce lo anterior).
   - Nunca pitidos; nunca el mismo sonido muchas veces seguidas; sin risers.
   - Para elegir un sonido nuevo del paquete, medirlo antes: si tiene un tono sostenido (planitud espectral ≈ 0 y más de 1 s), no va de fondo.
+- **Receta 3** (desde el 60, Agus 2026-12-09: "variar los sonidos y hacerlos un poco más bajos… corregir también los sonidos, que no sean tan invasivos"). La aplica `montar` sola:
+  - **7 dB más bajo** que la receta del 31 (`BAJAR = 7.0`): cada efecto queda 23–27 dB bajo el pico de la voz.
+  - **Nunca dos efectos a menos de 0,9 s** (`SEPARAR`, `_aliviar`): queda el más fuerte (golpe > transición > el resto). Una ráfaga de tomas suena una sola vez. El 57 pasó de 86 efectos a 41, el 58 de 90 a 43, el 59 de 99 a 40.
+  - **Nunca el mismo archivo en dos efectos seguidos** (`_variar`): clics, bops, whooshes de plano, transiciones y fotos rotan dentro de su familia y se reparten. Los whooshes de plano suman `Granular Combo (10)` y `Fast B.Music Transition (1)` (0–0,8 s) a los tramos de `Granular Combo (13)`. Dos golpes seguidos: el segundo pasa a whoosh de plano.
+  - Video nuevo: pocos eventos desde el guion (el 60 tiene 20: cambios de sección, palabras grandes, gráficos 3D y el llamado). Sin golpe por cada corte, sin glitch salvo que haya un tachado.
+  - `montar(..., separar=0, variar=False)` deja una lista ya curada a mano como está (así queda el 60).
 - **Qué va dónde** (como quedó en el 32):
   - Cambio de capítulo → transición: `Momo WOOSH 3` o `slow woosh` + capa de aire (`Granular Combo (13)`), alternando las cuatro combinaciones.
   - Entrada de un gráfico, una tarjeta o un clip → textura corta sola (`Granular Combo (13)`, cinco tramos que rotan), no en todos los cortes.

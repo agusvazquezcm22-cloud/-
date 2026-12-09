@@ -2,6 +2,13 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-09 · Video 60 v01 + sonidos nuevos del 57, 58 y 59 (receta 3)
+
+- 60 v01 entregado (`GABRIEL_60.mp4`, web `video-60-v01.mp4`, n 30): palabras grandes detrás de Gabriel, gráficos 3D propios, clips y anuncios que no usan 57–59, 20 efectos de sonido.
+- Pedido de Agus: "variar los sonidos y hacerlos un poco más bajos… que no sean tan invasivos". Receta 3 en `_kit/sonido_verde.py`: 7 dB más bajo que la receta del 31, nunca dos efectos a menos de 0,9 s, nunca el mismo archivo dos veces seguidas.
+- 57, 58 y 59 remezclados con la receta 3 sobre la misma imagen (sin volver a renderizar): `GABRIEL_57/58/59_correccion.mp4` y web `video-57/58/59-v02.mp4`.
+- Ojo para el 61: en "14 - Evento Madrid 1" el que expone no parece Gabriel; "32 - Perfil de Instagram" choca con los subtítulos.
+
 ## 2026-12-09 · 57 v04 y 58 v02 (feedback de Agus)
 
 - Fuera la toma de Gabriel en el gimnasio en "miedo de que se caiga": 57 → de noche frente a sus pantallas + primer plano pensativo junto al río; 58 → serio mirando la laptop + acercamiento a su cara preocupada.

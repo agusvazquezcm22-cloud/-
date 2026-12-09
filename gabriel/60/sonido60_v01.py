@@ -49,4 +49,4 @@ EVENTOS = [
 ]
 EVENTOS.sort(key=lambda e: e['t'])
 if __name__ == '__main__':
-    print('\n'.join(montar(f'{A}/dl/crudo60.mp4', sys.argv[1], sys.argv[2], EVENTOS, DUR, SON, fundido=0.12, bajar=max(BAJAR, 7.0))[-8:]))
+    print('\n'.join(montar(f'{A}/dl/crudo60.mp4', sys.argv[1], sys.argv[2], EVENTOS, DUR, SON, fundido=0.12, bajar=max(BAJAR, 7.0), separar=0, variar=False))   # ya curado a mano: la receta 3 no lo toca[-8:]))
