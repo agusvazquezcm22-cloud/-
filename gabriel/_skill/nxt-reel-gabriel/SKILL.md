@@ -106,6 +106,18 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 - "Un b-roll que está mal puesto": Gabriel en el gimnasio con las manos en la boca NO va en "miedo de que se caiga" (el anuncio). Sus tomas tienen que mostrar lo que dice (preocupado mirando la laptop/el celular). Sus b-rolls propios tampoco se repiten entre variantes (57, 58, 59 usan tomas distintas de él).
 - El llamado final ("hacé click", "agendá"): animación estilo After Effects 3D, premium, "no tan Claude": botón/tarjeta con volumen que entra en perspectiva, luz que la recorre, cursor realista que la presiona en profundidad, destello y cambio a "✓ Agendado". Va en `_kit/cta3d.py` (`cta3d`), en lugar de la `tarjeta_agenda` plana.
 
+## Correcciones de Gabriel en la web sobre 57–61 (2026-12-10) · valen para todos
+
+- **Colores originales, siempre.** "El video original no tiene esos colores". Sus tomas de iPhone son HDR (HLG, bt2020, 10 bits): el motor las convierte solo (`hdr_a_sdr` en `render_verde.py`, tonemap después del escalado). Nunca `eq`/`colorbalance`/igualar tono a sus tomas: si una toma no pega con el resto, se cambia la toma, no el color.
+- **En los anuncios (57–60 y cualquier "agenda/click") nada de b-rolls de su vida personal** (París, torre Eiffel, aeropuerto, balcón, gimnasio, viajes): "no hace sentido". Sus tomas de trabajo (videollamada, consultoría, compu) solo si muestran lo que dice.
+- **Nunca 3 b-rolls en 1 segundo** (cada uno ≥ ~0,5 s). Tampoco el mismo b-roll dos veces seguidas con otro zoom (61: aeropuerto ×3).
+- **Sin rótulos "ILUSTRATIVO"** en ningún gráfico.
+- **Los subtítulos quemados de un b-roll no se cruzan con los nuestros** ("This is…" debajo de nuestra línea confunde): otro clip o su texto desenfocado.
+- **El b-roll tiene que mostrar exactamente lo que dice**: confianza = comunidad, evento de marca, clientes reales, regalar producto; comprar = alguien comprando de verdad; margen = margen (no una sartén); nicho saturado = feria/góndola llena de marcas; plan de acción = su imagen "El plan de 6 meses" (`scratchpad/feedback/adjuntos_1210/57_plan_a/archivo`), legible.
+- **En el gancho se lo tiene que ver a él** (59: nada de b-rolls antes del segundo 2).
+- **La última palabra entera**: mirar la forma de onda del final de cada parte del crudo; si el archivo corta en medio de la palabra (61: "productos"), se completa la cola (`armar61.py`, SUF=_v05).
+- **Links de Instagram**: Instagram está bloqueado en la sesión; no se baja por otro lado. Se pide el archivo y mientras va un reemplazo con su propio material (61: zoom a su reel de Celsius en la grilla del perfil).
+
 ## Íconos 3D pegados al subtítulo (Agus, 2026-12-09)
 
 "Los emojis que aplicaste están muy bien… que estén abajo del texto, la clave… en un costadito a la derecha, entre medio de priorizas y vender… en conjunto al texto, que no quede en el aire". Cada ícono 3D va pegado al bloque del subtítulo: a la derecha de la línea más ancha, a la altura del espacio entre la línea chica y la palabra clave verde, del tamaño de la clave. Si no entra a la derecha, a la izquierda. Nunca flotando en otro lugar de la pantalla. Lo hace `_kit/icono_sub.py` (usa la tarjeta de subtítulo que se ve en ese momento, ya acomodada por las caras; tamaño 0,9× la palabra clave; entra girando con la palabra verde y se va con el subtítulo).

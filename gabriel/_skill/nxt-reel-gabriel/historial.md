@@ -2,6 +2,10 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-10 · Correcciones de Gabriel en la web: 57–61 (45 notas)
+- Motor: sus tomas de iPhone son HDR (HLG); se leían sin convertir y salían lavadas ("el video original no tiene esos colores"). `hdr_a_sdr` en `render_verde.py` las pasa a SDR (tonemap hable después del escalado). Arregla 57 (río, trabajando, mentoría), 58 y 61 (16b y todas sus tomas .MOV).
+- **61 v05** (`61/gabriel61_v05.py` + `sonido61_v03.py`, sobre la v04): gym con sus colores originales (fuera el eq de la v02) y su toma nueva IMG_2057 (se sienta y empieza) en vez del mismo gym más cerca; el aeropuerto ya no se repite con zoom (aeropuerto → Jaime en la laptop s4,5 → balcón tomando café s9,6); perfil de IG → zoom a su reel de Celsius de la grilla (`ZoomReel`), hasta que pasen el archivo del reel del link (Instagram bloqueado); "productos" entero: `armar61.py` con SUF=_v05 (la voz en off termina en medio de la "s": archivo entero + 0,12 s de esa "s" que se apaga), todo lo que sigue +0,233 s (DUR 75,367).
+
 ## 2026-12-09 · 61 v04 · `61/gabriel61_v04.py` + `sonido61_v02.py`
 Agus sobre la v03: "sale todo muy rápido. Las palabras en el medio, después abajo, después arriba, no queda bien. Hacelo tipo más film overlays (las transiciones)… mismo subtítulo, pero en las palabras claves esa como iluminación, con esta misma fuente y este mismo color, como con Antonio y otros clientes".
 - Subtítulos en un solo lugar (abajo, 1390/1415, `SUB_LUGARES = [None]`) y tarjetas normales de Gabriel: 135 → 77 tarjetas, mínimo 0,7 s y la clave 0,8 s; líneas blancas largas partidas para que ninguna baje de 79 px.
