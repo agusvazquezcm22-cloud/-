@@ -228,8 +228,35 @@ class Lienzo:
         return ((x - vx) * s, (y - vy) * s, w * s, h * s)
 
 
+_TRANSF = {}
+
+
+def transferencia(path):
+    """color_transfer del primer stream de video (cacheado). 'arib-std-b67' = HLG (iPhone HDR), 'smpte2084' = PQ."""
+    if path not in _TRANSF:
+        try:
+            r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer',
+                                '-of', 'csv=p=0', path], capture_output=True, text=True, timeout=30)
+            _TRANSF[path] = r.stdout.strip().strip(',')
+        except Exception:
+            _TRANSF[path] = ''
+    return _TRANSF[path]
+
+
+def hdr_a_sdr(path):
+    """Gabriel (12/2026): "el video original no tiene esos colores". Sus tomas de iPhone son HDR (HLG, bt2020, 10 bits) y
+    pasarlas a rgb24 sin convertir las dejaba lavadas y con otro tono. Devuelve la cadena de ffmpeg que las lleva a SDR
+    bt709 como se ven en el teléfono (tonemap hable, sin desaturar), o '' si el clip ya es SDR. Va DESPUÉS del
+    escalado (a 1080x1920 cuesta +0,4 s cada 30 cuadros; en 4K, +5 s)."""
+    tr = transferencia(path)
+    if tr not in ('arib-std-b67', 'smpte2084'):
+        return ''
+    return (f",format=yuv420p10le,zscale=tin={tr}:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=100,format=gbrpf32le,"
+            f"zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+
+
 class Clip:
-    """Video a pantalla completa (cover), lectura secuencial."""
+    """Video a pantalla completa (cover), lectura secuencial. Las tomas HDR (HLG/PQ) se pasan a SDR con `hdr_a_sdr`."""
 
     def __init__(self, path, ss=0.0, ancla=0.5, vel=1.0, subir=0, encaje=None, entero=None, recorte=None):
         # subir=px: corre el video hacia arriba (su texto queda sobre Gabriel).  encaje=(escala, y): el video entero, mas chico,
@@ -242,9 +269,11 @@ class Clip:
 
     def _cmd(self, ss, n=None):
         pre = "crop=%d:%d:%d:%d," % tuple(self.recorte) if self.recorte else ""
-        vf = f"{pre}setpts=PTS/{self.vel},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*{self.ancla}"
+        hdr = hdr_a_sdr(self.path)
+        vf = f"{pre}setpts=PTS/{self.vel},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*{self.ancla}{hdr}"
         if self.entero is not None:
-            vf = (f"{pre}setpts=PTS/{self.vel},fps={FPS},split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+            pre2 = pre + (hdr[1:] + ',' if hdr else '')            # entero: la conversión antes del split (poco usado)
+            vf = (f"{pre2}setpts=PTS/{self.vel},fps={FPS},split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                   f"gblur=sigma=34,eq=brightness=-0.14[bg];[b]scale={W}:-2[fg];[bg][fg]overlay=0:{int(self.entero)}")
         c = ['ffmpeg', '-v', 'error', '-ss', f'{ss:.3f}', '-i', self.path, '-vf', vf, '-an']
         if n: c += ['-frames:v', str(n)]
