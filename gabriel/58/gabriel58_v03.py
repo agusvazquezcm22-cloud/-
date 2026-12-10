@@ -1,4 +1,7 @@
 """Video 58 · v03 (correcciones de Gabriel en la web, 2026-12-10, sobre la web v02):
+Revisión del coordinador (después del render): 37.83 las gomitas de TONE sin su subtítulo "this & never feeling sk!nny f@t again"
+(se leía a través del desenfoque y quedaba debajo de "anuncio."): borrado con relleno de la remera (57/tone_sin_texto.py),
+empalmado sobre el render (_kit/empalme.py).
 - 2.ª vuelta (revisión a 2 fps antes de entregar; regla de Gabriel: ningún texto de un anuncio a la vista junto al nuestro):
   · 31.4 "confianza": nada de antes y después de cuerpos (Meta no lo acepta): del anuncio de TONE queda SOLO la pareja que
     reacciona, recortada sin las fotos de arriba ni su subtítulo (`entero`). Se reemplaza cuando lleguen los TikToks del evento.
@@ -845,7 +848,7 @@ t('39', 35.0333, 36.1333, vid(f'{SP}/v44/ads/1003093062812851.mp4', 9.25, 'anunc
                               zonas=[(150, 1290, 780, 140, 40), (470, 1360, 240, 200, 40)]), None, X_(0.10, 590, 1560, 170))  # "nadie compró un suplemento"
 t('40', 36.1333, 37.1333, Franja(vid('dudosa', 3.4, 'anuncio-video:2218538318757001 s3 (clienta que duda; v03: cortada arriba de su subtítulo "It could be your body" / "warning you." y 215 px más arriba)'), 0, 700, -215), None)   # "de una marca que no confía"
 t('41', 37.1333, 37.8333, NADA, 'GABZ', z=1.15)                                                                # "aún, por más"
-t('42', 37.8333, 38.8333, vid('tone_frasco', 6.0, 'anuncio-video:1074501345107917 s6 (gomitas de cerca; rótulo desenfocado)', zonas=[(240, 900, 600, 170, 40)]), None,
+t('42', 37.8333, 38.8333, vid(f'{SP}/v48/ads/1074501345107917_sintexto.mp4', 0.5, 'anuncio-video:1074501345107917 s6 (gomitas de cerca, la mano le tapa la cara; revisión del coordinador: su subtítulo "this & never feeling sk!nny f@t again" borrado con relleno de la remera, sin desenfoque: 57/tone_sin_texto.py)'), None,
   X_(0.66, 540, 1450, 230))                                                                                    # "bueno que sea el anuncio"
 # cierre (57 + 3,2667 s)
 t('43', 38.8333, 41.8667, vid(f'{SP}/feedback/prueba_social/58/archivo', 0.0, 'propio: prueba social de Gabriel, una pared de sus auditorías por videollamada (nota nueva de Gabriel en la web v02, 39.0: "aquí iría el video que te compartí en el drive de prueba social"); sus 3,0 s enteros, al 98,5 % para llenar la frase (3,03 s); 130 px más arriba para que las caras de 41,2 s no toquen los subtítulos', vel=0.985, subir=130), None)   # "Después de auditar más de 120 marcas de suplementos en el último año"
