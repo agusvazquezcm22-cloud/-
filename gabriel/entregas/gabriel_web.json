@@ -1,7 +1,7 @@
 {
   "cliente": "Gabriel Monsalve",
   "titulo": "Videos",
-  "fecha": "2026-12-09",
+  "fecha": "2026-12-10",
   "videos": [
     {
       "n": 13,
@@ -90,8 +90,32 @@
     {
       "n": 27,
       "titulo": "Video 57",
-      "version": "v01",
-      "archivo": "videos/gabriel/video-57-v01.mp4"
+      "version": "v03",
+      "archivo": "videos/gabriel/video-57-v03.mp4"
+    },
+    {
+      "n": 28,
+      "titulo": "Video 58",
+      "version": "v03",
+      "archivo": "videos/gabriel/video-58-v03.mp4"
+    },
+    {
+      "n": 29,
+      "titulo": "Video 59",
+      "version": "v03",
+      "archivo": "videos/gabriel/video-59-v03.mp4"
+    },
+    {
+      "n": 30,
+      "titulo": "Video 60",
+      "version": "v02",
+      "archivo": "videos/gabriel/video-60-v02.mp4"
+    },
+    {
+      "n": 31,
+      "titulo": "Video 61",
+      "version": "v03",
+      "archivo": "videos/gabriel/video-61-v03.mp4"
     }
   ],
   "grupo": "https://chat.whatsapp.com/GrLyGArEOiQ2ezX7a37M7c"
