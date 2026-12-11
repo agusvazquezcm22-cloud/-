@@ -153,7 +153,8 @@ TB = 235                                        # títulos en la franja de arrib
 X.titulo(0.10, FC1 / FPS, [("¿no sientes el glúteo", 0, None, None), ("en el hip thrust?", 1, 0.90, None)], base=TB)
 X.cap(FC1 / FPS, F2 / FPS, "fíjate en los pies y la cabeza", base=TB + 33)
 X.cap(F2 / FPS, F3 / FPS, [("acerca los pies", 1)])                                       # puente, sobre el suelo
-X.titulo(F3 / FPS, F4 / FPS, [("así sí", 0, None, None), ("trabaja el glúteo", 1, (FC3 + 18) / FPS, None)], base=TB)
+X.titulo(F3 / FPS, F4 / FPS, [("así sí", 0, None, None), ("trabaja el glúteo", 1, (FC3 + 18) / FPS, None)], base=TB,
+         centrado=True)                                                                    # «así sí» centrado (Agus, 11/12)
 X.evento(FC4 + 6, "clave"); X.evento(FC4 + 16, "clave")                                   # la X y el ✅
 X.evento(F_SEG, "seguir"); X.evento(F_SEG + CARD.TAP, "toque")
 
@@ -177,13 +178,16 @@ for img in generar():
     enc.stdin.write(img.tobytes()); nf += 1
 enc.stdin.close(); enc.wait()
 assert nf == NF, (nf, NF)
-# sonido: ambiente real del gimnasio, bajito y continuo (sin silencio digital); la música la pone Instagram
-amb_p = [A.leer(TOMA, MAL["t"] - (VIVO1 - 1) / FPS, (VIVO1 + CONG1) / FPS + 0.04, ch=1, af="highpass=f=60,alimiter=limit=0.25"),
+# sonido: sin ambiente (pedido de Amy, 11/12: le pone música ella). Solo quedan los clics que suma amy_sonidos.
+# Con AMBIENTE = True vuelve el ambiente real del gimnasio, bajito y continuo.
+AMBIENTE = False
+n = int(nf / FPS * A.SR); mez = np.zeros(n, np.float32)
+if AMBIENTE:
+  amb_p = [A.leer(TOMA, MAL["t"] - (VIVO1 - 1) / FPS, (VIVO1 + CONG1) / FPS + 0.04, ch=1, af="highpass=f=60,alimiter=limit=0.25"),
          A.leer(TOMA, T_PUENTE, N2 / FPS + 0.04, ch=1, af="highpass=f=60,alimiter=limit=0.25"),
          A.leer(TOMA, BIEN["t"] - (VIVO3 - 1) / FPS, (VIVO3 + CONG3) / FPS + 0.04, ch=1, af="highpass=f=60,alimiter=limit=0.25"),
          A.leer(TOMA, 12.6, (VIVO4 + CONG4) / FPS + 0.04, ch=1, af="highpass=f=60,alimiter=limit=0.25")]
-amb, _ = A.unir(amb_p, 0.04); amb = A.a_lufs(amb, -30.0)
-n = int(nf / FPS * A.SR); mez = np.zeros(n, np.float32); mez[:min(n, len(amb))] = amb[:n]
+  amb, _ = A.unir(amb_p, 0.04); amb = A.a_lufs(amb, -30.0); mez[:min(n, len(amb))] = amb[:n]
 A.guardar(f"{W5}/amb_{VER}.wav", mez)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", f"{W5}/amb_{VER}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                 "-ac", "2", "-c:a", "aac", "-b:a", "256k", "-shortest", f"{W5}/basea_{VER}.mp4"], check=True)

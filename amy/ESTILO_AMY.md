@@ -15,6 +15,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 
 - Subtítulo: Montserrat Light 52 px blanco, igual que antes. La palabra clave va en la misma línea, en **Montserrat SemiBold verde**.
 - Título (gancho, idea central, llamado a la acción): 2 líneas de **92 px**; la primera en Light blanca, la segunda en SemiBold verde. Sin glow, solo sombra suave. Misma entrada (sube con fundido).
+  - Si la primera línea es mucho más corta que la segunda (por ejemplo «así sí» sobre «trabaja el glúteo»), las dos líneas van **centradas**: alineadas a la izquierda quedan corridas (Agus, 11/12).
 - Pocos títulos: 4 en 30 s alcanza.
 
 **Cortes — esto no puede fallar**
@@ -40,6 +41,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 
 - Cortar en las pausas del movimiento, con repeticiones enteras.
 - Alternar plano entero y plano cerrado en cada corte.
+- **Sin ambiente**: la música se la pone Amy (pedido del 11/12, video 5). El audio lleva solo los clics de las claves y los sonidos de la tarjeta Seguir.
 
 **Marcas de técnica: correcto / incorrecto** (pedido del 03/12; modelo: T2 V4 y T2 V7 de su editor anterior; corregido por Amy el 10/12)
 
