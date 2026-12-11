@@ -103,18 +103,20 @@ Qué tan firme es cada dato:
 - **Visto**: observado en las otras 15 referencias a 1 cuadro por segundo. Sirve como regla, pero los números finos faltan medir.
 - **Sin verificar**: el audio. Medí volumen, pero no puedo escuchar, así que no sé qué música ni qué efectos de sonido usa.
 
-## Web de revisión (Netlify)
+## Web de revisión (Cloudflare Pages)
 
-- La página de Amy es **https://nxt-revision.netlify.app/amy/**. La lista de videos está en `entregas/amy.json` del sitio y los archivos en `videos/amy/video-N-vNN.mp4`.
+- La página de Amy es **https://nxt-revision.pages.dev/amy/** (Agus, 11/12). La de Netlify (nxt-revision.netlify.app) quedó vieja: ya no se publica ahí y su token dejó de funcionar.
+- Hay una copia en GitHub Pages (**https://agusvazquezcm22-cloud.github.io/amy/**) para clientes en España, porque durante los partidos de LaLiga las operadoras bloquean direcciones de Cloudflare. La arma sola el repo `agusvazquezcm22-cloud.github.io` (workflow «Copia de la web»), que baja todo lo que lista el `manifest.json` de Cloudflare.
+- La lista de videos está en `entregas/amy.json` del sitio y los archivos en `videos/amy/video-N-vNN.mp4`.
   - `n` es la posición en la página: nunca se renumera.
   - Una corrección reemplaza el archivo y sube la versión, conservando `n`.
 - Formato de los archivos: 1080×1920, H.264 en dos pasadas a 2,5 Mbps + AAC 128 kbps (unos 13 MB para 40 s).
-- **Publicar desde una sesión de Claude**: `python3 -I herramientas/netlify_publicar.py <carpeta> "<título>"`.
-  - La carpeta lleva solo lo nuevo, con las mismas rutas que en la web (`videos/amy/…`, `entregas/amy.json`). Correrlo primero con `--seco`.
-  - Lee la lista completa de archivos publicados y sube solo lo nuevo, así no se pierde nada de los otros clientes.
-  - El token de Netlify lo pone el proxy (credencial del entorno «amy»). Si da 401, pedirlo con el formulario de credenciales.
-- **Ojo**: Agus también publica el sitio entero desde la carpeta de su PC. Lo que se sube desde acá tiene que estar en esa carpeta; si no, su próxima publicación lo borra.
-- Primera publicación así: 03/12, videos 4 y 5 (deploy «Amy: videos 4 y 5»).
+- **Quién publica**: la Mac de Agus, con su `publicar.py`. Sube la carpeta del sitio a Cloudflare, arma el `manifest.json` y avisa a la copia de GitHub.
+- **Desde una sesión en la nube no se puede publicar ahí**:
+  - `nxt-revision.pages.dev` no está habilitado en la red del entorno.
+  - La subida de Cloudflare Pages manda una clave temporal en el encabezado Authorization, y el proxy de la sesión la reemplaza por la credencial guardada de api.cloudflare.com.
+  - Lo que se hace es entregarle a Agus los videos y los cambios de `amy.json` para que los publique, o trabajar en una sesión que corra en su Mac.
+  - `herramientas/netlify_publicar.py` queda solo como referencia de la etapa Netlify.
 - **Leer lo que deja Amy**: `curl -sL "<NXT_FEEDBACK_URL>?entrega=amy"` (la dirección está en `assets/config.js` del sitio) devuelve `{"comentarios": [...]}` con `video` (= `n`), `version`, `segundo` (vacío = general), `tipo` (`nota` / `aprobado`), `nombre`, `texto`, `adjunto` y `fecha`. Es lo mismo que muestra la página.
   - Ojo: una aprobación firmada «NXT Media» no es de Amy.
 
