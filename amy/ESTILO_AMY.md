@@ -35,7 +35,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - Tarjeta «Seguir» de **@amyfitcoach_** (blanca, botón verde de marca, toque que pasa a «Siguiendo»). Está en `kit/amy_seguir.py`.
 - **Entra mientras Amy está terminando de hablar**, sobre la última frase, y pasa a «Siguiendo» cuando dice la última palabra. No va después de que termina.
 - En videos sin voz entra sobre el último ejercicio, unos 2 s antes del final.
-- Va debajo del subtítulo (centro en y = 1330). Sin logo de Instagram.
+- Va debajo del subtítulo (centro en y = 1330; en y = 1490 con los subtítulos dinámicos de la franja 1185–1365). Sin logo de Instagram.
 
 **Videos de ejercicio sin voz**
 
@@ -73,6 +73,8 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 | Entra la tarjeta de una foto | Deep, Mini, Whoosh (11) | −15 dBFS |
 | Entra la tarjeta Seguir | Button, Cursor, Select (5) | −15 dBFS |
 | Toque del botón Seguir | Magnetic, Button (7) | −14 dBFS |
+| Entra una etiqueta de producto | qlaunch 0D — pop de 55 ms | −21 dBFS |
+| Barrido entre tomas | Deep, Mini, Whoosh (11), con el pico en el centro del barrido | −18 dBFS |
 
 - Voz final a −14 LUFS, normalizada en dos pasadas (lineal: sube o baja todo por igual, sin bombeo). Está en `kit/amy_audio.py`.
 - Ruido del gimnasio: ver «Que no se note IA». El reductor fuerte queda descartado.
@@ -92,6 +94,32 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 - **Encuadres**: cada cambio de plano tiene un motivo (lo que se está explicando). Se alterna entero, medio y cerrado. Sin zoom automático en cada corte.
 - **Repetición en cámara lenta**: para mostrar un error, se repite el gesto cerrado al 75 % (los crudos vienen a 60 cps). Es un recurso de editor, no de plantilla.
 - **Texto**: en la altura habitual. Si algo impreso de la escena cae detrás (por ejemplo, números en una caja), se corre el encuadre o se refuerza la sombra.
+
+**Ritmo de reel fitness** (Agus, 11/12, sobre el video 6 v01: «muy cortado», «los subtítulos tapan la cara», «más dinámico, marcar los productos»). Se estrenó en el video 6 v02; si Amy lo aprueba, pasa a ser lo normal en sus videos hablados.
+
+- **Subtítulos palabra por palabra.** Cada palabra aparece cuando Amy la dice (sube 14 px y se funde en 4 cuadros); la frase se va en seco cuando empieza la siguiente. Blanco Montserrat Light 58 px.
+  - Las claves van debajo, en SemiBold verde de unos 98 px, y entran grandes y frenan (1,3 → 1,0 con un rebote chico). Con clic solo 5 en 40 s.
+  - Una palabra verde dentro de la frase («sígueme») va en SemiBold del mismo tamaño, con un golpe chico.
+  - Todo va en la franja **1185–1365** de la salida. La cámara deja siempre la barbilla por encima de 1080, así que el texto **nunca toca la cara**. Antes de entregar se controla cuadro por cuadro con la cara seguida.
+- **Cámara virtual sobre el 4K** (`kit/amy_camara.py`). Se acabaron los saltos de recorte dentro de un plano fijo. En cambio:
+  - la cámara sigue la cara (suavizada, sin perseguirla del todo);
+  - empujes lentos mientras habla;
+  - golpes de zoom de 0,1–0,15 s en las claves;
+  - después de cada corte, un asentado de 1,15–1,3 → 1,0 en 0,35 s;
+  - en las tomas largas de cuerpo entero, alternar plano medio (1,7–1,8), cerrado (2,0–2,2) y bien cerrado (2,4) en las palabras fuertes.
+  - Un corte dentro de la misma toma siempre cambia de tamaño de plano.
+- **Barrido (whip)**: solo cuando un gesto lo motiva (en el 6, Amy señala a un costado → barrido a la galletica). 7 cuadros con desenfoque de movimiento y un whoosh suave.
+- **Rampa de velocidad**: para tramos sin la boca a la vista, como Amy de espaldas buscando en la nevera: 1x → 1,8x → 1x. La imagen puede seguir unos instantes sobre la voz siguiente para llegar al momento bueno (cuando se da vuelta con el queso).
+- **Etiquetas de producto** (`kit/amy_dinamico.py`): un punto blanco con halo sobre el producto, una línea fina y una píldora oscura con una insignia y el nombre. Siguen al producto, que se sigue con flujo óptico o, donde falla, con puntos a mano.
+  - La insignia es el número en verde de marca (galletica 1, pan 2, queso 3) o ✓ / ✗ para «tu plato» / «el picoteo».
+  - Entran con un pop suave (−21 dBFS) y nunca van sobre la cara.
+- **Fotos redondas**: cada picoteo se «fotografía» (círculo con aro blanco y su número) y va a una bandeja arriba a la derecha.
+  - Cuando Amy dice «si tú juntas…», bajan a una fila con «+» y se funden en un plato: «otra comida entera».
+  - Recurso para cuando el mensaje es una suma. No usarlo en todos los videos.
+  - Las fotos suben derecho y van por arriba: nunca cruzan la cara.
+  - Si el vuelo de una foto cruza un corte, el resto del vuelo cae en la toma nueva, con la cabeza en otro lugar. En el 6 el pan pasaba por la cabeza de Amy en el corte a la nevera; ahora sale en «vas» y llega a la bandeja antes del corte.
+  - Las tomas sin cara seguida (de espaldas) se controlan igual, con una zona de cabeza marcada a mano.
+- Con los subtítulos en esa franja, la tarjeta Seguir va en **cy = 1490**.
 
 **Entre clientes**
 

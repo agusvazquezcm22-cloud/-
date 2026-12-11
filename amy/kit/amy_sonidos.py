@@ -10,7 +10,9 @@ MAPA = {"clave":  ("Magnetic_Button_10.wav",      -10.0, 0.0),    # clic de 17 m
         "lista":  ("Mini_list_one_shot.wav",      -11.0, 0.0),    # tic de 11 ms: cada renglón de una lista
         "foto":   ("Deep_Mini_Whoosh_11.wav",     -15.0, 0.30),   # whoosh suave: entra la tarjeta de la foto
         "seguir": ("Button_Cursor_Select_5.wav",  -11.0, 0.0),    # entra la tarjeta Seguir
-        "toque":  ("Magnetic_Button_7.wav",       -10.0, 0.0)}    # toque del botón Seguir
+        "toque":  ("Magnetic_Button_7.wav",       -10.0, 0.0),    # toque del botón Seguir
+        "pop":    ("qlaunch_0D.wav",              -20.0, 0.0),    # pop suave de 55 ms: entra una etiqueta de producto
+        "barrido": ("Deep_Mini_Whoosh_11.wav",    -17.0, 0.45)}   # whoosh del barrido entre tomas (pico en el centro)
 def sfx(path, pico):
     w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     a = np.abs(x); act = np.nonzero(a > 0.03 * a.max())[0]; x = x[max(act[0] - 48, 0):]          # sin silencio inicial

@@ -1,0 +1,265 @@
+"""Gráficos con movimiento para los reels de Amy (desde el video 6 v02): subtítulos palabra por palabra,
+claves que entran con golpe, etiquetas de producto que siguen al objeto y miniaturas redondas.
+
+Mismo lenguaje que el resto de sus videos: blanco Montserrat Light + clave SemiBold verde #BCCD9D, sombra
+suave, nada de neón. Lo que cambia es el movimiento (pedido de Agus: dinamismo de reel fitness):
+  - cada palabra aparece cuando Amy la dice (sube 14 px y se funde en 4 cuadros);
+  - la clave entra grande y frena (1,3 -> 1,0 con un pequeño rebote) y se va en seco con su frase;
+  - todo vive en la franja 1185-1365 de la salida, debajo de la cara (la cámara deja la barbilla arriba de 1080).
+Todo dibuja sobre cuadros BGR uint8 1080x1920 en su lugar."""
+import numpy as np, cv2
+from functools import lru_cache
+import amytext as T
+
+VERDE = (157, 205, 188)          # BGR de #BCCD9D
+BLANCO = (255, 255, 255)
+OSCURO = (28, 36, 30)            # BGR del texto oscuro de la tarjeta Seguir
+ROJO = (77, 72, 229)             # ✗ (aprobado por Amy en el video 5)
+VERDE_OK = (90, 182, 88)         # ✓
+TR = -0.04
+FPS = 30
+Y_LINEA, Y_CLAVE, Y_CLAVE_SOLA = 1232, 1338, 1300     # líneas base: frase blanca, clave debajo, clave sola
+
+
+def comp(img, a, color, x0, y0):
+    """Compone un color plano con alfa `a` (float 0..1) con esquina en (x0, y0)."""
+    h, w = a.shape; H, W = img.shape[:2]
+    xa, ya = max(x0, 0), max(y0, 0); xb, yb = min(x0 + w, W), min(y0 + h, H)
+    if xb <= xa or yb <= ya: return
+    aa = a[ya - y0:yb - y0, xa - x0:xb - x0][..., None]
+    reg = img[ya:yb, xa:xb].astype(np.float32)
+    img[ya:yb, xa:xb] = (reg + (np.float32(color) - reg) * aa).astype(np.uint8)
+
+
+def _ease_out(p, n=3):
+    p = min(max(p, 0.0), 1.0); return 1 - (1 - p) ** n
+
+
+def _back(p, s=1.1):
+    """Ease-out con rebote (pasa un poco de 1 y vuelve)."""
+    p = min(max(p, 0.0), 1.0) - 1; return 1 + (s + 1) * p ** 3 + s * p ** 2
+
+
+# ---------------------------------------------------------------- texto rasterizado con sombra
+class Rotulo:
+    """Una palabra o frase ya rasterizada: alfa del texto y de la sombra en el mismo parche.
+    (ox, oy) = desplazamiento del parche respecto de (inicio del avance, línea base)."""
+
+    def __init__(self, texto, fuente, tam, sigma, gan):
+        a, adv, asc, pad = T.line_alpha(texto, fuente, tam, TR)
+        m = int(3 * sigma) + 4
+        A = np.pad(a, m); S = np.clip(cv2.GaussianBlur(A, (0, 0), sigma) * gan, 0, 1)
+        self.a, self.s, self.adv, self.asc = A, S, adv, asc
+        self.ox, self.oy = -pad - m, -asc - pad - m
+
+
+@lru_cache(maxsize=512)
+def rotulo(texto, fuente, tam, sigma=7.0, gan=3.0):
+    return Rotulo(texto, fuente, tam, sigma, gan)
+
+
+def pegar(img, r, color, x, base, o=1.0, s=1.0, centro=None, desenfoque=0.0, sombra=0.8, dy_sombra=3):
+    """Dibuja el rótulo r con su avance empezando en x y su línea base en `base`.
+    s = escala alrededor de `centro` (salida); desenfoque = sigma extra al entrar."""
+    if o <= 0.004: return
+    px, py = x + r.ox, base + r.oy; h, w = r.a.shape
+    if abs(s - 1.0) > 1e-3 or desenfoque > 0.15:
+        cx, cy = centro if centro else (x + r.adv / 2, base - r.asc / 2)
+        nx, ny = cx + s * (px - cx), cy + s * (py - cy)
+        X0, Y0 = int(np.floor(nx)), int(np.floor(ny)); ww, hh = int(np.ceil(w * s)) + 2, int(np.ceil(h * s)) + 2
+        M = np.float32([[s, 0, nx - X0], [0, s, ny - Y0]])
+        a = cv2.warpAffine(r.a, M, (ww, hh), flags=cv2.INTER_LINEAR); sh = cv2.warpAffine(r.s, M, (ww, hh), flags=cv2.INTER_LINEAR)
+        if desenfoque > 0.15: a = cv2.GaussianBlur(a, (0, 0), desenfoque)
+    else:
+        X0, Y0 = int(round(px)), int(round(py)); a, sh = r.a, r.s
+    comp(img, sh * (sombra * o), (0, 0, 0), X0, Y0 + dy_sombra)
+    comp(img, a * o, color, X0, Y0)
+
+
+# ---------------------------------------------------------------- subtítulos
+class Subtitulos:
+    """Frases blancas palabra por palabra y claves verdes con golpe. Tiempos en segundos de salida."""
+
+    def __init__(self, fuentes, tam=58, tam_clave=98, ancho_max=930):
+        self.FL, self.FS = fuentes["light"], fuentes["semibold"]
+        self.tam, self.tam_clave, self.ancho_max = tam, tam_clave, ancho_max
+        self.items = []; self.eventos = []
+
+    def linea(self, t0, t1, palabras, base=Y_LINEA):
+        """palabras = [(texto, t_dice, verde)]; cada una aparece 1 cuadro antes de que la diga. verde = la
+        palabra va en SemiBold verde dentro de la frase (entra con un golpe chico)."""
+        sp = rotulo("i i", self.FL, self.tam).adv - 2 * rotulo("i", self.FL, self.tam).adv
+        advs = [rotulo(p, self.FS if v else self.FL, self.tam).adv for p, _, v in palabras]
+        total = sum(advs) + sp * (len(advs) - 1); x = 540 - total / 2; out = []
+        for (p, t, v), a in zip(palabras, advs):
+            out.append((p, t - 1 / FPS, x, v)); x += a + sp
+        self.items.append(dict(tipo="linea", t0=t0, t1=t1, base=base, palabras=out, ancho=total))
+        return total
+
+    def clave(self, t0, t1, texto, base=None, clic=True, sola=False):
+        tam = self.tam_clave
+        while rotulo(texto, self.FS, tam, 10.0, 2.6).adv > self.ancho_max and tam > 70: tam -= 2
+        base = base or (Y_CLAVE_SOLA if sola else Y_CLAVE)
+        self.items.append(dict(tipo="clave", t0=t0, t1=t1, base=base, texto=texto, tam=tam))
+        if clic: self.eventos.append((t0, "clave"))
+
+    def visibles(self, t):
+        return [it for it in self.items if it["t0"] - 0.04 <= t < it["t1"]]
+
+    def caja(self, t):
+        """Rectángulo ocupado por los textos visibles en t (para el control de calidad)."""
+        cajas = []
+        for it in self.visibles(t):
+            if it["tipo"] == "linea":
+                cajas.append((540 - it["ancho"] / 2, it["base"] - 48, 540 + it["ancho"] / 2, it["base"] + 16))
+            else:
+                r = rotulo(it["texto"], self.FS, it["tam"], 10.0, 2.6)
+                cajas.append((540 - r.adv / 2, it["base"] - r.asc, 540 + r.adv / 2, it["base"] + 24))
+        return cajas
+
+    def dibujar(self, img, t):
+        for it in self.visibles(t):
+            if it["tipo"] == "linea":
+                for p, ta, x, v in it["palabras"]:
+                    k = (t - ta) * FPS
+                    if k < 0 or t < it["t0"] - 0.04: continue
+                    o = _ease_out(k / 4, 2); dy = 14 * (1 - _ease_out(k / 6, 3))
+                    if v:
+                        r = rotulo(p, self.FS, self.tam); s = 1.28 - 0.28 * _back(k / 6, 1.3)
+                        pegar(img, r, VERDE, x, it["base"] + dy, o, s, (x + r.adv / 2, it["base"] - r.asc * 0.4))
+                    else:
+                        pegar(img, rotulo(p, self.FL, self.tam), BLANCO, x, it["base"] + dy, o)
+            else:
+                k = (t - it["t0"]) * FPS
+                if k < 0: continue
+                r = rotulo(it["texto"], self.FS, it["tam"], 10.0, 2.6)
+                s = 1.32 - 0.32 * _back(k / 7, 1.2); o = _ease_out(k / 3, 2); bl = 2.6 * max(0.0, 1 - k / 3)
+                x = 540 - r.adv / 2
+                pegar(img, r, VERDE, x, it["base"], o, s, (540, it["base"] - r.asc * 0.4), bl, sombra=0.72, dy_sombra=4)
+
+
+# ---------------------------------------------------------------- piezas redondeadas
+def redondeado(h, w, r):
+    m = np.zeros((h, w), np.float32); r = int(min(r, h // 2, w // 2))
+    cv2.rectangle(m, (r, 0), (w - 1 - r, h - 1), 1.0, -1); cv2.rectangle(m, (0, r), (w - 1, h - 1 - r), 1.0, -1)
+    for cx, cy in ((r, r), (w - 1 - r, r), (r, h - 1 - r), (w - 1 - r, h - 1 - r)):
+        cv2.circle(m, (cx, cy), r, 1.0, -1, cv2.LINE_AA)
+    return m
+
+
+def disco(r, ss=4):
+    """Círculo con borde suave (supermuestreado) de radio r en un parche de 2r+4."""
+    d = int(np.ceil(2 * r)) + 4; m = np.zeros((d * ss, d * ss), np.float32)
+    cv2.circle(m, (int(d * ss / 2), int(d * ss / 2)), int(r * ss), 1.0, -1, cv2.LINE_AA)
+    return cv2.resize(m, (d, d), interpolation=cv2.INTER_AREA)
+
+
+def _signo(m, cx, cy, s, correcto, grosor):
+    if correcto:
+        pts = np.float32([[cx - 0.62 * s, cy + 0.02 * s], [cx - 0.18 * s, cy + 0.48 * s], [cx + 0.66 * s, cy - 0.5 * s]])
+        cv2.polylines(m, [np.int32(pts * 4)], False, 1.0, grosor, cv2.LINE_AA, shift=2)
+    else:
+        for a, b in (((-0.5, -0.5), (0.5, 0.5)), ((0.5, -0.5), (-0.5, 0.5))):
+            cv2.line(m, (int((cx + a[0] * s) * 4), int((cy + a[1] * s) * 4)), (int((cx + b[0] * s) * 4), int((cy + b[1] * s) * 4)),
+                     1.0, grosor, cv2.LINE_AA, shift=2)
+
+
+def insignia(img, cx, cy, r, contenido, fuente, o=1.0):
+    """Círculo chico: número (verde de marca con dígito oscuro) o signo (✓ verde / ✗ rojo, blanco adentro)."""
+    if o <= 0.004: return
+    d = disco(r); x0, y0 = int(round(cx - d.shape[1] / 2)), int(round(cy - d.shape[0] / 2))
+    if isinstance(contenido, bool):
+        comp(img, d * o, VERDE_OK if contenido else ROJO, x0, y0)
+        sg = np.zeros_like(d); _signo(sg, d.shape[1] / 2, d.shape[0] / 2, r * 0.95, contenido, max(int(r * 0.3), 3))
+        comp(img, sg * o, BLANCO, x0, y0)
+    else:
+        comp(img, d * o, VERDE, x0, y0)
+        rr = rotulo(str(contenido), fuente, int(r * 1.25), 2.0, 0.0)
+        comp(img, rr.a * o, OSCURO, int(round(cx - rr.adv / 2 + rr.ox)), int(round(cy + r * 0.45 + rr.oy)))
+
+
+def etiqueta(img, p, q, texto, k, fuente, fuente_num, insig=None, tam=38, lado="der", k_sal=None):
+    """Etiqueta de producto: punto con halo sobre el producto (p), línea fina hasta q y píldora oscura con
+    insignia (número o ✓/✗) + nombre. k = cuadros desde que entra; k_sal = cuadros desde que empieza a irse."""
+    if k < 0: return
+    os_ = 1.0 if k_sal is None else max(0.0, 1 - k_sal / 5)
+    if os_ <= 0: return
+    p = np.float32(p); q = np.float32(q)
+    # punto con halo
+    r = 9.0 * _back(k / 5, 1.4)
+    if r > 0.5:
+        d = disco(max(r, 1)); h = cv2.GaussianBlur(np.pad(d, 14), (0, 0), 6) * 0.55
+        c = VERDE if not isinstance(insig, bool) else (VERDE_OK if insig else ROJO)
+        comp(img, h * os_, c, int(p[0] - h.shape[1] / 2), int(p[1] - h.shape[0] / 2))
+        comp(img, d * os_, BLANCO, int(round(p[0] - d.shape[1] / 2)), int(round(p[1] - d.shape[0] / 2)))
+    # línea
+    g = _ease_out((k - 2) / 6, 2)
+    if g > 0:
+        e = p + (q - p) * g; x0, y0 = int(min(p[0], e[0])) - 12, int(min(p[1], e[1])) - 12
+        x1, y1 = int(max(p[0], e[0])) + 12, int(max(p[1], e[1])) + 12
+        ml = np.zeros((y1 - y0, x1 - x0), np.float32)
+        cv2.line(ml, (int((p[0] - x0) * 4), int((p[1] - y0) * 4)), (int((e[0] - x0) * 4), int((e[1] - y0) * 4)), 1.0, 3, cv2.LINE_AA, shift=2)
+        comp(img, np.clip(cv2.GaussianBlur(ml, (0, 0), 3) * 1.6, 0, 1) * 0.4 * os_, (0, 0, 0), x0, y0 + 2)
+        comp(img, ml * os_, BLANCO, x0, y0)
+    # píldora
+    op = _ease_out((k - 6) / 5, 2) * os_
+    if op > 0:
+        rt = rotulo(texto, fuente, tam, 3.0, 1.5)
+        alto = int(tam * 1.75); ri = alto * 0.34; px = int(alto * 0.2)
+        ancho = int(px + 2 * ri + tam * 0.42 + rt.adv + alto * 0.45)
+        dx = 10 * (1 - _ease_out((k - 6) / 6, 3)) * (1 if lado == "der" else -1)
+        x = int(q[0] + dx) if lado == "der" else int(q[0] - ancho + dx); y = int(q[1] - alto / 2)
+        comp(img, redondeado(alto, ancho, alto / 2) * 0.55 * op, (0, 0, 0), x, y)
+        if insig is not None: insignia(img, x + px + ri, y + alto / 2, ri, insig, fuente_num, op)
+        tx = x + px + (2 * ri + tam * 0.42 if insig is not None else tam * 0.25)
+        comp(img, rt.a * op, BLANCO, int(round(tx + rt.ox)), int(round(y + alto / 2 + tam * 0.36 + rt.oy)))
+
+
+# ---------------------------------------------------------------- miniaturas redondas
+class Miniatura:
+    """Foto redonda de un producto (parche BGR cuadrado), con aro blanco, sombra y número."""
+
+    def __init__(self, parche, numero=None):
+        self.img = parche.astype(np.float32); self.numero = numero
+
+    def dibujar(self, img, cx, cy, r, o, fuente_num, con_numero=True):
+        if o <= 0.004 or r < 3: return
+        d = disco(r); n = d.shape[0]; x0, y0 = int(round(cx - n / 2)), int(round(cy - n / 2))
+        # sombra
+        sh = cv2.GaussianBlur(np.pad(d, 24), (0, 0), max(r * 0.16, 4)) * 0.45 * o
+        comp(img, sh, (0, 0, 0), x0 - 24, y0 - 24 + int(r * 0.08))
+        # aro blanco y foto
+        comp(img, d * o, BLANCO, x0, y0)
+        ri = max(r - max(r * 0.075, 2.5), 2); di = disco(ri); m = di.shape[0]
+        foto = cv2.resize(self.img, (m, m), interpolation=cv2.INTER_AREA if m < self.img.shape[0] else cv2.INTER_LINEAR)
+        xi, yi = int(round(cx - m / 2)), int(round(cy - m / 2))
+        H, W = img.shape[:2]; xa, ya = max(xi, 0), max(yi, 0); xb, yb = min(xi + m, W), min(yi + m, H)
+        if xb > xa and yb > ya:
+            a = (di * o)[ya - yi:yb - yi, xa - xi:xb - xi][..., None]; reg = img[ya:yb, xa:xb].astype(np.float32)
+            img[ya:yb, xa:xb] = (reg + (foto[ya - yi:yb - yi, xa - xi:xb - xi] - reg) * a).astype(np.uint8)
+        if con_numero and self.numero is not None:
+            ang = -np.pi / 4; bx, by = cx + r * 0.78 * np.cos(ang), cy + r * 0.78 * np.sin(ang)
+            insignia(img, bx, by, max(r * 0.3, 11), self.numero, fuente_num, o)
+
+
+class Movil:
+    """Valores animados por cuadros clave: [(t, {x, y, r, o}, curva)]. curva: suave | golpe | rebote | corte."""
+
+    def __init__(self, kf):
+        self.kf = sorted(kf, key=lambda k: k[0])
+
+    def __call__(self, t):
+        kf = self.kf
+        if t < kf[0][0]: return None
+        if t >= kf[-1][0]: return dict(kf[-1][1])
+        for a, b in zip(kf, kf[1:]):
+            if a[0] <= t < b[0]:
+                p = (t - a[0]) / max(b[0] - a[0], 1e-6); c = b[2]
+                e = (1.0 if c == "corte" else _ease_out(p, 3) if c == "golpe" else _back(p, 1.3) if c == "rebote" else
+                     p * p if c == "entra" else p if c == "lineal" else p * p * (3 - 2 * p))
+                return {k: a[1][k] + (b[1][k] - a[1][k]) * e for k in a[1]}
+
+
+def signo_mas(img, x, y, o, fuente, tam=64):
+    r = rotulo("+", fuente, tam)
+    pegar(img, r, BLANCO, x - r.adv / 2, y + tam * 0.36, o)
