@@ -157,6 +157,15 @@ Qué tan firme es cada dato:
 - **Leer lo que deja Amy**: `curl -sL "<NXT_FEEDBACK_URL>?entrega=amy"` (la dirección está en `assets/config.js` del sitio) devuelve `{"comentarios": [...]}` con `video` (= `n`), `version`, `segundo` (vacío = general), `tipo` (`nota` / `aprobado`), `nombre`, `texto`, `adjunto` y `fecha`. Es lo mismo que muestra la página.
   - Ojo: una aprobación firmada «NXT Media» no es de Amy.
 
+## Entrega final en el Drive
+
+- Cuando el video está aprobado, va en calidad completa a «TANDA - 2 › Videos - Editados › N.». Hay una carpeta por número de video.
+- El conector de Drive no sirve para subir los videos:
+  - Primero tenía un tope de 10 MB.
+  - El 11/12 rechazó un archivo de 18 MB con un tope de unos 7 MB.
+- Por eso se le manda a Agus el archivo con el nombre «Amy - Video N.mp4» y lo sube él. Así quedaron el 4 (04/12) y el 5 y el 6 (11/12).
+- No subir copias comprimidas para que entren por el conector sin preguntarle antes a Agus: se verían peor que lo que aprobó Amy.
+
 ## 1. Tipografía
 
 | Uso | Fuente | Interletra |
