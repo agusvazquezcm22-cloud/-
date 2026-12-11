@@ -98,3 +98,93 @@ def etiqueta(img, x, y, correcto, fuente, op=1.0, tam=44):
 def banda(img, y0, y1, op=0.88):
     """Franja oscura entre dos mitades (pantalla partida)."""
     reg = img[y0:y1].astype(np.float32); img[y0:y1] = (reg * (1 - op)).astype(np.uint8)
+
+
+# ---------- Pedido de Amy (10/12): «el malo con una x roja y el bueno ✅» ----------
+ROJO = (77, 72, 229)       # BGR de #E5484D: la X roja
+VERDE_OK = (90, 182, 88)   # BGR de #58B65A: el verde del ✅
+
+
+def _redondeado(h, w, r):
+    m = np.zeros((h, w), np.float32); r = int(min(r, h // 2, w // 2))
+    cv2.rectangle(m, (r, 0), (w - 1 - r, h - 1), 1.0, -1); cv2.rectangle(m, (0, r), (w - 1, h - 1 - r), 1.0, -1)
+    for cx, cy in ((r, r), (w - 1 - r, r), (r, h - 1 - r), (w - 1 - r, h - 1 - r)):
+        cv2.circle(m, (cx, cy), r, 1.0, -1, cv2.LINE_AA)
+    return m
+
+
+def _signo(m, cx, cy, s, correcto, grosor):
+    """Dibuja ✓ o ✗ (blanco) en la máscara m, centrado en (cx, cy), semitamaño s."""
+    if correcto:
+        pts = np.float32([[cx - 0.62 * s, cy + 0.02 * s], [cx - 0.18 * s, cy + 0.48 * s], [cx + 0.66 * s, cy - 0.5 * s]])
+        cv2.polylines(m, [np.int32(pts * 4)], False, 1.0, grosor, cv2.LINE_AA, shift=2)
+    else:
+        for a, b in (((-0.5, -0.5), (0.5, 0.5)), ((0.5, -0.5), (-0.5, 0.5))):
+            cv2.line(m, (int((cx + a[0] * s) * 4), int((cy + a[1] * s) * 4)), (int((cx + b[0] * s) * 4), int((cy + b[1] * s) * 4)),
+                     1.0, grosor, cv2.LINE_AA, shift=2)
+
+
+def insignia(img, cx, cy, tam, correcto, k, dur=7):
+    """Insignia grande: caja redondeada roja con ✗ blanca o verde con ✓ blanca (como ❌ / ✅).
+    k = cuadros desde que aparece: entra con un pequeño rebote."""
+    if k < 0: return
+    p = min(k / dur, 1.0); esc = 0.7 + 0.3 * (1 - (1 - p) ** 3) + 0.06 * np.sin(min(k / (dur * 1.6), 1.0) * np.pi)
+    op = min(k / 4, 1.0); t = max(int(tam * esc), 8)
+    caja = _redondeado(t, t, t * 0.24)
+    sm = np.zeros((t + 40, t + 40), np.float32); sm[20:-20, 20:-20] = caja
+    _comp(img, cv2.GaussianBlur(sm, (0, 0), 9) * 0.45 * op, (0, 0, 0), int(cx - t / 2 - 20), int(cy - t / 2 - 20 + 5))
+    _comp(img, caja * op, ROJO if not correcto else VERDE_OK, int(cx - t / 2), int(cy - t / 2))
+    sg = np.zeros((t, t), np.float32); _signo(sg, t / 2, t / 2, t * 0.5, correcto, max(int(t * 0.13), 3))
+    _comp(img, sg * op, BLANCO, int(cx - t / 2), int(cy - t / 2))
+
+
+def icono(img, cx, cy, r, correcto, op=1.0):
+    """Círculo chico rojo con ✗ o verde con ✓ (para las llamadas)."""
+    if op <= 0: return
+    d = int(2 * r + 4); m = np.zeros((d, d), np.float32); cv2.circle(m, (d // 2, d // 2), int(r), 1.0, -1, cv2.LINE_AA)
+    _comp(img, m * op, ROJO if not correcto else VERDE_OK, int(cx - d / 2), int(cy - d / 2))
+    sg = np.zeros((d, d), np.float32); _signo(sg, d / 2, d / 2, r * 0.95, correcto, max(int(r * 0.32), 3))
+    _comp(img, sg * op, BLANCO, int(cx - d / 2), int(cy - d / 2))
+
+
+def etiqueta_signo(img, x, y, correcto, fuente, op=1.0, tam=40, palabra=None):
+    """Píldora oscura con el círculo ✗ rojo / ✓ verde y la palabra en blanco («incorrecto» / «correcto»).
+    (x, y) = esquina superior izquierda."""
+    if op <= 0: return
+    palabra = palabra or ("correcto" if correcto else "incorrecto")
+    a, adv, asc, pad = T.line_alpha(palabra, fuente, tam, -0.04)
+    alto = int(tam * 1.75); r = alto * 0.33; px = int(alto * 0.2)
+    ancho = int(px + 2 * r + tam * 0.4 + adv + alto * 0.42)
+    _comp(img, _redondeado(alto, ancho, alto / 2) * 0.48 * op, (0, 0, 0), x, y)
+    icono(img, x + px + r, y + alto / 2, r, correcto, op)
+    texto(img, palabra, fuente, tam, x + px + 2 * r + tam * 0.4, y + alto / 2 + tam * 0.36, BLANCO, op)
+    return ancho, alto
+
+
+def llamada(img, p, q, txt, correcto, fuente, k, tam=36, lado="der"):
+    """Llamada sobre el cuerpo: punto en p, línea fina hasta q y etiqueta (icono + texto) que arranca en q.
+    lado="der": la etiqueta sale hacia la derecha de q; "izq": termina en q. k = cuadros desde que empieza."""
+    if k < 0: return
+    p = np.float32(p); q = np.float32(q)
+    # punto
+    r = 9 * min(k / 4, 1.0); d = 40; m = np.zeros((d, d), np.float32)
+    cv2.circle(m, (d // 2, d // 2), max(int(r), 1), 1.0, -1, cv2.LINE_AA)
+    halo = cv2.GaussianBlur(m, (0, 0), 5) * 0.5
+    _comp(img, np.clip(halo, 0, 1), ROJO if not correcto else VERDE_OK, int(p[0] - d / 2), int(p[1] - d / 2))
+    _comp(img, m, BLANCO, int(p[0] - d / 2), int(p[1] - d / 2))
+    # línea
+    g = min(max((k - 2) / 6, 0), 1)
+    if g > 0:
+        H, W = img.shape[:2]; ml = np.zeros((H, W), np.float32); e = p + (q - p) * g
+        cv2.line(ml, (int(p[0] * 4), int(p[1] * 4)), (int(e[0] * 4), int(e[1] * 4)), 1.0, 3, cv2.LINE_AA, shift=2)
+        _sombra(img, ml, 0.4, 3); _comp(img, ml, BLANCO)
+    # etiqueta
+    op = min(max((k - 6) / 6, 0), 1)
+    if op > 0:
+        a, adv, asc, pad = T.line_alpha(txt, fuente, tam, -0.04)
+        alto = int(tam * 1.75); r = alto * 0.33; px = int(alto * 0.2)
+        ancho = int(px + 2 * r + tam * 0.4 + adv + alto * 0.42)
+        x = int(q[0]) if lado == "der" else int(q[0] - ancho); y = int(q[1] - alto / 2)
+        _comp(img, _redondeado(alto, ancho, alto / 2) * 0.55 * op, (0, 0, 0), x, y)
+        icono(img, x + px + r, y + alto / 2, r, correcto, op)
+        texto(img, txt, fuente, tam, x + px + 2 * r + tam * 0.4, y + alto / 2 + tam * 0.36, BLANCO, op)

@@ -25,7 +25,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - El final no se recorta: la última palabra entra completa y después hay cierre.
 - **Respiraciones**: cada toma arranca unos 60 ms antes del primer sonido de voz. Si el corte arranca antes, se oye la inhalación (pasó en «y estas fueron», video 3). Medir el arranque real, no fiarse del tiempo de la transcripción.
 - **Enumeraciones**: cuando Amy dice primero / segundo / número 3, va el número grande en verde (SemiBold 250 px) sobre el subtítulo.
-- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. Sin usar todavía: IMG_8755 (Amy en el espejo, carpeta Crudos), IMG_1718 e IMG_1719 (stock de la Tanda 2).
+- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. El video 6 (cocina, picoteo) usa sus tomas de la carpeta «6.» (IMG_3244, 3245, 3247, 3249, 3250, 3253 y 3256; IMG_3254 es otra toma del final y quedó sin usar): no repetirlas como overlay en otros videos. Sin usar todavía: IMG_8755 (Amy en el espejo, carpeta Crudos), IMG_1718 e IMG_1719 (stock de la Tanda 2).
 - **Ropa clara**: si Amy lleva musculosa blanca, reforzar la sombra del texto (opacidad 0,8, ganancia 3).
 - Antes de entregar: transcribir el audio del resultado y comparar con el guion, y medir el nivel en cada unión. Si una unión cae sobre voz, se corrige.
 
@@ -41,18 +41,24 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - Cortar en las pausas del movimiento, con repeticiones enteras.
 - Alternar plano entero y plano cerrado en cada corte.
 
-**Marcas de técnica: correcto / incorrecto** (pedido del 03/12; modelo: T2 V4 y T2 V7 de su editor anterior)
+**Marcas de técnica: correcto / incorrecto** (pedido del 03/12; modelo: T2 V4 y T2 V7 de su editor anterior; corregido por Amy el 10/12)
 
-- Cuando se muestra una técnica bien o mal hecha, va una etiqueta arriba a la izquierda, sobre una píldora oscura translúcida:
-  - «✓ correcto» en verde salvia (#BCCD9D, el de «MÉTODO» en su portada);
-  - «✗ incorrecto» en crema (#F6E8CC, el de «MI»).
-  - Nada de verde neón ni rojo: son los colores de su marca.
-- **Congelado con líneas**: en lo alto de la repetición el cuadro se congela unos 2,4 s y aparecen líneas blancas con brillo que crecen sobre el cuerpo (primero la tibia, después el muslo), como en T2 V4.
+- **Orden para comparar una técnica** (Amy, 10/12, nota en el video 5):
+  1. Primero **solo el incorrecto**, completo (con el cuerpo entero a la vista), con llamadas que señalan cada cosa que está mal (por ejemplo, la posición de los pies o de la cabeza).
+  2. Después **el correcto**, con llamadas que señalan lo que está bien.
+  3. **Por último, los dos uno arriba del otro**: el malo con una **X roja** grande y el bueno con un **✅**.
+- **Rojo y verde solo en estos signos.** Amy pidió la X roja y el ✅, así que en estas marcas valen el rojo `#E5484D` y el verde `#58B65A`. El texto sigue siendo blanco y verde salvia.
+- **Etiqueta** arriba a la izquierda del cuadro, sobre una píldora oscura translúcida: círculo rojo con ✗ y «incorrecto», o círculo verde con ✓ y «correcto».
+- **Llamadas**: un punto blanco con halo rojo o verde sobre la parte del cuerpo, una línea fina blanca y una píldora con el ícono y el texto. Texto corto y concreto: «pies muy lejos», «cabeza levantada», «pies bajo las rodillas», «cabeza relajada».
+- **Congelado con líneas**: en lo alto de la repetición el cuadro se congela unos 3 s y aparecen líneas blancas con brillo que crecen sobre el cuerpo (primero la tibia, después el muslo), como en T2 V4.
   - En lo correcto: el ángulo («90°» en verde) y un brillo verde suave sobre el músculo que trabaja.
   - En lo incorrecto: una guía punteada crema que muestra cómo debería quedar.
-- **Pantalla partida**: con tomas horizontales, mal arriba y bien abajo, con el cuerpo casi entero, una franja oscura en el medio y el subtítulo dentro de la franja.
-- **Puntos de las líneas**: se miden sobre el cuadro exacto (tobillo, rodilla, cadera). Antes de afirmar qué está mal, comparar los contornos de una repetición de cada parte. Solo se marca lo que se ve de verdad.
-- Las funciones están en `kit/amy_marcas.py`.
+- **Tomas horizontales**:
+  - Para el incorrecto y el correcto, el cuerpo entero va en un panel de 1080 de ancho, sobre el mismo cuadro ampliado, desenfocado y oscurecido. Los títulos van en la franja de arriba.
+  - La comparación final ocupa toda la pantalla: dos mitades de 1080x960, sin franja en el medio.
+  - La tarjeta Seguir va sobre el suelo de la mitad de arriba, sin tapar el cuerpo ni los signos.
+- **Puntos de las líneas**: se miden sobre el cuadro exacto (tobillo, rodilla, cadera, cabeza). Antes de afirmar qué está mal, comparar los contornos de una repetición de cada parte. Solo se marca lo que se ve de verdad.
+- Las funciones están en `kit/amy_marcas.py`: `linea`, `punteada`, `brillo`, `etiqueta_signo`, `llamada` e `insignia` (la X o el ✅ grande).
 
 **Sonido**
 
