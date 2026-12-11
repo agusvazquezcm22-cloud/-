@@ -120,11 +120,11 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 - **Etiquetas de producto** (`kit/amy_dinamico.py`): un punto blanco con halo sobre el producto, una línea fina y una píldora oscura con una insignia y el nombre. Siguen al producto, que se sigue con flujo óptico o, donde falla, con puntos a mano.
   - La insignia es el número en verde de marca (galletica 1, pan 2, queso 3) o ✓ / ✗ para «tu plato» / «el picoteo».
   - Entran con un pop suave (−21 dBFS) y nunca van sobre la cara.
-- **Fotos redondas**: cada picoteo se «fotografía» (círculo con aro blanco y su número) y va a una bandeja arriba a la derecha.
-  - Cuando Amy dice «si tú juntas…», bajan a una fila con «+» y se funden en un plato: «otra comida entera».
+- **Fotos redondas**: cada picoteo se «fotografía» (círculo con aro blanco y su número) y baja a una bandeja a la derecha.
+  - Cuando Amy dice «si tú juntas…», pasan a una fila con «+» y se funden en un plato: «otra comida entera».
   - Recurso para cuando el mensaje es una suma. No usarlo en todos los videos.
-  - Las fotos suben derecho y van por arriba: nunca cruzan la cara.
-  - Si el vuelo de una foto cruza un corte, el resto del vuelo cae en la toma nueva, con la cabeza en otro lugar. En el 6 el pan pasaba por la cabeza de Amy en el corte a la nevera; ahora sale en «vas» y llega a la bandeja antes del corte.
+  - **Siempre justo arriba de los subtítulos** (Agus, 11/12: «que los círculos estén más cerca de los subtítulos»): todas apoyan el borde de abajo en y = 1150, a unos 40 px de la frase blanca. Bandeja, fila, plato y las fotos del cierre forman un bloque con el texto, y así quedan debajo de la cara en todas las tomas.
+  - Si el vuelo de una foto cruza un corte, el resto del vuelo cae en la toma nueva, con la cabeza en otro lugar. En el 6 v02 el pan, que todavía iba por arriba, pasaba por la cabeza de Amy en el corte a la nevera. Desde la v03 las fotos bajan y el pan llega a la bandeja antes del corte.
   - Las tomas sin cara seguida (de espaldas) se controlan igual, con una zona de cabeza marcada a mano.
 - Con los subtítulos en esa franja, la tarjeta Seguir va en **cy = 1490**.
 

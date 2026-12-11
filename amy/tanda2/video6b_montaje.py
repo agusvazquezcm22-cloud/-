@@ -223,40 +223,42 @@ MINI = {"galleta": D.Miniatura(parche("IMG_3247.mov", 3.0, prod["galleta"](3.0),
         "pan": D.Miniatura(parche("IMG_3250.mov", 2.6, prod["pan"](2.6), 130), 2),
         "queso": D.Miniatura(parche("IMG_3249.MOV", 7.8, prod["queso"](7.8), 250), 3),
         "plato": D.Miniatura(parche("IMG_3253.MOV", 22.0, prod["plato"](22.0), 215))}
-BANDEJA = {"galleta": (790, 300), "pan": (890, 300), "queso": (990, 300)}
-FILA = {"galleta": (330, 800), "pan": (540, 800), "queso": (750, 800)}
+# fotos redondas justo arriba de los subtítulos (Agus, 11/12: «que los círculos estén más cerca de los subtítulos»):
+# todas apoyan el borde de abajo en Y_FOTOS, a ~40 px de la frase blanca (sus letras empiezan en ~1190). Así quedan
+# debajo de la cara en todas las tomas y los vuelos ya no tienen que dar la vuelta por arriba.
+Y_FOTOS = 1150
+RB, RF, RP, RV = 40, 74, 122, 48         # radio en la bandeja, en la fila de la suma, del plato y de las que vuelven al cierre
+BANDEJA = {"galleta": (790, Y_FOTOS - RB), "pan": (890, Y_FOTOS - RB), "queso": (990, Y_FOTOS - RB)}
+FILA = {"galleta": (330, Y_FOTOS - RF), "pan": (540, Y_FOTOS - RF), "queso": (750, Y_FOTOS - RF)}
+YF, YP = Y_FOTOS - RF, Y_FOTOS - RP
 T_SUMA, T_COMIDA, T_FIN_COMIDA = 17.06, PAL["palabras"][[norm(w["w"]) for w in pal].index("otra")]["s"] - 1 / FPS, 21.22
-RB, RF = 40, 74                                              # radio en la bandeja y en la fila de la suma
 MOV = {}
-for nom, e, dt, (d1, d2, d3) in (("galleta", ETIQ[2], 0.0, (0.17, 0.42, 0.72)), ("pan", ETIQ[3], 0.06, (0.15, 0.38, 0.66))):
-    # la foto sale del producto, sube derecho y va a la bandeja por arriba (nunca cruza la cara). Si el vuelo cruza un corte,
-    # el tramo que queda cae en la toma nueva: la galleta cruza a 3250 (cabeza abajo a la derecha, libre); el pan no puede
-    # cruzar a 3249 (cabeza arriba a la izquierda), por eso llega antes del corte. control() lo revisa con ZONA_CABEZA.
+for nom, e, dt, (d1, d3) in (("galleta", ETIQ[2], 0.0, (0.17, 0.62)), ("pan", ETIQ[3], 0.06, (0.15, 0.62))):
+    # la foto sale del producto y baja derecho a la bandeja (abajo a la derecha): el camino queda siempre debajo de
+    # la cara. El pan llega antes del corte a la nevera; la galleta termina de bajar ya en 3250, sobre el vestido.
     x, y = punto_salida(e, fr(e["t1"])); bx, by = BANDEJA[nom]; fx, fy = FILA[nom]
     MOV[nom] = D.Movil([(e["t1"], dict(x=x, y=y, r=0, o=1), "corte"),
                         (e["t1"] + d1, dict(x=x, y=y - 12, r=78, o=1), "rebote"),
-                        (e["t1"] + d2, dict(x=min(x - 130, 330), y=by, r=56, o=1), "entra"),
                         (e["t1"] + d3, dict(x=bx, y=by, r=RB, o=1), "golpe"),
                         (T_SUMA + dt, dict(x=bx, y=by, r=RB, o=1), "corte"),
-                        (T_SUMA + dt + 0.25, dict(x=bx, y=700, r=56, o=1), "entra"),        # «si tú juntas»: baja por la derecha
-                        (T_SUMA + dt + 0.55, dict(x=fx, y=fy, r=RF, o=1), "golpe"),         # y se ubica en la fila
+                        (T_SUMA + dt + 0.45, dict(x=fx, y=fy, r=RF, o=1), "golpe"),         # «si tú juntas»: pasan a la fila
                         (T_COMIDA, dict(x=fx, y=fy, r=RF, o=1), "corte"),
-                        (T_COMIDA + 0.20, dict(x=540, y=800, r=26, o=0), "golpe")])         # se funden en el plato
+                        (T_COMIDA + 0.20, dict(x=540, y=YF, r=26, o=0), "golpe")])          # se funden en el plato
 x, y = punto_salida(ETIQ[4], fr(ETIQ[4]["t1"])); fx, fy = FILA["queso"]                    # el queso va directo a la fila
 MOV["queso"] = D.Movil([(ETIQ[4]["t1"], dict(x=x, y=y, r=0, o=1), "corte"), (ETIQ[4]["t1"] + 0.17, dict(x=x, y=y - 12, r=78, o=1), "rebote"),
                         (ETIQ[4]["t1"] + 0.68, dict(x=fx, y=fy, r=RF, o=1), "suave"),
-                        (T_COMIDA, dict(x=fx, y=fy, r=RF, o=1), "corte"), (T_COMIDA + 0.20, dict(x=540, y=800, r=26, o=0), "golpe")])
-MOV["plato"] = D.Movil([(T_COMIDA + 0.06, dict(x=540, y=800, r=0, o=1), "corte"), (T_COMIDA + 0.36, dict(x=540, y=800, r=122, o=1), "rebote"),
-                        (T_FIN_COMIDA, dict(x=540, y=800, r=122, o=1), "corte"), (T_FIN_COMIDA + 0.2, dict(x=540, y=780, r=90, o=0), "suave")])
+                        (T_COMIDA, dict(x=fx, y=fy, r=RF, o=1), "corte"), (T_COMIDA + 0.20, dict(x=540, y=YF, r=26, o=0), "golpe")])
+MOV["plato"] = D.Movil([(T_COMIDA + 0.06, dict(x=540, y=YP, r=0, o=1), "corte"), (T_COMIDA + 0.36, dict(x=540, y=YP, r=RP, o=1), "rebote"),
+                        (T_FIN_COMIDA, dict(x=540, y=YP, r=RP, o=1), "corte"), (T_FIN_COMIDA + 0.2, dict(x=540, y=Y_FOTOS - 90, r=90, o=0), "suave")])
 MAS = D.Movil([(T_SUMA + 0.35, dict(x=0, y=0, r=0, o=0), "corte"), (T_SUMA + 0.6, dict(x=0, y=0, r=0, o=1), "suave"),
                (T_COMIDA, dict(x=0, y=0, r=0, o=1), "corte"), (T_COMIDA + 0.12, dict(x=0, y=0, r=0, o=0), "suave")])
-# cierre: «que el pan, las galleticas o ese picoteo» -> vuelven las tres fotos arriba
+# cierre: «que el pan, las galleticas o ese picoteo» -> vuelven las tres fotos, arriba de esas palabras
 ts_ = {norm(w["w"]): w["s"] for w in pal if w["s"] > 37.5}
 VUELTA = {}
 for nom, palabra, x in (("pan", "pan", 430), ("galleta", "galleticas", 540), ("queso", "picoteo", 650)):
-    t = ts_[palabra] - 1 / FPS
-    VUELTA[nom] = D.Movil([(t, dict(x=x, y=262, r=0, o=1), "corte"), (t + 0.25, dict(x=x, y=262, r=48, o=1), "rebote"),
-                           (40.78, dict(x=x, y=262, r=48, o=1), "corte"), (41.0, dict(x=x, y=240, r=40, o=0), "suave")])
+    t = ts_[palabra] - 1 / FPS; yv = Y_FOTOS - RV
+    VUELTA[nom] = D.Movil([(t, dict(x=x, y=yv, r=0, o=1), "corte"), (t + 0.25, dict(x=x, y=yv, r=RV, o=1), "rebote"),
+                           (40.78, dict(x=x, y=yv, r=RV, o=1), "corte"), (41.0, dict(x=x, y=Y_FOTOS - 40, r=40, o=0), "suave")])
 
 
 def dibujar_graficos(img, f, j):
@@ -268,7 +270,7 @@ def dibujar_graficos(img, f, j):
         D.etiqueta(img, p, q, e["txt"], k, FU["semibold"], FU["semibold"], e["ins"], 38, e["lado"], ks)
     m = MAS(t)
     if m and m["o"] > 0:
-        for x in (435, 645): D.signo_mas(img, x, 800, m["o"], FU["light"])
+        for x in (435, 645): D.signo_mas(img, x, YF, m["o"], FU["light"])
     for nom in ("galleta", "pan", "queso", "plato"):
         v = MOV[nom](t)
         if v: MINI[nom].dibujar(img, v["x"], v["y"], v["r"], v["o"], FU["semibold"], con_numero=nom != "plato")
