@@ -163,7 +163,7 @@ Qué tan firme es cada dato:
 - El conector de Drive no sirve para subir los videos:
   - Primero tenía un tope de 10 MB.
   - El 11/12 rechazó un archivo de 18 MB con un tope de unos 7 MB.
-- Por eso se le manda a Agus el archivo con el nombre «Amy - Video N.mp4» y lo sube él. Así quedaron el 4 (04/12) y el 5 y el 6 (11/12).
+- Por eso se le manda a Agus el archivo con el nombre «Amy - Video N.mp4» y lo sube él. Así se entregó el 4 (04/12), y el 11/12 se le pasaron el 5 y el 6.
 - No subir copias comprimidas para que entren por el conector sin preguntarle antes a Agus: se verían peor que lo que aprobó Amy.
 
 ## 1. Tipografía
