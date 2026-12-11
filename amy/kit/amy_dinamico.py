@@ -1,8 +1,9 @@
 """Gráficos con movimiento para los reels de Amy (desde el video 6 v02): subtítulos palabra por palabra,
 claves que entran con golpe, etiquetas de producto que siguen al objeto y miniaturas redondas.
 
-Mismo lenguaje que el resto de sus videos: blanco Montserrat Light + clave SemiBold verde #BCCD9D, sombra
-suave, nada de neón. Lo que cambia es el movimiento (pedido de Agus: dinamismo de reel fitness):
+Frase blanca Montserrat Light como el resto de sus videos. Las claves, desde el 11/12, van como las de Antonio
+en el verde de Amy: Bold, degradé con el centro claro y sombra 3D dura (ver pegar_degrade); estilo_clave="liso"
+vuelve a la clave SemiBold verde plana del video 6 v02. Lo nuevo es el movimiento (pedido de Agus: dinamismo de reel fitness):
   - cada palabra aparece cuando Amy la dice (sube 14 px y se funde en 4 cuadros);
   - la clave entra grande y frena (1,3 -> 1,0 con un pequeño rebote) y se va en seco con su frase;
   - todo vive en la franja 1185-1365 de la salida, debajo de la cara (la cámara deja la barbilla arriba de 1080).
@@ -76,20 +77,84 @@ def pegar(img, r, color, x, base, o=1.0, s=1.0, centro=None, desenfoque=0.0, som
     comp(img, a * o, color, X0, Y0)
 
 
+# ---------------------------------------------------------------- claves con degradé (estilo Antonio)
+# Agus, 11/12: «que las claves de Amy se vean como las de Antonio y las pruebas, con ese color que tiene la
+# sombra en el medio». Medido en el reel 12 de Antonio: letra gruesa; degradé horizontal del borde al centro
+# (#F16502 -> #FBE293, campana de sigma 0,165 del ancho, mezcla lineal); sombra 3D dura corrida (+3, +4) px
+# en un tono oscuro del mismo color; sin borde. Las pruebas (Fer) usan lo mismo con el color de cada clienta,
+# así que acá va con el verde de Amy.
+# Probados 3 verdes sobre cuadros del video 6 (heladera, pared, ensalada, primer plano): el más pálido se pierde
+# sobre fondos claros; este es el que mejor se lee y sigue siendo salvia (el #BCCD9D de marca cae en el medio del degradé).
+CLAVE_BORDE = (95, 163, 127)     # BGR de #7FA35F: verde salvia con cuerpo en los bordes
+CLAVE_CENTRO = (200, 241, 232)   # BGR de #E8F1C8: crema verdoso en el centro (el amarillo manteca de Antonio)
+CLAVE_SOMBRA = (42, 71, 51)      # BGR de #33472A: verde oscuro de la sombra 3D
+SIGMA_DEGRADE = 0.165
+
+
+def comp_columnas(img, a, col, x0, y0):
+    """Como comp pero con un color por columna: col = (w, 3) float32 BGR, mismo ancho que a."""
+    h, w = a.shape; H, W = img.shape[:2]
+    xa, ya = max(x0, 0), max(y0, 0); xb, yb = min(x0 + w, W), min(y0 + h, H)
+    if xb <= xa or yb <= ya: return
+    aa = a[ya - y0:yb - y0, xa - x0:xb - x0][..., None]
+    cc = col[xa - x0:xb - x0][None, :, :]
+    reg = img[ya:yb, xa:xb].astype(np.float32)
+    img[ya:yb, xa:xb] = (reg + (cc - reg) * aa).astype(np.uint8)
+
+
+def pegar_degrade(img, r, x, base, o=1.0, s=1.0, centro=None, desenfoque=0.0, d3=(3.0, 4.0), suave=0.42,
+                  borde=CLAVE_BORDE, medio=CLAVE_CENTRO, oscuro=CLAVE_SOMBRA):
+    """Como pegar, con la letra en degradé (centro claro) y la sombra 3D dura de Antonio. Se deja una sombra
+    suave tenue debajo para que el centro claro no se pierda sobre la heladera o la pared blanca."""
+    if o <= 0.004: return
+    px, py = x + r.ox, base + r.oy; h, w = r.a.shape
+    cx, cy = centro if centro else (x + r.adv / 2, base - r.asc / 2)
+    if abs(s - 1.0) > 1e-3 or desenfoque > 0.15:
+        nx, ny = cx + s * (px - cx), cy + s * (py - cy)
+        X0, Y0 = int(np.floor(nx)), int(np.floor(ny)); ww, hh = int(np.ceil(w * s)) + 2, int(np.ceil(h * s)) + 2
+        M = np.float32([[s, 0, nx - X0], [0, s, ny - Y0]])
+        a = cv2.warpAffine(r.a, M, (ww, hh), flags=cv2.INTER_LINEAR); sh = cv2.warpAffine(r.s, M, (ww, hh), flags=cv2.INTER_LINEAR)
+        if desenfoque > 0.15: a = cv2.GaussianBlur(a, (0, 0), desenfoque)
+    else:
+        X0, Y0 = int(round(px)), int(round(py)); a, sh = r.a, r.s
+    if suave > 0: comp(img, sh * (suave * o), (0, 0, 0), X0, Y0 + 3)
+    dx, dy = int(round(d3[0] * s)), int(round(d3[1] * s))
+    comp(img, a * o, oscuro, X0 + dx, Y0 + dy)
+    xc = cx + s * (x + r.adv / 2 - cx); sig = max(SIGMA_DEGRADE * r.adv * s, 1.0)        # centro y ancho del texto en la salida
+    X = X0 + np.arange(a.shape[1], dtype=np.float32)
+    k = np.exp(-0.5 * ((X - xc) / sig) ** 2)[:, None]
+    col = np.float32(borde)[None, :] + (np.float32(medio) - np.float32(borde))[None, :] * k
+    comp_columnas(img, a * o, col, X0, Y0)
+
+
 # ---------------------------------------------------------------- subtítulos
 class Subtitulos:
     """Frases blancas palabra por palabra y claves verdes con golpe. Tiempos en segundos de salida."""
 
-    def __init__(self, fuentes, tam=58, tam_clave=98, ancho_max=930):
+    def __init__(self, fuentes, tam=58, tam_clave=98, ancho_max=930, estilo_clave="degrade"):
+        """estilo_clave: "degrade" (desde el 11/12, como Antonio: Bold con degradé y sombra 3D) o "liso"
+        (el del video 6 v02: SemiBold verde plano con sombra suave)."""
         self.FL, self.FS = fuentes["light"], fuentes["semibold"]
+        self.estilo = estilo_clave
+        self.FK = fuentes.get("bold", self.FS) if estilo_clave == "degrade" else self.FS     # letra de las claves
         self.tam, self.tam_clave, self.ancho_max = tam, tam_clave, ancho_max
         self.items = []; self.eventos = []
+
+    def _verde(self, img, r, x, base, o, s, centro, desenfoque=0.0, grande=True):
+        """Dibuja una palabra verde (clave grande o palabra dentro de la frase) con el estilo elegido."""
+        if self.estilo == "degrade":
+            d3 = (3.0, 4.0) if grande else (2.0, 2.5)
+            pegar_degrade(img, r, x, base, o, s, centro, desenfoque, d3=d3, suave=0.42 if grande else 0.5)
+        elif grande:
+            pegar(img, r, VERDE, x, base, o, s, centro, desenfoque, sombra=0.72, dy_sombra=4)
+        else:
+            pegar(img, r, VERDE, x, base, o, s, centro)
 
     def linea(self, t0, t1, palabras, base=Y_LINEA):
         """palabras = [(texto, t_dice, verde)]; cada una aparece 1 cuadro antes de que la diga. verde = la
         palabra va en SemiBold verde dentro de la frase (entra con un golpe chico)."""
         sp = rotulo("i i", self.FL, self.tam).adv - 2 * rotulo("i", self.FL, self.tam).adv
-        advs = [rotulo(p, self.FS if v else self.FL, self.tam).adv for p, _, v in palabras]
+        advs = [rotulo(p, self.FK if v else self.FL, self.tam).adv for p, _, v in palabras]
         total = sum(advs) + sp * (len(advs) - 1); x = 540 - total / 2; out = []
         for (p, t, v), a in zip(palabras, advs):
             out.append((p, t - 1 / FPS, x, v)); x += a + sp
@@ -98,7 +163,7 @@ class Subtitulos:
 
     def clave(self, t0, t1, texto, base=None, clic=True, sola=False):
         tam = self.tam_clave
-        while rotulo(texto, self.FS, tam, 10.0, 2.6).adv > self.ancho_max and tam > 70: tam -= 2
+        while rotulo(texto, self.FK, tam, 10.0, 2.6).adv > self.ancho_max and tam > 70: tam -= 2
         base = base or (Y_CLAVE_SOLA if sola else Y_CLAVE)
         self.items.append(dict(tipo="clave", t0=t0, t1=t1, base=base, texto=texto, tam=tam))
         if clic: self.eventos.append((t0, "clave"))
@@ -113,7 +178,7 @@ class Subtitulos:
             if it["tipo"] == "linea":
                 cajas.append((540 - it["ancho"] / 2, it["base"] - 48, 540 + it["ancho"] / 2, it["base"] + 16))
             else:
-                r = rotulo(it["texto"], self.FS, it["tam"], 10.0, 2.6)
+                r = rotulo(it["texto"], self.FK, it["tam"], 10.0, 2.6)
                 cajas.append((540 - r.adv / 2, it["base"] - r.asc, 540 + r.adv / 2, it["base"] + 24))
         return cajas
 
@@ -125,17 +190,17 @@ class Subtitulos:
                     if k < 0 or t < it["t0"] - 0.04: continue
                     o = _ease_out(k / 4, 2); dy = 14 * (1 - _ease_out(k / 6, 3))
                     if v:
-                        r = rotulo(p, self.FS, self.tam); s = 1.28 - 0.28 * _back(k / 6, 1.3)
-                        pegar(img, r, VERDE, x, it["base"] + dy, o, s, (x + r.adv / 2, it["base"] - r.asc * 0.4))
+                        r = rotulo(p, self.FK, self.tam); s = 1.28 - 0.28 * _back(k / 6, 1.3)
+                        self._verde(img, r, x, it["base"] + dy, o, s, (x + r.adv / 2, it["base"] - r.asc * 0.4), grande=False)
                     else:
                         pegar(img, rotulo(p, self.FL, self.tam), BLANCO, x, it["base"] + dy, o)
             else:
                 k = (t - it["t0"]) * FPS
                 if k < 0: continue
-                r = rotulo(it["texto"], self.FS, it["tam"], 10.0, 2.6)
+                r = rotulo(it["texto"], self.FK, it["tam"], 10.0, 2.6)
                 s = 1.32 - 0.32 * _back(k / 7, 1.2); o = _ease_out(k / 3, 2); bl = 2.6 * max(0.0, 1 - k / 3)
                 x = 540 - r.adv / 2
-                pegar(img, r, VERDE, x, it["base"], o, s, (540, it["base"] - r.asc * 0.4), bl, sombra=0.72, dy_sombra=4)
+                self._verde(img, r, x, it["base"], o, s, (540, it["base"] - r.asc * 0.4), bl)
 
 
 # ---------------------------------------------------------------- piezas redondeadas

@@ -30,7 +30,8 @@ from amy_montaje import TM
 RAW = f"{S}/v67/raw"; WB = f"{S}/v67/v6b"; os.makedirs(WB, exist_ok=True); os.makedirs(f"{S}/out", exist_ok=True)
 DAT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video6b_datos")
 FPS = 30; XF = 0.03; W, H = 1080, 1920
-FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf"}
+FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf",
+      "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}                          # claves con degradé (estilo Antonio, 11/12)
 fr = lambda t: int(round(t * FPS))
 
 # ---------------------------------------------------------------- 1. voz

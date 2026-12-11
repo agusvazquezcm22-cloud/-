@@ -8,6 +8,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 
 - **Minimalista, limpio, bonito.** Sin colores fuertes y sin letras muy grandes.
 - Solo dos colores de texto: **blanco** y el **verde de marca `#BCCD9D`** (RGB 188, 205, 157), tomado de la portada «MI MÉTODO · VIDA FIT».
+  - Desde el 11/12 las claves van en degradé de ese verde (#7FA35F → #E8F1C8, con sombra 3D): ver «Claves con degradé, estilo Antonio».
 - El verde va **solo en las palabras clave**.
 - Fuera: verde neón, Montserrat Black gigante con glow, tramos en blanco y negro.
 
@@ -98,8 +99,14 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 **Ritmo de reel fitness** (Agus, 11/12, sobre el video 6 v01: «muy cortado», «los subtítulos tapan la cara», «más dinámico, marcar los productos»). Se estrenó en el video 6 v02; si Amy lo aprueba, pasa a ser lo normal en sus videos hablados.
 
 - **Subtítulos palabra por palabra.** Cada palabra aparece cuando Amy la dice (sube 14 px y se funde en 4 cuadros); la frase se va en seco cuando empieza la siguiente. Blanco Montserrat Light 58 px.
-  - Las claves van debajo, en SemiBold verde de unos 98 px, y entran grandes y frenan (1,3 → 1,0 con un rebote chico). Con clic solo 5 en 40 s.
-  - Una palabra verde dentro de la frase («sígueme») va en SemiBold del mismo tamaño, con un golpe chico.
+  - Las claves van debajo, de unos 98 px, y entran grandes y frenan (1,3 → 1,0 con un rebote chico). Con clic solo 5 en 40 s.
+  - Una palabra verde dentro de la frase («sígueme») va del mismo tamaño que la frase, con un golpe chico.
+- **Claves con degradé, estilo Antonio** (Agus, 11/12: «que las claves de Amy se vean como las de Antonio y las pruebas, con ese color que tiene la sombra en el medio»). Medido en el reel 12 de Antonio y llevado al verde de Amy (`pegar_degrade` en `kit/amy_dinamico.py`):
+  - **Montserrat Bold** (Antonio usa Poppins Bold; Amy sigue en su Montserrat).
+  - **Degradé horizontal con el centro claro**: verde salvia **#7FA35F** en los bordes → crema verdoso **#E8F1C8** en el medio, en campana (sigma 0,165 del ancho de la clave). En Antonio es naranja #F16502 → amarillo manteca #FBE293.
+  - **Sombra 3D dura**: la misma letra corrida (+3, +4) px en verde oscuro **#33472A**, sin desenfoque. Debajo queda una sombra suave tenue para que el centro claro no se pierda sobre la heladera o la pared blanca.
+  - Se probaron 3 verdes sobre la heladera, la pared, la ensalada y los primeros planos: uno más pálido (#A3BD80 → #F4F7E4) se pierde en los fondos claros.
+  - Agus las pidió «como las de Antonio y las pruebas». En la prueba de Fer las claves fueron en el color de ella (#58a39f), así que el recurso es de NXT y el color, de cada clienta.
   - Todo va en la franja **1185–1365** de la salida. La cámara deja siempre la barbilla por encima de 1080, así que el texto **nunca toca la cara**. Antes de entregar se controla cuadro por cuadro con la cara seguida.
 - **Cámara virtual sobre el 4K** (`kit/amy_camara.py`). Se acabaron los saltos de recorte dentro de un plano fijo. En cambio:
   - la cámara sigue la cara (suavizada, sin perseguirla del todo);
