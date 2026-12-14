@@ -176,13 +176,34 @@ def _dividida_55(fr, crudo, lay, cfg, shot=None):
     out = np.empty((H, W, 3), np.uint8)
     hb = H - yd
     cy0 = max(0, min(cy0, crudo.shape[0] - hb))
+    verde = getattr(cfg, 'CRUDO_VERDE', False)
     if lay == 'DIV':
-        s0 = int(round((H - yd) * anc)); out[:yd] = fr[s0:s0 + yd]; out[yd:] = crudo[cy0:cy0 + hb, :W]
+        s0 = int(round((H - yd) * anc)); out[:yd] = fr[s0:s0 + yd]
+        out[yd:] = _mitad_verde(cfg, fr[s0:s0 + yd], crudo, cy0, hb) if verde else crudo[cy0:cy0 + hb, :W]
     else:                                                  # 'ARR': mismo tamano de mitades, invertidas
-        s0 = int(round((H - hb) * anc)); out[:yd] = crudo[cy0:cy0 + yd, :W] if yd == hb else cv2.resize(crudo[cy0:cy0 + hb, :W], (W, yd))
-        out[yd:] = fr[s0:s0 + hb]
+        s0 = int(round((H - hb) * anc)); out[yd:] = fr[s0:s0 + hb]
+        if verde: out[:yd] = _mitad_verde(cfg, fr[s0:s0 + hb], crudo, cy0, yd)
+        else: out[:yd] = crudo[cy0:cy0 + yd, :W] if yd == hb else cv2.resize(crudo[cy0:cy0 + hb, :W], (W, yd))
     out[yd - 3:yd + 3] = 255
     return out
+
+
+def _mitad_verde(cfg, otra, crudo, cy0, alto):
+    """Pantalla dividida con crudo CON pantalla verde (63-66, 2026-12-14): en su mitad, Gabriel recortado del verde sobre
+    la imagen de la otra mitad muy desenfocada y oscurecida (DIV_FONDO_OSC, 0.5), con la misma sombra suave de siempre.
+    cy0 = fila del crudo que queda arriba de su mitad (DIV_CRUDO_Y o shot['cy0']; conviene CABEZA - 70)."""
+    peq = cv2.resize(otra, (W // 10, max(2, alto // 10)), interpolation=cv2.INTER_AREA)
+    peq = cv2.GaussianBlur(peq, (0, 0), 2.5)
+    reg = cv2.resize(peq, (W, alto), interpolation=cv2.INTER_LINEAR).astype(np.float32) * getattr(cfg, 'DIV_FONDO_OSC', 0.5)
+    rgb, a = recortar(crudo)                               # filas Y0.. del crudo
+    r0 = cy0 - Y0; d0 = max(0, -r0); r0 = max(0, r0)
+    h = min(alto - d0, rgb.shape[0] - r0)
+    if h > 0:
+        g, al = rgb[r0:r0 + h, :W].astype(np.float32), a[r0:r0 + h, :W]
+        sub = reg[d0:d0 + h]
+        sub *= (1 - cv2.GaussianBlur(al, (0, 0), 14) * 0.38)[..., None]
+        reg[d0:d0 + h] = sub * (1 - al[..., None]) + g * al[..., None]
+    return reg.clip(0, 255).astype(np.uint8)
 
 
 # ---------------------------------------------------------------- fuentes de imagen

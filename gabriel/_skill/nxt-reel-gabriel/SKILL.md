@@ -16,6 +16,7 @@ description: "Edita reels de NXT Media para Gabriel Monsalve (@gabriel.growthp, 
 - **Sonidos: solo los del paquete de Naza** (o los que ya trae esta skill). Nunca sonidos sintetizados ni "predeterminados": Agus lo pidió expreso. Ver la sección Sonido.
 - Música: la pone Gabriel desde Instagram; no se baja de YouTube.
 - Si un número en pantalla ya no coincide con lo que dice Gabriel, avisar antes de exportar (lo pide su guía).
+- Si la guía pide material que no existe (un video de la persona, una foto de su socio, un anuncio puntual, b-roll de una herramienta), Gabriel no tiene más (2026-12-14: "busca los que veas que se medio adapten"): va lo más cercano que sea real, o un gráfico propio, y se avisa en la entrega.
 
 ## Las 6 reglas de Gabriel (2026-11-20) · valen para todos sus videos
 
@@ -179,6 +180,13 @@ Gabriel: "impactos así seguidos, pero sin pantalla dividida, más impactos visu
 ## Pantalla dividida (crudos SIN pantalla verde: 55 y 56)
 
 Gabriel, 2026-11-29: "55 y 56 son pantalla dividida". Esos crudos no tienen verde: Gabriel está en su cuarto con la tele detrás. En `sh['gab']`: `'DIV'` = una mitad con el video de la marca y la otra con Gabriel tal cual (línea blanca fina en y 960, subtítulos sobre la línea con `SUB.update(...)`); `'GAB'` = Gabriel a pantalla completa; `None` = el video a pantalla completa (revelación, momentos fuertes). `DIV_CRUDO_Y` elige qué filas del crudo se ven abajo (55: el valor por defecto; 56: 430). Se turnan video arriba / Gabriel arriba / pantalla completa. No se usa la rotación CI/CD/C. Plantillas: `55/gabriel55_v01.py`, `56/gabriel56_v01.py`.
+
+## Pantalla dividida con el crudo de pantalla verde (tanda 62–68, 2026-12-14)
+
+Cuando la guía marca la vista de cada toma (YO ABAJO / YO ARRIBA / COMPLETA, o AB / AR / C), el crudo verde va en su mitad: `CRUDO_VERDE = True` en el config y, por toma, `'DIV'` (video arriba, Gabriel abajo), `'ARR'` (Gabriel arriba, video abajo) o `None` (video a pantalla completa, solo su voz). En su mitad Gabriel va recortado sobre la imagen de la otra mitad, desenfocada y oscura. Si la guía de un video no marca vistas, Gabriel fijo en 'C' como siempre (62, 67 y 68). Plantilla: `kit/ejemplos/gabriel66_v01.py` (+ `graficos66.py`, `sonido66_v01.py`, `entregar66.sh`).
+- Nunca de `'DIV'` a `'ARR'` (ni al revés) sin una toma `None` en el medio: Gabriel saltando de una mitad a la otra parece un error.
+- Subtítulos centrados sobre la línea que divide: `SUB.update(y_sola=960, y_clave=975)`. La clave cae sobre el borde de arriba de la mitad de abajo, así que en las tomas `'ARR'` lo que el anuncio tenga en sus primeras ~150 px (títulos, logos, etiquetas) queda pegado a la clave (66: "Supplement Facts" detrás de "azúcar" → esa toma pasó a pantalla completa). Mirar en la hoja cada clave que cae en una toma `'ARR'`.
+- Lo demás no cambia: nada repetido, la marca recién en la revelación, caras de chicos nunca de frente, termina con su voz.
 
 ## Base para los próximos videos (Agus, 2026-11-23: "top, seguir así, el cliente va a renovar 30 videos más… quiero que sea una base")
 
@@ -395,6 +403,17 @@ Sacar una hoja con **un cuadro por segundo del mp4 final** (`ffmpeg -ss N -t 24 
 - La columna de compra de una tienda (Shopify) es `position: sticky`: si la captura oculta todo lo fijo y lo pegajoso, desaparece. En esa página ocultar solo lo `fixed`.
 - Una flecha quedó cortada contra el borde porque el recuadro ocupaba todo el ancho: sin margen, va el recuadro solo o se abre el encuadre.
 - Dos anuncios con el mismo id pueden ser piezas distintas (un video y una imagen del mismo anuncio): mirar las dos antes de descartar una por repetida.
+- Tanda 62–68, lo que apareció en la revisión antes de entregar (que no vuelva a pasar):
+  - El logo de un anuncio quedó debajo de la clave y se leía junto ("Poppi,i", 62): el texto propio del anuncio fuera de y 700–1080 en todos los cuadros de la toma.
+  - Cifras que Gabriel no dice: un año deducido ("2025" → "2.º año", 62) o un contador inventado ("+1.000" → "Miles", 63). Las fechas que trae el material también: las coronas de Año Nuevo con "2026" se desenfocaron (67).
+  - El mismo video en dos momentos separados (el auto de la gorra roja, 63; varios en el 64 v01). Escenas distintas de un mismo anuncio largo pasan si no se parecen, y se avisa.
+  - Otra persona real presentada como el protagonista (comediantes cualquiera por Noah, 64 v01): sin material de la persona, la escena sin caras reconocibles (un show visto desde el público).
+  - Una franja desenfocada sobre una cara parece censura (65): otro tramo, un recorte o un gráfico.
+  - La línea de producto equivocada en la revelación (NOW Pets en vez de NOW Sports, 68): leer el empaque en grande.
+- Descargas: los videos de la Biblioteca en hosts "iad…" de fbcdn dan 403; `kit/bajar_anuncios.py` ya los pide por `video-ord5-1` / `scontent-ord5-1.xx.fbcdn.net` (mismo enlace firmado). La API de Wikimedia Commons da 429: el nombre del archivo sale del HTML del artículo de en.wikipedia.org y se baja de upload.wikimedia.org.
+- Varios videos a la vez en la misma máquina: un solo candado (`flock render.lock`) para render + sonido + copia web (`kit/ejemplos/entregar66.sh`) y otro para la transcripción.
+- `kit/chequeo_caras.py` falla con tomas 'C' (pasa `crudo=None`): ahí vale la pasada de caras del motor (`--control`).
+- `kit/empalme.py` solo rehace las tomas sin Gabriel; para tomas con Gabriel en 'C' ver `kit/ejemplos/empalme_c67.py`.
 
 ## Historial y pendientes
 

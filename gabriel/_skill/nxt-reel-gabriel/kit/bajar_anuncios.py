@@ -2,8 +2,9 @@
 Uso:  python3 bajar_anuncios.py <salida_de_cosechar.txt> <carpeta>
 Deja: <carpeta>/<library id>.jpg|.mp4, anuncios.json (texto y enlaces), hoja_jpg.jpg, hoja_mp4.jpg,
       idx_jpg.json / idx_mp4.json (el numero de la hoja -> library id).
-Los enlaces vencen en horas: bajar apenas se cosecha. Si un host fbcdn sale rechazado por la red,
-pedirlo con update_environment (los nombres cambian: scontent-xxx, video-xxx).
+Los enlaces vencen en horas: bajar apenas se cosecha. Los hosts fbcdn de la Biblioteca cambian de nombre
+(video-iad3-1, scontent-iad3-2...) y la red rechaza muchos: el script pide el mismo enlace firmado por
+video-ord5-1 / scontent-ord5-1.xx.fbcdn.net, que estan habilitados (tanda 62-68). Si igual falla, avisar.
 """
 import re, json, subprocess, os, sys, collections
 from PIL import Image, ImageDraw
@@ -24,6 +25,7 @@ seen = {}; fallos = collections.Counter(); filas = []
 for i, d in ads.items():
     for k, ext in (('original_image_url', 'jpg'), ('video_hd_url', 'mp4')):
         u = d.get(k)
+        if u: u = re.sub(r'https://(video|scontent)-[a-z]+[0-9]+-[0-9]+\.xx\.fbcdn\.net', lambda m: 'https://%s-ord5-1.xx.fbcdn.net' % m.group(1), u)
         if not u: continue
         clave = u.split('?')[0].split('/')[-1]
         if clave in seen: continue            # el mismo creativo se repite en muchos anuncios

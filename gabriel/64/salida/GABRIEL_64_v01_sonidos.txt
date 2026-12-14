@@ -1,0 +1,40 @@
+  1.70s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | el guion en el celular ("Este guionista de comedia")
+  2.92s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | se levantan las cucharas (la "secta", en broma)
+  4.22s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Countdown, List, Numbers (5).wav | contador: US$39
+  6.58s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: Los Ángeles (letrero de Hollywood)
+  9.63s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | subrayado rojo de la cita de TODAY
+ 10.94s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | se cierra la compu de golpe
+ 12.94s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: la cocina de su mamá
+ 17.60s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | entran los mensajes ("¿Te queda más?")
+ 19.26s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: "Como buen comediante"
+ 20.95s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | globo "¡Únete al culto!"
+ 23.44s transicion 23.0 dB bajo la voz ( -24.5 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: el ritual de sus seguidores
+ 25.62s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | la silueta del frasco con "?"
+ 27.90s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (6).wav | sticker de advertencia
+ 29.83s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | X roja sobre el frasco ("entero")
+ 31.52s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | el contador llega a +1.000.000 de vistas
+ 34.88s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | revelación: "Un yogurt"
+ 35.94s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | círculo rojo en el frasco ("no uno cualquiera")
+ 39.26s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | los probióticos en la cuchara
+ 41.78s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | "caro": entra el dinero
+ 42.74s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: se graban en TikTok
+ 44.06s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la famosa cucharada
+ 45.58s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | amanecer: cada mañana
+ 48.04s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | revelación: "hoy se llama Coconut Cult"
+ 50.78s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Countdown, List, Numbers (5).wav | contador: +140 %
+ 55.36s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la enseñanza ("Y aquí está lo interesante")
+ 63.22s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | reloj: "cuándo"
+ 64.40s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | hábito: se llenan los días
+ 67.02s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | cierre: "nada más valioso" (el frasco en primer plano)
+ 67.83s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | aparece el diamante ("valioso")
+ 68.99s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | caen los frascos al carrito
+ 71.00s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | entra la tarjeta de Seguir
+ 72.10s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | toque en Seguir
+
+Sonidos: 32 en 72.7 s · archivos distintos: 16 (todos del paquete de Naza)
+Receta 3: 32 pedidos -> 32 (nunca dos a menos de 0.0 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x9, Mini list (one shot).wav x5, Momo WOOSH 3.mp3 x4, slow woosh.mp3 x3, Mini list (one shot)_2.wav x3, Countdown, List, Numbers (5).wav x2, Granular, Button, Select (1).wav x2, Magnetic, Button (13).wav x2, Granular Combo (10).wav x2, Granular, Button, Select (6).wav x1, Magnetic, Button (10).wav x1, Coin Flip (Spin, Rotation) (1).wav x1, Mini list down _2.wav x1, Mini list down _1.wav x1, Fast B.Music Transition (1).wav x1, Button, Cursor, Select (5).wav x1
+Voz: -14.0 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.5 dBFS (23.0 dB bajo el pico de la voz)
+Mezcla final: -14.0 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

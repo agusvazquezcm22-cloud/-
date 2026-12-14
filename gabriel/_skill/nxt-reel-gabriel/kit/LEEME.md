@@ -3,6 +3,11 @@
 - `render_verde.py`: motor. `python3 render_verde.py <config.py> --prev t1,t2 --cols 4 --ancho 540 --out hoja.jpg`
   (hoja de cuadros grande), `--control` (tiempo de lectura y visuales repetidos), `--out video.mp4` (render).
 - `verde_ayudas.py`: constructores comunes para la lista de tomas (desde el 33). `sonido_verde.py`: recetas de sonido y montaje.
+- `ejemplos/gabriel66_v01.py`, `graficos66.py` y `sonido66_v01.py`: video 66 (Hiya), PANTALLA DIVIDIDA con el crudo de
+  pantalla verde (`CRUDO_VERDE = True`; vistas 'DIV' / 'ARR' / None por toma). `entregar66.sh`: render + control de duración +
+  sonido + copia web con UN solo candado (`flock render.lock`) cuando hay varios videos a la vez en la máquina.
+- `empalme.py`: rehace las tomas sin Gabriel de un crudo armado; `ejemplos/empalme_c67.py`: la variante para tomas con
+  Gabriel en 'C' (67).
 - `ejemplos/gabriel36_v02.py` y `sonido36_v02.py`: video 36, recorrido de un test (pantallas con `pant` y `r_`).
 - `ejemplos/gabriel37_v05.py` y `sonido37_v05.py`: video 37, otro VS (usa además material de IM8 del 32: variable `GAB_IM8`).
 - `ejemplos/gabriel35_v02.py` y `sonido35_v02.py`: video 35, formato VS (pantalla dividida con `Mitades`, logos por marca con `G2`).

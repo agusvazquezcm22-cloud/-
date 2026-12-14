@@ -1,0 +1,33 @@
+  2.80s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | entra la pareja (Daniella y Hans)
+  8.22s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | calendario: 5 años
+  9.50s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | se abren las puertas de los consultorios
+ 10.60s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | caen las recetas, todas iguales
+ 12.46s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | la consulta (a pantalla completa)
+ 17.40s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | la mujer se multiplica en "millones"
+ 18.96s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la foto de Daniella con Hans
+ 20.78s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | el laboratorio: crean algo para mujeres [variado: antes Granular Combo (10).wav]
+ 24.10s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | el anuncio
+ 26.90s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | se tachan las redes
+ 29.16s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | los creadores
+ 31.68s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | la bodega: el producto listo
+ 34.05s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | el sello RECHAZADO sobre los frascos
+ 36.18s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | Daniella se pone a grabar
+ 37.72s foco       25.7 dB bajo la voz ( -27.2 dBFS)  Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 | "prendió la cámara"
+ 42.60s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | llegan los mensajes
+ 46.50s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | revelación: La marca se llama Happy V
+ 48.30s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Countdown, List, Numbers (5).wav | contador: +US$20 millones
+ 51.30s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | cero inversionistas
+ 52.58s transicion 23.0 dB bajo la voz ( -24.5 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | vuelve el primer plano de Daniella, ahora segura
+ 55.20s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | la comunidad y las clientas
+ 60.98s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | ráfaga de videos de Daniella
+ 67.32s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | cierre: "Así que no esperes más"
+ 70.96s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | entra la tarjeta de compartir
+ 72.08s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | toque en Enviar
+
+Sonidos: 25 en 73.0 s · archivos distintos: 15 (todos del paquete de Naza)
+Receta 3: 26 pedidos -> 25 (nunca dos a menos de 0.9 s) · 1 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x9, Momo WOOSH 3.mp3 x3, Mini list (one shot).wav x2, Mini list (one shot)_2.wav x2, Granular Combo (10).wav x2, slow woosh.mp3 x2, Fast B.Music Transition (1).wav x2, Granular, Button, Select (1).wav x1, Mini list down _1.wav x1, Magnetic, Button (13).wav x1, Magnetic, Button (7).wav x1, Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 x1, Countdown, List, Numbers (5).wav x1, Mini list down _2.wav x1, Button, Cursor, Select (5).wav x1
+Voz: -14.0 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.5 dBFS (23.0 dB bajo el pico de la voz)
+Mezcla final: -14.0 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

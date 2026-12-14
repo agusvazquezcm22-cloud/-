@@ -1,0 +1,31 @@
+  0.56s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | mamá e hija de la mano hacia el castillo
+  3.24s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | el castillo de Disney ("a este hombre le consiguió una alianza")
+  5.94s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | el sello: una sola condición
+  6.72s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | Moana
+  8.28s transicion 24.6 dB bajo la voz ( -26.1 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: se llama Darren Litt
+ 11.80s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | compraba por internet
+ 14.44s transicion 23.5 dB bajo la voz ( -25.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: la caja en la puerta
+ 16.40s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | las gomitas pegadas
+ 23.48s transicion 24.6 dB bajo la voz ( -26.1 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: se propuso algo imposible
+ 25.86s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | se tacha "Azúcar"
+ 27.95s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | los globos con "No"
+ 30.10s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | la X sobre el niño
+ 31.24s transicion 23.5 dB bajo la voz ( -25.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: su socio y su propia marca
+ 35.66s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | se prende el bombillo ("se dio cuenta")
+ 40.46s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | Moana ("pidió que saliera Moana")
+ 45.58s transicion 25.4 dB bajo la voz ( -26.9 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | revelación: el logo de Hiya
+ 47.12s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Countdown, List, Numbers (5).wav | contador: +US$100 millones
+ 48.30s transicion 22.9 dB bajo la voz ( -24.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la enseñanza
+ 53.10s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | recuadro rojo en "Disney princesses"
+ 55.92s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | 2 personas
+ 57.09s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | check del pago
+ 64.46s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | 1.ª compra
+ 67.64s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | cierre: "Cuéntame"
+
+Sonidos: 23 en 71.1 s · archivos distintos: 11 (todos del paquete de Naza)
+Receta 3: 23 pedidos -> 23 (nunca dos a menos de 0.0 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x9, Mini list (one shot)_2.wav x3, Momo WOOSH 3.mp3 x3, slow woosh.mp3 x3, Mini list (one shot).wav x2, Granular Combo (10).wav x2, Magnetic, Button (10).wav x2, Mini list down _1.wav x2, Fast B.Music Transition (1).wav x1, Granular, Button, Select (1).wav x1, Countdown, List, Numbers (5).wav x1
+Voz: -13.9 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.4 dBFS (22.9 dB bajo el pico de la voz)
+Mezcla final: -13.9 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

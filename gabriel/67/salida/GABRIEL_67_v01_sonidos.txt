@@ -1,0 +1,36 @@
+  1.12s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | el 31 de diciembre entra sobre la bandera
+  3.12s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | las cuatro casillas
+  5.10s transicion 25.7 dB bajo la voz ( -27.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | los agüeros: a medianoche
+  6.20s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | las 12 uvas caen en la copa
+ 10.72s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la vuelta a la cuadra con la maleta
+ 14.48s transicion 23.2 dB bajo la voz ( -24.7 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | vuelven las casillas
+ 15.42s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | se llena la de la plata
+ 17.74s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | salud: la casilla se pone roja (NADA)
+ 21.44s transicion 24.9 dB bajo la voz ( -26.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | el golpe: los tenis sin estrenar
+ 23.40s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (6).wav | recuadro rojo en el segundo viernes de enero (Strava)
+ 26.16s transicion 23.8 dB bajo la voz ( -25.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | las marcas: frascos sin marca
+ 27.54s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | el mismo -20 % en todos
+ 31.00s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | X roja sobre el frasco
+ 35.30s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | entran las 3 jugadas
+ 36.26s transicion 25.7 dB bajo la voz ( -27.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | Recess: el fin de semana que la gente se rinde
+ 37.98s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | la lata de Recess
+ 40.62s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | recuadro en The New York Times
+ 46.00s transicion 23.2 dB bajo la voz ( -24.7 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | Myprotein
+ 48.96s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Countdown, List, Numbers (5).wav | las 24 puertas (24 retos)
+ 51.67s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | +1 mes: ya va adelante
+ 52.62s transicion 24.9 dB bajo la voz ( -26.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | 1st Phorm
+ 54.88s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | el contador de US$300.000
+ 61.00s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | el candado se cierra sobre la app
+ 62.62s transicion 23.8 dB bajo la voz ( -25.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la herramienta de ofertas por temporada
+ 64.03s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | recuadro en la oferta sugerida
+ 66.88s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | el mismo -20 % en diciembre y en enero
+ 69.22s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | vuelve el viernes 8
+ 70.66s transicion 24.9 dB bajo la voz ( -26.4 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | Comenta OFERTA: globos de medianoche
+
+Sonidos: 28 en 72.1 s · archivos distintos: 16 (todos del paquete de Naza)
+Receta 3: 29 pedidos -> 28 (nunca dos a menos de 0.9 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x10, Momo WOOSH 3.mp3 x5, slow woosh.mp3 x4, Mini list (one shot).wav x2, Mini list down _1.wav x2, Mini list (one shot)_2.wav x2, Mini list down _2.wav x2, Button, Cursor, Select (5).wav x2, Granular Combo (10).wav x1, Magnetic, Button (10).wav x1, Granular, Button, Select (6).wav x1, Magnetic, Button (7).wav x1, Countdown, List, Numbers (5).wav x1, Coin Flip (Spin, Rotation) (1).wav x1, Magnetic, Button (13).wav x1, Granular, Button, Select (1).wav x1
+Voz: -14.2 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.7 dBFS (23.2 dB bajo el pico de la voz)
+Mezcla final: -14.2 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

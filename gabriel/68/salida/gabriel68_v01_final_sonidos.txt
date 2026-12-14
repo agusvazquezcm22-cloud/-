@@ -1,0 +1,49 @@
+  0.10s foco       25.7 dB bajo la voz ( -27.2 dBFS)  Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 | el laboratorio: frascos sin etiqueta (titulo)
+  2.34s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | grafico: Trampa (dos frascos, uno vacio)
+  3.36s transicion 25.3 dB bajo la voz ( -26.8 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | seccion: la familia
+  4.40s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | contador: casi 60 anos
+  8.62s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | seccion: el ataque (flechas rojas)
+  9.80s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | Amazon
+ 11.66s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | grafico: Desconocidas (frascos con signo de pregunta)
+ 13.20s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (6).wav | subrayado: la promesa
+ 14.88s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la decision
+ 19.16s transicion 22.8 dB bajo la voz ( -24.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | seccion: el laboratorio
+ 23.05s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | 12 marcas
+ 24.75s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | 5 se pintan de rojo
+ 25.74s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | recuadro: 28,3 mg
+ 26.75s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | 33 de berberina
+ 28.20s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | 30 de 33 fallaron
+ 29.48s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | seccion: la jugada
+ 31.55s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | toque en Publicar
+ 33.50s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | recuadro punteado: los nombres
+ 35.80s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | grafico: 0 %
+ 36.86s transicion 24.5 dB bajo la voz ( -26.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | la revelacion: el logo de NOW
+ 38.20s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | recuadro: nine years
+ 39.38s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | seccion: el porque (billetes)
+ 43.62s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | la capsula se abre vacia
+ 45.74s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | En todas (los frascos se apagan)
+ 47.70s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | las que fallaron
+ 49.70s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | Nada
+ 50.66s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (6).wav | recuadro: la fecha
+ 52.98s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | recuadro: 12 casi sin vitamina C
+ 53.92s transicion 23.4 dB bajo la voz ( -24.9 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | seccion: la ensenanza
+ 56.50s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | Somos los mejores (se desvanece)
+ 57.55s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | recuadro: 12 marcas (HPLC)
+ 58.84s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | recuadro rojo: la columna de resultados de NOW (comunicado)
+ 59.88s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | seccion: tu anuncio [variado: antes Fast B.Music Transition (1).wav]
+ 61.20s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | subrayado: La mejor calidad [variado: antes Granular, Button, Select (1).wav]
+ 64.22s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | los logos se cambian [variado: antes Granular Combo (13).wav]
+ 65.88s transicion 24.5 dB bajo la voz ( -26.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | Rayos X de tu anuncio
+ 68.88s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | Sube tu anuncio
+ 69.95s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | el analisis
+ 71.05s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (6).wav | como mejorarlo
+ 72.10s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | tarjeta Comenta PRUEBA
+ 73.12s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | Enviado
+
+Sonidos: 41 en 73.7 s · archivos distintos: 16 (todos del paquete de Naza)
+Receta 3: 44 pedidos -> 41 (nunca dos a menos de 0.9 s) · 3 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x10, Granular Combo (10).wav x4, Momo WOOSH 3.mp3 x3, Magnetic, Button (13).wav x3, Mini list (one shot).wav x3, Granular, Button, Select (6).wav x3, Mini list (one shot)_2.wav x3, Button, Cursor, Select (5).wav x3, Fast B.Music Transition (1).wav x2, Mini list down _1.wav x2, slow woosh.mp3 x2, Magnetic, Button (10).wav x2, Magnetic, Button (7).wav x2, Granular, Button, Select (1).wav x2, Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 x1, Mini list down _2.wav x1
+Voz: -13.8 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.3 dBFS (22.8 dB bajo el pico de la voz)
+Mezcla final: -13.8 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
