@@ -8,6 +8,8 @@
   sonido + copia web con UN solo candado (`flock render.lock`) cuando hay varios videos a la vez en la máquina.
 - `empalme.py`: rehace las tomas sin Gabriel de un crudo armado; `ejemplos/empalme_c67.py`: la variante para tomas con
   Gabriel en 'C' (67).
+- `ejemplos/gabriel62_v02.py`: video 62 con el b-roll que subió Gabriel (3 s, 576×1024) en vez del gráfico provisorio de la
+  herramienta: UN clip seguido en 3 tomas (`_herr`: `ss` encadenado, `vel=0.745`) y su último cuadro en chico en el cierre.
 - `ejemplos/gabriel36_v02.py` y `sonido36_v02.py`: video 36, recorrido de un test (pantallas con `pant` y `r_`).
 - `ejemplos/gabriel37_v05.py` y `sonido37_v05.py`: video 37, otro VS (usa además material de IM8 del 32: variable `GAB_IM8`).
 - `ejemplos/gabriel35_v02.py` y `sonido35_v02.py`: video 35, formato VS (pantalla dividida con `Mitades`, logos por marca con `G2`).

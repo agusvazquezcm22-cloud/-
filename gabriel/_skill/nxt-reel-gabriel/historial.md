@@ -2,6 +2,20 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-15 · 62 v02 y 67 v02: el b-roll de la herramienta de ofertas
+- **Qué subió Gabriel.** El 2026-12-14 a las 20:38 subió a la carpeta "B-roll herramienta de ofertas" (de Drive, junto a "Video 62"… "Video 68") dos clips de 3 s, 576×1024:
+  1. `1PnlyK0Adn3tsFlrujzxe1F6ombn044-v`: una tienda en el celular se escanea y se convierte en 5 ofertas de Navidad en estantes (pack, regalo, combo, suscripción, caja).
+  2. `1boT_F-X9EZiz8XJ9xnyU_0aXZjlsnL2K`: una máquina con "-20 %" por donde se va la plata mientras salen pedidos.
+- **El error.** Se había dado la carpeta por vacía porque su fecha no cambió (ver "Errores que ya pasaron").
+- **62 v02 y 67 v02** (`gabriel62_v02.py`, `gabriel67_v02.py`, `sonido62_v02.py`, `sonido67_v02.py`):
+  - Las tomas H1–H3 son el clip 1, seguido en las 3 tomas: "Nosotros usamos una/esta herramienta para decidir qué oferta adaptar/lanzar según la temporada".
+  - Va a 0,745x en el 62 y a 0,858x en el 67, para cubrir la frase. Cada parte de la frase cae en su parte del clip: el escaneo, salen las ofertas, las ofertas de temporada.
+  - En el cierre va su último cuadro en chico, porque la guía pide "la captura de la herramienta en pequeño arriba".
+  - El clip 2 no se usa: no muestra la herramienta, y en el 67 el "-20 %" sigue siendo el gráfico.
+  - En el 67 la animación es navideña: no hay una de Año nuevo.
+  - Sonido: los toques del gráfico provisorio pasaron a la estrella del b-roll (y en el 62, a las ofertas listas). El resto, igual a la v01.
+- **Entregados:** `GABRIEL_62_v02.mp4` y `GABRIEL_67_v02.mp4`. En la web, `video-62-v02.mp4` y `video-67-v02.mp4` (n 32 y 37: corrección, mismo número).
+
 ## 2026-12-14 · Tanda 4: 62–68 (v01) · guía en Drive ("Copy of Guia edición ", secciones VIDEO 62 a 68)
 Hechos en paralelo por agentes con un brief común (pasado a SKILL.md) y revisados a 1 cuadro por segundo antes de entregar. Gabriel, por Agus: no tiene más material ("busca los que veas que se medio adapten") y el crudo del 62 se subió 3 veces pero es el mismo. Todos terminan con su voz, −14 LUFS, pico −1,5. Configs en `62/` … `68/`.
 - **62 v01** "Nueve noches" (Navidad en Colombia y México: Poppi, Grüns, Growth) · 63,40 s · Gabriel fijo en 'C'. El crudo no trae el bloque de Liquid I.V. (dice "4 iniciativas" y desarrolla 3): va sin ese bloque. La herramienta de ofertas es un gráfico propio. Revisión: "poppi" debajo de "Poppi," (anuncio subido 540 px); "2025" → "2.º año"; cierre sin la portada (fiesta de Las Bailarinas).

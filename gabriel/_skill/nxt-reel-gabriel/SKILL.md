@@ -17,6 +17,7 @@ description: "Edita reels de NXT Media para Gabriel Monsalve (@gabriel.growthp, 
 - Música: la pone Gabriel desde Instagram; no se baja de YouTube.
 - Si un número en pantalla ya no coincide con lo que dice Gabriel, avisar antes de exportar (lo pide su guía).
 - Si la guía pide material que no existe (un video de la persona, una foto de su socio, un anuncio puntual, b-roll de una herramienta), Gabriel no tiene más (2026-12-14: "busca los que veas que se medio adapten"): va lo más cercano que sea real, o un gráfico propio, y se avisa en la entrega.
+- **B-roll que sube Gabriel** (carpetas "B-roll …" junto a "Video NN" en Drive): cuando llega, reemplaza al gráfico provisorio en una versión nueva del video, aunque ya esté entregado. Sus clips suelen ser cortos y chicos (62/67: 3 s, 576×1024). Se suben antes a 1080×1920 con lanczos (el motor escala con bicubic). Si el clip es más corto que la frase, va UN clip seguido en varias tomas: mismo archivo, `ss` encadenado, `vel` entre 0,75 y 0,9, y un `usar()` por tramo. Cada frase cae en la parte del clip que la muestra. Ejemplo: `kit/ejemplos/gabriel62_v02.py` (`_herr`).
 
 ## Las 6 reglas de Gabriel (2026-11-20) · valen para todos sus videos
 
@@ -372,6 +373,7 @@ Sacar una hoja con **un cuadro por segundo del mp4 final** (`ffmpeg -ss N -t 24 
 
 ## Errores que ya pasaron
 
+- **"La carpeta de b-roll está vacía"** (2026-12-15, y no lo estaba). En Drive, subir archivos a una carpeta NO cambia la fecha de la carpeta. Para saber si Gabriel subió algo, listar el contenido de cada carpeta (`parentId = '<id>'`, `orderBy: modifiedTime desc`) y mirar el `createdTime` de los archivos. La fecha de la carpeta no sirve.
 - **Render cortado sin aviso** (39 v01): el error quedó escondido detrás de `| tail` y la mezcla de sonido rellenó el resto con el último cuadro. Renderizar siempre con `set -o pipefail`, el log completo a un archivo (`> salida/render.log 2>&1 || { tail -20 salida/render.log; exit 1; }`) y comprobar con `ffprobe` que la pista de video dure `DUR` antes de mezclar.
 - Un producto que la marca ya no vende (Ghost × Sour Patch Kids / Oreo, 40) no está en su tienda ni en su `products.json`: las fotos oficiales siguen en las notas de Stack3d (`https://www.stack3d.com/post-sitemap.xml` … `post-sitemap5.xml`, filtrar por marca y sabor; la imagen es el `og:image` de cada nota) y en el blog de la marca (`sitemap_articles_1.xml`). Amazon responde 503 a los bots y el archivo web (web.archive.org) no se pudo habilitar.
 - En una página con beneficios al lado del producto (Bio.me, Grüns, Blueprint), la captura entera muestra promesas de salud prohibidas por la guía: armar un panel (foto + título + precio, el resto tapado en blanco) o una ficha solo con las columnas que se necesitan, y revisar el texto chico.
