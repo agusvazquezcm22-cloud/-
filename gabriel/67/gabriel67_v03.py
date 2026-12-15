@@ -2,7 +2,7 @@
 v03 (2026-12-15, notas de Gabriel sobre la v02 + reglas nuevas, SP/correcciones_1215):
 - Su silueta se MUEVE: 'CI' / 'C' / 'CD' por idea (el 'C' fijo de la tanda 4 ya no va); 'C' en los graficos propios, y en los
   videos el costado que no tapa lo importante. Nunca el mismo lugar mas de 2 ideas seguidas.
-- 4,4 s: en vez de las casillas, b-roll de agüeros/costumbres (calzones amarillos del simulacro de agüeros; el abrazo de medianoche).
+- 4,4 s: en vez de las casillas, b-roll de agüeros/costumbres (calzones amarillos del simulacro de agüeros; la cena de fin de año).
 - 14,2 s: alguien comiéndose las uvas debajo de la mesa (no hay video filmado en la Biblioteca: es la escena animada de un anuncio).
 - 17,3 s: "Salud" se TACHA (sin "NADA"), con Fast Glitch 1.
 - 22,5 s: un anuncio real de Strava (corredora + logo) y el logo real de Strava (Wikimedia Commons) arriba del calendario.
@@ -14,6 +14,9 @@ v03 (2026-12-15, notas de Gabriel sobre la v02 + reglas nuevas, SP/correcciones_
   "Fin de semana", "+1 mes", "Reto de 1st Phorm" y el contador US$300.000 (todo repetia el subtitulo).
 - Regla 5: cada corte cae justo despues de la palabra que cierra la frase (tiempos de la transcripcion).
 - Regla 6: termina con su voz (DUR = crudo), sin sonido despues.
+- Revision antes de entregar: el gimnasio (24,10-26,16) y el anuncio de Strava (22,40-23,04) a pantalla completa (ningun video
+  en recuadro sobre su version desenfocada: regla del 41); en la herramienta Gabriel chico abajo a la derecha ('PR') para que se
+  vean enteras las 5 pestañas de "5 ofertas para Navidad".
 v02 (2026-12-15): la herramienta de ofertas ya no es el grafico provisional: va el b-roll que subio Gabriel (Drive, carpeta
 "B-roll herramienta de ofertas", archivo 1PnlyK0Adn3tsFlrujzxe1F6ombn044-v, 3 s, 576x1024) en H1-H3, y su ultimo cuadro en chico
 en el cierre. Es de Navidad (no hay uno de Año nuevo). El resto, igual a la v01.
@@ -805,7 +808,12 @@ usar('grafico:lista (escribe)'); toma('23', 20.58, 21.18, Grafico(lista('escribi
 # EL GOLPE · dura poco: 'CI'
 usar('grafico:g_tenis'); toma('24', 21.18, 22.40, Grafico(g_tenis), 'CI')
 # Strava (nota 22,5 s: "un símbolo para que la gente entienda que es strava o un video"): su anuncio real y su logo real: 'C'
-toma('25', 22.40, 23.04, nuevo(f'{C12}/ads/1844473030322488.mp4', 0.55, 'anuncio-video:1844473030322488 s0.6 (anuncio de Strava: corredora y logo)', encaje=(0.68, 24)), 'C')   # encaje: entero y más chico, así su cara queda arriba del subtítulo sin cortar su "Find your adventure with STRAVA"
+# 25 a pantalla completa (Gabriel, 41: "los videos que acompañan tienen que ser pantalla completa"). Su cara (y 796-947) cae en la
+# franja de subtítulos y arriba está su "Find your adventure with STRAVA" (y 228-517): la tarjeta "Según Strava," va DEBAJO de su
+# cara (lugar extra de SUB_LUGARES, más abajo) y `caja_strava` le dice a la pasada de caras que arriba está el texto del anuncio.
+def caja_strava(pil, tl, T): pass                                  # no dibuja nada: solo marca la zona del texto del anuncio
+caja_strava.caja_titulo = (180, 200, 900, 545)
+toma('25', 22.40, 23.04, nuevo(f'{C12}/ads/1844473030322488.mp4', 0.55, 'anuncio-video:1844473030322488 s0.6 (anuncio de Strava: corredora y logo)'), 'C', caja_strava)
 LOGO_STRAVA = Image.open(STRAVA_LOGO).convert('RGBA')
 LOGO_STRAVA = LOGO_STRAVA.resize((420, int(420 * LOGO_STRAVA.height / LOGO_STRAVA.width)), Image.LANCZOS)
 STRAVA = mes(**ENERO, marcas=(8,), t_marca=0.44, logo=LOGO_STRAVA)     # el 8 se marca en "viernes" (23,48)
@@ -815,11 +823,11 @@ def strava_zoom(tl, T): return zoom_im(STRAVA(tl, T), lerp(1.0, 1.5, ease(min(1.
 
 
 usar('grafico:calendario enero con el logo de Strava (el viernes 8)'); toma('26', 23.04, 24.10, Grafico(strava_zoom), 'C')
-# la gente abandona (nota 25,4 s): el gimnasio lleno de enero y despues vacio (anuncio real de un gimnasio de Colombia). El que habla
-# adelante queda afuera: se usa la mitad de arriba del cuadro, entera a todo el ancho sobre su version desenfocada: 'CD'
+# la gente abandona (nota 25,4 s): el gimnasio lleno y despues vacio (el mismo gimnasio, anuncio real). A pantalla completa: franja
+# 9:16 de 410x728 de la parte de arriba del cuadro, sin el entrenador que habla adelante (su cabeza empieza en y ~770): 'CD'
 GYM = f'{C12}/ads/1890495414968165.mp4'
-toma('27', 24.10, 25.02, nuevo(GYM, 2.0, 'anuncio-video:1890495414968165 s2 (el gimnasio lleno en enero)', recorte=(718, 640, 0, 0), entero=120), 'CD')
-toma('28', 25.02, 26.16, nuevo(GYM, 70.0, 'anuncio-video:1890495414968165 s70 (el gimnasio vacío)', recorte=(718, 640, 0, 0), entero=120), 'CD')
+toma('27', 24.10, 25.02, nuevo(GYM, 2.0, 'anuncio-video:1890495414968165 s2 (el gimnasio lleno en enero)', recorte=(410, 728, 110, 0)), 'CD')
+toma('28', 25.02, 26.16, nuevo(GYM, 77.4, 'anuncio-video:1890495414968165 s77 (el gimnasio vacío)', recorte=(410, 728, 150, 0)), 'CD')
 # LAS MARCAS Y EL PUENTE (primeros frascos, sin marca): 'C'
 usar('grafico:frascos (fila)'); toma('29', 26.16, 26.96, Grafico(frascos('fila')), 'C')
 usar('grafico:frascos (-20 %)'); toma('30', 26.96, 28.10, Grafico(frascos('tags', t_mod=0.4)), 'C')
@@ -875,8 +883,8 @@ toma('64', 61.40, 62.62, clip('1033575593138720', 15.0, nombre='anuncio-video:10
 # LA HERRAMIENTA (nota 63,1 s): el b-roll NUEVO de Gabriel, UN clip seguido en las 3 tomas a 0,877x (3,42 s de voz para 3,0 s de clip):
 # "esta herramienta" = la tienda en el celular y salen sus productos (s0-1,1); "para decidir qué oferta lanzar" = "5 ofertas para
 # Navidad": se marcan la 1, la 2 y la 3 (s1,1-2,25); "según la temporada" = las ofertas de temporada en la mesa, quieto desde 2,63 s:
-# acercamiento lento. Gabriel a la DERECHA ('CD'): solo tapa los botones 4-5 y los precios; a la izquierda o al centro taparía la
-# oferta 1 y el primer producto de la lista.
+# acercamiento lento. Gabriel chico en la esquina de abajo a la derecha ('PR'; él en el 68: "yo puedo aparecer en un ladito de la
+# pantalla abajo, con la herramienta de fondo"): se ven enteras las 5 pestañas de "5 ofertas para Navidad" (en 'CD' tapaba la 4 y la 5).
 VB = 0.877
 
 
@@ -904,9 +912,9 @@ def _herr(t0, t1, nota, acerca=None):
     return Clip(BROLL, ss, vel=VB)
 
 
-toma('H1', 62.62, 63.88, _herr(62.62, 63.88, 'la tienda en el celular: salen sus productos'), 'CD')
-toma('H2', 63.88, 65.18, _herr(63.88, 65.18, '5 ofertas para Navidad: se marcan la 1, la 2 y la 3'), 'CD')
-toma('H3', 65.18, 66.04, _herr(65.18, 66.04, 'las ofertas de temporada en la mesa', acerca=1.05), 'CD')   # acercamiento lento a las ofertas
+toma('H1', 62.62, 63.88, _herr(62.62, 63.88, 'la tienda en el celular: salen sus productos'), 'PR')
+toma('H2', 63.88, 65.18, _herr(63.88, 65.18, '5 ofertas para Navidad: se marcan la 1, la 2 y la 3'), 'PR')
+toma('H3', 65.18, 66.04, _herr(65.18, 66.04, 'las ofertas de temporada en la mesa', acerca=1.05), 'PR')   # acercamiento lento a las ofertas
 # EL CIERRE · si en enero ofreces lo mismo que en diciembre: 'CI'
 toma('65', 66.04, 66.88, clip('1417264827145557', 38.76, nombre='anuncio-video:1417264827145557 s39 (enero: la pesa)'), 'CI')
 usar('grafico:g_mismo (-20 %)'); toma('66', 66.88, 68.04, Grafico(g_mismo), 'CI')
@@ -940,6 +948,9 @@ LETRERO = [(0.0, 800), (0.4, 850), (0.8, 956), (1.1, 1070), (1.3, 1156), (1.47, 
 toma('70', 70.66, DUR, ClipZonasMovCor(ad(ELVIS, 'mp4'), 10.0, zonas=[ABAJO], pista=LETRERO, coronas=C70), 'C', cierre_txt)
 SHOTS = S
 REPETICION_PERMITIDA = {}
+# Un lugar más para las tarjetas, solo para cuando todos los del motor tapan una cara o un texto (toma 25: la tarjeta va entre la cara
+# de la corredora y la cabeza de Gabriel). Va al final: las demás tarjetas quedan donde las pone el motor.
+SUB_LUGARES = list(RV.SUB_LUGARES) + [(1120, 1145)]
 
 GUION = [
  'Mira todo lo que hacemos en *Colombia', 'el 31 de *diciembre', 'para que el próximo año sea *mejor.',

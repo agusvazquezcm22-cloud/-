@@ -163,7 +163,7 @@ T('01', 0.00, 1.52, vc('dani', BED, 11.60, 'video Daniella (cama) 11,6 s: cierra
 T('02', 1.52, 4.38, vp('ads', PAREJA, 18.72, 'anuncio Daniella y Hans 18,7 s', fit=(100, 690)), 'DIV')
 T('03', 4.38, 6.32, vp('dani', AUTO, 33.0, 'video Daniella (auto) 33 s: cuenta su historia', fit=(0, 700)), 'DIV')
 # CINCO ANOS DE MEDICO EN MEDICO (nota 7,5: pantalla completa con el fondo completo y su silueta abajo)
-T('04', 6.32, 8.267, vc('dani', MONT, 14.40, 'montaje 14,4 s: camina por la farmacia con los productos de siempre', vel=0.976), 'CI')
+T('04', 6.32, 8.267, vc('dani', MONT, 14.35, 'montaje 14,4 s: camina por la farmacia con los productos de siempre', vel=0.72), 'CI')
 T('05', 8.267, 10.50, vp('dani', MONT, 0.42, 'montaje 0,4 s: en la camilla, ojos cerrados', fit=(0, 760), vel=0.77), 'DIV')
 T('06', 10.50, 12.46, vp('ads', '1118656630701403', 8.9, 'anuncio POV 8,9 s: las pastillas de siempre', fit=(0, 560)), 'DIV')
 T('07', 12.46, 15.24, vc('dani', MONT, 2.24, 'montaje 2,2 s: la doctora', vel=0.94), None)
@@ -173,15 +173,15 @@ T('08', 15.24, 18.96, Serie([(0.00, vc('dani', MONT, 16.85, 'montaje 16,9 s: fru
 T('09', 18.96, 20.78, Serie([(0.00, vp('c1215/clips', TEAL, 35.55, 'video Daniella (buzo celeste) 35,6 s: su novio Hans', fit=(300, 520))),
                              (0.84, vp('dani', MONT, 18.45, 'montaje 18,5 s: la planta de su familia', fit=(0, 760)))]), 'DIV')
 T('10', 20.78, 24.10, Serie([(0.00, vc('dani', MONT, 20.92, 'montaje 20,9 s: la cientifica en el laboratorio', vel=0.84)),
-                             (1.98, vc('dani', MONT, 22.63, 'montaje 22,6 s: la mesada del laboratorio', vel=0.61))]), 'CI')
+                             (1.98, vc('dani', MONT, 22.63, 'montaje 22,6 s: la nutricionista en la mesada del laboratorio', vel=0.61, x=292))]), 'CI')
 # NO PODIAN ANUNCIARLO
 T('11', 24.10, 26.18, GP(g.g_anuncio(FOTO_ANUNCIO, panel=True), 'g_anuncio'), 'DIV')
 T('12', 26.18, 29.16, GC(g.g_notificaciones(LOGOS, alto=H), 'g_notificaciones'), 'C')
 T('13', 29.16, 31.68, GC(g.g_puertas(INFLU, NOMBRES), 'g_puertas'), 'C')
 T('14', 31.68, 36.18, Serie([(0.00, vc('dani', MONT, 26.30, 'montaje 26,3 s: la encapsuladora', vel=0.61)),
                              (0.82, vc('dani', MONT, 26.87, 'montaje 26,9 s: la bandeja de capsulas', vel=0.57)),
-                             (1.653, vc('dani', MONT, 24.76, 'montaje 24,8 s: el pote listo en el laboratorio', vel=0.765)),
-                             (3.587, vc('dani', MONT, 31.02, 'montaje 31 s: la capsula entre los dedos', y0=100, y1=820))]), 'CI')
+                             (1.653, vc('dani', MONT, 24.76, 'montaje 24,8 s: el pote listo en el laboratorio', vel=0.765, x=292)),
+                             (3.587, vc('dani', MONT, 31.02, 'montaje 31 s: la capsula entre los dedos (queda a su derecha)', y0=100, y1=820, x=0))]), 'CI')
 # PRENDIO LA CAMARA
 T('15', 36.18, 40.00, Serie([(0.00, vc('dani', GORRA, 30.50, 'video Daniella (auto, gorra roja) 30,5 s', y1=720)),
                              (2.18, vc('dani', MONT, 45.87, 'montaje 45,9 s: Daniella grabandose en el estudio', vel=0.80))]), None)
@@ -191,14 +191,15 @@ T('17', 42.52, 46.52, GP(g.g_dms(AVATARES, MENSAJES), 'g_dms'), 'ARR')
 # LA MARCA
 T('18', 46.52, 47.76, vc('dani', MONT, 27.45, 'montaje 27,5 s: el frasco HAPPY V en la mano (frases de la etiqueta desenfocadas)',
                           zonas=[(290, 1440, 600, 170)]), None)
-T('19', 47.76, 52.567, Serie([(0.00, vc('dani', MONT, 48.70, 'montaje 48,7 s: los frascos en la linea de empaque')),
-                              (2.407, vc('dani', MONT, 29.00, 'montaje 29 s: cientos de frascos en la cinta')),
-                              (3.54, vc('dani', MONT, 47.25, 'montaje 47,3 s: Daniella y Hans festejan en su stand HAPPY V'))]), 'CD')
+T('19', 47.76, 51.30, Serie([(0.00, vc('dani', MONT, 48.70, 'montaje 48,7 s: los frascos en la linea de empaque')),
+                             (2.407, vc('dani', MONT, 29.00, 'montaje 29 s: cientos de frascos en la cinta'))]), 'CD')
+# "sin un solo inversionista": los dos fundadores festejando en su stand, uno a cada lado de el
+T('19b', 51.30, 52.567, vc('dani', MONT, 47.25, 'montaje 47,3 s: Daniella y Hans festejan en su stand HAPPY V'), 'C')
 # LA ENSENANZA (nota 54,5: otro video de Daniella, no el del comienzo)
 T('20', 52.567, 54.70, vp('c1215/clips', TEAL, 37.00, 'video Daniella (buzo celeste) 37 s: sonrie, segura', fit=(200, 660)), 'DIV')
-T('21', 54.70, 57.92, Serie([(0.00, vp('dani', MONT, 41.90, 'montaje 41,9 s: clienta con el frasco', fit=(0, 760), vel=0.82)),
-                             (1.20, vp('dani', MONT, 42.96, 'montaje 43 s: clienta', fit=(0, 760))),
-                             (2.233, vp('dani', MONT, 45.10, 'montaje 45,1 s: clienta', fit=(0, 760), vel=0.71))]), 'DIV')
+T('21', 54.70, 57.92, Serie([(0.00, vp('dani', MONT, 41.90, 'montaje 41,9 s: clienta con el frasco', fit=(100, 690), vel=0.82)),
+                             (1.20, vp('dani', MONT, 42.96, 'montaje 43 s: clienta', fit=(100, 690))),
+                             (2.233, vp('dani', MONT, 45.10, 'montaje 45,1 s: clienta', fit=(100, 690), vel=0.71))]), 'DIV')
 T('22', 57.92, 60.967, vp('dani', '4567762563495188', 88.9, 'video Daniella (gorra roja, calle) 88,9 s', fit=(0, 720)), 'DIV')
 T('23', 60.967, 65.22, Serie([(0.00, vc('dani', '3555651111270436', 19.0, 'rafaga: Daniella en la entrevista del sillon 19 s', y1=680)),
                               (3.073, vc('dani', '2257710028121813', 28.0, 'rafaga: Daniella en un podcast 28 s (su subtitulo, desenfocado)',

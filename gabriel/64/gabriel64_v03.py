@@ -6,11 +6,14 @@ v03 (notas de Gabriel del 2026-12-15 sobre la v02, SP/correcciones_1215/notas_64
 - Fuera los graficos de texto o numeros que repetian el subtitulo (el 39 tres veces, el 140 % dos veces, los contadores,
   los "Fuente: ..."), los emojis y las cucharas dibujadas. En su lugar video real o un OBJETO que se mueve: el carnet negro
   "TOP SECRET", la carta de invitacion con sello de cera, la pagina del guion que se escribe y despues se rompe.
-- Gancho oscuro: se entra a un salon oscuro con humo rojo ("monto una secta"), una figura con tunica y capucha en luz roja
-  ("pagan 39 dolares": el 39 solo en el subtitulo y todavia sin frasco), el carnet "TOP SECRET" ("por pertenecer a ella").
+- Gancho oscuro: se entra a un salon oscuro con humo rojo ("monto una secta"), una reunion secreta con mascaras y velas en un
+  salon rojo ("pagan 39 dolares": el 39 solo en el subtitulo y todavia sin frasco; no se consiguio gente con tunicas en las
+  fuentes permitidas), el carnet negro "TOP SECRET" ("por pertenecer a ella").
 - No hay fotos ni videos de Noah en ninguna fuente permitida (su web esta bloqueada, la marca no tiene anuncios, no tiene
-  Wikipedia ni Commons): donde se lo nombra va algo SIN CARA (manos escribiendo, manos llenando frascos), nunca otra persona
-  como si fuera el.
+  Wikipedia ni Commons): donde se lo nombra va algo SIN CARA (manos que escriben en la compu, manos llenando frascos), nunca
+  otra persona como si fuera el.
+- "Mezclando frascos": una cuchara mezcla la fruta en el frasco de yogur. "Varias personas testeando": amigos prueban algo nuevo.
+  "Mas de un millon de personas": el publico de un estadio. Las marcas de otros anunciantes van desenfocadas o afuera del cuadro.
 - B-roll de la marca (anuncios de Target con el frasco): la creadora que come una cucharada ("una sola instruccion") y Bobby
   sacando una cucharada del frasco ("es cuando empieza a haber resultados").
 - Los cortes caen justo despues de la palabra que cierra la frase (17,10: despues de "amigos").
@@ -304,7 +307,7 @@ def g_topsecret(tl, T):               # "por pertenecer a ella" (COMPLETA): carn
         k = ease((tl - 0.12) / 0.12)
         pegar(capa, _alfa(SELLO, k), 566, cy + 64, 1.0 + 0.75 * (1 - k))
     im.paste(capa, (0, 0), capa)
-    _reflejo(im, capa, 1190, fuerza=0.2)                             # mesa negra brillante
+    _reflejo(im, capa, 1190, fuerza=0.13)                            # mesa negra brillante (reflejo suave)
     return im
 
 
@@ -369,6 +372,7 @@ def _mitades_hoja():
 
 
 MITADES, BORDE = _mitades_hoja()
+ROMPE_Y = 400                         # centro de la pagina: las mitades terminan arriba de la franja del subtitulo (y 780)
 
 
 def g_rompe(tl, T):                   # "pero termino odiandolo" ('C'): la misma pagina del guion se sacude y se rompe en dos
@@ -379,11 +383,11 @@ def g_rompe(tl, T):                   # "pero termino odiandolo" ('C'): la misma
         if tl > 0.12:                                                 # la rajadura baja de arriba a abajo
             hoja = HOJA.copy(); n = max(2, int(len(BORDE) * ease((tl - 0.12) / 0.12)))
             ImageDraw.Draw(hoja).line(BORDE[:n], fill=(110, 110, 116, 255), width=4)
-        pegar(im, _sombra(_girar(hoja, 1.6 * math.sin(tl * 55) * j)), 540 + 9 * math.sin(tl * 70) * j, 470)
-    else:
+        pegar(im, _sombra(_girar(hoja, 1.6 * math.sin(tl * 55) * j)), 540 + 9 * math.sin(tl * 70) * j, ROMPE_Y)
+    else:                                                             # las mitades se separan sin bajar a la franja del subtitulo
         a = ease((tl - 0.24) / 0.42); b = max(0.0, tl - 0.66)
-        for mit, sx, ang, dy in ((MITADES[0], -1, 9, 40), (MITADES[1], 1, -11, 64)):
-            pegar(im, _sombra(_girar(mit, ang * a + 3 * b * (1 if ang > 0 else -1))), 540 + sx * (150 * a + 30 * b), 470 + dy * a + 40 * b)
+        for mit, sx, ang, dy in ((MITADES[0], -1, 8, 10), (MITADES[1], 1, -9, 18)):
+            pegar(im, _sombra(_girar(mit, ang * a + 2 * b * (1 if ang > 0 else -1))), 540 + sx * (150 * a + 30 * b), ROMPE_Y + dy * a + 10 * b)
     return im
 
 
@@ -415,7 +419,7 @@ def g_mensajes(tl, T):                # "y su familia y le empezaron a pedir cad
 SERIF, SERIF_I = 'LiberationSerif-Regular', 'LiberationSerif-BoldItalic'
 FONDO_INVITA = _radial(W, H, (100, 22, 34), (22, 4, 9), cy=0.24, r=0.8)
 SX0, SX1, SY0, SY1, SCX, SV = 170, 910, 330, 770, 540, 575          # cuerpo del sobre y vertice de la "V" del bolsillo
-NEGRO_S, NEGRO_S3, FORRO = (30, 27, 33), (40, 36, 43), (104, 22, 34)
+NEGRO_S, NEGRO_S3, FORRO = (30, 27, 33), (40, 36, 43), (58, 11, 19)        # forro mas oscuro que el fondo, con filo dorado
 
 
 def _tarjeta_invitacion():
@@ -465,7 +469,8 @@ def g_invitacion(tl, T):              # "y empezo a bromear que estaba creando s
     g = ease((tl - 1.0) / 0.5)
     if g > 0: pegar(capa, _alfa(BRILLO_INV, g), 540, 300)
     if p >= 0.5:                                                     # solapa abierta: se ve su forro rojo, detras de todo
-        d.polygon([(SX0, SY0), (SX1, SY0), (SCX, vy)], fill=FORRO + (255,), outline=ORO + (255,))
+        d.polygon([(SX0, SY0), (SX1, SY0), (SCX, vy)], fill=FORRO + (255,))
+        d.line([(SX0, SY0), (SCX, vy), (SX1, SY0)], fill=ORO + (255,), width=3, joint='curve')
     d.rectangle([SX0, SY0, SX1, SY1], fill=(16, 14, 18, 255))       # el interior del sobre
     if tl > 0.80:                                                    # la invitacion sube desde adentro
         pegar(capa, TARJETA_INV, 540, 572 - 270 * ease((tl - 0.85) / 0.6))
@@ -534,10 +539,11 @@ FAGE = '1114292234633037'      # FAGE Total (sin subtitulos; los bowls no tienen
 # gancho (0-6,6): oscuro y de suspenso
 toma('01', 0.00, 1.70, vc('g2_stand_up_comedy', '1678444250115462', 26.0, 'generico:1678444250115462 s26 (show de stand-up visto desde el publico)',
                           vel=0.8, zonas=[(100, 110, 880, 210)]), None)     # sin la pildora rosa del anuncio
-toma('02', 1.70, 2.60, vpq('clips', '1777958170173364', 0.05, 'biblioteca:1777958170173364 s0 (manos escribiendo en la compu, sin cara)',
-                           recorte=(480, 427, 0, 250)), 'DIV')            # no hay material de Noah: nada de una cara que no es el
+toma('02', 1.70, 2.60, vpq('clips', '1777958170173364', 0.05, 'biblioteca:1777958170173364 s0 (manos que escriben un texto en la compu, sin cara)',
+                           recorte=(540, 480, 0, 590)), 'DIV')            # no hay material de Noah: nada de una cara que no es el
 toma('03', 2.60, 3.62, vcq('clips', '1831919831153739', 10.0, 'biblioteca:1831919831153739 s10 (se entra a un salon oscuro con humo rojo)'), 'CD')
-toma('04', 3.62, 5.42, vcq('clips', '1831919831153739', 13.2, 'biblioteca:1831919831153739 s13 (figura con tunica y capucha en luz roja)'), None)
+toma('04', 3.62, 5.42, vcq('clips', '1822749762083395', 0.0, 'biblioteca:1822749762083395 s0 (reunion secreta: mascaras y velas en un salon rojo)',
+                           vel=0.55, zonas=[(330, 890, 420, 130)]), None)   # sin su caption
 toma('05', 5.42, 6.58, GC(g_topsecret), None)
 # Los Angeles, el guion, lo deja
 toma('06', 6.58, 7.74, vp('g_Hollywood_sign', '1711472587243518', 22.7, 'generico:1711472587243518 s23 (el letrero de Hollywood)', av=0.75), 'ARR')
@@ -548,49 +554,57 @@ toma('09', 9.38, 10.42, GC(g_rompe), 'C')
 toma('10', 10.42, 12.30, vpq('clips2', '445265004659716', 43.6, 'biblioteca:445265004659716 s43.6 (alguien se va caminando en la niebla)',
                              av=0.3, zonas=[(0, 780, W, 180)]), 'DIV')
 # la cocina de su mama
-toma('11', 12.30, 13.82, vcq('clips', '1340933244724408', 3.4, 'biblioteca:1340933244724408 s3.4 (manos llenando frascos en una cocina)'), None)
-toma('12', 13.82, 15.32, vc('g_coconut_yogurt', '1849296806053429', 1.2, 'generico:1849296806053429 s1.2 (un frasco con polvo que se mezcla)'), 'CI')
+toma('11', 12.30, 13.82, vcq('clips', '1340933244724408', 4.98, 'biblioteca:1340933244724408 s5 (llenan de leche los frascos en una cocina)',
+                             vel=0.66, zonas=[(170, 265, 830, 150)]), None)          # una sola toma; sin su caption
+toma('12', 13.82, 15.32, vcq('clips', '1340933244724408', 15.08, 'biblioteca:1340933244724408 s15 (una cuchara mezcla fruta en el frasco de yogur)',
+                             vel=0.69, subir=480), 'CD')                     # el frasco arriba, libre; su caption queda afuera
 toma('13', 15.32, 17.10, vpq('clips', '949474798099167', 11.6, 'biblioteca:949474798099167 s11.6 (dos amigos prueban una bebida nueva)', av=0.45), 'DIV')
+S[-1]['cy0'] = 705                    # Gabriel un poco mas abajo: la clave del subtitulo no le toca la cara
 toma('14', 17.10, 19.26, GC(g_mensajes), None)
 # el comediante y su "culto"
 toma('15', 19.26, 20.90, vc('g2_stand_up_comedy', '1062178163533662', 11.0, 'generico:1062178163533662 s11 (escenario con la luna y el publico)',
                             recorte=(720, 860, 0, 0), entero=315), None)     # plano general; sin sus captions
 toma('16', 20.90, 23.44, GC(g_invitacion), 'C')
-toma('17', 23.44, 24.88, vp('g_coconut_yogurt', '2295861477862948', 24.05, 'generico:2295861477862948 s24 (desayuna en su cocina)', av=0.15,
-                            zonas=[(0, 820, W, 140)]), 'DIV')
+toma('17', 23.44, 24.88, vc('g_coconut_yogurt', '2295861477862948', 24.05, 'generico:2295861477862948 s24 (desayuna en su cocina)',
+                            subir=200, zonas=[(340, 1140, 420, 150)]), 'CD')   # su cara arriba del subtitulo; sin su caption
 toma('18', 24.88, 26.92, vcq('clips', '1351434306799972', 55.4, 'biblioteca:1351434306799972 s55 (una cuchara entra al frasco abierto)'), None)
-toma('19', 26.92, 30.22, vcq('clips', '951069634392917', 35.5, 'biblioteca:951069634392917 s35.5 (una chica advierte con el dedo)'), 'CI')
-toma('20', 30.22, 32.14, vcq('clips', '1822749762083395', 19.0, 'biblioteca:1822749762083395 s19 (una multitud con mascaras en un salon rojo)'), None)
+toma('19', 26.92, 30.22, vcq('clips', '951069634392917', 35.5, 'biblioteca:951069634392917 s35.5 (una chica advierte con el dedo)',
+                             subir=230, zonas=[(560, 600, 340, 830)]), 'CI')   # su cara arriba del subtitulo; sin las etiquetas de los frascos
+toma('20', 30.22, 32.14, vcq('clips2', '4128452597448357', 16.40, 'biblioteca:4128452597448357 s16.4 (el publico de un estadio, miles de personas)',
+                             vel=0.51, zonas=[(0, 1560, W, 150)]), None)      # sin su caption
 # un yogur
-toma('21', 32.14, 34.88, vpq('clips', '1563094672514473', 33.4, 'biblioteca:1563094672514473 s33.4 (una nevera de casa llena)', av=0.5), 'DIV')
-toma('22', 34.88, 36.40, vc('g_spoonful', FAGE, 12.4, 'generico:1114292234633037 s12 (un bowl de yogur con miel)'), Vista((0, 'CD'), (0.66, None)))
-toma('23', 36.40, 38.20, vc('g2_spoon', '2184402075760836', 9.3, 'generico:2184402075760836 s9 (una cucharada chica, sin la marca)', vel=0.85), 'CD')
-toma('24', 38.20, 39.16, vp('g2_spoon', '1382630843778638', 6.8, 'generico:1382630843778638 s6.8 (una cuchara llena)', av=0.5), 'DIV')
-toma('25', 39.16, 40.90, vcq('clips2', '1133050979592509', 17.2, 'biblioteca:1133050979592509 s17 (un microscopio de laboratorio)',
-                             zonas=[(0, 1500, W, 420), (760, 0, 320, 170)]), None)
+toma('21', 32.14, 34.88, vpq('clips', '1563094672514473', 30.50, 'biblioteca:1563094672514473 s30.5 (una nevera de casa llena)', av=0.5), 'DIV')
+toma('22', 34.88, 36.40, vc('g_spoonful', FAGE, 12.70, 'generico:1114292234633037 s12.7 (un bowl de yogur con miel)'), Vista((0, 'CD'), (0.66, None)))
+toma('23', 36.40, 38.20, vc('g2_spoon', '2184402075760836', 9.3, 'generico:2184402075760836 s9 (una cucharada chica, sin la marca)', vel=0.85,
+                            recorte=(720, 800, 0, 20)), 'CD')                # solo la cuchara: la etiqueta del pote queda afuera
+toma('24', 38.20, 39.16, vp('g2_spoon', '1382630843778638', 6.41, 'generico:1382630843778638 s6.4 (una cuchara llena)', av=0.5, vel=0.92), 'DIV')
+toma('25', 39.16, 40.90, vcq('clips2', '1752176496125572', 15.25, 'biblioteca:1752176496125572 s15.2 (microscopio: una mano con guantes pone la muestra)',
+                             zonas=[(180, 1390, 720, 200)]), None)          # sin su palabra suelta
 toma('26', 40.90, 42.74, vcq('clips2', '24482756164665010', 7.62, 'biblioteca:24482756164665010 s7.6 (cara de sorpresa por el precio)', vel=0.6,
-                             zonas=[(0, 120, W, 230), (500, 1050, 580, 450)]), None)
-toma('27', 42.74, 44.06, vc('g2_spoon', '1147957637618296', 3.5, 'generico:1147957637618296 s3.5 (se graba hablando a camara)'), 'CI', rec_tiktok)
+                             zonas=[(150, 330, 780, 190), (480, 1150, 600, 520)]), None)   # sin su caption ni la caja del producto
+toma('27', 42.74, 44.06, vc('g2_spoon', '1147957637618296', 3.5, 'generico:1147957637618296 s3.5 (se graba hablando a camara)', entero=0),
+     'CI', rec_tiktok)                                                       # el video 4:5 entero arriba: su cara libre
 toma('28', 44.06, 46.28, vc('g_spoonful', '1572368054157148', 34.4, 'generico:1572368054157148 s34 (se toma una cucharada)',
                             zonas=[(0, 1330, W, 210)]), None)     # sin su caption
-toma('29', 46.28, 48.04, vp('g_spoonful', '1389226675623454', 2.9, 'generico:1389226675623454 s2.9 (la olla en la cocina)', av=0.5), 'DIV')
+toma('29', 46.28, 48.04, vp('g_spoonful', '1389226675623454', 3.66, 'generico:1389226675623454 s3.7 (un frasco en la mano sobre la olla de la cocina)', av=0.7), 'DIV')
 # Coconut Cult
 toma('30', 48.04, 49.42, foto_panel(FW_FRASCO, 'foodandwine: dos frascos de Coconut Cult (el logo nitido)', ancho=True), 'DIV')
-toma('31', 49.42, 50.46, vp('cc', '1844687416571476', 0.2, 'anuncio:1844687416571476 (Harvest Strawberry: ya en Canada)', av=0.25), 'DIV')
+toma('31', 49.42, 50.46, vp('cc', '1844687416571476', 0.2, 'anuncio:1844687416571476 (Harvest Strawberry: ya en Canada)', av=0.0), 'DIV')
 toma('32', 50.46, 52.66, foto_completa(TODAY_FRASCO, 'today: frascos de Coconut Cult y la cuchara', ancla=(0.5, 0.5)), None)
-toma('33', 52.66, 55.36, vc('cc', W_UGC, 11.4, 'target:1677477180631422 s11.4 (la creadora con el frasco come una cucharada)'),
+toma('33', 52.66, 55.36, vc('cc', W_UGC, 11.4, 'target:1677477180631422 s11.4 (la creadora con el frasco come una cucharada)', subir=120),
      Vista((0, None), (1.98, 'CD')))
 toma('34', 55.36, 56.46, vp('g_coconut_yogurt', '2527899644306411', 0.4, 'generico:2527899644306411 s0.4 (yogur con miel y leche en un bowl)', av=0.7,
                             zonas=[(0, 200, W, 170)]), 'DIV')     # sin su caption
 # la ensenanza
 toma('35', 56.46, 58.16, foto_panel(PRODUCTO, 'target: foto del frasco (producto)', ancla=(0.5, 0.5)), 'DIV')
-toma('36', 58.16, 59.92, foto_completa(TODAY_CUCHARA, 'today: el frasco con la fruta y la cuchara', ancla=(0.0, 0.5)), 'CI')
-toma('37', 59.92, 61.84, vcq('clips', '1306648521430710', 34.4, 'biblioteca:1306648521430710 s34.4 (se termina el tarro entero)'), None)
-toma('38', 61.84, 64.40, vcq('clips2', '1809520286964352', 7.6, 'biblioteca:1809520286964352 s7.6 (una cucharita medidora, la medida justa)'), 'CD')
-toma('39', 64.40, 65.54, vpq('clips', '1565805501830319', 4.7, 'biblioteca:1565805501830319 s4.7 (la app de habitos marca el dia)', av=0.5), 'DIV')
+toma('36', 58.16, 59.92, foto_panel(TODAY_CUCHARA, 'today: el frasco con la fruta y la cuchara', ancla=(0.0, 0.5)), 'DIV')
+toma('37', 59.92, 61.84, vcq('clips', '1306648521430710', 34.4, 'biblioteca:1306648521430710 s34.4 (se termina el tarro entero)',
+                             zonas=[(340, 740, 420, 790)]), None)           # sin la marca del tarro
+toma('38', 61.84, 64.40, vcq('clips2', '1809520286964352', 7.92, 'biblioteca:1809520286964352 s7.9 (una cucharita medidora, la medida justa)', vel=0.83), 'CI')
+toma('39', 64.40, 65.54, vpq('clips', '1565805501830319', 4.7, 'biblioteca:1565805501830319 s4.7 (la app de habitos marca el dia)', av=0.5, vel=0.74), 'DIV')
 toma('40', 65.54, 67.02, vc('cc', BOBBY, 42.6, 'target:2253085988571977 s42.6 (saca una cucharada del frasco de Coconut Cult)'), None)
 toma('41', 67.02, 68.74, GC(g_vitc), None)
-toma('42', 68.74, 70.90, vcq('clips2', '1755443279129817', 0.0, 'biblioteca:1755443279129817 s0 (el carrito del super, otra vez a comprar)'), 'CI')
+toma('42', 68.74, 70.90, vcq('clips2', '1755443279129817', 0.0, 'biblioteca:1755443279129817 s0 (el carrito del super, otra vez a comprar)', vel=0.76), 'CD')
 toma('43', 70.90, DUR, foto_panel(TODAY_SABORES, 'today: los sabores de Coconut Cult en fila', ancla=(0.15, 0.5)), 'DIV',
      tarjeta_seguir(t0=0.1, cy=470, toque=1.2))
 

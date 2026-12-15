@@ -72,7 +72,7 @@ S.clear()
 T('01', 0.00, 0.56, vc(N, '2177989219494448', 1.125, 'portada: Disney On Ice, Bella patinando (2177989219494448 s1)'), None)
 T('02', 0.56, 1.88, vc(GEN, WDW2, 2.0, 'disney:1139741082141203 s2 (mama e hija de la mano hacia el castillo, de espaldas)'), 'CI')
 T('03', 1.88, 3.24, vc(GEN, '1713134103117953', 8.0, 'generico:1713134103117953 s8 (manos en la laptop, el negocio)',
-                         zonas=[(830, 580, 250, 380), (380, 60, 340, 120), (520, 150, 250, 200), (0, 1330, W, 180)]), 'CI')
+                         zonas=[(830, 580, 250, 380), (400, 70, 300, 100), (580, 130, 220, 240), (0, 1400, W, 200)]), 'CI')   # otra marca + su subtitulo
 T('04', 3.24, 5.24, foto_c(P2, 'darren: foto en su cocina (Business Insider) en "a este hombre"', ancla=(0.67, 0.3), empuje=0.06), 'CD')
 T('05', 5.24, 6.72, vp(GEN, '3518747194965358', 4.0, 'generico:3518747194965358 s4 (nena de espaldas en la cocina)', av=0.6,
                          zonas=[(0, 290, W, 130)]), 'DIV')
@@ -94,14 +94,14 @@ T('15', 17.50, 18.84, vc(GEN, '1055098820675581', 7.55, 'generico:10550988206755
 T('16', 18.84, 20.52, vc(GEN, '1055098820675581', 8.95, 'generico:1055098820675581 s9 (gomitas cubiertas de azucar; sigue donde termina la 15)',
                           vel=0.85, zonas=[(300, 1395, 480, 130)]), None)
 T('17', 20.52, 21.06, vc(GEN, '2626997737772978', 0.2, 'generico:2626997737772978 s0 (gomitas que caen en la mano)',
-                          zonas=[(0, 0, W, 820)]), None)
+                          zonas=[(0, 0, W, 900)]), None)
 T('18', 21.06, 23.48, vc(GEN, '2626997737772978', 6.30, 'generico:2626997737772978 s6 (abren el sobre de gomitas en la cocina)'), 'CD')
 # ---------------------------------------------------------------- 4 · el reto
 T('19', 23.48, 25.38, Serie([(0.00, vc(GEN, '2087845848742640', 2.2, 'generico:2087845848742640 s2 (la pizarra llena de notas)',
                                      zonas=[(0, 1440, W, 480), (930, 690, 150, 270), (0, 590, 260, 90)])),
                              (1.04, vc(GEN, '2087845848742640', 27.0, 'generico:2087845848742640 s27 (dibuja en la pizarra; recortado: solo su brazo, sin su cara)',
                                      recorte=(590, 1049, 130, 110), zonas=[(0, 1440, W, 480)]))]), None)
-T('20', 25.38, 26.38, vc(AD, '1037862846034795', 9.0, 'anuncio:1037862846034795 s9 (las masticables en la mano: la version sin azucar)'), 'CI')
+T('20', 25.38, 26.38, vc(N, '1037862846034795_sinlogo', 0.05, 'anuncio:1037862846034795 s9 (las masticables en la mano: la version sin azucar; logo del frasco borrado)'), 'CI')
 T('21', 26.38, 27.90, vc(N, '2272389176500392', 21.5, 'ninos:2272389176500392 s21 (ninos en la mesa comiendo sus vitaminas; logos desenfocados)',
                           zonas=[(0, 1150, W, 330)]), 'CI')
 T('22', 27.90, 30.00, vp(GEN2, '1839256067232603', 0.3, 'generico:1839256067232603 s0 (la dona glaseada: si no sabe a dulce)', av=0.4,
@@ -134,8 +134,10 @@ T('39', 55.14, 56.64, vc(AD, '1686169369615508', 25.0, 'anuncio:1686169369615508
 T('40', 56.64, 57.80, vp(N, '2317482975711690', 6.2, 'papa:2317482975711690 s6 (un papa decide la compra en el celular)', av=0.33), 'DIV')
 T('41', 57.80, 58.82, vp(AD, '1454722793509514', 8.78, 'ninos:1454722793509514 s9 (una nena se come su vitamina)', av=0.0), 'DIV')
 T('42', 58.82, 60.88, vp(AD, '1137526682315316', 15.6, 'anuncio:1137526682315316 s16 (la etiqueta: hecho sin...)', av=0.0), 'DIV')
-T('43', 60.88, 63.48, vc(AD, '1781834826693865', 7.85, 'ninos:1781834826693865 s8 (una nena se toma sus vitaminas en la cocina con su mama)',
-                          vel=0.88, recorte=(569, 1011, 0, 269)), 'CD')
+T('43', 60.88, 61.84, vc(AD, '1781834826693865', 10.18, 'ninos:1781834826693865 s10 (la mano de la nena toma una vitamina de la mano de su mama)',
+                          vel=0.97, recorte=(569, 1011, 0, 269)), 'CD')      # recorte: sin las palabras del anuncio arriba
+T('43b', 61.84, 63.48, vc(AD, '1781834826693865', 8.30, 'ninos:1781834826693865 s8 (la nena se toma sus vitaminas en la cocina con su mama)',
+                           recorte=(569, 1011, 0, 269)), 'CD')
 T('44', 63.48, 64.98, vc(N, '1892880361424426', 2.8, 'compra:1892880361424426 s3 (la mama decide la compra con sus hijos en la tienda)',
                           zonas=[(0, 1280, W, 180)]), 'CI')
 T('45', 64.98, 66.38, vc(AD, '920095997794595', 7.0, 'anuncio:920095997794595 s7 (la mano de una nena pone un sticker en el frasco)',

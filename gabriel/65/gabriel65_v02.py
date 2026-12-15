@@ -61,9 +61,9 @@ toma('07', 6.40, 7.58, vc(GEN2, '3647775295379447', 6.0, 'generico:3647775295379
 toma('08', 7.58, 8.34, vc(GEN, '1358226399419139', 6.2, 'generico:1358226399419139 s6 (motosierra cortando un tronco)'), None)
 # ---------------------------------------------------------------- 3 · el matrimonio
 toma('09', 8.34, 9.36, vc(GEN, '1823747412164797', 18.0, 'generico:1823747412164797 s18 (ella, despierta y furiosa al lado de el)',
-                          zonas=[(0, 1140, W, 120)]), 'CI')
+                          subir=150, zonas=[(0, 1120, W, 110)]), 'CI')     # su leyenda en ingles, desenfocada
 toma('10', 9.36, 10.50, vc(GEN, '1823747412164797', 6.3, 'generico:1823747412164797 s6 (duerme solo en el sillon)',
-                           zonas=[(0, 1140, W, 120)]), 'CI')
+                           zonas=[(0, 1270, W, 110)]), 'CI')
 toma('11', 10.50, 11.56, vc(AD, '1988300825479755', 54.5, 'anuncio:1988300825479755 s55 (el pasillo y la puerta cerrada)',
                             zonas=[(0, 1100, W, 420)]), None)
 toma('12', 11.56, 12.38, vp(GEN, '2518320895246010', 0.6, 'generico:2518320895246010 s1 (la pareja en la cama, de noche)', av=0.4), 'ARR')
@@ -85,7 +85,7 @@ toma('19', 19.14, 19.86, vp(GEN2, '1546531150012960', 4.7, 'generico:15465311500
 toma('20', 19.86, 20.84, vp(GEN2, '1546531150012960', 1.7, 'generico:1546531150012960 s2 (la maquina CPAP)', av=0.15), 'ARR')
 toma('21', 20.84, 22.10, vc(GEN2, '1254091776834851', 0.2, 'generico:1254091776834851 (el protector bucal en la mano)', zonas=[(0, 1150, W, 400)]), None)
 # antes: lista tachada -> un hombre con su CPAP, harto
-toma('22', 22.10, 23.00, vp(AD, '1815743769703589', 7.6, 'anuncio:1815743769703589 s8 (con el CPAP puesto, harto)', av=0.22), 'DIV')
+toma('22', 22.10, 23.00, vp(AD, '1815743769703589', 7.6, 'anuncio:1815743769703589 s8 (con el CPAP puesto, harto)', av=0.36), 'DIV')
 # ---------------------------------------------------------------- 5 · la cinta
 toma('23', 23.00, 24.96, vp(AD, ALEX_CINTA, 4.40, 'anuncio:1228448053175439 s4 (el truco loco: curitas y pajitas en la boca)', av=0.76), 'DIV')
 toma('24', 24.96, 26.76, vp(AD, ALEX_CINTA, 11.25, 'anuncio:1228448053175439 s11 (se tapa la boca con la cinta)', av=0.76), 'DIV')
@@ -93,18 +93,20 @@ toma('25', 26.76, 27.82, vp(AD, '1486015970410601', 0.2, 'anuncio:14860159704106
 toma('25b', 27.82, 28.62, vc(AD, '1486015970410601', 7.6, 'anuncio:1486015970410601 s8 (a la mañana se saca la cinta)', zonas=[(0, 370, W, 195)]), None)
 # las cintas que encontraba (cintas de otras marcas) y la que no funciona con barba
 toma('26', 28.62, 30.04, vc(NUE, '998073189488658', 16.0, 'cintas:998073189488658 s16 (paquetes de cinta para la boca de otra marca)'), 'CI')
-toma('27', 30.04, 31.14, vp(NUE, '26434899172763182', 14.2, 'cintas:26434899172763182 s14 (con barba no funciona: la tachan)', av=0.75,
-                            zonas=[(0, 0, W, 300)]), 'DIV')
+toma('27', 30.04, 31.14, vp(NUE, '26434899172763182', 14.2, 'cintas:26434899172763182 s14 (con barba no funciona: la tachan)', av=1.0,
+                            zonas=[(0, 0, W, 90)]), 'DIV')
 toma('28', 31.14, 34.06, vc(AD, '1653726589044323', 4.65, 'anuncio:1653726589044323 s5 (se pone la cinta en la barba)'), None)
 # ---------------------------------------------------------------- 6 · la marca
-toma('30', 34.06, 36.36, vc(AD, '29389698660681899', 9.2, 'marca:29389698660681899 s9 (la caja de Hostage Tape)',
-                            zonas=[(220, 1335, 640, 105)]), 'CD')
+# la tira de Hostage Tape con su nombre, a contraluz en una ventana (sin caras: el subtitulo queda en su lugar, abajo de la tira)
+toma('30', 34.06, 36.36, vc(NAD, '1034319589722841', 17.32, 'marca:1034319589722841 s17 (la tira de Hostage Tape a contraluz)',
+                            vel=0.72, subir=430, zonas=[(0, 1290, W, 220)]), 'CD')
 # nota 36,6: "cinta de secuestro" -> un secuestro (anuncio de AccuFix que actua el secuestro de su fundador)
 toma('31', 36.36, 37.34, vc(NUE, '1124167496663161', 15.3, 'secuestro:1124167496663161 s15 (encapuchados meten a alguien en un auto)'), 'CD')
 # ---------------------------------------------------------------- 7 · las ventas (nota 40,3: fuera el "15X")
-toma('32', 37.34, 37.94, vp(AD, ALEX_CABEZAS, 0.5, 'alex:4741773516143772 s0 (Alex en su oficina)', recorte=(720, 480, 0, 30), ax=0.3), 'DIV')
-toma('33', 37.94, 39.66, vp(NUE2, '2235208660754431', 5.05, 'ventas:2235208660754431 s5 (entran pedidos: 1, 2, 3)', vel=0.99, av=0.5), 'DIV')
-toma('33b', 39.66, 40.58, vp(NUE2, '2235208660754431', 7.45, 'ventas:2235208660754431 s7 (se apilan las notificaciones de ventas)', av=0.5), 'DIV')
+toma('32', 37.34, 37.94, vp(AD, ALEX_CABEZAS, 0.2, 'alex:4741773516143772 s0 (Alex en su oficina)', recorte=(720, 480, 0, 30), ax=0.3), 'DIV')
+# el anuncio de Shopify (cuadrado) entero a lo ancho: pantalla verde completa
+toma('33', 37.94, 39.66, vc(NUE2, '2235208660754431', 5.05, 'ventas:2235208660754431 s5 (entran pedidos: 1, 2, 3)', vel=0.99, entero=100), 'C')
+toma('33b', 39.66, 40.58, vc(NUE2, '2235208660754431', 7.45, 'ventas:2235208660754431 s7 (se apilan las notificaciones de ventas)', entero=100), 'C')
 # ---------------------------------------------------------------- 8 · la relacion
 toma('34', 40.58, 42.38, vc(GEN, '1304560228541008', 0.3, 'generico:1304560228541008 (pareja riendose en la cocina)'), 'CI')
 toma('35', 42.38, 44.00, vc(GEN, '2112192126368267', 4.7, 'generico:2112192126368267 s5 (pareja feliz en el lago)'), 'CI')
@@ -112,9 +114,11 @@ toma('35', 42.38, 44.00, vc(GEN, '2112192126368267', 4.7, 'generico:211219212636
 toma('36', 44.00, 44.78, vp(AD, '2115375009155324', 10.5, 'anuncio:2115375009155324 s10 (ronca con la boca abierta)',
                             recorte=(720, 640, 0, 0), zonas=[(0, 800, W, 260)]), 'DIV')
 toma('37', 44.78, 46.43, vp(AD, '1703489824755406', 0.2, 'anuncio:1703489824755406 s0 (con la cinta en la boca)', av=0.78), 'DIV')
-toma('38', 46.43, 47.64, vp(AD, '2026256701386550', 1.0, 'anuncio:2026256701386550 s1 (otro que ronca)', av=0.85), 'DIV')
+# (antes el hombre de azul con la caja: la cara impresa en la caja quedaba bajo el subtitulo)
+toma('38', 46.43, 47.64, vp(GEN, '1794803038420743', 0.0, 'generico:1794803038420743 s0 (una mujer que ronca con la boca abierta)', av=0.65), 'DIV')
 # ---------------------------------------------------------------- 10 · el fundador (nota 49,9: otro video de el)
-toma('39', 47.64, 51.00, vp(NAD, ALEX_HISTORIA, 4.0, 'alex:1000633353128149 s4 ("I did. My name is Alex, I\'m the founder")', av=0.3), 'DIV')
+toma('39', 47.64, 51.00, vp(NAD, ALEX_HISTORIA, 4.0, 'alex:1000633353128149 s4 ("I did. My name is Alex, I\'m the founder")', av=0.42,
+                            zonas=[(0, 880, W, 80)]), 'DIV')
 toma('40', 51.00, 53.08, vc(NAD, ALEX_HISTORIA, 17.0, 'alex:1000633353128149 s17 ("and I wanted to find a way to solve that problem")',
                             zonas=[(0, 1280, W, 110)]), None)
 toma('41', 53.08, 54.26, vp(AD, '1194521736251219', 19.7, 'anuncio:1194521736251219 s20 (sentado al borde de la cama)', av=0.18), 'ARR')
@@ -130,19 +134,21 @@ toma('45', 58.40, 59.86, vc(GEN, '1020701783946791', 6.5, 'generico:102070178394
 # antes: bombillo dibujado -> alguien prende la luz y a ella se le ilumina la cara
 toma('46', 59.86, 61.06, Serie([(0.00, vp(NUE2, '1486537346675231', 1.42, 'idea:1486537346675231 s1 (prende la luz)', av=0.5)),
                                 (0.58, vp(NUE2, '1486537346675231', 9.62, 'idea:1486537346675231 s10 (se le ilumina la cara)', av=0.35))]), 'DIV')
-toma('47', 61.06, 62.26, vc(AD, '4506090456295742', 1.0, 'anuncio:4506090456295742 s1 (con la cinta en la mano)', zonas=[(0, 1300, W, 100)]), 'CD')
+toma('47', 61.06, 62.26, vc(AD, '4506090456295742', 1.0, 'anuncio:4506090456295742 s1 (con la cinta en la mano)', subir=110, zonas=[(0, 1090, W, 120)]), 'CD')
 # nota 62,9: "no entiendo el b-roll" -> un problema que el mismo vive: se despierta agotado
 toma('48', 62.26, 64.14, vc(NAD, '2226421974958156', 0.5, 'problema:2226421974958156 s1 (se queja de despertarse agotado)',
                             zonas=[(0, 345, W, 150), (0, 1365, W, 115)]), 'CD')
 # ---------------------------------------------------------------- 13 · cierre
 # nota 65,6: en vez de "jajaja" -> gente burlandose de alguien
 toma('49', 64.14, 65.62, vc(NUE, '2349378852493315', 0.6, 'burla:2349378852493315 s1 (se rien de ella y de su sombrero)',
-                            zonas=[(0, 1292, W, 80)]), None)
-toma('50', 65.62, 66.92, vc(NAD, ALEX_TIRA, 8.0, 'alex:3005260353140240 s8 (Alex con su cinta puesta)', zonas=[(0, 1170, W, 240)]), 'C')
+                            zonas=[(0, 1385, W, 100)]), None)
+# el negocio de su vida: Alex mostrando su tira (su leyenda en ingles va desenfocada)
+toma('50', 65.62, 66.92, vc(NAD, ALEX_TIRA, 0.0, 'alex:3005260353140240 s0 (Alex muestra su tira de Hostage Tape)', subir=150, zonas=[(0, 1020, W, 280)]), 'CI')
 toma('51', 66.92, 68.06, vc(AD, '2959798657728140', 3.2, 'anuncio:2959798657728140 s3 (esperar)', zonas=[(0, 1280, W, 240)]), None)
 toma('52', 68.06, 69.38, vp(AD, '1203543585348545', 26.0, 'anuncio:1203543585348545 s26 (todo lo que paso)', av=0.3), 'ARR')
 toma('53', 69.38, 70.66, vc(AD, '1019276101249895', 12.0, 'marca:1019276101249895 s12 (una clienta saca la cinta para usarla)'), None)
-toma('54', 70.66, DUR, vc(AD, '1019276101249895', 15.0, 'marca:1019276101249895 s15 (la clienta con su caja de Hostage Tape)'), 'CI')
+# cierre: Alex durmiendo con su cinta (alguien usando el producto); Gabriel arriba para el llamado a comentar
+toma('54', 70.66, DUR, vp(NAD, ALEX_TIRA, 8.0, 'alex:3005260353140240 s8 (Alex con su cinta puesta)', av=0.0), 'ARR')
 
 GUION = [
  'A este hombre unos *ronquidos', 'le costaron el *matrimonio,', 'pero le dieron', 'la mayor bendición de su *vida.',

@@ -4,7 +4,8 @@ v03 (2026-12-15): correcciones de Gabriel sobre la v02 (SP/correcciones_1215/not
   importante), nunca el mismo lugar mas de 2 ideas seguidas (ver LUGAR mas abajo).
 - 4,72-6,44 ("pero en ningun momento se pusieron de acuerdo"): novena (Colombia) | posada (Mexico) en pantalla partida, cada
   mitad con su bandera; reemplaza los globos. Novena: anuncio colombiano de la novena en familia frente al pesebre. Posada: la
-  piñata con los ojos vendados (Commons) y la procesion con velas de Navidalia (Mexico).
+  piñata de estrella de una posada (Commons, solo la piñata: abajo hay chicos y un cartel de Coca-Cola) y la procesion con
+  velas de Navidalia (Mexico).
 - 8,82-10,10 ("de las cosas que mas extraño"): un buñuelo de verdad (Colmaiz: lo abren caliente y sale el arequipe).
 - 14,24-15,64: los dos globos con la bandera de Colombia y la de Mexico (sin el corazon dibujado).
 - Cierre: el adjunto de Gabriel (otra visual de la herramienta, 3,0 s, Drive 1f_kEUDPKL4X__AT93hYIHOFXVN84HL56) ENTERO a
@@ -472,8 +473,8 @@ toma('05', 3.34, 4.72, Mitades(ClipZonas(V('1084951571228690'), 0.5), ClipZonas(
 NOVENA = V2('1126518803353707')     # anuncio colombiano "Cartitas del Niño Dios": la familia reza la novena con velas frente al pesebre
 POSADA = V2('1656823762606029')     # Navidalia (Mexico): la procesion con velas de la posada, de arriba
 usar('anuncio-video:1126518803353707 s4 (novena en familia con velas frente al pesebre; su subtitulo queda fuera del recorte)',
-     'commons.wikimedia.org: Rompiendo_la_piñata.JPG (posada: la piñata con los ojos vendados)')
-toma('06', 4.72, 5.64, Mitades(Clip(NOVENA, 4.0, recorte=(562, 1000, 79, 0)), Lienzo(PINATA, (480, 0, 400), (520, 20, 370)), y=MY), L['D'], banderas_mitades(0.0))
+     'commons.wikimedia.org: Rompiendo_la_piñata.JPG (posada: la piñata de estrella, sin los chicos ni el cartel de abajo)')
+toma('06', 4.72, 5.64, Mitades(Clip(NOVENA, 4.0, recorte=(562, 1000, 79, 0)), Lienzo(PINATA, (695, 0, 350), (705, 12, 330)), y=MY), L['D'], banderas_mitades(0.0))
 usar('anuncio-video:1126518803353707 s4.92 (novena, sigue)', 'anuncio-video:1656823762606029 s12.5 (posada: procesion con velas; su subtitulo queda fuera del recorte)')
 toma('07', 5.64, 6.44, Mitades(Clip(NOVENA, 4.92, recorte=(562, 1000, 79, 0)), Clip(POSADA, 12.5, recorte=(534, 950, 93, 0)), y=MY), L['D'], banderas_mitades(-1.0))
 toma('08', 6.44, 7.66, vc('2221289068478455', 12.2, 'manos con el librito de la novena (despues de las etiquetas del anunciante)', Z_ABAJO), L['E'])
@@ -486,7 +487,7 @@ toma('12', 10.10, 11.44, Serie([(0.00, vc('1499797732250917', 11.3, 'pueblo magi
                                 (0.58, vc('1147112454425310', 5.6, 'altar de la Virgen', Z_ABAJO))]), L['F'])
 toma('13', 11.44, 12.02, vc('1377557907885595', 14.0, 'olla de ponche', Z_ABAJO), L['F'])
 toma('14', 12.02, 12.56, vc('1359003088970104', 0.3, 'tamales: masa en la hoja', Z_ABAJO, subir=520), L['F'])
-toma('15', 12.56, 13.72, vc('1802477041048267', 1.0, 'cantando villancicos con la guitarra (a pantalla completa, sin encaje)'), L['G'])
+toma('15', 12.56, 13.72, vc('1802477041048267', 1.0, 'cantando villancicos con la guitarra (a pantalla completa, sin encaje; subida 140 px: su cara no queda bajo el subtitulo)', subir=140), L['G'])
 toma('16', 13.72, 14.24, vc('1377557907885595', 18.5, 'ponche en taza de Talavera', Z_ABAJO), L['G'])
 # NOTA 14,7 s: las banderas de Colombia y Mexico con los globos
 toma('17', 14.24, 15.64, Grafico(g_globos_juntos), L['G2']); S[-1]['fuentes'] = ['grafico:g_globos_juntos (globos + banderas de Colombia y Mexico)']
