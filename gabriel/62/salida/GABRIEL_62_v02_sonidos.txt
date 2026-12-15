@@ -1,0 +1,32 @@
+  1.10s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | entra el calendario de diciembre (16 en rojo)
+  2.28s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | bandera de Colombia
+  4.72s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | los dos globos (Colombia y Mexico)
+  6.44s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | novena: el librito
+ 15.64s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | noches de reencuentro: se abre la puerta
+ 19.44s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | el giro: las marcas (frascos)
+ 20.70s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | las ventas caen en diciembre
+ 21.71s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (10).wav | "0 pedidos"
+ 25.24s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | un frasco se enciende entre los grises
+ 26.24s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Countdown, List, Numbers (5).wav | las 4 marcas entran de a una
+ 28.92s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | Poppi: las latas navideñas
+ 34.19s foto       24.2 dB bajo la voz ( -25.7 dBFS)  camera shutter sfx (1).mp3 | el flash de la selfie
+ 35.82s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | las publicaciones (publicidad gratis)
+ 37.54s transicion 23.0 dB bajo la voz ( -24.5 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | Grüns: la bolsa del Grinch
+ 39.78s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | 2025 -> 2026 (segundo año)
+ 44.68s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | clientes nuevos
+ 46.84s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | Growth: Brasil
+ 50.79s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | la galleta -> la proteina
+ 52.76s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la herramienta de ofertas por temporada (b-roll de Gabriel)
+ 54.50s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (13).wav | sale la estrella y se arman las ofertas (s1,3 del b-roll)
+ 55.42s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | las ofertas de Navidad listas en los estantes (s2,0)
+ 57.56s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | la grilla con lo mismo de siempre
+ 58.60s foco       25.7 dB bajo la voz ( -27.2 dBFS)  Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 | la grilla se apaga a gris
+ 62.24s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | se escribe OFERTA en el comentario
+
+Sonidos: 24 en 63.4 s · archivos distintos: 16 (todos del paquete de Naza)
+Receta 3: 24 pedidos -> 24 (nunca dos a menos de 0.9 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x8, Momo WOOSH 3.mp3 x3, slow woosh.mp3 x3, Mini list (one shot).wav x2, Mini list (one shot)_2.wav x2, Button, Cursor, Select (5).wav x2, Granular Combo (10).wav x1, Mini list down _2.wav x1, Magnetic, Button (10).wav x1, Countdown, List, Numbers (5).wav x1, camera shutter sfx (1).mp3 x1, Mini list down _1.wav x1, Magnetic, Button (7).wav x1, Magnetic, Button (13).wav x1, Fast B.Music Transition (1).wav x1, Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 x1
+Voz: -14.0 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.5 dBFS (23.0 dB bajo el pico de la voz)
+Mezcla final: -14.0 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
