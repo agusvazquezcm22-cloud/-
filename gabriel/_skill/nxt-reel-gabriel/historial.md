@@ -10,6 +10,7 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 - **62 v02 y 67 v02** (`gabriel62_v02.py`, `gabriel67_v02.py`, `sonido62_v02.py`, `sonido67_v02.py`):
   - Las tomas H1–H3 son el clip 1, seguido en las 3 tomas: "Nosotros usamos una/esta herramienta para decidir qué oferta adaptar/lanzar según la temporada".
   - Va a 0,745x en el 62 y a 0,858x en el 67, para cubrir la frase. Cada parte de la frase cae en su parte del clip: el escaneo, salen las ofertas, las ofertas de temporada.
+  - En "según la temporada" va un acercamiento lento a las ofertas (`ClipAcerca`, 1,0 → 1,08 en el 62 y → 1,06 en el 67, smoothstep: sin salto con la toma anterior). Es el zoom que pide la guía. Agus: "el enfoque es espectacular… incluso se lo puedes hacer un poco mejor".
   - En el cierre va su último cuadro en chico, porque la guía pide "la captura de la herramienta en pequeño arriba".
   - El clip 2 no se usa: no muestra la herramienta, y en el 67 el "-20 %" sigue siendo el gráfico.
   - En el 67 la animación es navideña: no hay una de Año nuevo.

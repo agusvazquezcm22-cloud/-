@@ -766,15 +766,33 @@ toma('64', 61.40, 62.62, clip('1033575593138720', 15.0, nombre='anuncio-video:10
 VB = 0.858
 
 
-def _herr(t0, t1, nota):
+class ClipAcerca(Clip):
+    """Acercamiento lento sobre el clip ("zoom leve hacia el dato"; la guia pide zoom en "segun la temporada"): de z0 a z1
+    a lo largo de `dur` s, centrado en (cx, cy) de pantalla. Arranca y termina con velocidad cero (smoothstep), asi la toma
+    sigue a la anterior sin salto."""
+    def __init__(self, *a, z=(1.0, 1.08), centro=(540, 860), dur=1.0, **k):
+        super().__init__(*a, **k); self.z, self.centro, self.dur = z, centro, dur
+
+    def frame(self, tl, T, seq=True):
+        fr, tr = super().frame(tl, T, seq=seq)
+        x = min(1.0, max(0.0, tl / self.dur)); k = self.z[0] + (self.z[1] - self.z[0]) * x * x * (3 - 2 * x)
+        if k <= 1.0005: return fr, tr
+        h, w = fr.shape[:2]
+        x0 = min(max(self.centro[0] - w / k / 2, 0), w - w / k); y0 = min(max(self.centro[1] - h / k / 2, 0), h - h / k)
+        M = np.float32([[k, 0, -x0 * k], [0, k, -y0 * k]])
+        return cv2.warpAffine(fr, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), tr
+
+
+def _herr(t0, t1, nota, acerca=None):
     ss = (t0 - 62.62) * VB
     usar(f'broll-gabriel:herramienta de ofertas s{ss:.2f}-{ss + (t1 - t0) * VB:.2f} ({nota})')
+    if acerca: return ClipAcerca(BROLL, ss, vel=VB, z=(1.0, acerca), dur=t1 - t0)
     return Clip(BROLL, ss, vel=VB)
 
 
 toma('H1', 62.62, 63.88, _herr(62.62, 63.88, 'la tienda se escanea'), GAB)
 toma('H2', 63.88, 65.18, _herr(63.88, 65.18, 'salen las ofertas'), GAB)
-toma('H3', 65.18, 66.04, _herr(65.18, 66.04, 'las ofertas de temporada en los estantes'), GAB)
+toma('H3', 65.18, 66.04, _herr(65.18, 66.04, 'las ofertas de temporada en los estantes', acerca=1.06), GAB)   # acercamiento lento a las ofertas
 # EL CIERRE
 toma('65', 66.04, 66.88, clip('1417264827145557', 38.76, nombre='anuncio-video:1417264827145557 s39 (enero: la pesa)'), GAB)
 usar('grafico:g_mismo (-20 %)'); toma('66', 66.88, 68.04, Grafico(g_mismo), GAB)
