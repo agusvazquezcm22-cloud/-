@@ -15,14 +15,17 @@ Subtitulos centrados en y 960.
   quiere (llanto del anuncio de Hiya en blanco y negro), dos nenas haciendo manualidades, el papa que decide la compra.
 - Disney: Disney On Ice (Mickey, Bella), la caja de stickers de princesas Disney, fotos de Commons (princesas y Moana).
 - Termina con su voz (DUR = crudo, 71,13 s; "leo" termina en ~71,0; whisper invento "¡Gracias!" despues y se saca).
-- La marca no se ve hasta "se llama Hiya" (45,58 s): antes, logos de frascos desenfocados o fuera de cuadro.
+- La marca no se ve hasta "se llama Hiya" (45,58 s): antes, logos de frascos desenfocados, borrados o fuera de cuadro.
+- Subtitulos de otros anuncios y marcas ajenas (@rancho.brands): las zonas ahora quedan desenfocadas ENTERAS
+  (graficos66_v02._desenfocar); en la v01 se leia un fantasma del texto. Los subtitulos quemados de los anuncios de Hiya
+  en blanco y negro se borraron cuadro a cuadro (c1215/ads/bn_*_limpi*.mp4).
 """
 import os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '_kit'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from verde_ayudas import *
-import graficos66 as G
-from graficos66 import vp, vc, GP, GC, foto_c, foto_p
+import graficos66_v02 as G          # v02: igual que graficos66 pero las zonas quedan desenfocadas enteras (sin fantasma del texto)
+from graficos66_v02 import vp, vc, GP, GC, foto_c, foto_p
 
 SP = '/tmp/claude-0/-home-user--/5179dee2-39cd-5dce-b326-2d7a39fe506b/scratchpad'
 A = os.environ.get('GAB_ASSETS', f'{SP}/v66')
@@ -38,7 +41,7 @@ CENTRO = 516                 # columna del crudo del centro de su cabeza (medido
 configurar(A, logo=None)
 G.set_assets(A)
 SUB.update(y_sola=960, y_clave=975)          # subtitulos centrados sobre la linea que divide
-SUB_LUGARES = [None, (1000, 1015), (1040, 1055), (380, 405), (300, 325), (250, 275), (1650, 1675), (1740, 1765)]
+SUB_LUGARES = [None, (1000, 1015), (1040, 1055), (1145, 1160), (380, 405), (300, 325), (250, 275), (1650, 1675), (1740, 1765)]
 
 CAB = json.load(open(f'{A}/cabeza66.json'))  # [t, fila del tope de su cabeza] cada 0,25 s (780-866)
 
@@ -75,7 +78,7 @@ T('03', 1.88, 3.24, vc(GEN, '1713134103117953', 8.0, 'generico:1713134103117953 
                          zonas=[(830, 580, 250, 380), (400, 70, 300, 100), (580, 130, 220, 240), (0, 1400, W, 200)]), 'CI')   # otra marca + su subtitulo
 T('04', 3.24, 5.24, foto_c(P2, 'darren: foto en su cocina (Business Insider) en "a este hombre"', ancla=(0.67, 0.3), empuje=0.06), 'CD')
 T('05', 5.24, 6.72, vp(GEN, '3518747194965358', 4.0, 'generico:3518747194965358 s4 (nena de espaldas en la cocina)', av=0.6,
-                         zonas=[(0, 290, W, 130)]), 'DIV')
+                         zonas=[(170, 290, 740, 130)]), 'DIV')
 T('06', 6.72, 8.28, vc(GEN, MOANA, 0.0, 'moana:1461552842538261 s0 (Moana corre y se rie; camara lenta, corta antes de Maui en s0,87)', vel=0.55), None)
 # ---------------------------------------------------------------- 2 · Darren, papa
 T('07', 8.28, 9.22, foto_c(P1, 'darren: foto de Entrepreneur en "se llama Darren Litt"', ancla=(0.42, 0.3), empuje=0.07), None)
@@ -83,8 +86,8 @@ T('08', 9.22, 10.46, vp(N, '29088102300812147', 0.0, 'ninas:29088102300812147 s0
                          av=0.40), 'ARR')
 T('09', 10.46, 11.80, vp(GEN, '1611354157460627', 3.6, 'generico:1611354157460627 s4 (un papa arma las mochilas; sin su cara)',
                           recorte=(720, 480, 0, 500), zonas=[(0, 0, W, 120)]), 'ARR')
-T('10', 11.80, 13.32, vc(GEN, '1287559446042089', 1.0, 'generico:1287559446042089 s1 (el pedido de internet en la mesada)', zonas=[(0, 640, W, 260)]), None)
-T('11', 13.32, 14.44, vc(GEN2, '1673964727439347', 11.4, 'generico:1673964727439347 s11 (un pediatra)', zonas=[(0, 1300, W, 260)]), None)
+T('10', 11.80, 13.32, vc(GEN, '1287559446042089', 1.0, 'generico:1287559446042089 s1 (el pedido de internet en la mesada)', zonas=[(230, 695, 620, 195)]), None)
+T('11', 13.32, 14.44, vc(GEN2, '1673964727439347', 11.4, 'generico:1673964727439347 s11 (un pediatra)', zonas=[(200, 1295, 665, 170)]), None)
 # ---------------------------------------------------------------- 3 · las gomitas
 T('12', 14.44, 15.28, vc(AD, '1480484210922240', 1.0, 'anuncio:1480484210922240 s1 (la caja en la puerta)'), 'CI')
 T('13', 15.28, 16.40, vc(AD, '1480484210922240', 4.0, 'anuncio:1480484210922240 s4 (abre la caja en la cocina)'), 'CI')
@@ -95,7 +98,7 @@ T('16', 18.84, 20.52, vc(GEN, '1055098820675581', 8.95, 'generico:10550988206755
                           vel=0.85, zonas=[(300, 1395, 480, 130)]), None)
 T('17', 20.52, 21.06, vc(GEN, '2626997737772978', 0.2, 'generico:2626997737772978 s0 (gomitas que caen en la mano)',
                           zonas=[(0, 0, W, 900)]), None)
-T('18', 21.06, 23.48, vc(GEN, '2626997737772978', 6.30, 'generico:2626997737772978 s6 (abren el sobre de gomitas en la cocina)'), 'CD')
+T('18', 21.06, 23.48, vp(GEN, '2626997737772978', 6.30, 'generico:2626997737772978 s6 (abren el sobre de gomitas en la cocina)', av=0.45), 'DIV')
 # ---------------------------------------------------------------- 4 · el reto
 T('19', 23.48, 25.38, Serie([(0.00, vc(GEN, '2087845848742640', 2.2, 'generico:2087845848742640 s2 (la pizarra llena de notas)',
                                      zonas=[(0, 1440, W, 480), (930, 690, 150, 270), (0, 590, 260, 90)])),
@@ -105,15 +108,16 @@ T('20', 25.38, 26.38, vc(N, '1037862846034795_sinlogo', 0.05, 'anuncio:103786284
 T('21', 26.38, 27.90, vc(N, '2272389176500392', 21.5, 'ninos:2272389176500392 s21 (ninos en la mesa comiendo sus vitaminas; logos desenfocados)',
                           zonas=[(0, 1150, W, 330)]), 'CI')
 T('22', 27.90, 30.00, vp(GEN2, '1839256067232603', 0.3, 'generico:1839256067232603 s0 (la dona glaseada: si no sabe a dulce)', av=0.4,
-                          zonas=[(0, 560, W, 200)]), 'DIV')
-T('23', 30.00, 31.24, vp(N, HIYA_BN, 0.0, 'ninos:1837093867262260 s0 (un nene que no quiere: berrinche, sin el subtitulo del anuncio)',
-                          recorte=(560, 498, 80, 30)), 'DIV')
+                          zonas=[(260, 595, 560, 130)]), 'DIV')
+T('23', 30.00, 31.24, vp(N, 'bn_berrinche_limpio', 0.0, 'ninos:1837093867262260 s0 (un nene que no quiere: berrinche; subtitulo del anuncio borrado)',
+                          av=0.10), 'DIV')
 T('24', 31.24, 34.42, foto_p(CARTA, 'socios: la carta firmada "Darren + Adam, Dads and Co-Founders" (anuncio 920095997794595)',
                              ancla=(0.5, 0.62), empuje=0.08), 'DIV')
 T('25', 34.42, 35.88, vc(GEN, '1393294532954914', 9.0, 'generico:1393294532954914 s9 (dibujan un arcoiris)', zonas=[(0, 1700, W, 220)]), None)
 T('26', 35.88, 37.72, vc(GEN, '1393294532954914', 17.0, 'generico:1393294532954914 s17 (en la casa)', zonas=[(0, 1700, W, 220)]), None)
 T('27', 37.72, 39.22, vp(N, '29088102300812147', 2.66, 'ninas:29088102300812147 s3 (las dos nenas con su juego de manualidades de colores)',
-                          av=0.36, vel=0.72), 'ARR')   # s2,66-3,81: corta antes del primer plano de s3,83
+                          av=0.15, vel=0.72, zonas=[(0, 545, 280, 415, 0)]), 'ARR')   # s2,66-3,81: corta antes del primer plano de s3,83;
+                                                     # zona: la tapa de la caja de otra marca (CrunchLabs "Create with Mark Rober", QR)
 T('28', 39.22, 40.46, vp(N, '2100909793890220', 10.0, 'disney:2100909793890220 s10 (los stickers de las princesas de Disney)', av=0.5), 'ARR')
 T('29', 40.46, 42.14, Serie([(0.00, vc(GEN, MOANA, 10.2, 'moana:1461552842538261 s10 (Moana y su hermanita en la playa, de espaldas)')),
                              (0.61, vc(GEN, MOANA, 3.30, 'moana:1461552842538261 s3 (Moana sonrie, otro plano; antes de Maui en s3,8)', vel=0.43))]), None)
@@ -128,18 +132,18 @@ T('35', 49.30, 51.00, vp(N, 'bn_ventana_limpia', 0.03, 'ninos:1837093867262260 s
                           av=0.35), 'DIV')
 T('36', 51.00, 52.64, vc(N, '1703518791432317', 0.2, 'disney:1703518791432317 s0 (Mickey en Disney On Ice)'), 'CD')
 T('37', 52.64, 53.88, foto_c(PRINCESAS, 'disney: las princesas de Disney (Disneyland, Commons)', ancla=(0.5, 0.3), empuje=0.05), 'CD')
-T('38', 53.88, 55.14, vc(AD, '1125530440489493', 3.0, 'anuncio:1125530440489493 s3 (el frasco y los stickers)'), 'CI')
-T('39', 55.14, 56.64, vc(AD, '1686169369615508', 25.0, 'anuncio:1686169369615508 s25 (una mama y su hijo: las dos personas)',
+T('38', 53.88, 55.87, vc(AD, '2322038581699821', 27.95, 'anuncio:2322038581699821 s28 (llenan el frasco de Hiya con las masticables del sobre)'), 'CI')
+T('39', 55.87, 56.64, vc(AD, '1686169369615508', 25.45, 'anuncio:1686169369615508 s25 (una mama y su hijo: las dos personas)',
                           zonas=[(250, 1290, 560, 110)]), None)
-T('40', 56.64, 57.80, vp(N, '2317482975711690', 6.2, 'papa:2317482975711690 s6 (un papa decide la compra en el celular)', av=0.33), 'DIV')
-T('41', 57.80, 58.82, vp(AD, '1454722793509514', 8.78, 'ninos:1454722793509514 s9 (una nena se come su vitamina)', av=0.0), 'DIV')
+T('40', 56.64, 57.80, vc(N, '2317482975711690', 6.2, 'papa:2317482975711690 s6 (un papa decide la compra en el celular)', subir=200), 'CD')
+T('41', 57.80, 58.82, vc(AD, '1454722793509514', 8.78, 'ninos:1454722793509514 s9 (una nena se come su vitamina)'), None)   # primer plano: con el recortado no quedaba lugar para el subtitulo
 T('42', 58.82, 60.88, vp(AD, '1137526682315316', 15.6, 'anuncio:1137526682315316 s16 (la etiqueta: hecho sin...)', av=0.0), 'DIV')
 T('43', 60.88, 61.84, vc(AD, '1781834826693865', 10.18, 'ninos:1781834826693865 s10 (la mano de la nena toma una vitamina de la mano de su mama)',
                           vel=0.97, recorte=(569, 1011, 0, 269)), 'CD')      # recorte: sin las palabras del anuncio arriba
 T('43b', 61.84, 63.48, vc(AD, '1781834826693865', 8.30, 'ninos:1781834826693865 s8 (la nena se toma sus vitaminas en la cocina con su mama)',
                            recorte=(569, 1011, 0, 269)), 'CD')
-T('44', 63.48, 64.98, vc(N, '1892880361424426', 2.8, 'compra:1892880361424426 s3 (la mama decide la compra con sus hijos en la tienda)',
-                          zonas=[(0, 1280, W, 180)]), 'CI')
+T('44', 63.48, 64.98, vc(N, '1892880361424426', 3.3, 'compra:1892880361424426 s3 (la mama decide la compra con sus hijos en la tienda)', vel=0.82,
+                          zonas=[(215, 1345, 665, 115)]), 'CI')
 T('45', 64.98, 66.38, vc(AD, '920095997794595', 7.0, 'anuncio:920095997794595 s7 (la mano de una nena pone un sticker en el frasco)',
                           zonas=[(220, 1350, 640, 170)]), None)
 T('46', 66.38, 67.64, vp(AD, '1491152369640258', 6.5, 'anuncio:1491152369640258 s7 (el frasco de Hiya y las masticables)', av=1.0), 'ARR')

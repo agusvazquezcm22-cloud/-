@@ -905,16 +905,18 @@ class ClipAcerca(Clip):
         return cv2.warpAffine(fr, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), tr
 
 
-def _herr(t0, t1, nota, acerca=None):
+def _herr(t0, t1, nota, acerca=None, centro=(540, 800)):
     ss = (t0 - 62.62) * VB
     usar(f'broll-gabriel:herramienta de ofertas (adjunto 1UToUGjtPzubGD4hoa1qodarGeOISG3m-) s{ss:.2f}-{ss + (t1 - t0) * VB:.2f} ({nota})')
-    if acerca: return ClipAcerca(BROLL, ss, vel=VB, z=(1.0, acerca), dur=t1 - t0, centro=(540, 800))
+    if acerca: return ClipAcerca(BROLL, ss, vel=VB, z=(1.0, acerca), dur=t1 - t0, centro=centro)
     return Clip(BROLL, ss, vel=VB)
 
 
 toma('H1', 62.62, 63.88, _herr(62.62, 63.88, 'la tienda en el celular: salen sus productos'), 'PR')
 toma('H2', 63.88, 65.18, _herr(63.88, 65.18, '5 ofertas para Navidad: se marcan la 1, la 2 y la 3'), 'PR')
-toma('H3', 65.18, 66.04, _herr(65.18, 66.04, 'las ofertas de temporada en la mesa', acerca=1.05), 'PR')   # acercamiento lento a las ofertas
+toma('H3', 65.18, 66.04, _herr(65.18, 66.04, 'las ofertas de temporada en la mesa', acerca=1.05, centro=(1080, 1920)), 'PR')
+# ^ acercamiento lento anclado abajo a la derecha (donde está Gabriel): la imagen se abre hacia arriba a la izquierda y las 5 pestañas
+#   quedan enteras hasta el final; con el centro en (540, 800) la pestaña 5 se metía detrás de su pelo en 65,9-66,0.
 # EL CIERRE · si en enero ofreces lo mismo que en diciembre: 'CI'
 toma('65', 66.04, 66.88, clip('1417264827145557', 38.76, nombre='anuncio-video:1417264827145557 s39 (enero: la pesa)'), 'CI')
 usar('grafico:g_mismo (-20 %)'); toma('66', 66.88, 68.04, Grafico(g_mismo), 'CI')
@@ -950,7 +952,7 @@ SHOTS = S
 REPETICION_PERMITIDA = {}
 # Un lugar más para las tarjetas, solo para cuando todos los del motor tapan una cara o un texto (toma 25: la tarjeta va entre la cara
 # de la corredora y la cabeza de Gabriel). Va al final: las demás tarjetas quedan donde las pone el motor.
-SUB_LUGARES = list(RV.SUB_LUGARES) + [(1120, 1145)]
+SUB_LUGARES = list(RV.SUB_LUGARES) + [(1140, 1165)]
 
 GUION = [
  'Mira todo lo que hacemos en *Colombia', 'el 31 de *diciembre', 'para que el próximo año sea *mejor.',

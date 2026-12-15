@@ -569,11 +569,13 @@ toma('17', 23.44, 24.88, vc('g_coconut_yogurt', '2295861477862948', 24.05, 'gene
                             subir=200, zonas=[(340, 1140, 420, 150)]), 'CD')   # su cara arriba del subtitulo; sin su caption
 toma('18', 24.88, 26.92, vcq('clips', '1351434306799972', 55.4, 'biblioteca:1351434306799972 s55 (una cuchara entra al frasco abierto)'), None)
 toma('19', 26.92, 30.22, vcq('clips', '951069634392917', 35.5, 'biblioteca:951069634392917 s35.5 (una chica advierte con el dedo)',
-                             subir=230, zonas=[(560, 600, 340, 830)]), 'CI')   # su cara arriba del subtitulo; sin las etiquetas de los frascos
+                             subir=320, zonas=[(615, 560, 185, 780)]), 'CI')   # su cara arriba del subtitulo; sin las etiquetas de los frascos
 toma('20', 30.22, 32.14, vcq('clips2', '4128452597448357', 16.40, 'biblioteca:4128452597448357 s16.4 (el publico de un estadio, miles de personas)',
-                             vel=0.51, zonas=[(0, 1560, W, 150)]), None)      # sin su caption
+                             vel=0.51, zonas=[(150, 1420, 780, 160)]), None)   # sin su caption
 # un yogur
-toma('21', 32.14, 34.88, vpq('clips', '1563094672514473', 30.50, 'biblioteca:1563094672514473 s30.5 (una nevera de casa llena)', av=0.5), 'DIV')
+toma('21', 32.14, 34.88, vpq('clips', '1563094672514473', 30.50, 'biblioteca:1563094672514473 s30.5 (una nevera de casa llena)', av=0.5,
+                             zonas=[(420, 870, 280, 90)]), 'DIV')            # sin el "Utility Box" pegado al subtitulo
+S[-1]['cy0'] = 705                    # (la clave "algo" con su g: Gabriel un poco mas abajo)
 toma('22', 34.88, 36.40, vc('g_spoonful', FAGE, 12.70, 'generico:1114292234633037 s12.7 (un bowl de yogur con miel)'), Vista((0, 'CD'), (0.66, None)))
 toma('23', 36.40, 38.20, vc('g2_spoon', '2184402075760836', 9.3, 'generico:2184402075760836 s9 (una cucharada chica, sin la marca)', vel=0.85,
                             recorte=(720, 800, 0, 20)), 'CD')                # solo la cuchara: la etiqueta del pote queda afuera
@@ -582,7 +584,8 @@ toma('25', 39.16, 40.90, vcq('clips2', '1752176496125572', 15.25, 'biblioteca:17
                              zonas=[(180, 1390, 720, 200)]), None)          # sin su palabra suelta
 toma('26', 40.90, 42.74, vcq('clips2', '24482756164665010', 7.62, 'biblioteca:24482756164665010 s7.6 (cara de sorpresa por el precio)', vel=0.6,
                              zonas=[(150, 330, 780, 190), (480, 1150, 600, 520)]), None)   # sin su caption ni la caja del producto
-toma('27', 42.74, 44.06, vc('g2_spoon', '1147957637618296', 3.5, 'generico:1147957637618296 s3.5 (se graba hablando a camara)', entero=0),
+toma('27', 42.74, 44.06, vc('g2_spoon', '1147957637618296', 3.5, 'generico:1147957637618296 s3.5 (se graba hablando a camara)', entero=0,
+                            zonas=[(220, 1130, 640, 90)]),                  # sin su caption
      'CI', rec_tiktok)                                                       # el video 4:5 entero arriba: su cara libre
 toma('28', 44.06, 46.28, vc('g_spoonful', '1572368054157148', 34.4, 'generico:1572368054157148 s34 (se toma una cucharada)',
                             zonas=[(0, 1330, W, 210)]), None)     # sin su caption
@@ -598,11 +601,12 @@ toma('34', 55.36, 56.46, vp('g_coconut_yogurt', '2527899644306411', 0.4, 'generi
 # la ensenanza
 toma('35', 56.46, 58.16, foto_panel(PRODUCTO, 'target: foto del frasco (producto)', ancla=(0.5, 0.5)), 'DIV')
 toma('36', 58.16, 59.92, foto_panel(TODAY_CUCHARA, 'today: el frasco con la fruta y la cuchara', ancla=(0.0, 0.5)), 'DIV')
-toma('37', 59.92, 61.84, vcq('clips', '1306648521430710', 34.4, 'biblioteca:1306648521430710 s34.4 (se termina el tarro entero)',
-                             zonas=[(340, 740, 420, 790)]), None)           # sin la marca del tarro
+toma('37', 59.92, 61.84, vcq('clips', '1306648521430710', 26.2, 'biblioteca:1306648521430710 s26.2 (una cucharada enorme directo del tarro a la boca)',
+                             zonas=[(380, 1200, 480, 720)]), None)          # solo la cucharada: la etiqueta del tarro desenfocada
 toma('38', 61.84, 64.40, vcq('clips2', '1809520286964352', 7.92, 'biblioteca:1809520286964352 s7.9 (una cucharita medidora, la medida justa)', vel=0.83), 'CI')
 toma('39', 64.40, 65.54, vpq('clips', '1565805501830319', 4.7, 'biblioteca:1565805501830319 s4.7 (la app de habitos marca el dia)', av=0.5, vel=0.74), 'DIV')
-toma('40', 65.54, 67.02, vc('cc', BOBBY, 42.6, 'target:2253085988571977 s42.6 (saca una cucharada del frasco de Coconut Cult)'), None)
+toma('40', 65.54, 67.02, vc('cc', BOBBY, 42.6, 'target:2253085988571977 s42.6 (saca una cucharada del frasco de Coconut Cult)',
+                            zonas=[(320, 985, 180, 70)]), None)              # sin el "Santa's" pegado al subtitulo
 toma('41', 67.02, 68.74, GC(g_vitc), None)
 toma('42', 68.74, 70.90, vcq('clips2', '1755443279129817', 0.0, 'biblioteca:1755443279129817 s0 (el carrito del super, otra vez a comprar)', vel=0.76), 'CD')
 toma('43', 70.90, DUR, foto_panel(TODAY_SABORES, 'today: los sabores de Coconut Cult en fila', ancla=(0.15, 0.5)), 'DIV',
@@ -653,8 +657,9 @@ GUION = [
 SUBS = armar_tarjetas(PAL, GUION, dur=DUR, min_tarjeta=0.7, min_clave=0.8)
 
 # en 'ARR' Gabriel va mas arriba (CY_ARR); los cortes de toma se alinean con el comienzo de la tarjeta mas cercana
-# (una tarjeta no cruza un cambio de vista por un par de cuadros)
-_bordes = sorted({round(c['t0'], 3) for c in SUBS})
+# (una tarjeta no cruza un cambio de vista por un par de cuadros). v03: el tiempo EXACTO del cuadro (sin redondear a 3
+# decimales), asi el corte y la tarjeta nueva caen en el mismo cuadro (antes la tarjeta entraba un cuadro antes del corte)
+_bordes = sorted({c['t0'] for c in SUBS})
 for _a, _b in zip(S, S[1:]):
     _c = min(_bordes, key=lambda x: abs(x - _a['t1']))
     if abs(_c - _a['t1']) <= 0.07: _a['t1'] = _b['t0'] = _c

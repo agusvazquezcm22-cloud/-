@@ -6,11 +6,13 @@ v03 (2026-12-15): correcciones de Gabriel sobre la v02 (SP/correcciones_1215/not
   mitad con su bandera; reemplaza los globos. Novena: anuncio colombiano de la novena en familia frente al pesebre. Posada: la
   piñata de estrella de una posada (Commons, solo la piñata: abajo hay chicos y un cartel de Coca-Cola) y la procesion con
   velas de Navidalia (Mexico).
-- 8,82-10,10 ("de las cosas que mas extraño"): un buñuelo de verdad (Colmaiz: lo abren caliente y sale el arequipe).
+- 8,82-10,10 ("de las cosas que mas extraño"): un buñuelo de verdad (Colmaiz: lo abren caliente y sale el arequipe), subido
+  y con el subtitulo arriba para que se vea entero entre el subtitulo y su cabeza.
 - 14,24-15,64: los dos globos con la bandera de Colombia y la de Mexico (sin el corazon dibujado).
 - Cierre: el adjunto de Gabriel (otra visual de la herramienta, 3,0 s, Drive 1f_kEUDPKL4X__AT93hYIHOFXVN84HL56) ENTERO a
   pantalla completa desde "conectar," (59,96, regla 5) hasta el final, a 0,85x, en 3 tomas seguidas (U1-U3, ss encadenado);
-  corrido 150 px a la izquierda y 60 abajo para que su silueta ('CD') no tape el telefono ni las ofertas, con acercamiento
+  corrido a la izquierda (225 px con la tienda, 170 con las ofertas) y 60 abajo para que su silueta ('CD') no tape el
+  telefono ni las ofertas, con acercamiento
   leve cuando queda quieto; los subtitulos de esas tomas van arriba (no tapan las ofertas). Sale la grilla del corazon, las
   amigas, la abuela, la cortina de luces, la burbuja de OFERTA y la herramienta chica.
 - Final con la voz: "envio" cierra en 63,38 y el crudo corta en 63,41 -> DUR = 63,50 (ultimo cuadro quieto), fundido de
@@ -481,8 +483,11 @@ toma('08', 6.44, 7.66, vc('2221289068478455', 12.2, 'manos con el librito de la 
 toma('09', 7.66, 8.30, vc('2630545244075335', 68.0, 'buñuelos dorados', [(0, 0, 1080, 560)] + Z_ABAJO), L['E'])
 toma('10', 8.30, 8.82, vc('2630545244075335', 21.0, 'natilla', Z_ABAJO), L['E'])
 # NOTA 9,6 s: un buñuelo de verdad (el clip de la v02 no era un buñuelo)
+def _arriba_bun(pil, tl, T): pass   # sin texto: marca la zona del buñuelo para que el subtitulo vaya arriba
+_arriba_bun.caja_titulo = (60, 400, 1020, 1300)
+# subido 490 px y el subtitulo arriba: el buñuelo entero queda entre el subtitulo y su cabeza ('CI'), no detras de ellos
 toma('11', 8.82, 10.10, vc2('1861287511962785', 0.7, 'Colmaiz: abren un buñuelo caliente y sale el arequipe; su @ queda fuera del recorte',
-                             recorte=(596, 1060, 62, 0)), L['E'])
+                             recorte=(596, 1060, 62, 0), subir=490), L['E'], _arriba_bun)
 toma('12', 10.10, 11.44, Serie([(0.00, vc('1499797732250917', 11.3, 'pueblo magico de noche', Z_ABAJO)),
                                 (0.58, vc('1147112454425310', 5.6, 'altar de la Virgen', Z_ABAJO))]), L['F'])
 toma('13', 11.44, 12.02, vc('1377557907885595', 14.0, 'olla de ponche', Z_ABAJO), L['F'])
@@ -537,7 +542,7 @@ toma('49', 46.84, 47.70, Lienzo(CRISTO, (100, 0, 1079), (230, 120, 860)), L['R']
 toma('50', 47.70, 48.92, vc('1675118997649804', 1.4, 'galletas en caja de regalo roja, Mexico; marca desenfocada', Z_CAJETA), L['R'])
 usar('commons.wikimedia.org: Speculoos.jpg')
 toma('51', 48.92, 50.34, Lienzo(SPEC, (200, 0, 531), (250, 60, 460)), L['R'])
-toma('52', 50.34, 51.56, vc2('1658725019182608', 9.0, 'proteina en polvo: el scoop sale de la bolsa; marca de la bolsa desenfocada', [(0, 1000, 700, 920), (820, 1680, 260, 240)], recorte=(405, 720, 250, 0)), L['R'])
+toma('52', 50.34, 51.56, vc2('1658725019182608', 9.0, 'proteina en polvo: el scoop sale de la bolsa; marca de la bolsa desenfocada', [(0, 1000, 700, 920), (680, 1480, 400, 440), (720, 1560, 360, 360)], recorte=(405, 720, 250, 0)), L['R'])
 toma('53', 51.56, 52.76, vc('4090867201207876', 80.0, 'llega con el regalo y se abrazan', [(0, 1040, 1080, 320)]), L['R'])
 # LA HERRAMIENTA (v02): el b-roll de Gabriel, UN clip seguido en las 3 tomas a 0,745x (3,94 s de voz para 2,94 s de clip):
 # "una herramienta para" = la tienda se escanea y se abre la escena de Navidad (s0-1,03); "decidir que oferta adaptar" = sale la
@@ -581,33 +586,43 @@ toma('59', 58.82, 59.96, Grafico(g_grilla_gris), L['T']); S[-1]['fuentes'] = ['g
 # "conectar," (59,96: regla 5, el corte justo despues de la frase) hasta el final, a 0,85x, en 3 tomas seguidas (ss encadenado).
 # Cada frase cae en la parte del clip que la muestra: "ya que esta centrado" = su tienda en el telefono (s0-0,75); "en algo
 # mucho mas importante" = los productos saltan a la escena de Navidad (s0,75-1,83); "Comenta OFERTA y te la envio" = se arman
-# las 5 ofertas de Navidad (s1,83-3,0). Corrido 150 px a la izquierda y 60 abajo: el telefono termina en x 624 y su silueta
-# ('CD') empieza en x ~630, asi no tapa el telefono ni las ofertas; la franja que queda libre (derecha y arriba) se llena con
-# el borde del mismo cuadro reflejado y desenfocado. Cuando el clip queda quieto (s2,5), acercamiento leve (1,03).
+# las 5 ofertas de Navidad (s1,83-3,0). Corrido a la izquierda y 60 abajo para que su silueta ('CD': cabeza desde x ~630,
+# hombro desde x ~440 abajo) no tape el telefono ni las ofertas: 225 px mientras el telefono muestra la tienda (el borde del
+# telefono, medido, llega a x 813 del adjunto y "Magnesio 60 capsulas" a x 663 -> 588 y 438) y 170 px cuando ya estan las
+# 5 ofertas (borde a x 776 -> 606; 620 con el acercamiento); pasa de uno a otro mientras cambia la escena (s0,80-1,25).
+# La franja que queda libre (derecha y arriba) se llena con el borde del mismo cuadro reflejado y desenfocado. Cuando el
+# clip queda quieto (s2,5), acercamiento leve (1,03).
 HERR2 = f'{C12}/herr2_1080.mp4'          # el adjunto (576x1024) subido a 1080x1920 con lanczos
 T_U = 59.96
 VH = 3.0 / (DUR - T_U)                   # 0,847x
 
 
 class ClipHerr(Clip):
-    def __init__(self, *a, dx=-150, dy=60, z=1.03, t_z=None, centro=(150, 270), **k):
-        super().__init__(*a, **k); self.dx, self.dy, self.z, self.t_z, self.centro = dx, dy, z, t_z, centro; self._m = None
+    # dx = (corrimiento con la tienda, corrimiento con las ofertas, s del adjunto donde empieza y termina el paso)
+    def __init__(self, *a, dx=(-225, -170, 0.80, 1.25), dy=60, z=1.03, t_z=None, centro=(150, 270), **k):
+        super().__init__(*a, **k); self.dx, self.dy, self.z, self.t_z, self.centro = dx, dy, z, t_z, centro; self._m = {}
+
+    def _dx(self, s):
+        d1, d2, s1, s2 = self.dx
+        x = min(1.0, max(0.0, (s - s1) / (s2 - s1))); return d1 + (d2 - d1) * x * x * (3 - 2 * x)
 
     def frame(self, tl, T, seq=True):
         # cuadro suelto (--prev/caras): el ultimo medio segundo del adjunto esta quieto; no pedirle a ffmpeg mas alla de s2,9
-        fr, tr = super().frame(tl if seq else min(tl, (2.9 - self.ss) / self.vel), T, seq=seq)
+        tq = tl if seq else min(tl, (2.9 - self.ss) / self.vel)
+        fr, tr = super().frame(tq, T, seq=seq)
         h, w = fr.shape[:2]; k = 1.0
         if self.t_z is not None and tl > self.t_z:
             x = min(1.0, (tl - self.t_z) / max(1e-6, T - self.t_z)); k = 1 + (self.z - 1) * x * x * (3 - 2 * x)
-        cx, cy = self.centro
-        M = np.float32([[k, 0, cx * (1 - k) + self.dx], [0, k, cy * (1 - k) + self.dy]])
+        cx, cy = self.centro; dx = self._dx(self.ss + tq * self.vel)
+        M = np.float32([[k, 0, cx * (1 - k) + dx], [0, k, cy * (1 - k) + self.dy]])
         out = cv2.warpAffine(fr, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
-        if self._m is None:
-            mx = np.clip((np.arange(w) - (w + self.dx - 30)) / 60.0, 0, 1)[None, :]
+        q = int(round(dx))
+        if q not in self._m:
+            mx = np.clip((np.arange(w) - (w + q - 30)) / 60.0, 0, 1)[None, :]
             my = np.clip(((self.dy + 30) - np.arange(h)) / 60.0, 0, 1)[:, None]
-            self._m = np.maximum(mx, my)[..., None].astype(np.float32)
+            self._m[q] = np.maximum(mx, my)[..., None].astype(np.float32)
         bl = cv2.GaussianBlur(out, (0, 0), 18)
-        return (out * (1 - self._m) + bl * self._m).astype(np.uint8), tr
+        return (out * (1 - self._m[q]) + bl * self._m[q]).astype(np.uint8), tr
 
 
 def _herr2(t0, t1, nota, **k):

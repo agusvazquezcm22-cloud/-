@@ -172,7 +172,7 @@ T('08', 15.24, 18.96, Serie([(0.00, vc('dani', MONT, 16.85, 'montaje 16,9 s: fru
                              (1.56, vc('dani', MONT, 12.00, 'montaje 12 s: buscando en la gondola femenina de la farmacia'))]), 'CD')
 T('09', 18.96, 20.78, Serie([(0.00, vp('c1215/clips', TEAL, 35.55, 'video Daniella (buzo celeste) 35,6 s: su novio Hans', fit=(300, 520))),
                              (0.84, vp('dani', MONT, 18.45, 'montaje 18,5 s: la planta de su familia', fit=(0, 760)))]), 'DIV')
-T('10', 20.78, 24.10, Serie([(0.00, vc('dani', MONT, 20.92, 'montaje 20,9 s: la cientifica en el laboratorio', vel=0.84)),
+T('10', 20.78, 24.10, Serie([(0.00, vc('dani', MONT, 20.92, 'montaje 20,9 s: la cientifica en el laboratorio', vel=0.80, x=0)),
                              (1.98, vc('dani', MONT, 22.63, 'montaje 22,6 s: la nutricionista en la mesada del laboratorio', vel=0.61, x=292))]), 'CI')
 # NO PODIAN ANUNCIARLO
 T('11', 24.10, 26.18, GP(g.g_anuncio(FOTO_ANUNCIO, panel=True), 'g_anuncio'), 'DIV')
@@ -180,7 +180,7 @@ T('12', 26.18, 29.16, GC(g.g_notificaciones(LOGOS, alto=H), 'g_notificaciones'),
 T('13', 29.16, 31.68, GC(g.g_puertas(INFLU, NOMBRES), 'g_puertas'), 'C')
 T('14', 31.68, 36.18, Serie([(0.00, vc('dani', MONT, 26.30, 'montaje 26,3 s: la encapsuladora', vel=0.61)),
                              (0.82, vc('dani', MONT, 26.87, 'montaje 26,9 s: la bandeja de capsulas', vel=0.57)),
-                             (1.653, vc('dani', MONT, 24.76, 'montaje 24,8 s: el pote listo en el laboratorio', vel=0.765, x=292)),
+                             (1.653, vc('dani', MONT, 28.80, 'montaje 28,8 s: cientos de frascos listos que nadie conoce (sin el logo, que no se lee antes de 46,5 s)', vel=0.45, x=0)),
                              (3.587, vc('dani', MONT, 31.02, 'montaje 31 s: la capsula entre los dedos (queda a su derecha)', y0=100, y1=820, x=0))]), 'CI')
 # PRENDIO LA CAMARA
 T('15', 36.18, 40.00, Serie([(0.00, vc('dani', GORRA, 30.50, 'video Daniella (auto, gorra roja) 30,5 s', y1=720)),
@@ -190,17 +190,16 @@ T('16', 40.00, 42.52, Serie([(0.00, vp('dani', MONT, 38.20, 'montaje 38,2 s: cli
 T('17', 42.52, 46.52, GP(g.g_dms(AVATARES, MENSAJES), 'g_dms'), 'ARR')
 # LA MARCA
 T('18', 46.52, 47.76, vc('dani', MONT, 27.45, 'montaje 27,5 s: el frasco HAPPY V en la mano (frases de la etiqueta desenfocadas)',
-                          zonas=[(290, 1440, 600, 170)]), None)
-T('19', 47.76, 51.30, Serie([(0.00, vc('dani', MONT, 48.70, 'montaje 48,7 s: los frascos en la linea de empaque')),
-                             (2.407, vc('dani', MONT, 29.00, 'montaje 29 s: cientos de frascos en la cinta'))]), 'CD')
+                          zonas=[(220, 1440, 720, 200)]), None)
+T('19', 47.76, 51.30, vc('dani', MONT, 48.70, 'montaje 48,7 s: los frascos en la linea de empaque', vel=0.678), 'CD')
 # "sin un solo inversionista": los dos fundadores festejando en su stand, uno a cada lado de el
 T('19b', 51.30, 52.567, vc('dani', MONT, 47.25, 'montaje 47,3 s: Daniella y Hans festejan en su stand HAPPY V'), 'C')
 # LA ENSENANZA (nota 54,5: otro video de Daniella, no el del comienzo)
-T('20', 52.567, 54.70, vp('c1215/clips', TEAL, 37.00, 'video Daniella (buzo celeste) 37 s: sonrie, segura', fit=(200, 660)), 'DIV')
-T('21', 54.70, 57.92, Serie([(0.00, vp('dani', MONT, 41.90, 'montaje 41,9 s: clienta con el frasco', fit=(100, 690), vel=0.82)),
-                             (1.20, vp('dani', MONT, 42.96, 'montaje 43 s: clienta', fit=(100, 690))),
-                             (2.233, vp('dani', MONT, 45.10, 'montaje 45,1 s: clienta', fit=(100, 690), vel=0.71))]), 'DIV')
-T('22', 57.92, 60.967, vp('dani', '4567762563495188', 88.9, 'video Daniella (gorra roja, calle) 88,9 s', fit=(0, 720)), 'DIV')
+T('20', 52.567, 54.70, vc('c1215/clips', TEAL, 37.00, 'video Daniella (buzo celeste) 37 s: sonrie, segura', x=100), None)
+T('21', 54.70, 57.867, Serie([(0.00, vp('dani', MONT, 41.90, 'montaje 41,9 s: clienta con el frasco', fit=(100, 700), vel=0.82)),
+                             (1.20, vp('dani', MONT, 42.96, 'montaje 43 s: clienta', fit=(100, 700))),
+                             (2.233, vp('dani', MONT, 45.10, 'montaje 45,1 s: clienta', fit=(100, 700), vel=0.71))]), 'DIV')
+T('22', 57.867, 60.967, vp('dani', '4567762563495188', 89.4, 'video Daniella (gorra roja, calle) 89,4 s', fit=(0, 720)), 'DIV')
 T('23', 60.967, 65.22, Serie([(0.00, vc('dani', '3555651111270436', 19.0, 'rafaga: Daniella en la entrevista del sillon 19 s', y1=680)),
                               (3.073, vc('dani', '2257710028121813', 28.0, 'rafaga: Daniella en un podcast 28 s (su subtitulo, desenfocado)',
                                          y0=40, y1=990, x=0, zonas=[(330, 930, 750, 310)]))]), None)
@@ -208,7 +207,7 @@ T('24', 65.22, 67.32, vp('dani', '1817375079404934', 38.6, 'video Daniella (ofic
 # CIERRE (nota 73: un video llamativo de la marca con el producto claro)
 T('25', 67.32, 68.12, vc('dani', MONT, 51.50, 'montaje 51,5 s: Daniella manejando, sigue adelante', y1=740, x=304), 'CI')
 T('26', 68.12, 70.86, vp('dani', ROSA, 66.0, 'video Daniella entrevista (camisa rosa) 66 s', fit=(150, 560)), 'DIV')
-T('27', 70.86, DUR, vc('dani', MONT, 33.00, 'montaje 33 s: las capsulas caen del frasco HAPPY V a la mano', y0=130, y1=790, x=60), 'CD',
+T('27', 70.86, DUR, vc('dani', MONT, 33.00, 'montaje 33 s: las capsulas caen del frasco HAPPY V a la mano', y0=150, y1=790, x=60), 'CD',
   tarjeta_compartir(t0=0.0, cy=1170, toque=1.2))
 
 SHOTS = S
@@ -233,7 +232,7 @@ GUION = [
  'Miles de mujeres le *escribieron', 'que no *pensaban', 'que alguien más *tuviera', 'exactamente el mismo *problema.',
  'La marca se llama ~ *Happy_V.',
  'y según ellos han *vendido', 'más de *20_millones', '~ de dólares', 'Con sus probióticos *femeninos', 'sin un solo *inversionista.',
- 'Y todo *gracias', 'a que dejó la *vergüenza', 'a un lado. Eso que más *pena', 'le daba ~ contar', 'fue justo lo que *conectó',
+ 'Y todo *gracias', 'a que dejó la vergüenza a un *lado.', 'Eso que más pena le daba ~ contar', 'fue justo lo que *conectó',
  'con miles de *clientes.',
  'Es normal que te dé *pena', 'salir en *cámara', 'o contar por qué creaste tu *marca.',
  'Pero es la manera más *sencilla', 'y efectiva que la *gente', 'conecte *contigo', 'y traigas al público *indicado.',

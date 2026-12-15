@@ -10,6 +10,8 @@ salgo... partes en las que estoy pantalla completa verde y el fondo completo"):
 - Fuera todos los graficos de texto/numeros de la v01 (0,7 años, ventas con "Fuente: Modern Retail", 15X, tachados,
   busqueda, "para barba: ninguna", bombillo dibujado, "jajaja"): ahora todo es video real.
 - Material nuevo en v65/c1215 (Biblioteca de Anuncios de Meta, busqueda por texto en todos los anunciantes).
+- Ningun corte de la PROPIA fuente al borde de una toma (se veian 1-5 cuadros de otra escena en 05, 18, 20, 42, 46,
+  47 y 53, y el "Cha-ching" del anuncio al final de 33): arranques corridos, revisado con v65/c1215/scripts/cortes.py.
 """
 import os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '_kit'))
@@ -33,6 +35,25 @@ DIV_CRUDO_Y = 650            # como la v01: en DIV la tarjeta de la linea no le 
 CY_ARR = 830                 # en ARR (Gabriel arriba) se sube: su menton termina antes de la tarjeta de la linea
 configurar(A, logo=None)
 G65.set_assets(A)
+
+
+def _desenfocar_fuerte(fr, zonas):
+    """Como graficos65._desenfocar pero mas fuerte (sigma 40) y solo en la zona: las leyendas en ingles de los anuncios
+    (caja blanca, letra grande) con el desenfoque de la v01 todavia se leian."""
+    if not zonas: return fr
+    import numpy as np, cv2
+    fr = np.ascontiguousarray(fr).copy(); hh, ww = fr.shape[:2]
+    for x, y, w, h in zonas:
+        x0, y0, x1, y1 = max(0, x - 60), max(0, y - 60), min(ww, x + w + 60), min(hh, y + h + 60)
+        if x1 <= x0 or y1 <= y0: continue
+        reg = fr[y0:y1, x0:x1].astype(np.float32)
+        m = np.zeros(reg.shape[:2], np.float32); m[max(0, y - y0):max(0, y + h - y0), max(0, x - x0):max(0, x + w - x0)] = 1
+        m = cv2.GaussianBlur(m, (0, 0), 18)[..., None]
+        fr[y0:y1, x0:x1] = (reg * (1 - m) + cv2.GaussianBlur(reg, (0, 0), 40) * m).astype(np.uint8)
+    return fr
+
+
+G65._desenfocar = _desenfocar_fuerte          # lo usan ClipZ y ClipPanel de graficos65 (sin tocar graficos65.py)
 SUB.update(y_sola=960, y_clave=975)          # subtitulos centrados (sobre la linea que divide en DIV/ARR)
 
 AD, GEN, GEN2, LIM = 'ads', 'gen', 'gen2', 'limpio'
@@ -50,29 +71,29 @@ toma('02', 0.60, 1.14, vc(GEN, '1175410297771509', 10.7, 'generico:1175410297771
                           zonas=[(0, 1250, W, 330)]), None)
 # nota 2,4: "Esta imagen no se refleja nada con lo que estoy diciendo" -> el matrimonio: novios reales en su boda
 toma('03', 1.14, 2.20, vc(NUE, '1426693456157180', 9.25, 'boda:1426693456157180 s9 (los novios cortando la torta)',
-                          zonas=[(170, 1350, 740, 110)]), 'CD')
+                          zonas=[(0, 1430, W, 140)]), 'CD')
 toma('04', 2.20, 4.04, vc(AD, ALEX_ENTREGA, 0.0, 'alex:1583407523547137 s0 (Alex sonriendo)', recorte=(600, 840, 60, 0)), None)
 # ---------------------------------------------------------------- 2 · quien es
-toma('05', 4.04, 5.00, vp(AD, ALEX_ENTREGA, 22.35, 'alex:1583407523547137 s22 (Alex en el aeropuerto)', av=0.92), 'DIV')
+toma('05', 4.04, 5.00, vp(AD, ALEX_ENTREGA, 22.45, 'alex:1583407523547137 s22 (Alex en el aeropuerto)', av=0.92), 'DIV')
 # nota 6,3: quarterback -> no hay video de el jugando (ni en la Biblioteca ni en Commons): un partido real de futbol americano
 toma('06', 5.00, 6.40, vc(NUE, '2598200990596208', 0.0, 'futbol:2598200990596208 s0 (estadio lleno, partido de futbol americano)',
                           vel=0.62, zonas=[(0, 255, W, 110)]), 'C')
 toma('07', 6.40, 7.58, vc(GEN2, '3647775295379447', 6.0, 'generico:3647775295379447 s6 (hombre barbudo roncando)'), None)
 toma('08', 7.58, 8.34, vc(GEN, '1358226399419139', 6.2, 'generico:1358226399419139 s6 (motosierra cortando un tronco)'), None)
 # ---------------------------------------------------------------- 3 · el matrimonio
-toma('09', 8.34, 9.36, vc(GEN, '1823747412164797', 18.0, 'generico:1823747412164797 s18 (ella, despierta y furiosa al lado de el)',
-                          subir=150, zonas=[(0, 1120, W, 110)]), 'CI')     # su leyenda en ingles, desenfocada
+toma('09', 8.34, 9.36, vc(GEN, '1823747412164797', 19.5, 'generico:1823747412164797 s20 (ella, despierta y furiosa: le pone la almohada encima para no oirlo roncar)',
+                          zonas=[(0, 1270, W, 110)]), 'CI')     # su leyenda en ingles, desenfocada
 toma('10', 9.36, 10.50, vc(GEN, '1823747412164797', 6.3, 'generico:1823747412164797 s6 (duerme solo en el sillon)',
                            zonas=[(0, 1270, W, 110)]), 'CI')
 toma('11', 10.50, 11.56, vc(AD, '1988300825479755', 54.5, 'anuncio:1988300825479755 s55 (el pasillo y la puerta cerrada)',
                             zonas=[(0, 1100, W, 420)]), None)
 toma('12', 11.56, 12.38, vp(GEN, '2518320895246010', 0.6, 'generico:2518320895246010 s1 (la pareja en la cama, de noche)', av=0.4), 'ARR')
-toma('13', 12.38, 13.32, vp(GEN, '2518320895246010', 9.2, 'generico:2518320895246010 s9 (la pelea)', av=0.15), 'ARR')
+toma('13', 12.38, 13.32, vp(GEN, '2518320895246010', 9.3, 'generico:2518320895246010 s9 (la pelea: el y despues ella)', av=0.15), 'ARR')
 # antes: grafico "0,7 años" -> una pareja real discutiendo
 toma('14', 13.32, 14.46, vc(GEN2, '2772981663034328', 25.6, 'generico:2772981663034328 s26 (la pareja discutiendo)',
                             zonas=[(0, 1315, W, 110)]), None)
 toma('15', 14.46, 15.46, vc(GEN2, '2772981663034328', 10.7, 'generico:2772981663034328 s11 (la pareja, cada uno por su lado)',
-                            zonas=[(0, 1255, W, 120)]), 'CD')
+                            zonas=[(0, 1260, W, 200)]), 'CD')
 toma('16', 15.46, 16.64, vc(GEN2, '2772981663034328', 0.0, 'generico:2772981663034328 s0 (ella se va)',
                             zonas=[(0, 1120, W, 210)]), 'CD')
 # ---------------------------------------------------------------- 4 · "un chiste" / probo de todo
@@ -80,9 +101,9 @@ toma('17', 16.64, 18.30, Serie([(0.00, vc(GEN, '1426377640551092', 0.2, 'generic
                                 (0.54, vc(GEN, '1847099973120393', 0.2, 'generico:1847099973120393 (ronca con la boca abierta)', recorte=(720, 860, 0, 420))),
                                 (1.08, vc(GEN, '987724930817681', 1.7, 'generico:987724930817681 s2 (su marido ronca y ella lo cuenta tranquila)',
                                           zonas=[(0, 1080, W, 520)]))]), None)
-toma('18', 18.30, 19.14, vc(GEN2, '1309960237131674', 15.2, 'generico:1309960237131674 s15 (lo graban roncando con el celular)'), None)
+toma('18', 18.30, 19.14, vc(GEN2, '1309960237131674', 15.38, 'generico:1309960237131674 s15 (lo graban roncando con el celular)'), None)
 toma('19', 19.14, 19.86, vp(GEN2, '1546531150012960', 4.7, 'generico:1546531150012960 s5 (no aguanta mas)', av=0.22), 'ARR')
-toma('20', 19.86, 20.84, vp(GEN2, '1546531150012960', 1.7, 'generico:1546531150012960 s2 (la maquina CPAP)', av=0.15), 'ARR')
+toma('20', 19.86, 20.84, vp(GEN2, '1546531150012960', 1.83, 'generico:1546531150012960 s2 (en la cama con la mascara CPAP)', av=0.15), 'ARR')
 toma('21', 20.84, 22.10, vc(GEN2, '1254091776834851', 0.2, 'generico:1254091776834851 (el protector bucal en la mano)', zonas=[(0, 1150, W, 400)]), None)
 # antes: lista tachada -> un hombre con su CPAP, harto
 toma('22', 22.10, 23.00, vp(AD, '1815743769703589', 7.6, 'anuncio:1815743769703589 s8 (con el CPAP puesto, harto)', av=0.36), 'DIV')
@@ -92,9 +113,12 @@ toma('24', 24.96, 26.76, vp(AD, ALEX_CINTA, 11.25, 'anuncio:1228448053175439 s11
 toma('25', 26.76, 27.82, vp(AD, '1486015970410601', 0.2, 'anuncio:1486015970410601 s0 (duerme con la cinta)', av=0.88), 'DIV')
 toma('25b', 27.82, 28.62, vc(AD, '1486015970410601', 7.6, 'anuncio:1486015970410601 s8 (a la mañana se saca la cinta)', zonas=[(0, 370, W, 195)]), None)
 # las cintas que encontraba (cintas de otras marcas) y la que no funciona con barba
-toma('26', 28.62, 30.04, vc(NUE, '998073189488658', 16.0, 'cintas:998073189488658 s16 (paquetes de cinta para la boca de otra marca)'), 'CI')
-toma('27', 30.04, 31.14, vp(NUE, '26434899172763182', 14.2, 'cintas:26434899172763182 s14 (con barba no funciona: la tachan)', av=1.0,
-                            zonas=[(0, 0, W, 90)]), 'DIV')
+toma('26', 28.62, 30.04, vc(NUE, '998073189488658', 16.35, 'cintas:998073189488658 s16 (paquetes de cinta para la boca de otra marca)'), 'CI')
+# (recortado desde la fila 690 de la fuente: su leyenda en ingles "doesn't work with facial hair" va en 600-670 y al borde
+#  del panel el desenfoque no alcanzaba a taparla; desde 14,41, cuando ya entro el recuadro del barbudo, y a 0,95 para
+#  terminar antes del barrido de 15,5)
+toma('27', 30.04, 31.14, vp(NUE, '26434899172763182', 14.41, 'cintas:26434899172763182 s14 (con barba no funciona: la tachan)',
+                            recorte=(720, 590, 0, 690), vel=0.95), 'DIV')
 toma('28', 31.14, 34.06, vc(AD, '1653726589044323', 4.65, 'anuncio:1653726589044323 s5 (se pone la cinta en la barba)'), None)
 # ---------------------------------------------------------------- 6 · la marca
 # la tira de Hostage Tape con su nombre, a contraluz en una ventana (sin caras: el subtitulo queda en su lugar, abajo de la tira)
@@ -105,10 +129,11 @@ toma('31', 36.36, 37.34, vc(NUE, '1124167496663161', 15.3, 'secuestro:1124167496
 # ---------------------------------------------------------------- 7 · las ventas (nota 40,3: fuera el "15X")
 toma('32', 37.34, 37.94, vp(AD, ALEX_CABEZAS, 0.2, 'alex:4741773516143772 s0 (Alex en su oficina)', recorte=(720, 480, 0, 30), ax=0.3), 'DIV')
 # el anuncio de Shopify (cuadrado) entero a lo ancho: pantalla verde completa
-toma('33', 37.94, 39.66, vc(NUE2, '2235208660754431', 5.05, 'ventas:2235208660754431 s5 (entran pedidos: 1, 2, 3)', vel=0.99, entero=100), 'C')
-toma('33b', 39.66, 40.58, vc(NUE2, '2235208660754431', 7.45, 'ventas:2235208660754431 s7 (se apilan las notificaciones de ventas)', entero=100), 'C')
+toma('33', 37.94, 39.66, vc(NUE2, '2235208660754431', 4.95, 'ventas:2235208660754431 s5 (entran pedidos: 1, 2, 3)', vel=0.99, entero=100), 'C')
+toma('33b', 39.66, 40.58, vc(NUE2, '2235208660754431', 7.45, 'ventas:2235208660754431 s7 (se apilan las notificaciones de ventas)', entero=-250), 'C')
 # ---------------------------------------------------------------- 8 · la relacion
-toma('34', 40.58, 42.38, vc(GEN, '1304560228541008', 0.3, 'generico:1304560228541008 (pareja riendose en la cocina)'), 'CI')
+toma('34', 40.58, 42.38, vc(GEN, '1304560228541008', 0.3, 'generico:1304560228541008 (pareja riendose en la cocina)',
+                            zonas=[(0, 350, W, 260)]), 'CI')
 toma('35', 42.38, 44.00, vc(GEN, '2112192126368267', 4.7, 'generico:2112192126368267 s5 (pareja feliz en el lago)'), 'CI')
 # ---------------------------------------------------------------- 9 · la historia comun
 toma('36', 44.00, 44.78, vp(AD, '2115375009155324', 10.5, 'anuncio:2115375009155324 s10 (ronca con la boca abierta)',
@@ -118,11 +143,11 @@ toma('37', 44.78, 46.43, vp(AD, '1703489824755406', 0.2, 'anuncio:17034898247554
 toma('38', 46.43, 47.64, vp(GEN, '1794803038420743', 0.0, 'generico:1794803038420743 s0 (una mujer que ronca con la boca abierta)', av=0.65), 'DIV')
 # ---------------------------------------------------------------- 10 · el fundador (nota 49,9: otro video de el)
 toma('39', 47.64, 51.00, vp(NAD, ALEX_HISTORIA, 4.0, 'alex:1000633353128149 s4 ("I did. My name is Alex, I\'m the founder")', av=0.42,
-                            zonas=[(0, 880, W, 80)]), 'DIV')
+                            zonas=[(0, 860, W, 140)]), 'DIV')
 toma('40', 51.00, 53.08, vc(NAD, ALEX_HISTORIA, 17.0, 'alex:1000633353128149 s17 ("and I wanted to find a way to solve that problem")',
                             zonas=[(0, 1280, W, 110)]), None)
 toma('41', 53.08, 54.26, vp(AD, '1194521736251219', 19.7, 'anuncio:1194521736251219 s20 (sentado al borde de la cama)', av=0.18), 'ARR')
-toma('42', 54.26, 55.26, vc(AD, '2118426682140342', 5.0, 'anuncio:2118426682140342 s5 (la pareja en la cama)', zonas=[(0, 1280, W, 200)]), None)
+toma('42', 54.26, 55.26, vc(AD, '2118426682140342', 5.06, 'anuncio:2118426682140342 s5 (ella con los ojos abiertos en la cama)', zonas=[(0, 1280, W, 200)]), None)
 # ---------------------------------------------------------------- 11 · no existia en el mercado
 toma('43', 55.26, 56.58, vp(GEN2, '1644422620716462', 276.45, 'generico:1644422620716462 s276 (un protector bucal mas, en las manos)',
                             recorte=(720, 620, 0, 0)), 'DIV')
@@ -132,12 +157,12 @@ toma('44', 56.58, 58.40, vp(AD, '1481187014152262', 14.6, 'anuncio:1481187014152
 # ---------------------------------------------------------------- 12 · la idea brillante
 toma('45', 58.40, 59.86, vc(GEN, '1020701783946791', 6.5, 'generico:1020701783946791 s6 (trabaja en su escritorio)', zonas=[(0, 832, W, 328)]), None)
 # antes: bombillo dibujado -> alguien prende la luz y a ella se le ilumina la cara
-toma('46', 59.86, 61.06, Serie([(0.00, vp(NUE2, '1486537346675231', 1.42, 'idea:1486537346675231 s1 (prende la luz)', av=0.5)),
+toma('46', 59.86, 61.06, Serie([(0.00, vp(NUE2, '1486537346675231', 1.02, 'idea:1486537346675231 s1 (aprieta el interruptor y se prende la luz)', av=0.5)),
                                 (0.58, vp(NUE2, '1486537346675231', 9.62, 'idea:1486537346675231 s10 (se le ilumina la cara)', av=0.35))]), 'DIV')
-toma('47', 61.06, 62.26, vc(AD, '4506090456295742', 1.0, 'anuncio:4506090456295742 s1 (con la cinta en la mano)', subir=110, zonas=[(0, 1090, W, 120)]), 'CD')
+toma('47', 61.06, 62.26, vc(AD, '4506090456295742', 1.13, 'anuncio:4506090456295742 s1 (con la cinta en la mano)', subir=110, zonas=[(0, 1090, W, 120)]), 'CD')
 # nota 62,9: "no entiendo el b-roll" -> un problema que el mismo vive: se despierta agotado
 toma('48', 62.26, 64.14, vc(NAD, '2226421974958156', 0.5, 'problema:2226421974958156 s1 (se queja de despertarse agotado)',
-                            zonas=[(0, 345, W, 150), (0, 1365, W, 115)]), 'CD')
+                            zonas=[(0, 320, W, 210), (0, 1340, W, 170)]), 'CD')
 # ---------------------------------------------------------------- 13 · cierre
 # nota 65,6: en vez de "jajaja" -> gente burlandose de alguien
 toma('49', 64.14, 65.62, vc(NUE, '2349378852493315', 0.6, 'burla:2349378852493315 s1 (se rien de ella y de su sombrero)',
@@ -146,7 +171,7 @@ toma('49', 64.14, 65.62, vc(NUE, '2349378852493315', 0.6, 'burla:234937885249331
 toma('50', 65.62, 66.92, vc(NAD, ALEX_TIRA, 0.0, 'alex:3005260353140240 s0 (Alex muestra su tira de Hostage Tape)', subir=150, zonas=[(0, 1020, W, 280)]), 'CI')
 toma('51', 66.92, 68.06, vc(AD, '2959798657728140', 3.2, 'anuncio:2959798657728140 s3 (esperar)', zonas=[(0, 1280, W, 240)]), None)
 toma('52', 68.06, 69.38, vp(AD, '1203543585348545', 26.0, 'anuncio:1203543585348545 s26 (todo lo que paso)', av=0.3), 'ARR')
-toma('53', 69.38, 70.66, vc(AD, '1019276101249895', 12.0, 'marca:1019276101249895 s12 (una clienta saca la cinta para usarla)'), None)
+toma('53', 69.38, 70.66, vc(AD, '1019276101249895', 12.08, 'marca:1019276101249895 s12 (una clienta saca la cinta para usarla)', vel=0.9), None)
 # cierre: Alex durmiendo con su cinta (alguien usando el producto); Gabriel arriba para el llamado a comentar
 toma('54', 70.66, DUR, vp(NAD, ALEX_TIRA, 8.0, 'alex:3005260353140240 s8 (Alex con su cinta puesta)', av=0.0), 'ARR')
 
