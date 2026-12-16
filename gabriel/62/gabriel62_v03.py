@@ -152,7 +152,7 @@ GLOBO = {'co': Image.open(f'{WIKI}/Colombia_orthographic_projection.png').conver
 BANDERA = {k: Image.open(f'{WIKI}/Flag_of_{n}.png').convert('RGB') for k, n in (('co', 'Colombia'), ('mx', 'Mexico'), ('br', 'Brazil'))}
 SPEC = Image.open(f'{A}/wiki2/sp_Speculoos.jp.jpg').convert('RGB')                     # commons: Speculoos.jpg
 GR = f'{A}/gruns'
-PINATA = Image.open(f'{C12}/com/c0.jpg').convert('RGB')                                # commons: Rompiendo_la_piñata.JPG
+# (v03: la piñata de Commons salio: la pantalla partida va a todo el alto y la foto no alcanza)
 CARRITOS = Image.open(f'{C12}/wiki_k/k_Einkaufswagen-2.jpg').convert('RGB')            # commons: Einkaufswagen-2.jpg
 CRISTO = Image.open(f'{C12}/wiki_br/b1.jpg').convert('RGB')                            # commons: Christ_the_Redeemer_-_Cristo_Redentor.jpg
 STATS = Image.open(f'{GR}/grinch-fo-stats-photo.webp').convert('RGB')                  # gruns.co: las gomitas del Grinch
@@ -468,31 +468,46 @@ toma('01', 0.00, 1.10, CALLE, L['A'], titulo_portada)
 toma('02', 1.10, 2.28, Grafico(g_calendario), L['A']); S[-1]['fuentes'] = ['grafico:g_calendario']
 toma('03', 2.28, 2.84, vc('3479860012217686', 3.0, 'Medellin: el rio iluminado', [(0, 1080, 1080, 840)]), L['B'], bandera('co'))
 toma('04', 2.84, 3.34, vc('1499797732250917', 13.0, 'Mexico: calle con el arco Feliz Navidad', Z_ABAJO), L['B'], bandera('mx'))
-MY = 60                             # v03: las mitades mas arriba (y 60-1020): asi el subtitulo no tapa las caras de la familia
+# (v03: las mitades van a todo el alto, MitadesAlto)
 usar('anuncio-video:1084951571228690 s0.5 (familia colombiana en la sala)', 'anuncio-video:1802477041048267 s25.2 (villancicos junto al arbol, Mexico)')
-toma('05', 3.34, 4.72, Mitades(ClipZonas(V('1084951571228690'), 0.5), ClipZonas(V('1802477041048267'), 25.2), y=MY), L['C'])
+class MitadesAlto(Mitades):
+    """Pantalla partida a TODO el alto (Gabriel, 41: "No me gusta solo arriba y resto borroso"): cada fuente se arma a
+    1080x1920 (cover) y se toma su franja central de 540x1920 (ox = corrimiento de la franja); linea blanca al medio."""
+    def __init__(self, izq, der, ox=(0, 0), linea=True):
+        super().__init__(izq, der, y=0, linea=linea); self.ox = ox
+
+    def frame(self, tl, T, seq=True):
+        out = np.zeros((H, W, 3), np.uint8); m = W // 2
+        for n, f in enumerate((self.izq, self.der)):
+            fr, _ = f.frame(tl, T, seq=seq) if isinstance(f, (Clip, Serie)) else f.frame(tl, T)
+            x0 = W // 4 + self.ox[n]; out[:, n * m:(n + 1) * m] = np.asarray(fr)[:, x0:x0 + m]
+        if self.linea: out[:, m - 3:m + 3] = 255
+        return out, None
+
+
+toma('05', 3.34, 4.72, MitadesAlto(ClipZonas(V('1084951571228690'), 0.5), ClipZonas(V('1802477041048267'), 25.2, recorte=(647, 1150, 36, 130))), L['C'])
 # NOTA 6,2 s: novena (Colombia) | posada (Mexico), mitad y mitad, cada una con su bandera (reemplaza los globos)
 NOVENA = V2('1126518803353707')     # anuncio colombiano "Cartitas del Niño Dios": la familia reza la novena con velas frente al pesebre
 POSADA = V2('1656823762606029')     # Navidalia (Mexico): la procesion con velas de la posada, de arriba
 usar('anuncio-video:1126518803353707 s4 (novena en familia con velas frente al pesebre; su subtitulo queda fuera del recorte)',
-     'commons.wikimedia.org: Rompiendo_la_piñata.JPG (posada: la piñata de estrella, sin los chicos ni el cartel de abajo)')
-toma('06', 4.72, 5.64, Mitades(Clip(NOVENA, 4.0, recorte=(562, 1000, 79, 0)), Lienzo(PINATA, (695, 0, 350), (705, 12, 330)), y=MY), L['D'], banderas_mitades(0.0))
-usar('anuncio-video:1126518803353707 s4.92 (novena, sigue)', 'anuncio-video:1656823762606029 s12.5 (posada: procesion con velas; su subtitulo queda fuera del recorte)')
-toma('07', 5.64, 6.44, Mitades(Clip(NOVENA, 4.92, recorte=(562, 1000, 79, 0)), Clip(POSADA, 12.5, recorte=(534, 950, 93, 0)), y=MY), L['D'], banderas_mitades(-1.0))
+     'anuncio-video:1656823762606029 s12.5 (posada: procesion con velas, a todo el alto)')
+toma('06', 4.72, 5.64, MitadesAlto(Clip(NOVENA, 4.0, recorte=(506, 900, 107, 100)), Clip(POSADA, 12.5, recorte=(534, 950, 93, 0))), L['D'], banderas_mitades(0.0))
+usar('anuncio-video:1126518803353707 s4.92 (novena, sigue)', 'anuncio-video:1656823762606029 s13.42 (posada: procesion con velas, sigue; su subtitulo queda fuera del recorte)')
+toma('07', 5.64, 6.44, MitadesAlto(Clip(NOVENA, 4.92, recorte=(506, 900, 107, 100)), Clip(POSADA, 13.42, recorte=(534, 950, 93, 0))), L['D'], banderas_mitades(-1.0))
 toma('08', 6.44, 7.66, vc('2221289068478455', 12.2, 'manos con el librito de la novena (despues de las etiquetas del anunciante)', Z_ABAJO), L['E'])
 toma('09', 7.66, 8.30, vc('2630545244075335', 68.0, 'buñuelos dorados', [(0, 0, 1080, 560)] + Z_ABAJO), L['E'])
 toma('10', 8.30, 8.82, vc('2630545244075335', 21.0, 'natilla', Z_ABAJO), L['E'])
 # NOTA 9,6 s: un buñuelo de verdad (el clip de la v02 no era un buñuelo)
 def _arriba_bun(pil, tl, T): pass   # sin texto: marca la zona del buñuelo para que el subtitulo vaya arriba
 _arriba_bun.caja_titulo = (60, 400, 1020, 1300)
-# subido 490 px y el subtitulo arriba: el buñuelo entero queda entre el subtitulo y su cabeza ('CI'), no detras de ellos
-toma('11', 8.82, 10.10, vc2('1861287511962785', 0.7, 'Colmaiz: abren un buñuelo caliente y sale el arequipe; su @ queda fuera del recorte',
-                             recorte=(596, 1060, 62, 0), subir=490), L['E'], _arriba_bun)
+# a pantalla completa (sin franja borrosa), desde que lo abren (s0,6, a 0,7x: el buñuelo mas arriba) y el subtitulo arriba
+toma('11', 8.82, 10.10, vc2('1861287511962785', 0.6, 'Colmaiz: abren un buñuelo caliente y sale el arequipe; su @ queda fuera del recorte',
+                             recorte=(596, 1060, 62, 0), vel=0.7), L['E'], _arriba_bun)
 toma('12', 10.10, 11.44, Serie([(0.00, vc('1499797732250917', 11.3, 'pueblo magico de noche', Z_ABAJO)),
                                 (0.58, vc('1147112454425310', 5.6, 'altar de la Virgen', Z_ABAJO))]), L['F'])
 toma('13', 11.44, 12.02, vc('1377557907885595', 14.0, 'olla de ponche', Z_ABAJO), L['F'])
-toma('14', 12.02, 12.56, vc('1359003088970104', 0.3, 'tamales: masa en la hoja', Z_ABAJO, subir=520), L['F'])
-toma('15', 12.56, 13.72, vc('1802477041048267', 1.0, 'cantando villancicos con la guitarra (a pantalla completa, sin encaje; subida 140 px: su cara no queda bajo el subtitulo)', subir=140), L['G'])
+toma('14', 12.02, 12.56, vc('1359003088970104', 0.3, 'tamales: masa en la hoja', Z_ABAJO, recorte=(525, 933, 97, 347)), L['F'])
+toma('15', 12.56, 13.72, vc('1802477041048267', 1.0, 'cantando villancicos con la guitarra (a pantalla completa, sin encaje; recortado desde arriba: su cara no queda bajo el subtitulo)', recorte=(668, 1187, 26, 93)), L['G'])
 toma('16', 13.72, 14.24, vc('1377557907885595', 18.5, 'ponche en taza de Talavera', Z_ABAJO), L['G'])
 # NOTA 14,7 s: las banderas de Colombia y Mexico con los globos
 toma('17', 14.24, 15.64, Grafico(g_globos_juntos), L['G2']); S[-1]['fuentes'] = ['grafico:g_globos_juntos (globos + banderas de Colombia y Mexico)']
@@ -513,9 +528,9 @@ toma('28', 25.94, 27.00, Grafico(g_cuatro), L['M']); S[-1]['fuentes'] = ['grafic
 toma('29', 27.00, 28.24, vc('1770272114040652', 8.0, 'Liquid I.V. Cozy Caramel Hot Chocolate en la taza de Papa Noel'), L['M'])
 toma('30', 28.24, 28.92, vc('1135239772541072', 14.6, 'poppi: trago navideño'), L['M'])
 toma('31', 28.92, 30.30, vc('1135239772541072', 0.2, 'poppi: latas navideñas'), L['N'])
-toma('32', 30.30, 30.88, vc('1417829447160555', 9.7, 'logo de poppi', subir=540), L['N'])   # logo y #sodasback arriba de la banda del subtitulo
-usar('pelicula poppi Claus s38.5 (Rob Rausch)')
-toma('33', 30.88, 31.98, ClipZonas(POPPI_FILM, 38.5, entero=150), L['N'])   # la pelicula es 16:9: entera a todo el ancho (su cara grande no deja lugar al subtitulo)
+toma('32', 30.30, 30.88, vc('1417829447160555', 9.7, 'logo de poppi', recorte=(518, 920, 101, 360)), L['N'])   # logo y #sodasback arriba de la banda del subtitulo
+usar('pelicula poppi Claus s36.0 (Rob Rausch con la lista, plano abierto)')
+toma('33', 30.88, 31.98, ClipZonas(POPPI_FILM, 36.0, recorte=(405, 720, 300, 0)), L['N'])   # a pantalla completa: el plano abierto (Rob Rausch con la lista, se sienta)
 usar('pelicula poppi Claus s109 (el traje "poppi Claus")')
 toma('34', 31.98, 32.54, ClipZonas(POPPI_FILM, 109.0, recorte=(405, 720, 435, 0)), L['N'])
 usar('pelicula poppi Claus s40.3 (la lista de niños buenos)')
@@ -525,7 +540,7 @@ toma('37', 34.80, 35.82, Grafico(g_comparte), L['O']); S[-1]['fuentes'] = ['graf
 toma('38', 35.82, 36.74, Grafico(g_posts6), L['O']); S[-1]['fuentes'] = ['grafico:g_posts6 (cuadros de la pelicula)']
 toma('39', 36.74, 37.54, Grafico(g_posts12), L['O']); S[-1]['fuentes'] = ['grafico:g_posts12 (cuadros de la pelicula)']
 toma('40', 37.54, 38.48, vc('2435238530626541', 24.3, 'Grüns: la bolsa del Grinch de cerca (a 0,55x)', [(0, 820, 1080, 340)] + Z_GRUNS, vel=0.55), L['P'])
-toma('41', 38.48, 39.00, vc('2059789764731539', 4.8, 'Grüns: la gomita en la mano', [(0, 1000, 1080, 920)], subir=300), L['P'])
+toma('41', 38.48, 39.00, vc('2059789764731539', 6.0, 'Grüns: la gomita del Grinch en la mano, de cerca (su cara fuera del recorte)', [(0, 1000, 1080, 920)], recorte=(400, 711, 0, 100)), L['P'])
 toma('42', 39.00, 40.12, Grafico(g_grinch), L['P']); S[-1]['fuentes'] = ['gruns.co: las gomitas del Grinch (grinch-fo-stats-photo, sin el sello LIMITED EDITION)']
 usar('gruns.co: paquete del Grinch (grinch-fo-hero)')
 toma('43', 40.12, 41.60, Lienzo(HERO, (90, 0, 844), (140, 60, 760), [('caja', (385, 175, 300, 190), 0.25)]), L['P'])

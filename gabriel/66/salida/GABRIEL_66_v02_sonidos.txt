@@ -1,0 +1,27 @@
+  0.56s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | mamá e hija de la mano hacia el castillo
+  3.24s foto       24.2 dB bajo la voz ( -25.7 dBFS)  camera shutter sfx (1).mp3 | la foto de Darren en su cocina ("a este hombre")
+  6.73s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | Moana
+  8.27s transicion 24.6 dB bajo la voz ( -26.1 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: se llama Darren Litt (su otra foto)
+ 11.80s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | compraba por internet
+ 14.43s transicion 23.5 dB bajo la voz ( -25.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: la caja en la puerta
+ 16.40s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | las gomitas pegadas
+ 23.47s transicion 24.6 dB bajo la voz ( -26.1 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: se propuso algo imposible
+ 27.90s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | la dona glaseada ("si no sabe a dulce")
+ 31.23s transicion 23.5 dB bajo la voz ( -25.0 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | sección: la carta firmada por los dos socios
+ 37.67s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | sus propias hijas: las dos nenas
+ 40.46s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | Moana ("pidió que saliera Moana")
+ 45.58s transicion 25.4 dB bajo la voz ( -26.9 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | revelación: el logo de Hiya
+ 48.33s transicion 22.9 dB bajo la voz ( -24.4 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la enseñanza
+ 51.07s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | Mickey en Disney On Ice: del blanco y negro al color
+ 52.64s foto       24.2 dB bajo la voz ( -25.7 dBFS)  camera shutter sfx (1).mp3 | la foto de las princesas de Disney
+ 56.67s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | el papá que está pagando
+ 57.80s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | el niño que se lo toma
+ 67.63s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | cierre: "Cuéntame"
+
+Sonidos: 19 en 71.1 s · archivos distintos: 8 (todos del paquete de Naza)
+Receta 3: 19 pedidos -> 19 (nunca dos a menos de 0.0 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x12, Momo WOOSH 3.mp3 x3, slow woosh.mp3 x3, camera shutter sfx (1).mp3 x2, Granular Combo (10).wav x2, Fast B.Music Transition (1).wav x1, Mini list (one shot).wav x1, Mini list down _1.wav x1
+Voz: -13.9 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.4 dBFS (22.9 dB bajo el pico de la voz)
+Mezcla final: -13.9 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

@@ -107,8 +107,8 @@ T('19', 23.48, 25.38, Serie([(0.00, vc(GEN, '2087845848742640', 2.2, 'generico:2
 T('20', 25.38, 26.38, vc(N, '1037862846034795_sinlogo', 0.05, 'anuncio:1037862846034795 s9 (las masticables en la mano: la version sin azucar; logo del frasco borrado)'), 'CI')
 T('21', 26.38, 27.90, vc(N, '2272389176500392', 21.5, 'ninos:2272389176500392 s21 (ninos en la mesa comiendo sus vitaminas; logos desenfocados)',
                           zonas=[(0, 1150, W, 330)]), 'CI')
-T('22', 27.90, 30.00, vp(GEN2, '1839256067232603', 0.3, 'generico:1839256067232603 s0 (la dona glaseada: si no sabe a dulce)', av=0.4,
-                          zonas=[(260, 595, 560, 130)]), 'DIV')
+T('22', 27.90, 30.00, vp(GEN2, '1839256067232603', 0.0, 'generico:1839256067232603 s0 (la dona glaseada: si no sabe a dulce)', av=0.4,
+                          vel=0.75, zonas=[(260, 595, 560, 130)]), 'DIV')   # s0-1,55: termina antes del plano abierto de s1,65 (paquete de Hershey's Kisses)
 T('23', 30.00, 31.24, vp(N, 'bn_berrinche_limpio', 0.0, 'ninos:1837093867262260 s0 (un nene que no quiere: berrinche; subtitulo del anuncio borrado)',
                           av=0.10), 'DIV')
 T('24', 31.24, 34.42, foto_p(CARTA, 'socios: la carta firmada "Darren + Adam, Dads and Co-Founders" (anuncio 920095997794595)',
