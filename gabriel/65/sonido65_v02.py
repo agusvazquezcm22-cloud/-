@@ -27,7 +27,7 @@ EVENTOS = [
     # EL GANCHO
     plano(0.60, 'entra el ronquido (la pareja en la cama)'),
     bop(2.14, O1, 'Alex sonriendo: "pero le dieron la mayor bendición de su vida"'),
-    suave(7.47, FASTB, 'la motosierra (sube hasta el corte de 8,37; 0,1 s antes que en la v01 para quedar a 0,9 s de la transición)', recorte=[0.0, 0.8]),
+    suave(7.46, FASTB, 'la motosierra (sube hasta el corte de 8,37; 0,11 s antes que en la v01 para quedar a mas de 0,9 s de la transición)', recorte=[0.0, 0.8]),
     # EL MATRIMONIO
     tr(8.37, MOMO, AIRE_DEEP, 'sección: su esposa se va a otro cuarto'),
     plano(16.63, 'ráfaga: gente que ronca'),

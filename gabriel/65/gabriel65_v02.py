@@ -120,7 +120,7 @@ toma('26', 28.62, 30.04, vc(NUE, '998073189488658', 16.35, 'cintas:9980731894886
 #  terminar antes del barrido de 15,5)
 toma('27', 30.04, 31.14, vp(NUE, '26434899172763182', 14.41, 'cintas:26434899172763182 s14 (con barba no funciona: la tachan)',
                             recorte=(720, 590, 0, 690), vel=0.95), 'DIV')
-toma('28', 31.14, 34.06, vc(AD, '1653726589044323', 4.65, 'anuncio:1653726589044323 s5 (se pone la cinta en la barba)'), None)
+toma('28', 31.14, 34.06, vc(AD, '1653726589044323', 4.65, 'anuncio:1653726589044323 s5 (se pone la cinta en la barba)', recorte=(576, 1024, 72, 128)), None)
 # ---------------------------------------------------------------- 6 · la marca
 # la tira de Hostage Tape con su nombre, a contraluz en una ventana (sin caras: el subtitulo queda en su lugar, abajo de la tira)
 toma('30', 34.06, 36.36, vc(NAD, '1034319589722841', 17.32, 'marca:1034319589722841 s17 (la tira de Hostage Tape a contraluz)',
