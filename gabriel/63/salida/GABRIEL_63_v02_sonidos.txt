@@ -1,0 +1,34 @@
+  1.60s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | justo después de "vergüenza": Daniella y Hans
+  6.32s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | pantalla completa: vuelve a la farmacia
+ 12.46s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | la doctora (a pantalla completa)
+ 16.80s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la farmacia: la sección femenina
+ 18.96s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | Hans, su novio [variado: antes Granular Combo (13).wav]
+ 20.78s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | el laboratorio: crean algo para mujeres [variado: antes Granular Combo (10).wav]
+ 24.10s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | el anuncio de Daniella
+ 25.12s glitch     23.7 dB bajo la voz ( -25.2 dBFS)  Fast Glitch 1.mp3 | el anuncio queda rechazado
+ 26.40s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | llega la primera notificación de rechazo
+ 27.40s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | llega la tercera notificación
+ 30.20s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | se cierra la primera puerta
+ 31.20s golpe      23.0 dB bajo la voz ( -24.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | se cierra la última puerta
+ 36.18s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | Daniella se pone a grabar
+ 38.40s foco       25.7 dB bajo la voz ( -27.2 dBFS)  Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 | "prendió la cámara": Daniella grabándose
+ 40.00s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | la clienta grabándose en el espejo
+ 42.62s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | llega el primer mensaje
+ 43.97s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | siguen llegando mensajes
+ 46.50s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | revelación: La marca se llama Happy V [variado: antes Fast B.Music Transition (1).wav]
+ 47.76s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la línea de empaque [variado: antes Granular Combo (13).wav]
+ 51.30s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | Daniella y Hans en su stand: sin inversionistas
+ 52.57s transicion 23.0 dB bajo la voz ( -24.5 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | Daniella, segura (otro video)
+ 54.70s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | las clientas
+ 60.97s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | ráfaga de videos de Daniella
+ 67.32s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | cierre: "Así que no esperes más"
+ 70.96s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | entra la tarjeta de compartir
+ 72.06s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | toque en Enviar
+
+Sonidos: 26 en 73.0 s · archivos distintos: 16 (todos del paquete de Naza)
+Receta 3: 26 pedidos -> 26 (nunca dos a menos de 0.9 s) · 4 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x9, Momo WOOSH 3.mp3 x3, Granular Combo (10).wav x3, Mini list (one shot).wav x2, Fast B.Music Transition (1).wav x2, slow woosh.mp3 x2, Mini list (one shot)_2.wav x2, Fast Glitch 1.mp3 x1, Magnetic, Button (7).wav x1, Granular, Button, Select (1).wav x1, Hit Impact (No FX) (4).wav x1, Magnetic, Button (13).wav x1, Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 x1, Mini list down _1.wav x1, Mini list down _2.wav x1, Button, Cursor, Select (5).wav x1
+Voz: -14.0 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.5 dBFS (23.0 dB bajo el pico de la voz)
+Mezcla final: -14.0 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
