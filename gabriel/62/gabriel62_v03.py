@@ -489,11 +489,11 @@ toma('05', 3.34, 4.72, MitadesAlto(ClipZonas(V('1084951571228690'), 0.5), ClipZo
 # NOTA 6,2 s: novena (Colombia) | posada (Mexico), mitad y mitad, cada una con su bandera (reemplaza los globos)
 NOVENA = V2('1126518803353707')     # anuncio colombiano "Cartitas del Niño Dios": la familia reza la novena con velas frente al pesebre
 POSADA = V2('1656823762606029')     # Navidalia (Mexico): la procesion con velas de la posada, de arriba
-usar('anuncio-video:1126518803353707 s4 (novena en familia con velas frente al pesebre; su subtitulo queda fuera del recorte)',
+usar('anuncio-video:1126518803353707 s0 (novena: las velas, el pesebre y la canasta de la novena; sin caras ni los textos del anuncio)',
      'anuncio-video:1656823762606029 s12.5 (posada: procesion con velas, a todo el alto)')
-toma('06', 4.72, 5.64, MitadesAlto(Clip(NOVENA, 4.0, recorte=(506, 900, 107, 100)), Clip(POSADA, 12.5, recorte=(534, 950, 93, 0))), L['D'], banderas_mitades(0.0))
-usar('anuncio-video:1126518803353707 s4.92 (novena, sigue)', 'anuncio-video:1656823762606029 s13.42 (posada: procesion con velas, sigue; su subtitulo queda fuera del recorte)')
-toma('07', 5.64, 6.44, MitadesAlto(Clip(NOVENA, 4.92, recorte=(506, 900, 107, 100)), Clip(POSADA, 13.42, recorte=(534, 950, 93, 0))), L['D'], banderas_mitades(-1.0))
+toma('06', 4.72, 5.64, MitadesAlto(Clip(NOVENA, 0.0, recorte=(523, 930, 0, 350)), Clip(POSADA, 12.5, recorte=(534, 950, 93, 0))), L['D'], banderas_mitades(0.0))
+usar('anuncio-video:1126518803353707 s0.92 (novena, sigue)', 'anuncio-video:1656823762606029 s13.42 (posada: procesion con velas, sigue; su subtitulo queda fuera del recorte)')
+toma('07', 5.64, 6.44, MitadesAlto(Clip(NOVENA, 0.92, recorte=(523, 930, 0, 350)), Clip(POSADA, 13.42, recorte=(534, 950, 93, 0))), L['D'], banderas_mitades(-1.0))
 toma('08', 6.44, 7.66, vc('2221289068478455', 12.2, 'manos con el librito de la novena (despues de las etiquetas del anunciante)', Z_ABAJO), L['E'])
 toma('09', 7.66, 8.30, vc('2630545244075335', 68.0, 'buñuelos dorados', [(0, 0, 1080, 560)] + Z_ABAJO), L['E'])
 toma('10', 8.30, 8.82, vc('2630545244075335', 21.0, 'natilla', Z_ABAJO), L['E'])
@@ -528,7 +528,9 @@ toma('28', 25.94, 27.00, Grafico(g_cuatro), L['M']); S[-1]['fuentes'] = ['grafic
 toma('29', 27.00, 28.24, vc('1770272114040652', 8.0, 'Liquid I.V. Cozy Caramel Hot Chocolate en la taza de Papa Noel'), L['M'])
 toma('30', 28.24, 28.92, vc('1135239772541072', 14.6, 'poppi: trago navideño'), L['M'])
 toma('31', 28.92, 30.30, vc('1135239772541072', 0.2, 'poppi: latas navideñas'), L['N'])
-toma('32', 30.30, 30.88, vc('1417829447160555', 9.7, 'logo de poppi', recorte=(518, 920, 101, 360)), L['N'])   # logo y #sodasback arriba de la banda del subtitulo
+def _arriba_logo(pil, tl, T): pass   # sin texto: marca el logo y el #sodasback para que el subtitulo vaya arriba
+_arriba_logo.caja_titulo = (40, 820, 1040, 1340)
+toma('32', 30.30, 30.88, vc('1417829447160555', 9.7, 'logo de poppi (a pantalla completa; el subtitulo arriba)'), L['N'], _arriba_logo)   # logo y #sodasback arriba de la banda del subtitulo
 usar('pelicula poppi Claus s36.0 (Rob Rausch con la lista, plano abierto)')
 toma('33', 30.88, 31.98, ClipZonas(POPPI_FILM, 36.0, recorte=(405, 720, 300, 0)), L['N'])   # a pantalla completa: el plano abierto (Rob Rausch con la lista, se sienta)
 usar('pelicula poppi Claus s109 (el traje "poppi Claus")')

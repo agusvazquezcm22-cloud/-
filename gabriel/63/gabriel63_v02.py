@@ -160,18 +160,18 @@ MENSAJES = [('vale.martinez', 'me interesa'), ('caro_gomezz', '¿cuánto valen?'
 # (cada corte cae justo despues de la palabra que cierra la frase; entre parentesis, la vista)
 # EL GANCHO
 T('01', 0.00, 1.52, vc('dani', BED, 11.60, 'video Daniella (cama) 11,6 s: cierra los ojos, incomoda', y1=800, x=150), None)
-T('02', 1.52, 4.38, vp('ads', PAREJA, 18.72, 'anuncio Daniella y Hans 18,7 s', fit=(100, 690)), 'DIV')
-T('03', 4.38, 6.32, vp('dani', AUTO, 33.0, 'video Daniella (auto) 33 s: cuenta su historia', fit=(0, 700)), 'DIV')
+T('02', 1.52, 4.38, vp('ads', PAREJA, 18.72, 'anuncio Daniella y Hans 18,7 s', fit=(100, 640)), 'DIV')
+T('03', 4.38, 6.32, vp('dani', AUTO, 33.0, 'video Daniella (auto) 33 s: cuenta su historia', fit=(0, 640)), 'DIV')
 # CINCO ANOS DE MEDICO EN MEDICO (nota 7,5: pantalla completa con el fondo completo y su silueta abajo)
 T('04', 6.32, 8.267, vc('dani', MONT, 14.35, 'montaje 14,4 s: camina por la farmacia con los productos de siempre', vel=0.72), 'CI')
-T('05', 8.267, 10.50, vp('dani', MONT, 0.42, 'montaje 0,4 s: en la camilla, ojos cerrados', fit=(0, 760), vel=0.77), 'DIV')
+T('05', 8.267, 10.50, vp('dani', MONT, 0.42, 'montaje 0,4 s: en la camilla, ojos cerrados', fit=(0, 640), vel=0.77), 'DIV')
 T('06', 10.50, 12.46, vp('ads', '1118656630701403', 8.9, 'anuncio POV 8,9 s: las pastillas de siempre', fit=(0, 560)), 'DIV')
 T('07', 12.46, 15.24, vc('dani', MONT, 2.24, 'montaje 2,2 s: la doctora', vel=0.94), None)
 # LA IDEA (nota 17,6: alguien buscando en la farmacia, en la seccion femenina)
 T('08', 15.24, 18.96, Serie([(0.00, vc('dani', MONT, 16.85, 'montaje 16,9 s: frustrada, las manos en el pelo', vel=0.97)),
                              (1.56, vc('dani', MONT, 12.00, 'montaje 12 s: buscando en la gondola femenina de la farmacia'))]), 'CD')
 T('09', 18.96, 20.78, Serie([(0.00, vp('c1215/clips', TEAL, 35.55, 'video Daniella (buzo celeste) 35,6 s: su novio Hans', fit=(300, 520))),
-                             (0.84, vp('dani', MONT, 18.45, 'montaje 18,5 s: la planta de su familia', fit=(0, 760)))]), 'DIV')
+                             (0.84, vp('dani', MONT, 18.45, 'montaje 18,5 s: la planta de su familia', fit=(0, 640)))]), 'DIV')
 T('10', 20.78, 24.10, Serie([(0.00, vc('dani', MONT, 20.92, 'montaje 20,9 s: la cientifica en el laboratorio', vel=0.80, x=0)),
                              (1.98, vc('dani', MONT, 22.63, 'montaje 22,6 s: la nutricionista en la mesada del laboratorio', vel=0.61, x=292))]), 'CI')
 # NO PODIAN ANUNCIARLO
@@ -196,14 +196,14 @@ T('19', 47.76, 51.30, vc('dani', MONT, 48.70, 'montaje 48,7 s: los frascos en la
 T('19b', 51.30, 52.567, vc('dani', MONT, 47.25, 'montaje 47,3 s: Daniella y Hans festejan en su stand HAPPY V'), 'C')
 # LA ENSENANZA (nota 54,5: otro video de Daniella, no el del comienzo)
 T('20', 52.567, 54.70, vc('c1215/clips', TEAL, 37.00, 'video Daniella (buzo celeste) 37 s: sonrie, segura', x=100), None)
-T('21', 54.70, 57.867, Serie([(0.00, vp('dani', MONT, 41.90, 'montaje 41,9 s: clienta con el frasco', fit=(100, 700), vel=0.82)),
-                             (1.20, vp('dani', MONT, 42.96, 'montaje 43 s: clienta', fit=(100, 700))),
-                             (2.233, vp('dani', MONT, 45.10, 'montaje 45,1 s: clienta', fit=(100, 700), vel=0.71))]), 'DIV')
-T('22', 57.867, 60.967, vp('dani', '4567762563495188', 89.4, 'video Daniella (gorra roja, calle) 89,4 s', fit=(0, 720)), 'DIV')
+T('21', 54.70, 57.867, Serie([(0.00, vp('dani', MONT, 41.90, 'montaje 41,9 s: clienta con el frasco', fit=(160, 640), vel=0.82)),
+                             (1.20, vp('dani', MONT, 42.96, 'montaje 43 s: clienta', fit=(160, 640))),
+                             (2.233, vp('dani', MONT, 45.10, 'montaje 45,1 s: clienta', fit=(160, 640), vel=0.71))]), 'DIV')
+T('22', 57.867, 60.967, vp('dani', '4567762563495188', 89.4, 'video Daniella (gorra roja, calle) 89,4 s', fit=(80, 640)), 'DIV')
 T('23', 60.967, 65.22, Serie([(0.00, vc('dani', '3555651111270436', 19.0, 'rafaga: Daniella en la entrevista del sillon 19 s', y1=680)),
                               (3.073, vc('dani', '2257710028121813', 28.0, 'rafaga: Daniella en un podcast 28 s (su subtitulo, desenfocado)',
                                          y0=40, y1=990, x=0, zonas=[(330, 930, 750, 310)]))]), None)
-T('24', 65.22, 67.32, vp('dani', '1817375079404934', 38.6, 'video Daniella (oficina, de cerca) 38,6 s', fit=(0, 670)), 'DIV')
+T('24', 65.22, 67.32, vp('dani', '1817375079404934', 38.6, 'video Daniella (oficina, de cerca) 38,6 s', fit=(0, 640)), 'DIV')
 # CIERRE (nota 73: un video llamativo de la marca con el producto claro)
 T('25', 67.32, 68.12, vc('dani', MONT, 51.50, 'montaje 51,5 s: Daniella manejando, sigue adelante', y1=740, x=304), 'CI')
 T('26', 68.12, 70.86, vp('dani', ROSA, 66.0, 'video Daniella entrevista (camisa rosa) 66 s', fit=(150, 560)), 'DIV')

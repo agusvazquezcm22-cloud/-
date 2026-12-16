@@ -96,14 +96,14 @@ T('15', 17.50, 18.84, vc(GEN, '1055098820675581', 7.55, 'generico:10550988206755
                           zonas=[(0, 1076, W, 170), (300, 1421, 480, 95)]), 'CI')
 T('16', 18.84, 20.52, vc(GEN, '1055098820675581', 8.95, 'generico:1055098820675581 s9 (gomitas cubiertas de azucar; sigue donde termina la 15)',
                           vel=0.85, zonas=[(300, 1395, 480, 130)]), None)
-T('17', 20.52, 21.06, vc(GEN, '2626997737772978', 0.2, 'generico:2626997737772978 s0 (gomitas que caen en la mano)',
-                          zonas=[(0, 0, W, 900)]), None)
-T('18', 21.06, 23.48, vp(GEN, '2626997737772978', 6.30, 'generico:2626997737772978 s6 (abren el sobre de gomitas en la cocina)', av=0.45), 'DIV')
+# (la 17 de antes, con toda la parte de arriba desenfocada, se fue: la 18 empieza antes, un poco mas lenta)
+T('18', 20.52, 23.48, vp(GEN, '2626997737772978', 6.30, 'generico:2626997737772978 s6 (abren el sobre de gomitas en la cocina)', av=0.45,
+                          vel=0.83), 'DIV')   # s6,30-8,77: antes del corte de s8,80
 # ---------------------------------------------------------------- 4 · el reto
 T('19', 23.48, 25.38, Serie([(0.00, vc(GEN, '2087845848742640', 2.2, 'generico:2087845848742640 s2 (la pizarra llena de notas)',
-                                     zonas=[(0, 1440, W, 480), (930, 690, 150, 270), (0, 590, 260, 90)])),
+                                     recorte=(562, 1000, 79, 0), zonas=[(1010, 870, 70, 370), (0, 745, 195, 130)])),   # recorte: sin los subtitulos del anuncio abajo
                              (1.04, vc(GEN, '2087845848742640', 27.0, 'generico:2087845848742640 s27 (dibuja en la pizarra; recortado: solo su brazo, sin su cara)',
-                                     recorte=(590, 1049, 130, 110), zonas=[(0, 1440, W, 480)]))]), None)
+                                     recorte=(473, 840, 188, 110)))]), None)   # recorte: sin los subtitulos del anuncio abajo
 T('20', 25.38, 26.38, vc(N, '1037862846034795_sinlogo', 0.05, 'anuncio:1037862846034795 s9 (las masticables en la mano: la version sin azucar; logo del frasco borrado)'), 'CI')
 T('21', 26.38, 27.90, vc(N, '2272389176500392', 21.5, 'ninos:2272389176500392 s21 (ninos en la mesa comiendo sus vitaminas; logos desenfocados)',
                           zonas=[(0, 1150, W, 330)]), 'CI')
@@ -135,7 +135,7 @@ T('37', 52.64, 53.88, foto_c(PRINCESAS, 'disney: las princesas de Disney (Disney
 T('38', 53.88, 55.87, vc(AD, '2322038581699821', 27.95, 'anuncio:2322038581699821 s28 (llenan el frasco de Hiya con las masticables del sobre)'), 'CI')
 T('39', 55.87, 56.64, vc(AD, '1686169369615508', 25.45, 'anuncio:1686169369615508 s25 (una mama y su hijo: las dos personas)',
                           zonas=[(250, 1290, 560, 110)]), None)
-T('40', 56.64, 57.80, vc(N, '2317482975711690', 6.2, 'papa:2317482975711690 s6 (un papa decide la compra en el celular)', subir=200), 'CD')
+T('40', 56.64, 57.80, vc(N, '2317482975711690', 6.2, 'papa:2317482975711690 s6 (un papa decide la compra en el celular)', ), 'CD')
 T('41', 57.80, 58.82, vc(AD, '1454722793509514', 8.78, 'ninos:1454722793509514 s9 (una nena se come su vitamina)'), None)   # primer plano: con el recortado no quedaba lugar para el subtitulo
 T('42', 58.82, 60.88, vp(AD, '1137526682315316', 15.6, 'anuncio:1137526682315316 s16 (la etiqueta: hecho sin...)', av=0.0), 'DIV')
 T('43', 60.88, 61.84, vc(AD, '1781834826693865', 10.18, 'ninos:1781834826693865 s10 (la mano de la nena toma una vitamina de la mano de su mama)',

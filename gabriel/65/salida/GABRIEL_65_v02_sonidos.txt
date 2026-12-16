@@ -1,0 +1,22 @@
+  0.60s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | entra el ronquido (la pareja en la cama)
+  2.14s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | Alex sonriendo: "pero le dieron la mayor bendición de su vida"
+  8.37s transicion 24.5 dB bajo la voz ( -26.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | sección: su esposa se va a otro cuarto
+ 16.63s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | ráfaga: gente que ronca
+ 19.10s transicion 23.4 dB bajo la voz ( -24.9 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | "Cuando tocó fondo"
+ 24.97s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | taparse la boca con una cinta
+ 28.63s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | las cintas de farmacia (Breath FIX) que se despegan
+ 34.07s transicion 25.3 dB bajo la voz ( -26.8 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | revelación: la tira de Hostage Tape a contraluz
+ 38.20s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | Shopify: entra el primer pedido ("en un solo año")
+ 39.69s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Coin Flip (Spin, Rotation) (1).wav | Shopify: se apilan las notificaciones de venta ("más de 15 veces")
+ 47.63s transicion 22.8 dB bajo la voz ( -24.3 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | la enseñanza
+ 60.03s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Magnetic, Button (7).wav | aprieta el interruptor y se prende la luz ("idea brillante")
+ 64.13s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | cierre: "Lo que para muchos es un chiste" (se burlan de ella)
+ 69.37s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | una clienta saca la cinta para usarla: "para decidir tomar acción"
+
+Sonidos: 14 en 72.1 s · archivos distintos: 9 (todos del paquete de Naza)
+Receta 3: 15 pedidos -> 14 (nunca dos a menos de 0.9 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x6, Granular Combo (10).wav x3, Momo WOOSH 3.mp3 x2, slow woosh.mp3 x2, Mini list (one shot).wav x1, Mini list down _1.wav x1, Coin Flip (Spin, Rotation) (1).wav x1, Magnetic, Button (7).wav x1, Fast B.Music Transition (1).wav x1
+Voz: -13.8 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -24.3 dBFS (22.8 dB bajo el pico de la voz)
+Mezcla final: -13.8 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno

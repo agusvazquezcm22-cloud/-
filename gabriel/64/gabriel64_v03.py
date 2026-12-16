@@ -16,6 +16,7 @@ v03 (notas de Gabriel del 2026-12-15 sobre la v02, SP/correcciones_1215/notas_64
   "Mas de un millon de personas": el publico de un estadio. Las marcas de otros anunciantes van desenfocadas o afuera del cuadro.
 - B-roll de la marca (anuncios de Target con el frasco): la creadora que come una cucharada ("una sola instruccion") y Bobby
   sacando una cucharada del frasco ("es cuando empieza a haber resultados").
+- Todo el material va a pantalla completa (nada de un video arriba con el resto borroso: sin entero/subir/ancho).
 - Los cortes caen justo despues de la palabra que cierra la frase (17,10: despues de "amigos").
 - Termina con su voz: DUR = duracion del crudo (72,667 s; "estas" termina pegado al final), sin cola.
 """
@@ -557,21 +558,21 @@ toma('10', 10.42, 12.30, vpq('clips2', '445265004659716', 43.6, 'biblioteca:4452
 toma('11', 12.30, 13.82, vcq('clips', '1340933244724408', 4.98, 'biblioteca:1340933244724408 s5 (llenan de leche los frascos en una cocina)',
                              vel=0.66, zonas=[(170, 265, 830, 150)]), None)          # una sola toma; sin su caption
 toma('12', 13.82, 15.32, vcq('clips', '1340933244724408', 15.08, 'biblioteca:1340933244724408 s15 (una cuchara mezcla fruta en el frasco de yogur)',
-                             vel=0.69, subir=480), 'CD')                     # el frasco arriba, libre; su caption queda afuera
+                             vel=0.69, zonas=[(250, 390, 580, 120)]), 'CD')    # a pantalla completa; sin su caption
 toma('13', 15.32, 17.10, vpq('clips', '949474798099167', 11.6, 'biblioteca:949474798099167 s11.6 (dos amigos prueban una bebida nueva)', av=0.45), 'DIV')
 S[-1]['cy0'] = 705                    # Gabriel un poco mas abajo: la clave del subtitulo no le toca la cara
 toma('14', 17.10, 19.26, GC(g_mensajes), None)
 # el comediante y su "culto"
 toma('15', 19.26, 20.90, vc('g2_stand_up_comedy', '1062178163533662', 11.0, 'generico:1062178163533662 s11 (escenario con la luna y el publico)',
-                            recorte=(720, 860, 0, 0), entero=315), None)     # plano general; sin sus captions
+                            recorte=(720, 860, 0, 0)), None)                  # a pantalla completa; sin sus captions
 toma('16', 20.90, 23.44, GC(g_invitacion), 'C')
 toma('17', 23.44, 24.88, vc('g_coconut_yogurt', '2295861477862948', 24.05, 'generico:2295861477862948 s24 (desayuna en su cocina)',
-                            subir=200, zonas=[(340, 1140, 420, 150)]), 'CD')   # su cara arriba del subtitulo; sin su caption
+                            zonas=[(340, 1340, 420, 150)]), None)              # a pantalla completa; sin su caption
 toma('18', 24.88, 26.92, vcq('clips', '1351434306799972', 55.4, 'biblioteca:1351434306799972 s55 (una cuchara entra al frasco abierto)'), None)
 toma('19', 26.92, 30.22, vcq('clips', '951069634392917', 35.5, 'biblioteca:951069634392917 s35.5 (una chica advierte con el dedo)',
-                             subir=320, zonas=[(615, 560, 185, 780)]), 'CI')   # su cara arriba del subtitulo; sin las etiquetas de los frascos
+                             zonas=[(600, 780, 300, 900)]), None)               # a pantalla completa; sin las etiquetas de los frascos
 toma('20', 30.22, 32.14, vcq('clips2', '4128452597448357', 16.40, 'biblioteca:4128452597448357 s16.4 (el publico de un estadio, miles de personas)',
-                             vel=0.51, zonas=[(150, 1420, 780, 160)]), None)   # sin su caption
+                             vel=0.51, zonas=[(150, 1420, 780, 160)]), 'CI')   # sin su caption
 # un yogur
 toma('21', 32.14, 34.88, vpq('clips', '1563094672514473', 30.50, 'biblioteca:1563094672514473 s30.5 (una nevera de casa llena)', av=0.5,
                              zonas=[(420, 870, 280, 90)]), 'DIV')            # sin el "Utility Box" pegado al subtitulo
@@ -581,21 +582,20 @@ toma('23', 36.40, 38.20, vc('g2_spoon', '2184402075760836', 9.3, 'generico:21844
                             recorte=(720, 800, 0, 20)), 'CD')                # solo la cuchara: la etiqueta del pote queda afuera
 toma('24', 38.20, 39.16, vp('g2_spoon', '1382630843778638', 6.41, 'generico:1382630843778638 s6.4 (una cuchara llena)', av=0.5, vel=0.92), 'DIV')
 toma('25', 39.16, 40.90, vcq('clips2', '1752176496125572', 15.25, 'biblioteca:1752176496125572 s15.2 (microscopio: una mano con guantes pone la muestra)',
-                             zonas=[(180, 1390, 720, 200)]), None)          # sin su palabra suelta
+                             zonas=[(180, 1390, 720, 200)]), 'C')           # sin su palabra suelta
 toma('26', 40.90, 42.74, vcq('clips2', '24482756164665010', 7.62, 'biblioteca:24482756164665010 s7.6 (cara de sorpresa por el precio)', vel=0.6,
                              zonas=[(150, 330, 780, 190), (480, 1150, 600, 520)]), None)   # sin su caption ni la caja del producto
-toma('27', 42.74, 44.06, vc('g2_spoon', '1147957637618296', 3.5, 'generico:1147957637618296 s3.5 (se graba hablando a camara)', entero=0,
-                            zonas=[(220, 1130, 640, 90)]),                  # sin su caption
-     'CI', rec_tiktok)                                                       # el video 4:5 entero arriba: su cara libre
+toma('27', 42.74, 44.06, vc('g2_spoon', '1147957637618296', 3.5, 'generico:1147957637618296 s3.5 (se graba hablando a camara)', 
+                            zonas=[(100, 1610, 880, 130)]),                 # a pantalla completa; sin su caption
+     None, rec_tiktok)                                                       # el video 4:5 entero arriba: su cara libre
 toma('28', 44.06, 46.28, vc('g_spoonful', '1572368054157148', 34.4, 'generico:1572368054157148 s34 (se toma una cucharada)',
                             zonas=[(0, 1330, W, 210)]), None)     # sin su caption
 toma('29', 46.28, 48.04, vp('g_spoonful', '1389226675623454', 3.66, 'generico:1389226675623454 s3.7 (un frasco en la mano sobre la olla de la cocina)', av=0.7), 'DIV')
 # Coconut Cult
-toma('30', 48.04, 49.42, foto_panel(FW_FRASCO, 'foodandwine: dos frascos de Coconut Cult (el logo nitido)', ancho=True), 'DIV')
+toma('30', 48.04, 49.42, foto_panel(FW_FRASCO, 'foodandwine: dos frascos de Coconut Cult (el logo nitido)', ancla=(0.5, 0.5)), 'DIV')
 toma('31', 49.42, 50.46, vp('cc', '1844687416571476', 0.2, 'anuncio:1844687416571476 (Harvest Strawberry: ya en Canada)', av=0.0), 'DIV')
 toma('32', 50.46, 52.66, foto_completa(TODAY_FRASCO, 'today: frascos de Coconut Cult y la cuchara', ancla=(0.5, 0.5)), None)
-toma('33', 52.66, 55.36, vc('cc', W_UGC, 11.4, 'target:1677477180631422 s11.4 (la creadora con el frasco come una cucharada)', subir=120),
-     Vista((0, None), (1.98, 'CD')))
+toma('33', 52.66, 55.36, vc('cc', W_UGC, 11.4, 'target:1677477180631422 s11.4 (la creadora con el frasco come una cucharada)'), None)
 toma('34', 55.36, 56.46, vp('g_coconut_yogurt', '2527899644306411', 0.4, 'generico:2527899644306411 s0.4 (yogur con miel y leche en un bowl)', av=0.7,
                             zonas=[(0, 200, W, 170)]), 'DIV')     # sin su caption
 # la ensenanza
@@ -607,7 +607,7 @@ toma('38', 61.84, 64.40, vcq('clips2', '1809520286964352', 7.92, 'biblioteca:180
 toma('39', 64.40, 65.54, vpq('clips', '1565805501830319', 4.7, 'biblioteca:1565805501830319 s4.7 (la app de habitos marca el dia)', av=0.5, vel=0.74), 'DIV')
 toma('40', 65.54, 67.02, vc('cc', BOBBY, 42.6, 'target:2253085988571977 s42.6 (saca una cucharada del frasco de Coconut Cult)',
                             zonas=[(320, 985, 180, 70)]), None)              # sin el "Santa's" pegado al subtitulo
-toma('41', 67.02, 68.74, GC(g_vitc), None)
+toma('41', 67.02, 68.74, GC(g_vitc), 'C')
 toma('42', 68.74, 70.90, vcq('clips2', '1755443279129817', 0.0, 'biblioteca:1755443279129817 s0 (el carrito del super, otra vez a comprar)', vel=0.76), 'CD')
 toma('43', 70.90, DUR, foto_panel(TODAY_SABORES, 'today: los sabores de Coconut Cult en fila', ancla=(0.15, 0.5)), 'DIV',
      tarjeta_seguir(t0=0.1, cy=470, toque=1.2))

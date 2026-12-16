@@ -10,6 +10,7 @@ salgo... partes en las que estoy pantalla completa verde y el fondo completo"):
 - Fuera todos los graficos de texto/numeros de la v01 (0,7 años, ventas con "Fuente: Modern Retail", 15X, tachados,
   busqueda, "para barba: ninguna", bombillo dibujado, "jajaja"): ahora todo es video real.
 - Material nuevo en v65/c1215 (Biblioteca de Anuncios de Meta, busqueda por texto en todos los anunciantes).
+- Todo el material a pantalla completa en CI/C/CD: sin `entero` ni `subir` (nada arriba con el resto borroso).
 - Ningun corte de la PROPIA fuente al borde de una toma (se veian 1-5 cuadros de otra escena en 05, 18, 20, 42, 46,
   47 y 53, y el "Cha-ching" del anuncio al final de 33): arranques corridos, revisado con v65/c1215/scripts/cortes.py.
 """
@@ -123,14 +124,14 @@ toma('28', 31.14, 34.06, vc(AD, '1653726589044323', 4.65, 'anuncio:1653726589044
 # ---------------------------------------------------------------- 6 · la marca
 # la tira de Hostage Tape con su nombre, a contraluz en una ventana (sin caras: el subtitulo queda en su lugar, abajo de la tira)
 toma('30', 34.06, 36.36, vc(NAD, '1034319589722841', 17.32, 'marca:1034319589722841 s17 (la tira de Hostage Tape a contraluz)',
-                            vel=0.72, subir=430, zonas=[(0, 1290, W, 220)]), 'CD')
+                            vel=0.72, zonas=[(0, 1720, W, 200)]), 'CD')
 # nota 36,6: "cinta de secuestro" -> un secuestro (anuncio de AccuFix que actua el secuestro de su fundador)
 toma('31', 36.36, 37.34, vc(NUE, '1124167496663161', 15.3, 'secuestro:1124167496663161 s15 (encapuchados meten a alguien en un auto)'), 'CD')
 # ---------------------------------------------------------------- 7 · las ventas (nota 40,3: fuera el "15X")
 toma('32', 37.34, 37.94, vp(AD, ALEX_CABEZAS, 0.2, 'alex:4741773516143772 s0 (Alex en su oficina)', recorte=(720, 480, 0, 30), ax=0.3), 'DIV')
 # el anuncio de Shopify (cuadrado) entero a lo ancho: pantalla verde completa
-toma('33', 37.94, 39.66, vc(NUE2, '2235208660754431', 4.95, 'ventas:2235208660754431 s5 (entran pedidos: 1, 2, 3)', vel=0.99, entero=100), 'C')
-toma('33b', 39.66, 40.58, vc(NUE2, '2235208660754431', 7.45, 'ventas:2235208660754431 s7 (se apilan las notificaciones de ventas)', entero=-250), 'C')
+toma('33', 37.94, 39.66, vc(NUE2, '2235208660754431', 4.95, 'ventas:2235208660754431 s5 (entran pedidos: 1, 2, 3)', vel=0.99, recorte=(405, 720, 300, 0)), 'C')
+toma('33b', 39.66, 40.58, vc(NUE2, '2235208660754431', 7.45, 'ventas:2235208660754431 s7 (se apilan las notificaciones de ventas)'), 'C')
 # ---------------------------------------------------------------- 8 · la relacion
 toma('34', 40.58, 42.38, vc(GEN, '1304560228541008', 0.3, 'generico:1304560228541008 (pareja riendose en la cocina)',
                             zonas=[(0, 350, W, 260)]), 'CI')
@@ -159,7 +160,7 @@ toma('45', 58.40, 59.86, vc(GEN, '1020701783946791', 6.5, 'generico:102070178394
 # antes: bombillo dibujado -> alguien prende la luz y a ella se le ilumina la cara
 toma('46', 59.86, 61.06, Serie([(0.00, vp(NUE2, '1486537346675231', 1.02, 'idea:1486537346675231 s1 (aprieta el interruptor y se prende la luz)', av=0.5)),
                                 (0.58, vp(NUE2, '1486537346675231', 9.62, 'idea:1486537346675231 s10 (se le ilumina la cara)', av=0.35))]), 'DIV')
-toma('47', 61.06, 62.26, vc(AD, '4506090456295742', 1.13, 'anuncio:4506090456295742 s1 (con la cinta en la mano)', subir=110, zonas=[(0, 1090, W, 120)]), 'CD')
+toma('47', 61.06, 62.26, vc(AD, '4506090456295742', 1.13, 'anuncio:4506090456295742 s1 (con la cinta en la mano)', recorte=(720, 1130, 0, 150), zonas=[(0, 1095, W, 160)]), 'CD')
 # nota 62,9: "no entiendo el b-roll" -> un problema que el mismo vive: se despierta agotado
 toma('48', 62.26, 64.14, vc(NAD, '2226421974958156', 0.5, 'problema:2226421974958156 s1 (se queja de despertarse agotado)',
                             zonas=[(0, 320, W, 210), (0, 1340, W, 170)]), 'CD')
@@ -168,7 +169,7 @@ toma('48', 62.26, 64.14, vc(NAD, '2226421974958156', 0.5, 'problema:222642197495
 toma('49', 64.14, 65.62, vc(NUE, '2349378852493315', 0.6, 'burla:2349378852493315 s1 (se rien de ella y de su sombrero)',
                             zonas=[(0, 1385, W, 100)]), None)
 # el negocio de su vida: Alex mostrando su tira (su leyenda en ingles va desenfocada)
-toma('50', 65.62, 66.92, vc(NAD, ALEX_TIRA, 0.0, 'alex:3005260353140240 s0 (Alex muestra su tira de Hostage Tape)', subir=150, zonas=[(0, 1020, W, 280)]), 'CI')
+toma('50', 65.62, 66.92, vc(NAD, ALEX_TIRA, 0.0, 'alex:3005260353140240 s0 (Alex muestra su tira de Hostage Tape)', recorte=(720, 1130, 0, 150), zonas=[(0, 1040, W, 360)]), 'CI')
 toma('51', 66.92, 68.06, vc(AD, '2959798657728140', 3.2, 'anuncio:2959798657728140 s3 (esperar)', zonas=[(0, 1280, W, 240)]), None)
 toma('52', 68.06, 69.38, vp(AD, '1203543585348545', 26.0, 'anuncio:1203543585348545 s26 (todo lo que paso)', av=0.3), 'ARR')
 toma('53', 69.38, 70.66, vc(AD, '1019276101249895', 12.08, 'marca:1019276101249895 s12 (una clienta saca la cinta para usarla)', vel=0.9), None)
