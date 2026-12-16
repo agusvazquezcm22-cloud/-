@@ -1,0 +1,38 @@
+  1.70s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | foto de Noah ("Este guionista de comedia")
+  2.63s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | se entra al salon oscuro con humo rojo ("monto una secta")
+  3.63s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la reunion secreta con mascaras y velas
+  5.67s golpe      23.0 dB bajo la voz ( -24.5 dBFS)  Hit Impact (No FX) (4).wav + Magnetic, Button (13).wav | cae el sello TOP SECRET sobre el carnet negro ("por pertenecer a ella")
+  6.57s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | seccion: Los Angeles (letrero de Hollywood)
+  7.73s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | se escribe la pagina del guion
+  9.61s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | la pagina del guion se rompe ("termino odiandolo")
+ 12.30s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | seccion: la cocina de su mama
+ 17.40s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | entran los mensajes ("¿Te queda mas?")
+ 19.27s transicion 23.0 dB bajo la voz ( -24.5 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | seccion: "Como buen comediante"
+ 21.20s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (6).wav | se rompe el sello de cera de la carta
+ 22.15s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | sube la invitacion ("Estas invitado")
+ 23.43s transicion 24.7 dB bajo la voz ( -26.2 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | seccion: el ritual de sus seguidores
+ 26.93s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | la chica que advierte con el dedo
+ 30.23s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | el estadio lleno ("un millon de personas")
+ 34.88s transicion 23.6 dB bajo la voz ( -25.1 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | revelacion: "Un yogurt"
+ 39.17s foco       25.7 dB bajo la voz ( -27.2 dBFS)  Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 | el microscopio ("probioticos")
+ 40.90s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | cara de sorpresa ("caro")
+ 42.77s transicion 25.5 dB bajo la voz ( -27.0 dBFS)  Momo WOOSH 3.mp3 + Granular Combo (13).wav | seccion: se graban en TikTok
+ 44.07s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | la famosa cucharada
+ 46.30s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (13).wav | el frasco en la cocina ("nacio en la cocina de su mama")
+ 48.03s transicion 23.0 dB bajo la voz ( -24.5 dBFS)  slow woosh.mp3 + Granular Combo (13).wav | revelacion: "hoy se llama Coconut Cult"
+ 50.47s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _1.wav | los frascos con la cuchara ("mas del 140 %")
+ 55.40s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Granular Combo (10).wav | la ensenanza ("Y aqui esta lo interesante")
+ 61.83s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Granular, Button, Select (1).wav | la cucharita medidora ("exactamente")
+ 64.40s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list down _2.wav | la app marca el dia ("habito")
+ 67.03s plano      26.0 dB bajo la voz ( -27.5 dBFS)  Fast B.Music Transition (1).wav | cierre: "nada mas valioso" (el frasco Vitamin C Punch)
+ 68.80s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot)_2.wav | el carrito del super ("vuelve a comprar")
+ 71.00s bop        26.7 dB bajo la voz ( -28.2 dBFS)  Mini list (one shot).wav | entra la tarjeta de Seguir
+ 72.10s clic       24.2 dB bajo la voz ( -25.7 dBFS)  Button, Cursor, Select (5).wav | toque en Seguir
+
+Sonidos: 30 en 72.7 s · archivos distintos: 15 (todos del paquete de Naza)
+Receta 3: 30 pedidos -> 30 (nunca dos a menos de 0.0 s) · 0 cambiados de archivo para no repetir · 7.0 dB mas bajo que la receta del 31
+Veces que se usa cada archivo: Granular Combo (13).wav x13, Momo WOOSH 3.mp3 x4, slow woosh.mp3 x4, Granular Combo (10).wav x3, Mini list (one shot)_2.wav x3, Fast B.Music Transition (1).wav x2, Mini list (one shot).wav x2, Hit Impact (No FX) (4).wav x1, Magnetic, Button (13).wav x1, Granular, Button, Select (6).wav x1, Camera_Focusing_sound_effect_non_(getmp3.pro).mp3 x1, Mini list down _1.wav x1, Granular, Button, Select (1).wav x1, Mini list down _2.wav x1, Button, Cursor, Select (5).wav x1
+Voz: -14.0 LUFS, pico -1.5 dBFS
+Pico de toda la pista de efectos: -23.0 dBFS (21.5 dB bajo el pico de la voz)
+Mezcla final: -14.0 LUFS, pico -1.5 dBFS
+Tonos sostenidos (pitidos) entre 300 Hz y 6 kHz: ninguno
