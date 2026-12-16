@@ -122,9 +122,13 @@ toma('27', 30.04, 31.14, vp(NUE, '26434899172763182', 14.41, 'cintas:26434899172
                             recorte=(720, 590, 0, 690), vel=0.95), 'DIV')
 toma('28', 31.14, 34.06, vc(AD, '1653726589044323', 4.65, 'anuncio:1653726589044323 s5 (se pone la cinta en la barba)', recorte=(576, 1024, 72, 128)), None)
 # ---------------------------------------------------------------- 6 · la marca
-# la tira de Hostage Tape con su nombre, a contraluz en una ventana (sin caras: el subtitulo queda en su lugar, abajo de la tira)
+# la tira de Hostage Tape con su nombre, a contraluz en una ventana. A pantalla completa la tira cae en la franja de los
+# subtitulos: `_libre_tira` no dibuja nada, solo marca la tira como obstaculo (caja_titulo) para que la pasada de caras
+# suba esas tarjetas arriba, sobre el cielo, y no queden pegadas al "HOSTAGE TAPE" de la tira.
+def _libre_tira(pil, tl, T): return None
+_libre_tira.caja_titulo = (40, 970, 1040, 1230)
 toma('30', 34.06, 36.36, vc(NAD, '1034319589722841', 17.32, 'marca:1034319589722841 s17 (la tira de Hostage Tape a contraluz)',
-                            vel=0.72, zonas=[(0, 1720, W, 200)]), 'CD')
+                            vel=0.72, zonas=[(0, 1720, W, 200)]), 'CD', texto=_libre_tira)
 # nota 36,6: "cinta de secuestro" -> un secuestro (anuncio de AccuFix que actua el secuestro de su fundador)
 toma('31', 36.36, 37.34, vc(NUE, '1124167496663161', 15.3, 'secuestro:1124167496663161 s15 (encapuchados meten a alguien en un auto)'), 'CD')
 # ---------------------------------------------------------------- 7 · las ventas (nota 40,3: fuera el "15X")
