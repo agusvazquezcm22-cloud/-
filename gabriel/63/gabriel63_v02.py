@@ -165,7 +165,7 @@ T('03', 4.38, 6.32, vp('dani', AUTO, 33.0, 'video Daniella (auto) 33 s: cuenta s
 # CINCO ANOS DE MEDICO EN MEDICO (nota 7,5: pantalla completa con el fondo completo y su silueta abajo)
 T('04', 6.32, 8.267, vc('dani', MONT, 14.35, 'montaje 14,4 s: camina por la farmacia con los productos de siempre', vel=0.72), 'CI')
 T('05', 8.267, 10.50, vp('dani', MONT, 0.42, 'montaje 0,4 s: en la camilla, ojos cerrados', fit=(0, 640), vel=0.77), 'DIV')
-T('06', 10.50, 12.46, vp('ads', '1118656630701403', 8.9, 'anuncio POV 8,9 s: las pastillas de siempre', fit=(0, 560)), 'DIV')
+T('06', 10.50, 12.46, vp('ads', '1118656630701403', 8.9, 'anuncio POV 8,9 s: las pastillas de siempre', fit=(0, 460)), 'DIV')
 T('07', 12.46, 15.24, vc('dani', MONT, 2.24, 'montaje 2,2 s: la doctora', vel=0.94), None)
 # LA IDEA (nota 17,6: alguien buscando en la farmacia, en la seccion femenina)
 T('08', 15.24, 18.96, Serie([(0.00, vc('dani', MONT, 16.85, 'montaje 16,9 s: frustrada, las manos en el pelo', vel=0.97)),
