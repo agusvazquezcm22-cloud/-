@@ -27,7 +27,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - El final no se recorta: la última palabra entra completa y después hay cierre.
 - **Respiraciones**: cada toma arranca unos 60 ms antes del primer sonido de voz. Si el corte arranca antes, se oye la inhalación (pasó en «y estas fueron», video 3). Medir el arranque real, no fiarse del tiempo de la transcripción.
 - **Enumeraciones**: cuando Amy dice primero / segundo / número 3, va el número grande en verde (SemiBold 250 px) sobre el subtítulo.
-- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. El video 6 (cocina, picoteo) usa sus tomas de la carpeta «6.» (IMG_3244, 3245, 3247, 3249, 3250, 3253 y 3256; IMG_3254 es otra toma del final y quedó sin usar): no repetirlas como overlay en otros videos. El video 7 (capítulo 2: comer mirando el móvil) usa las de la carpeta «7.»: IMG_3258, 3259, 3260, 3264, 3271, 3272, 3275 y 3276. IMG_3259 (come parada mirando el móvil, sin hablar) va como toma muda a 1,6x sobre «comes rapidito mirando el móvil». En esa carpeta también hay copias de IMG_3247 e IMG_3250, que son del 6: no usarlas. Sin usar todavía: IMG_8755 (Amy en el espejo, carpeta Crudos), IMG_1718 e IMG_1719 (stock de la Tanda 2).
+- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. El video 6 (cocina, picoteo) usa sus tomas de la carpeta «6.» (IMG_3244, 3245, 3247, 3249, 3250, 3253 y 3256; IMG_3254 es otra toma del final y quedó sin usar): no repetirlas como overlay en otros videos. El video 7 (capítulo 2: comer mirando el móvil) usa las de la carpeta «7.»: IMG_3258, 3259, 3260, 3264, 3271, 3272, 3275 y 3276. IMG_3259 (come parada mirando el móvil, sin hablar) va como toma muda a 1,6x sobre «comes rapidito mirando el móvil». En esa carpeta también hay copias de IMG_3247 e IMG_3250, que son del 6: no usarlas. Sin usar todavía: IMG_8755 (Amy en el espejo, carpeta Crudos), IMG_1718 e IMG_1719 (stock de la Tanda 2). El video 8 (marcada todo el año) usa las de la carpeta «8.»: IMG_4740, 4744, 4746, 4751, 4757, 4759, 4760, 4761, 4763, 4766, 4767, 4776 y 3005DE41, más su foto IMG_4647 y la publicación IMG_4777; la captura del estudio (IMG_4779) se rehízo con su estilo. Tampoco repetir los dibujos del 8 (tablero, calendario, cuenta) como relleno en otros videos.
 - **Ropa clara**: si Amy lleva musculosa blanca, reforzar la sombra del texto (opacidad 0,8, ganancia 3).
 - Antes de entregar: transcribir el audio del resultado y comparar con el guion, y medir el nivel en cada unión. Si una unión cae sobre voz, se corrige.
 
@@ -76,6 +76,14 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 | Toque del botón Seguir | Magnetic, Button (7) | −14 dBFS |
 | Entra una etiqueta de producto | qlaunch 0D — pop de 55 ms | −21 dBFS |
 | Barrido entre tomas | Deep, Mini, Whoosh (11), con el pico en el centro del barrido | −18 dBFS |
+| Interruptor que se prende o se apaga, tilde de una lista (video 8) | Mini list (one shot) | −17 dBFS |
+| Aparece una foto (video 8) | shutter — obturador de 0,2 s | −20 dBFS |
+| Se apoya una hoja o una foto (video 8) | small page, solo los primeros 0,5 s | −24 dBFS |
+| Entra una tarjeta grande (video 8) | whoosh light short | −21 dBFS |
+| Trazo de rotulador en la pizarra (video 8) | boligrafo, recortado al largo del trazo | −27 dBFS |
+
+- **Sonidos prohibidos, para todos los clientes de NXT** (Agus): «ese ruido mágico que se escucha de fondo, sacalo, no lo pongas nunca más». Nada de brillos, destellos, arpas, campanitas ni cascabeles: shimmer, sparkle, glimmer, magic, fairy, twinkle, harp, chime, jingle. En su lugar, clics secos sin cola ni tono.
+- El golpe del sonido tiene que caer en el cuadro: medir dónde está el pico del archivo y anotarlo como adelanto en `amy_sonidos.py`.
 
 - Voz final a −14 LUFS, normalizada en dos pasadas (lineal: sube o baja todo por igual, sin bombeo). Está en `kit/amy_audio.py`.
 - Ruido del gimnasio: ver «Que no se note IA». El reductor fuerte queda descartado.
@@ -132,6 +140,19 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Dos fotos redondas para un contraste: «lo que comes» (el plato, ✓) y «sino también cómo lo comes» (comiendo con el móvil, ✗). La insignia ✓ / ✗ va en la foto misma.
   - Toma muda acelerada (1,6x) cuando la palabra lo pide («rapidito»). Vuelve a la toma hablada justo antes de una palabra, cuando Amy hace lo que dice («respondiendo mensajes», escribiendo de perfil).
   - Whisper sobre la voz ya editada puede inventar texto en los primeros 30 s (en el 7 escribió una frase que Amy no dijo). Las palabras se toman de la transcripción de cada crudo y se llevan a la línea de tiempo de salida.
+- **Recursos que sumó el video 8** (reel largo, 2:55, de explicación; Agus: «quiero más dinamismo, que sigamos mejorando»). Falta que lo aprueben.
+  - **Un hilo visual en vez de efectos sueltos.** Cada idea tiene un dibujo que vuelve cuando se la nombra otra vez:
+    - lo que dice cada persona vive en una tarjeta blanca que se escribe con la voz de Amy y vuelve con un ✓ cuando se le da la razón;
+    - el cuerpo es un tablero de auto (reservas + interruptores de energía, regla y hormonas) que se llena, se vacía y se apaga;
+    - el «abdomen marcado» es siempre el mismo dibujo: foto, calendario de doce meses y comparación.
+  - **Todo sale de algo que está en la toma**: las tarjetas, del teléfono; los estudios, de la notebook; los trazos verdes van pegados a su pizarra, y el brazo pasa por encima de la tinta.
+  - **Un panel que se queda en su lugar y cambia lo que muestra** (`E.Panel`), en vez de sacar y poner tarjetas.
+  - **Detrás de Amy**: los gráficos grandes pasan por detrás de su cabeza (máscara de persona).
+  - **Los cortes tienen motivo**: el gráfico cruza el corte y sigue en la toma nueva, la cámara entra en la notebook, Amy tapa el lente y la toma siguiente arranca en la remera, la pizarra sube en cámara rápida, la manzana en el aire.
+  - **Se baja la luz de la cocina** cuando dice «apaga todo»; ella queda iluminada.
+  - Frases ni gráficos pasan un solo cuadro a la toma siguiente, salvo los que hacen de puente a propósito.
+  - Algo cambia en pantalla cada 1,3 s en promedio, pero hay una clave con clic cada 7 s (25 en 175 s); las demás claves van sin clic.
+  - Un estudio se muestra con sus números, no con una captura. Si Amy no deja la referencia, se le pide: no se inventa el nombre.
 - Con los subtítulos en esa franja, la tarjeta Seguir va en **cy = 1490**.
 
 **Entre clientes**
@@ -299,6 +320,20 @@ El volumen va de −12,8 a −22,8 LUFS: no hay un nivel fijo. Para entregar, no
 - Usuario exacto de Instagram para el cierre.
 
 ## 9. El kit y la prueba
+
+### Motor por escenas (desde el video 8)
+
+`kit/amy_reel.py` junta todo: voz ya montada, tomas con cámara, gráficos con tiempo, subtítulos y sonidos. El script de cada video (`tanda2/video8_montaje.py`) solo define eso.
+
+1. `medir/voz_crudos.py` arma la voz con los pedazos elegidos de cada crudo y guarda `piezas.json` y `palabras.json` con los tiempos de salida.
+2. `medir/caras.py` sigue la cara en cada crudo (`caras.json`); `medir/plano.py` sigue una superficie plana, como la pizarra (`pizarra.json`).
+3. El script se revisa sin renderizar: `--t 12.5,13,14` (hoja de cuadros), `--cuadro 42.8` (un cuadro a tamaño real) y `--control` (subtítulos o gráficos sobre la cara o fuera de la zona segura de Instagram).
+4. `--par 4` renderiza por tramos en paralelo y mezcla. Para una corrección, `--solo 80-84` rehace solo los tramos que tocan esos segundos, y `--mezcla` rehace solo el sonido.
+5. `medir/qc_final.py` da la ficha técnica, el volumen y la transcripción del resultado contra el guion.
+
+Necesita además `skia-python` (en Linux, el paquete `libegl1`), `ai-edge-litert` con el modelo `selfie_segmentation.tflite` para la máscara de Amy, y Whisper para la transcripción.
+
+### Prueba de la capa de texto
 
 `kit/amy_render.py` dibuja subtítulos, títulos, notas y rótulos con estas reglas sobre un video 1080×1920.
 

@@ -275,6 +275,19 @@ def ovalo(cx, cy, rx, ry, vueltas=1.12, giro=-6, n=140, abre=0.05, fase=-2.4):
     return np.stack([cx + x * np.cos(g) - y * np.sin(g), cy + x * np.sin(g) + y * np.cos(g)], 1)
 
 
+def flecha_mano(x0, y0, x1, y1, punta=22, curva=0.12):
+    """Puntos de una flecha a mano alzada de (x0, y0) a (x1, y1): primero el palo, después las dos patas."""
+    k = np.linspace(0, 1, 40)[:, None]; a, b = np.float64([x0, y0]), np.float64([x1, y1]); d = b - a; n = np.float64([-d[1], d[0]])
+    palo = a + d * k + n * curva * 4 * k * (1 - k); ang = math.atan2(*(palo[-1] - palo[-6])[::-1]); pata = lambda g: b - punta * np.float64([math.cos(ang + g), math.sin(ang + g)])
+    return np.vstack([palo, np.linspace(b, pata(0.62), 10), np.linspace(pata(0.62), b, 6), np.linspace(b, pata(-0.55), 10)])
+
+
+def apagar_fondo(img, m, d, ella=0.14):
+    """Baja la luz del lugar y deja a Amy iluminada: d 0..1. El borde se come hacia adentro para que no quede un filo claro."""
+    q = cv2.erode(np.clip((m - 0.30) / 0.65, 0, 1).astype(np.float32), np.ones((3, 3), np.uint8), iterations=2); q = cv2.GaussianBlur(q, (0, 0), 1.8)
+    img[:] = (img.astype(np.float32) * (1 - d * (1 - (1 - ella) * q[..., None]))).astype(np.uint8)
+
+
 # ---------------------------------------------------------------- tarjeta de frase (lo que dice otra persona)
 def icono_reel(c, x, y, r, color=SALVIA, a=1.0):
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), r * 0.42, r * 0.42), pintura(color, a))

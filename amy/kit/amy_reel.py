@@ -9,7 +9,7 @@ contacto, choques con la cara y con la interfaz de Instagram), renderizar en par
   R.graf(t0, t1, dibujar, atras=False, par=0.0)           # dibujar(c, t) sobre un lienzo Skia de 1080x1920
   R.frases([...]); R.ev(t, "clave")                        # subtítulos y sonidos
   R.main(sys.argv)"""
-import os, sys, json, math, subprocess, unicodedata, numpy as np, cv2
+import os, sys, json, math, time, subprocess, unicodedata, numpy as np, cv2
 import amy_audio as A, amy_camara as C, amy_dinamico as D, amy_escena as E, amy_seguir as CARD
 
 W, H, FPS = 1080, 1920, 30
@@ -121,9 +121,11 @@ class Reel:
                 k = (txt, ws[0]["s"], ws[-1]["e"], clave[0] == "*")
             bl.append(((b[0][1] if b else k[1]) - 1 / FPS, k[2] if k else pal[cur - 1]["e"], b, k, op))
         assert cur == len(pal), (cur, len(pal), pal[cur]["w"] if cur < len(pal) else None)
+        cortes = sorted({next((q[0] + q[1] // 3 for q in self.TR if q[0] < tm.f0 < q[0] + q[1]), tm.f0) / FPS for tm in self.T[1:]})      # la frase no pasa a la toma siguiente
         for i, (ini, fin, b, k, op) in enumerate(bl):
             if b is None: continue
             sig = bl[i + 1][0] if i + 1 < len(bl) else self.v.dur; t1 = op.get("hasta") or (min(sig, fin + 0.55) if i + 1 < len(bl) else self.v.dur); base = op.get("base", D.Y_LINEA)
+            if not op.get("hasta"): t1 = next((c for c in cortes if fin - 0.10 <= c < t1), t1)
             if b:
                 an = self.SUB.linea(ini, t1, b, base)
                 if an > 960: print("¡frase ancha!", [p for p, _, _ in b], round(an))
@@ -152,7 +154,7 @@ class Reel:
         if tr: a, _, _ = self._cuadro(tr[2], f, suelto); b, _, _ = self._cuadro(tr[3], f, suelto); img = tr[4](a, b, (f - tr[0] + 0.5) / tr[1]); v = self.vista(j, t)[0]
         else: img, v, _ = self._cuadro(j, f, suelto)
         if not graficos: return img, j
-        img = np.ascontiguousarray(img).copy(); act = sorted([g for g in self.G if g["t0"] - 0.02 <= t < g["t1"]], key=lambda g: g["z"]); m = None
+        img = np.ascontiguousarray(img).copy(); act = sorted([g for g in self.G if g["t0"] - 0.02 <= t and f < fr(g["t1"])], key=lambda g: g["z"]); m = None
         if any(g["atras"] for g in act): m = self._persona(self.T[j].clip)(img, v, self.T[j].giro(t))
         x = X(); x.img, x.f, x.t, x.j, x.v, x.g, x.m, x.R = img, f, t, j, v, self.T[j].giro(t), m, self; x.limpio = img
         for g in act: self._graf(x, g, t)
@@ -217,11 +219,13 @@ class Reel:
             if f % 60 == 0: print(f"{f - a}/{b - a}", flush=True)
         enc.stdin.close(); enc.wait(); [tm.cerrar() for tm in self.T]
 
-    def cortes_paralelo(self, n):
-        """Límites de n tramos parejos, siempre en un corte de toma que no caiga dentro de una transición."""
-        lim = [tm.f0 for tm in self.T if not any(q[0] < tm.f0 < q[0] + q[1] for q in self.TR)]; out = [0]
-        for i in range(1, n): q = min(lim, key=lambda f: abs(f - self.NF * i / n)); out += [q] if q > out[-1] else []
-        return out + [self.NF]
+    def tramos(self, largo=420):
+        """Tramos para renderizar en paralelo: cortan en los cambios de toma (nunca dentro de una transición) y los largos se
+        parten en pedazos parejos. Cada cuadro se calcula solo, así que el resultado no depende de dónde se corte."""
+        en_tr = lambda f: any(q[0] < f < q[0] + q[1] for q in self.TR); lim = [tm.f0 for tm in self.T if not en_tr(tm.f0)] + [self.NF]; out = []
+        for a, b in zip(lim, lim[1:]):
+            n = max(1, round((b - a) / largo)); c = [round(a + (b - a) * i / n) for i in range(n + 1)]; c = [q if not en_tr(q) else next(x for x in range(q, b) if not en_tr(x)) for q in c]; out += list(zip(c, c[1:]))
+        return out
 
     def mezclar(self, base, voz, sfx, kit, salida, trabajo, niveles):
         """Voz (compresión suave, -14 LUFS) + efectos sobre el video base."""
@@ -234,7 +238,8 @@ class Reel:
     # ------------------------------------------------------------ línea de comandos
     def main(self, arg, script, base_args, salida, trabajo, voz, sfx, kit, niveles, libre=()):
         """--hoja a,b,paso | --t a,b,c  (hoja de contacto a --salida x.jpg [--cols n] [--alto n] [--limpia])
-           --cuadro t (1080x1920 a --salida x.png) · --tramo f0 f1 x.mp4 [--rapido] · --control · --mezcla · --par n (todo, en n procesos)"""
+           --cuadro t (1080x1920 a --salida x.png) · --tramo f0 f1 x.mp4 [--rapido] · --control · --par n (todo, en n procesos)
+           --solo 12-15,80-84 (rehace solo los tramos que tocan esos segundos) · --mezcla (solo vuelve a mezclar el sonido)"""
         op = lambda k, n=1: arg[arg.index(k) + 1:arg.index(k) + 1 + n] if k in arg else None
         sal_ = (op("--salida") or [f"{trabajo}/hoja.jpg"])[0]; rap = "--rapido" in arg
         if "--hoja" in arg or "--t" in arg:
@@ -245,12 +250,19 @@ class Reel:
         if "--control" in arg:
             m = self.control(libre); print("CONTROL:", len(m), "avisos"); [print("  ", *q) for q in m[:60]]; return
         if "--tramo" in arg: a, b, o = op("--tramo", 3); self.tramo(int(a), int(b), o, 24 if rap else 14, "veryfast" if rap else "medium", 2 if rap else 1); return
-        n = int((op("--par") or [4])[0]); lim_ = self.cortes_paralelo(n); partes = []
+        n = int((op("--par") or [4])[0]); tr = self.tramos(); arch = lambda q: f"{trabajo}/seg_{q[0]:05d}_{q[1]:05d}.mp4"
         if "--mezcla" not in arg:
-            ps = []
-            for i in range(len(lim_) - 1):
-                o = f"{trabajo}/parte{i}.mp4"; partes.append(o); ps.append(subprocess.Popen([sys.executable, "-I", script, *base_args, "--tramo", str(lim_[i]), str(lim_[i + 1]), o] + [q for q in arg if q in ("--prox", "--rapido")], stdout=open(f"{trabajo}/parte{i}.log", "w"), stderr=subprocess.STDOUT))
-            mal = [i for i, p in enumerate(ps) if p.wait()]
+            solo = [tuple(map(float, q.split("-"))) for q in op("--solo")[0].split(",")] if "--solo" in arg else None      # en segundos: rehace solo los tramos que tocan esos momentos
+            cola = [q for q in tr if solo is None or not os.path.exists(arch(q)) or any(a * FPS < q[1] and b * FPS >= q[0] for a, b in solo)]; cola.sort(key=lambda q: q[0] - q[1]); act, mal = {}, []; print(len(cola), "de", len(tr), "tramos", flush=True)
+            while cola or act:
+                while cola and len(act) < n:
+                    q = cola.pop(0); act[q] = subprocess.Popen([sys.executable, "-I", script, *base_args, "--tramo", str(q[0]), str(q[1]), arch(q) + ".tmp.mp4"] + [z for z in arg if z in ("--prox", "--rapido")], stdout=open(arch(q) + ".log", "w"), stderr=subprocess.STDOUT)
+                for q, p in list(act.items()):
+                    if p.poll() is None: continue
+                    del act[q]
+                    if p.returncode: mal.append(q)
+                    else: os.replace(arch(q) + ".tmp.mp4", arch(q)); print("hecho", q, "quedan", len(cola) + len(act), flush=True)
+                time.sleep(0.4)
             if mal: print("fallaron los tramos", mal); sys.exit(1)
-            open(f"{trabajo}/partes.txt", "w").write("".join(f"file '{q}'\n" for q in partes)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{trabajo}/partes.txt", "-c", "copy", f"{trabajo}/base.mp4"], check=True)
+        open(f"{trabajo}/partes.txt", "w").write("".join(f"file '{arch(q)}'\n" for q in tr)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{trabajo}/partes.txt", "-c", "copy", f"{trabajo}/base.mp4"], check=True)
         self.mezclar(f"{trabajo}/base.mp4", voz, sfx, kit, salida, trabajo, niveles); print("listo", salida)

@@ -14,9 +14,9 @@ MAPA = {"clave":  ("Magnetic_Button_10.wav",      -10.0, 0.0),    # clic de 17 m
         "pop":    ("qlaunch_0D.wav",              -20.0, 0.0),    # pop suave de 55 ms: entra una etiqueta de producto
         "barrido": ("Deep_Mini_Whoosh_11.wav",    -17.0, 0.45),   # whoosh del barrido entre tomas (pico en el centro)
         "interruptor": ("Mini_list_one_shot.wav", -17.0, 0.0),    # (video 8) tic seco del interruptor que se prende o se apaga
-        "camara": ("shutter.wav",                 -20.0, 0.0),    # (video 8) obturador: aparece una foto
-        "papel":  ("small_page.wav",              -24.0, 0.05),   # (video 8) hoja o foto que se apoya
-        "aire":   ("whoosh_light_short.wav",      -21.0, 0.21),   # (video 8) aire corto: entra o sale una tarjeta grande
+        "camara": ("shutter.wav",                 -20.0, 0.05),   # (video 8) obturador: aparece una foto
+        "papel":  ("small_page.wav",              -24.0, 0.32),   # (video 8) hoja o foto que se apoya (usar con dur=0.5: después hay más roces)
+        "aire":   ("whoosh_light_short.wav",      -21.0, 0.10),   # (video 8) aire corto: entra o sale una tarjeta grande
         "rotulador": ("boligrafo.wav",            -27.0, 0.0)}    # (video 8) trazo de rotulador; usar "dur" (s) y "desde" (s)
 def sfx(path, pico):
     w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
