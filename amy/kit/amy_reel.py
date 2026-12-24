@@ -178,11 +178,12 @@ class Reel:
         p = [C.a_salida(q, v, g) for q in ((c[0], c[1]), (c[2], c[1]), (c[0], c[3]), (c[2], c[3]))]; return min(q[0] for q in p), min(q[1] for q in p), max(q[0] for q in p), max(q[1] for q in p)
 
     def control(self, libre=()):
-        """Cara contra subtítulos y gráficos, y gráficos fuera de la zona segura (cada 2 cuadros). libre = [(t0, t1)] sin revisar."""
+        """Cara contra subtítulos y gráficos, cara cortada por el borde y gráficos fuera de la zona segura (cada 2 cuadros). libre = [(t0, t1)] sin revisar."""
         malos = []
         for f in range(0, self.NF, 2):
             t = f / FPS; j = self.toma_de(f); cj = self.cara_salida(j, t)
             if cj is None or any(a <= t <= b for a, b in libre): continue
+            if cj[1] < -20 or cj[0] < -20 or cj[2] > W + 20: malos.append((round(t, 2), "cara cortada por el borde", [round(q) for q in cj]))
             for (a, b, c, d) in self.SUB.caja(t):
                 if cj[3] > b and cj[1] < d and cj[2] > a and cj[0] < c: malos.append((round(t, 2), "subtítulo", [round(q) for q in cj])); break
             for g in self.G:

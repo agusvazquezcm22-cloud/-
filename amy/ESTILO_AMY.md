@@ -128,6 +128,7 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 - **Pausas dentro de una toma hablada** (motor de escenas, video 8): entre dos frases la imagen se acelera hasta alcanzar la frase siguiente. Se ve natural si en el crudo falta menos de 1 s (hasta unas 3x). Si falta mucho más, los cuadros se superponen y se ve roto.
   - En el video 8 pasó con saltos de 16 y de 8 s: ahí va un **corte de verdad con otro tamaño de plano** (`V.reloj(escena, desde, hasta)` parte la toma en pedazos).
   - Excepción: cuando ella misma hace algo en la pausa que sirve de transición (tapa la cámara al acercarse, levanta la pizarra). Ahí la aceleración ayuda.
+- **Nunca cortarle los ojos ni la frente**: si la cámara se acerca a algo que está más abajo (el dibujo de la pizarra), entra la cara completa o la cara queda del todo afuera. El control automático (`--control`) avisa «cara cortada por el borde»; las únicas excepciones son las transiciones en las que ella tapa la cámara.
 - **Etiquetas de producto** (`kit/amy_dinamico.py`): un punto blanco con halo sobre el producto, una línea fina y una píldora oscura con una insignia y el nombre. Siguen al producto, que se sigue con flujo óptico o, donde falla, con puntos a mano.
   - La insignia es el número en verde de marca (galletica 1, pan 2, queso 3) o ✓ / ✗ para «tu plato» / «el picoteo».
   - Entran con un pop suave (−21 dBFS) y nunca van sobre la cara.

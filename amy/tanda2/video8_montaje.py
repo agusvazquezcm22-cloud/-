@@ -368,7 +368,7 @@ def en_pizarra(x, y):                                                       # an
 
 AMB, DIB, tFav = (1200, 1390), en_pizarra(1000, 2420), T("favorito", "E9")
 R.toma("IMG_4763", c9, c10, [(c9, 1.20, (1250, 1800), (540, 900), "suave"), (c9 + 0.42, 1.44, AMB, (452, 600), "golpe"), (tFav - 0.08, 1.48, AMB, (452, 600), "lineal"), (tFav + 0.24, 1.60, AMB, (470, 580), "golpe"), (tGe - 0.10, 1.63, AMB, (470, 580), "lineal"), (tGe + 0.35, 1.76, AMB, (520, 560), "golpe"), (tPe9 - 0.05, 1.80, AMB, (520, 560), "lineal"),
-                             (tDi + 0.20, 2.80, DIB, (540, 1490), "golpe"), (tHace - 0.20, 2.90, DIB, (540, 1490), "lineal"), (tHace + 0.18, 2.05, o63, (540, 600), "golpe"), (tYp - 0.10, 2.10, o63, (540, 600), "lineal"),
+                             (tDi + 0.20, 2.30, o63, (630, 365), "golpe"), (tHace - 0.20, 2.38, o63, (630, 365), "lineal"), (tHace + 0.18, 2.05, o63, (540, 600), "golpe"), (tYp - 0.10, 2.10, o63, (540, 600), "lineal"),
                              (tYp + 0.45, 1.58, AMB, (500, 575), "suave"), (tLu - 0.05, 1.66, AMB, (500, 575), "lineal"), (tLu + 0.50, 1.78, AMB, (345, 550), "suave"), (tHi - 0.05, 1.82, AMB, (345, 550), "lineal"), (tHi + 0.30, 2.00, AMB, (330, 500), "golpe"),
                              (tYs9 - 0.10, 2.04, AMB, (330, 500), "lineal"), (tYs9 + 0.45, 1.60, AMB, (452, 580), "suave"), (tPoq, 1.66, AMB, (452, 580), "lineal"), (tPoq + 0.35, 1.80, AMB, (420, 560), "suave"), (c10, 1.88, AMB, (420, 560), "lineal")], r63, mano=1.6)
 VERDE_ROT = (92, 132, 60)
