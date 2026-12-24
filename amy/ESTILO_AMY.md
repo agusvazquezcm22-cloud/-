@@ -10,7 +10,8 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - Solo dos colores de texto: **blanco** y el **verde de marca `#BCCD9D`** (RGB 188, 205, 157), tomado de la portada «MI MÉTODO · VIDA FIT».
   - Desde el 11/12 las claves van en degradé de ese verde (#7FA35F → #E8F1C8, con sombra 3D): ver «Claves con degradé, estilo Antonio».
 - El verde va **solo en las palabras clave**.
-- Fuera: verde neón, Montserrat Black gigante con glow, tramos en blanco y negro.
+- Fuera: verde neón, Montserrat Black gigante con glow, oscurecer la toma.
+- **Blanco y negro: solo un pedazo corto y con motivo** (Amy, 24/12, video 8: lo pidió en lugar de oscurecer). Los gráficos y las claves siguen en color.
 
 **Cómo queda el texto**
 
@@ -144,7 +145,7 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Dos fotos redondas para un contraste: «lo que comes» (el plato, ✓) y «sino también cómo lo comes» (comiendo con el móvil, ✗). La insignia ✓ / ✗ va en la foto misma.
   - Toma muda acelerada (1,6x) cuando la palabra lo pide («rapidito»). Vuelve a la toma hablada justo antes de una palabra, cuando Amy hace lo que dice («respondiendo mensajes», escribiendo de perfil).
   - Whisper sobre la voz ya editada puede inventar texto en los primeros 30 s (en el 7 escribió una frase que Amy no dijo). Las palabras se toman de la transcripción de cada crudo y se llevan a la línea de tiempo de salida.
-- **Recursos que sumó el video 8** (reel largo, 2:55, de explicación; Agus: «quiero más dinamismo, que sigamos mejorando»). Falta que lo aprueben.
+- **Recursos que sumó el video 8** (reel largo, 2:55, de explicación; Agus: «quiero más dinamismo, que sigamos mejorando»). A Amy le gustó todo menos un efecto (24/12), que se cambió en la v02.
   - **Un hilo visual en vez de efectos sueltos.** Cada idea tiene un dibujo que vuelve cuando se la nombra otra vez:
     - lo que dice cada persona vive en una tarjeta blanca que se escribe con la voz de Amy y vuelve con un ✓ cuando se le da la razón;
     - el cuerpo es un tablero de auto (reservas + interruptores de energía, regla y hormonas) que se llena, se vacía y se apaga;
@@ -154,7 +155,8 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
     - La tarjeta también puede mudarse y crecer sin salir (`pasos=[(t, x, y, escala)]`).
   - **Detrás de Amy**: los gráficos grandes pasan por detrás de su cabeza (máscara de persona).
   - **Los cortes tienen motivo**: el gráfico cruza el corte y sigue en la toma nueva, la cámara entra en la notebook, Amy tapa el lente y la toma siguiente arranca en la remera, la pizarra sube en cámara rápida, la manzana en el aire.
-  - **Se baja la luz de la cocina** cuando dice «apaga todo»; ella queda iluminada.
+  - **La imagen pierde el color** cuando dice «apaga» (blanco y negro en 5 cuadros, `E.blanco_y_negro`) y lo recupera cuando se va el tablero, 5 s después. El tablero y las claves siguen en verde y se destacan solos.
+    - En la v01 ahí se bajaba la luz de la cocina y Amy quedaba iluminada: **a ella le pareció raro**. No repetir ese efecto.
   - **Variedad de planos dentro de una toma larga** (el estudio dura 36 s en la misma mesa). Cada cambio tiene un motivo:
     - plano abierto con el dato en grande arriba («del 23 al 13 %», «4 de cada 10 / 6 de cada 10» en dos filas de diez, una debajo de la otra);
     - plano medio con la tarjeta al costado mientras explica;

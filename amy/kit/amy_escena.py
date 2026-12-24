@@ -282,10 +282,17 @@ def flecha_mano(x0, y0, x1, y1, punta=22, curva=0.12):
     return np.vstack([palo, np.linspace(b, pata(0.62), 10), np.linspace(pata(0.62), b, 6), np.linspace(b, pata(-0.55), 10)])
 
 
-def apagar_fondo(img, m, d, ella=0.14):
-    """Baja la luz del lugar y deja a Amy iluminada: d 0..1. El borde se come hacia adentro para que no quede un filo claro."""
-    q = cv2.erode(np.clip((m - 0.30) / 0.65, 0, 1).astype(np.float32), np.ones((3, 3), np.uint8), iterations=2); q = cv2.GaussianBlur(q, (0, 0), 1.8)
-    img[:] = (img.astype(np.float32) * (1 - d * (1 - (1 - ella) * q[..., None]))).astype(np.uint8)
+_BN = None
+
+
+def blanco_y_negro(img, d, contraste=0.30):
+    """Pasa la toma a blanco y negro: d 0 (color) .. 1. Pesa más el rojo que el azul, para que la piel quede luminosa, y suma un
+    poco de contraste para que no se vea gris. Va antes que los gráficos: tablero y subtítulos siguen en color."""
+    global _BN
+    if _BN is None or _BN[0] != contraste:
+        x = np.arange(256) / 255; y = x + contraste * (x * x * (3 - 2 * x) - x); _BN = (contraste, (255 * y).round().astype(np.uint8))
+    g = cv2.LUT(cv2.transform(img, np.float32([[0.12, 0.46, 0.42]])), _BN[1]); g = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
+    img[:] = g if d >= 1 else cv2.addWeighted(img, 1 - d, g, d, 0)
 
 
 # ---------------------------------------------------------------- tarjeta de frase (lo que dice otra persona)

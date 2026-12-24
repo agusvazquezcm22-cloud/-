@@ -154,12 +154,12 @@ def g_tablero(c, t):
 R.graf(tG - 0.06, tTx + 0.2, g_tablero, atras=True, mov=[(tG - 0.06, tG + 0.30), (tCb - 0.22, tCb + 0.02), (tHy - 0.04, tHy + 0.28), (tTx, tTx + 0.2)])
 
 
-def g_oscuro(x, t):                                                         # «apaga»: se baja la luz de la cocina, ella queda iluminada
-    d = 0.62 * suave((t - tAp + 0.02) / 0.14) * (1 - suave((t - tPq + 0.05) / 0.35))
-    if d > 0.01: E.apagar_fondo(x.img, x.m, d)
+def g_byn(x, t):                                                            # «apaga»: se va el color hasta que nombra la regla (Amy, v02: oscurecer la cocina se veía raro)
+    d = lim((t - tAp + 0.02) / 0.13) * (1 - suave((t - tPq + 0.05) / 0.30))
+    if d > 0.01: E.blanco_y_negro(x.img, d)
 
 
-R.graf(tAp - 0.02, tPq + 0.32, g_oscuro, atras=True, ctx=True, z=-1)
+R.graf(tAp - 0.02, tPq + 0.28, g_byn, ctx=True, z=-1)
 [R.ev(q, "interruptor") for q in list(ON.values()) + [tAp, OFF["regla"]]]; R.ev(c5, "barrido")
 
 # ================================================================ E5 · el estudio de Finlandia (columna que sale de la notebook)
