@@ -187,6 +187,8 @@ Qué tan firme es cada dato:
   - `n` es la posición en la página: nunca se renumera.
   - Una corrección reemplaza el archivo y sube la versión, conservando `n`.
 - Formato de los archivos: 1080×1920, H.264 en dos pasadas a 2,5 Mbps + AAC 128 kbps (unos 13 MB para 40 s).
+  - Los hace `kit/medir/web.sh master.mp4 salida.mp4`.
+  - **Cloudflare Pages no acepta archivos de más de 25 MiB** ([límites](https://developers.cloudflare.com/pages/platform/limits/)). A 2,5 Mbps eso alcanza para 1:17. En los videos más largos el script baja el bitrate para que entren y, si hace falta, sale en 720×1280. Es solo la copia de revisión: el master no se toca.
 - **Quién publica**: la Mac de Agus, con su `publicar.py`. Sube la carpeta del sitio a Cloudflare, arma el `manifest.json` y avisa a la copia de GitHub.
 - **Desde una sesión en la nube no se puede publicar ahí**:
   - `nxt-revision.pages.dev` no está habilitado en la red del entorno.
