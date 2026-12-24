@@ -80,7 +80,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 | Aparece una foto (video 8) | shutter — obturador de 0,2 s | −20 dBFS |
 | Se apoya una hoja o una foto (video 8) | small page, solo los primeros 0,5 s | −24 dBFS |
 | Entra una tarjeta grande (video 8) | whoosh light short | −21 dBFS |
-| Trazo de rotulador en la pizarra (video 8) | boligrafo, un pedazo con trazo de verdad recortado al largo de la línea | −17 dBFS (queda unos 20 dB bajo la voz) |
+| Trazo de rotulador en la pizarra (video 8) | boligrafo, un pedazo con trazo de verdad recortado al largo de la línea | −17 dBFS (medido: unos 16 dB bajo la voz mientras suena) |
 
 - **Sonidos prohibidos, para todos los clientes de NXT** (Agus): «ese ruido mágico que se escucha de fondo, sacalo, no lo pongas nunca más». Nada de brillos, destellos, arpas, campanitas ni cascabeles: shimmer, sparkle, glimmer, magic, fairy, twinkle, harp, chime, jingle. En su lugar, clics secos sin cola ni tono.
 - El golpe del sonido tiene que caer en el cuadro: medir dónde está el pico del archivo y anotarlo como adelanto en `amy_sonidos.py`.
@@ -125,6 +125,9 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Un corte dentro de la misma toma siempre cambia de tamaño de plano.
 - **Barrido (whip)**: solo cuando un gesto lo motiva (en el 6, Amy señala a un costado → barrido a la galletica). 7 cuadros con desenfoque de movimiento y un whoosh suave.
 - **Rampa de velocidad**: para tramos sin la boca a la vista, como Amy de espaldas buscando en la nevera: 1x → 1,8x → 1x. La imagen puede seguir unos instantes sobre la voz siguiente para llegar al momento bueno (cuando se da vuelta con el queso).
+- **Pausas dentro de una toma hablada** (motor de escenas, video 8): entre dos frases la imagen se acelera hasta alcanzar la frase siguiente. Se ve natural si en el crudo falta menos de 1 s (hasta unas 3x). Si falta mucho más, los cuadros se superponen y se ve roto.
+  - En el video 8 pasó con saltos de 16 y de 8 s: ahí va un **corte de verdad con otro tamaño de plano** (`V.reloj(escena, desde, hasta)` parte la toma en pedazos).
+  - Excepción: cuando ella misma hace algo en la pausa que sirve de transición (tapa la cámara al acercarse, levanta la pizarra). Ahí la aceleración ayuda.
 - **Etiquetas de producto** (`kit/amy_dinamico.py`): un punto blanco con halo sobre el producto, una línea fina y una píldora oscura con una insignia y el nombre. Siguen al producto, que se sigue con flujo óptico o, donde falla, con puntos a mano.
   - La insignia es el número en verde de marca (galletica 1, pan 2, queso 3) o ✓ / ✗ para «tu plato» / «el picoteo».
   - Entran con un pop suave (−21 dBFS) y nunca van sobre la cara.
