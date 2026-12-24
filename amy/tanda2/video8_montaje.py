@@ -278,12 +278,14 @@ R.graf(tCa, tCaX + 0.16, g_mes, atras=True)
 R.ev(tFo, "camara")
 
 # ================================================================ E7 · el otro estudio: no hay un número
-r60 = V.reloj("E7"); c8 = CO["E8"]; o60 = R.ojos("IMG_4760", r60, c7, c8, 0.55); IZ7 = (262, 800)
+c8 = CO["E8"]; IZ7 = (262, 800); x71, x72 = V.pieza("E7", 2)["t0"] - 0.05, V.pieza("E7", 4)["t0"] + 0.005      # ahí el crudo salta 16 y 8 s: corte de verdad, con otro plano (acelerarlo se ve roto)
+r60, r60b, r60c = V.reloj("E7", 0, 2), V.reloj("E7", 2, 4), V.reloj("E7", 4); o60, o60b, o60c = R.ojos("IMG_4760", r60, c7, x71, 0.55), R.ojos("IMG_4760", r60b, x71, x72, 0.55), R.ojos("IMG_4760", r60c, x72, c8, 0.55)
 tBu, tNi, tNum, tLo, tImp, tCu1, tMe1, tEn1, tRi, tPo1, tDos, tMis = T("partir", "E7"), T("ningún", "E7"), T("número", "E7"), T("lo", "E7"), T("importa", "E7"), T("cuánta", "E7"), T("menos", "E7"), T("entrenas", "E7"), T("riesgo", "E7"), T("por", "E7"), T("dos", "E7"), T("mismo", "E7")
 tUna, tBi1, tCo1, tOt, tDes, tPorq, tHa = T("una", "E7"), T("bien", "E7"), T("come", "E7"), T("y", "E7", 2), T("desaparecida", "E7"), T("porque", "E7", 2), T("hambre", "E7")
-R.toma("IMG_4760", c7, c8, [(c7, 1.18, o60, IZ7, "suave"), (tBu, 1.26, o60, IZ7, "lineal"), (tNum - 0.12, 1.36, o60, IZ7, "suave"), (tNum + 0.18, 1.52, o60, (262, 790), "golpe"), (tLo - 0.02, 1.54, o60, (262, 790), "lineal"), (tLo + 0.45, 1.70, o60, (520, 780), "suave"),
-                            (tImp - 0.10, 1.72, o60, (520, 780), "lineal"), (tImp + 0.30, 1.24, o60, IZ7, "golpe"), (tMe1 - 0.10, 1.29, o60, IZ7, "lineal"), (tRi - 0.05, 1.42, o60, IZ7, "suave"), (tRi + 0.25, 1.54, o60, (262, 790), "golpe"), (tPo1 - 0.05, 1.56, o60, (262, 790), "lineal"),
-                            (tPo1 + 0.5, 1.22, o60, IZ7, "suave"), (tDes - 0.05, 1.32, o60, IZ7, "lineal"), (tDes + 0.28, 1.46, o60, (262, 790), "golpe"), (c8, 1.54, o60, (262, 790), "lineal")], r60)
+R.toma("IMG_4760", c7, x71, [(c7, 1.18, o60, IZ7, "suave"), (tBu, 1.26, o60, IZ7, "lineal"), (tNum - 0.12, 1.36, o60, IZ7, "suave"), (tNum + 0.18, 1.52, o60, (262, 790), "golpe"), (x71, 1.54, o60, (262, 790), "lineal")], r60)
+R.toma("IMG_4760", x71, x72, [(x71, 2.10, o60b, (530, 760), "suave"), (x71 + 0.34, 1.74, o60b, (520, 780), "golpe"), (tImp - 0.10, 1.77, o60b, (520, 780), "lineal"), (tImp + 0.30, 1.24, o60b, IZ7, "golpe"), (tMe1 - 0.10, 1.29, o60b, IZ7, "lineal"),
+                              (tRi - 0.05, 1.42, o60b, IZ7, "suave"), (tRi + 0.25, 1.54, o60b, (262, 790), "golpe"), (x72, 1.56, o60b, (262, 790), "lineal")], r60b)
+R.toma("IMG_4760", x72, c8, [(x72, 1.36, o60c, IZ7, "suave"), (x72 + 0.34, 1.20, o60c, IZ7, "golpe"), (tDes - 0.05, 1.32, o60c, IZ7, "lineal"), (tDes + 0.28, 1.46, o60c, (262, 790), "golpe"), (c8, 1.54, o60c, (262, 790), "lineal")], r60c)
 RULETA = [22, 17, 25, 14, 19, 12, 21, 16, 24, 13, 18, 11, 20, 15]
 
 
@@ -306,7 +308,7 @@ def p_queda(c, t, a):
     E.texto(c, "lo que le queda a tu cuerpo", x0, 290, 31 * (1 + 0.035 * math.sin(math.pi * lim((t - tRi) / 0.3))), "bold", E.mezcla(E.TEXTO, E.ROJO, (t - tRi) / 0.15), q); E.barra(c, x0, 306, w, 40, c3, col, q)
 
 
-R4 = E.Panel(PX, PY, PW, tLo + 0.02, [(T("estudio", "E7"), p_ruleta, [(0, 462)])]); R.graf(R4.t0, R4.t1 + 0.22, R4, mov=R4.mov)
+R4 = E.Panel(PX, PY, PW, x71 - 0.21, [(T("estudio", "E7"), p_ruleta, [(0, 462)])]); R.graf(R4.t0, R4.t1 + 0.22, R4, mov=R4.mov)
 
 
 def p_dos(c, t, a):                                                         # el mismo abdomen, por dentro distinto
@@ -388,7 +390,7 @@ def g_tinta(x, t):
 
 
 R.graf(T("1", "E9") - 0.10, c10, g_tinta, ctx=True)
-for i, (n, P, t0, d, g) in enumerate(TRAZOS[:3]): R.ev(t0, "rotulador", desde=0.6 + 1.05 * i, dur=d + 0.03)
+for (n, P, t0, d, g), q in zip(TRAZOS, (5.24, 2.74, 1.42, 4.06, 2.96)): R.ev(t0, "rotulador", desde=q, dur=d + 0.03)      # q = pedazo del sonido con trazo de verdad
 
 # ================================================================ E10 · sí, pero no como en la foto
 r66 = V.reloj("E10"); c11 = CO["E11"]; o66 = R.ojos("IMG_4766", r66, c10, c11, 0.85); tSi, tSi2, tCo10, tDe10, tFz, tCm, tNo10, tEso, tSal = T("sí", "E10"), T("si", "E10"), T("comiendo", "E10"), T("despacio", "E10"), T("entrenando", "E10"), T("como", "E10"), T("no", "E10"), T("eso", "E10"), T("salida", "E10")

@@ -80,7 +80,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 | Aparece una foto (video 8) | shutter — obturador de 0,2 s | −20 dBFS |
 | Se apoya una hoja o una foto (video 8) | small page, solo los primeros 0,5 s | −24 dBFS |
 | Entra una tarjeta grande (video 8) | whoosh light short | −21 dBFS |
-| Trazo de rotulador en la pizarra (video 8) | boligrafo, recortado al largo del trazo | −27 dBFS |
+| Trazo de rotulador en la pizarra (video 8) | boligrafo, un pedazo con trazo de verdad recortado al largo de la línea | −17 dBFS (queda unos 20 dB bajo la voz) |
 
 - **Sonidos prohibidos, para todos los clientes de NXT** (Agus): «ese ruido mágico que se escucha de fondo, sacalo, no lo pongas nunca más». Nada de brillos, destellos, arpas, campanitas ni cascabeles: shimmer, sparkle, glimmer, magic, fairy, twinkle, harp, chime, jingle. En su lugar, clics secos sin cola ni tono.
 - El golpe del sonido tiene que caer en el cuadro: medir dónde está el pico del archivo y anotarlo como adelanto en `amy_sonidos.py`.

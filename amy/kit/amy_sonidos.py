@@ -17,7 +17,7 @@ MAPA = {"clave":  ("Magnetic_Button_10.wav",      -10.0, 0.0),    # clic de 17 m
         "camara": ("shutter.wav",                 -20.0, 0.05),   # (video 8) obturador: aparece una foto
         "papel":  ("small_page.wav",              -24.0, 0.32),   # (video 8) hoja o foto que se apoya (usar con dur=0.5: después hay más roces)
         "aire":   ("whoosh_light_short.wav",      -21.0, 0.10),   # (video 8) aire corto: entra o sale una tarjeta grande
-        "rotulador": ("boligrafo.wav",            -27.0, 0.0)}    # (video 8) trazo de rotulador; usar "dur" (s) y "desde" (s)
+        "rotulador": ("boligrafo.wav",            -17.0, 0.0)}    # (video 8) trazo de rotulador, unos 20 dB bajo la voz; usar "dur" (s) y "desde" (s)
 def sfx(path, pico):
     w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     a = np.abs(x); act = np.nonzero(a > 0.03 * a.max())[0]; x = x[max(act[0] - 48, 0):]          # sin silencio inicial
