@@ -205,8 +205,8 @@ Qué tan firme es cada dato:
 - Cuando el video está aprobado, va en calidad completa a «TANDA - 2 › Videos - Editados › N.». Hay una carpeta por número de video.
 - El conector de Drive no sirve para subir los videos:
   - Primero tenía un tope de 10 MB.
-  - El 11/12 rechazó un archivo de 18 MB con un tope de unos 7 MB.
-- Por eso se le manda a Agus el archivo con el nombre «Amy - Video N.mp4» y lo sube él. Así se entregó el 4 (04/12), y el 11/12 se le pasaron el 5 y el 6.
+  - El 11/12 rechazó un archivo de 18 MB con un tope de unos 7 MB. El 24/12 seguía igual con el master del 8 (345 MB), y la API de Google rechazó la clave guardada en el entorno (error 401).
+- Por eso se le manda a Agus el archivo con el nombre «Amy - Video N.mp4» y lo sube él. Así se entregó el 4 (04/12), el 11/12 se le pasaron el 5 y el 6, y el 24/12 el 8 (v02).
 - No subir copias comprimidas para que entren por el conector sin preguntarle antes a Agus: se verían peor que lo que aprobó Amy.
 
 ## 1. Tipografía
