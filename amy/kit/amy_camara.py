@@ -181,7 +181,7 @@ class Lector:
         x0, y0, x1, y1 = caja; cw, ch = x1 - x0, y1 - y0; nat, hdr = info(src); esc = min(esc, nat)
         self.w, self.h = int(round(cw * esc / 2)) * 2, int(round(ch * esc / 2)) * 2
         self.ox, self.oy, self.sx, self.sy = x0, y0, self.w / cw, self.h / ch
-        self.t0, self.fps, self.i, self.cur, self.lut = t0, fps, -1, None, lut
+        self.t0, self.fps, self.i, self.cur, self.lut = t0, fps, -1, None, None if lut is None else np.ascontiguousarray(lut, np.uint8).reshape(1, 256, 3)
         q = lambda v: int(round(v * nat))
         vf = f"fps={fps},crop={q(cw)}:{q(ch)}:{q(x0)}:{q(y0)}:exact=1,scale={self.w}:{self.h}:flags=area," + (TM if hdr else "format=yuv420p")
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{t0:.4f}", "-t", f"{t1 - t0 + 0.3:.4f}", "-i", src, "-map", "0:v:0", "-vf", vf,

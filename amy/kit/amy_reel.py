@@ -21,6 +21,9 @@ def norm(w):
     w = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn"); return "".join(c for c in w if c.isalnum() or c == "%")
 
 
+def limpia(w): return "".join(c for c in w.lower() if c.isalnum() or c == "%")
+
+
 class Voz:
     """Palabras y piezas de la voz montada (palabras.json)."""
 
@@ -28,7 +31,8 @@ class Voz:
         d = json.load(open(ruta)); self.pal, self.pz, self.dur = d["palabras"], d["piezas"], d["dur"]
 
     def _b(self, w, e, n):
-        ws = [q for q in self.pal if norm(q["w"]) == norm(w) and (e is None or q["esc"] == e)]
+        ig = (lambda q: limpia(q) == limpia(w)) if limpia(w) != norm(w) else (lambda q: norm(q) == norm(w))      # con tilde: exacta («qué» no es «que»)
+        ws = [q for q in self.pal if ig(q["w"]) and (e is None or q["esc"] == e)]
         if not ws: raise KeyError((w, e))
         return ws[n - 1] if n > 0 else ws[n]
 
@@ -86,6 +90,13 @@ class Reel:
         self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z))
 
     def ev(self, t, tipo, **k): self.EV.append(dict(t=t, tipo=tipo, **k))
+
+    def aclarar_ev(self, sep=0.34, orden=("seguir", "toque", "clave", "camara", "barrido", "rotulador", "interruptor", "aire", "pop", "papel")):
+        """Deja respirar los sonidos: si dos caen a menos de `sep` s, queda el más importante según `orden`."""
+        out = []
+        for e in sorted(self.EV, key=lambda e: (orden.index(e["tipo"]), e["t"])):
+            if all(abs(e["t"] - q["t"]) >= sep for q in out): out.append(e)
+        self.EV = sorted(out, key=lambda e: e["t"])
 
     def transicion(self, f0, n, a, b, fn): self.TR.append((f0, n, a, b, fn))
 
@@ -154,7 +165,7 @@ class Reel:
             tm = self.T[x.j]; vr = C.ventana(*tm.cam(min(max(g["ref"], tm.f0 / FPS), (tm.f1 - 1) / FPS))); q = g["par"]; fn0 = fn
             def fn(c, ti):
                 v = C.ventana(*tm.cam(ti)); S = vr[2] / v[2]; k = W / v[2]; Tx, Ty = (vr[0] - v[0]) * k, (vr[1] - v[1]) * k; c.save(); c.translate(Tx * q, Ty * q); c.scale(1 + (S - 1) * q, 1 + (S - 1) * q); fn0(c, ti); c.restore()
-        if any(a <= t <= b for a, b in g["mov"]): E.capa_movida(x.img, fn, t, x.m if g["atras"] else None, 5, 0.6)
+        if any(a <= t <= b for a, b in g["mov"]): E.capa_movida(x.img, fn, t, x.m if g["atras"] else None, 9, 0.6)
         else:
             with E.Capa(x.img, x.m if g["atras"] else None) as c: fn(c, t)
 
@@ -219,3 +230,27 @@ class Reel:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", f"{trabajo}/mezcla_norm.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-ac", "2", "-c:a", "pcm_s16le", "-shortest", f"{trabajo}/basea.mov"], check=True)
         ev = sorted([dict({k: v for k, v in e.items() if k != "t"}, f=fr(e["t"])) for e in self.EV], key=lambda e: e["f"]); json.dump({"fps": FPS, "eventos": ev, "niveles": niveles}, open(f"{trabajo}/eventos.json", "w"))
         subprocess.run([sys.executable, "-I", f"{kit}/amy_sonidos.py", f"{trabajo}/basea.mov", f"{trabajo}/eventos.json", sfx, salida], check=True)
+
+    # ------------------------------------------------------------ línea de comandos
+    def main(self, arg, script, base_args, salida, trabajo, voz, sfx, kit, niveles, libre=()):
+        """--hoja a,b,paso | --t a,b,c  (hoja de contacto a --salida x.jpg [--cols n] [--alto n] [--limpia])
+           --cuadro t (1080x1920 a --salida x.png) · --tramo f0 f1 x.mp4 [--rapido] · --control · --mezcla · --par n (todo, en n procesos)"""
+        op = lambda k, n=1: arg[arg.index(k) + 1:arg.index(k) + 1 + n] if k in arg else None
+        sal_ = (op("--salida") or [f"{trabajo}/hoja.jpg"])[0]; rap = "--rapido" in arg
+        if "--hoja" in arg or "--t" in arg:
+            if "--hoja" in arg: a, b, p = map(float, op("--hoja")[0].split(",")); ts = np.arange(a, b, p)
+            else: ts = [float(q) for q in op("--t")[0].split(",")]
+            self.hoja(ts, sal_, int((op("--cols") or [8])[0]), int((op("--alto") or [480])[0]), "--limpia" not in arg, "--seguido" not in arg); return
+        if "--cuadro" in arg: cv2.imwrite(sal_, self.componer(fr(float(op("--cuadro")[0])), True)[0]); return
+        if "--control" in arg:
+            m = self.control(libre); print("CONTROL:", len(m), "avisos"); [print("  ", *q) for q in m[:60]]; return
+        if "--tramo" in arg: a, b, o = op("--tramo", 3); self.tramo(int(a), int(b), o, 24 if rap else 14, "veryfast" if rap else "medium", 2 if rap else 1); return
+        n = int((op("--par") or [4])[0]); lim_ = self.cortes_paralelo(n); partes = []
+        if "--mezcla" not in arg:
+            ps = []
+            for i in range(len(lim_) - 1):
+                o = f"{trabajo}/parte{i}.mp4"; partes.append(o); ps.append(subprocess.Popen([sys.executable, "-I", script, *base_args, "--tramo", str(lim_[i]), str(lim_[i + 1]), o] + [q for q in arg if q in ("--prox", "--rapido")], stdout=open(f"{trabajo}/parte{i}.log", "w"), stderr=subprocess.STDOUT))
+            mal = [i for i, p in enumerate(ps) if p.wait()]
+            if mal: print("fallaron los tramos", mal); sys.exit(1)
+            open(f"{trabajo}/partes.txt", "w").write("".join(f"file '{q}'\n" for q in partes)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{trabajo}/partes.txt", "-c", "copy", f"{trabajo}/base.mp4"], check=True)
+        self.mezclar(f"{trabajo}/base.mp4", voz, sfx, kit, salida, trabajo, niveles); print("listo", salida)

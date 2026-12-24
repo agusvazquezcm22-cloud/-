@@ -129,6 +129,15 @@ def partir(s, tam, ancho_max, peso="semibold", track=-0.03):
 
 
 # ---------------------------------------------------------------- piezas básicas
+def partir_parejo(s, tam, ancho_max, peso="semibold", track=-0.03):
+    """Como partir(), con la misma cantidad de renglones pero lo más parejos posible (sin palabras huérfanas)."""
+    base = partir(s, tam, ancho_max, peso, track); n = len(base); ws = s.split()
+    if n == 1: return base
+    from itertools import combinations
+    mejor = min(combinations(range(1, len(ws)), n - 1), key=lambda q: max(ancho(" ".join(ws[a:b]), tam, peso, track) for a, b in zip((0,) + q, q + (len(ws),))))
+    return [" ".join(ws[a:b]) for a, b in zip((0,) + mejor, mejor + (len(ws),))]
+
+
 def pintura(color, a=1.0, trazo=None):
     p = skia.Paint(AntiAlias=True, Color4f=rgb(*color, a))
     if trazo: p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(trazo); p.setStrokeCap(skia.Paint.kRound_Cap); p.setStrokeJoin(skia.Paint.kRound_Join)
@@ -255,6 +264,11 @@ def tinta(img, puntos, k, color, grosor, mano=None, op=0.92, semilla=3):
     img[y0:y1, x0:x1] = (r * (1 - m[..., None] * (1 - t))).astype(np.uint8)
 
 
+def piel_encima(img, a=14, b=34):
+    """Máscara (0..1) de lo que tapa a la pizarra: brazo y mano (piel) y madera. Lo blanco de la pizarra da 0."""
+    d = img[..., 2].astype(np.float32) - img[..., 0].astype(np.float32); return cv2.GaussianBlur(np.clip((d - a) / (b - a), 0, 1), (0, 0), 1.6)
+
+
 def ovalo(cx, cy, rx, ry, vueltas=1.12, giro=-6, n=140, abre=0.05, fase=-2.4):
     """Puntos de un óvalo a mano alzada (se pasa del cierre y se abre un poco)."""
     a = np.linspace(0, 2 * np.pi * vueltas, n) + fase; k = 1 + abre * np.linspace(-1, 1, n); x, y = rx * k * np.cos(a), ry * k * np.sin(a); g = np.radians(giro)
@@ -277,7 +291,7 @@ def icono_globo(c, x, y, r, color=SALVIA, a=1.0):
 def tarjeta_frase(c, w, icono, titulo, palabras, t, tam=44, veredicto=None, t_ver=None, a=1.0):
     """Tarjeta centrada en el origen con quién lo dice (icono + título) y su frase, que se escribe palabra por palabra.
     palabras = [(texto, t_aparece)]; veredicto True/False = ✓/✗ que se estampa en la esquina en t_ver. Devuelve el alto."""
-    ml = 38; rs = partir(" ".join(p for p, _ in palabras), tam, w - 2 * ml, "semibold"); ip = tam * 1.22; h = 112 + ip * len(rs) + 26
+    ml = 38; rs = partir_parejo(" ".join(p for p, _ in palabras), tam, w - 2 * ml, "semibold"); ip = tam * 1.22; h = 112 + ip * len(rs) + 26
     tarjeta(c, -w / 2, -h / 2, w, h, 36, 0.97 * a); y0 = -h / 2 + 56
     icono(c, -w / 2 + ml + 20, y0, 20, a=a); texto(c, titulo, -w / 2 + ml + 54, y0 + 10, 28, "semibold", GRIS, a)
     i = 0
@@ -289,7 +303,7 @@ def tarjeta_frase(c, w, icono, titulo, palabras, t, tam=44, veredicto=None, t_ve
             x += ancho(pal + " ", tam) - tam * 0.03 * 0 + tam * -0.03; i += 1
     if veredicto is not None and t_ver is not None and t >= t_ver:
         e = resorte(t - t_ver, 3.2, 0.5); s = 2.1 - 1.1 * lim(e) if e < 1 else 1.0 + (e - 1) * 0.6
-        with puesta(c, w / 2 - 14, -h / 2 + 10, s): signo(c, 0, 0, 44, veredicto, frena((t - t_ver - 0.08) / 0.22, 2))
+        with puesta(c, w / 2 - 14, -h / 2 + 10, s): signo(c, 0, 0, 44, veredicto)
     return h
 
 
@@ -359,11 +373,12 @@ def torso(c, x, y, s, marca=1.0, ropa=SALVIA_OSC, a=1.0):
     c.drawPath(_curva([(-0.30, 0.318), (0, 0.342), (0.30, 0.318)]), pintura(BLANCO, 0.22 * a, 0.012)); c.restore(); c.restore()
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=64)
 def foto_torso(w=400, h=460, marca=1.0, fondo=(214, 224, 200), ropa=SALVIA_OSC):
     """Imagen «foto» del torso dibujado (para fotos impresas, celdas de calendario, tarjetas)."""
     buf = np.zeros((h, w, 4), np.uint8); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w, h, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), buf); c = s.getCanvas(); c.clear(rgb(*fondo))
-    c.drawCircle(w * 0.5, h * 0.46, w * 0.40, pintura(BLANCO, 0.35)); torso(c, w * 0.5, h * 0.53, h * 0.92, marca, ropa); s.flushAndSubmit(); s = None
+    if sum(fondo) > 330: c.drawCircle(w * 0.5, h * 0.46, w * 0.40, pintura(BLANCO, 0.35))
+    torso(c, w * 0.5, h * 0.545, h * 1.07, marca, ropa); s.flushAndSubmit(); s = None
     return skia.Image.fromarray(cv2.cvtColor(buf, cv2.COLOR_BGRA2RGBA), colorType=skia.kRGBA_8888_ColorType, copy=True)
 
 
@@ -470,3 +485,42 @@ def lista(c, x, y, w, filas, titulo=None, alto=74, tam=38, a=1.0, total=None, re
             texto(c, total[0], x0 + m, ty + 66, 40, "bold", TEXTO, a * lim(total[2] * 2)); s = 1.35 - 0.35 * lim(total[2])
             with puesta(c, x0 + w - m, ty + 66, s): texto(c, total[1], 0, 0, 46, "bold", ROJO, a * lim(total[2] * 2), "der")
     return h
+
+
+# ---------------------------------------------------------------- panel que cambia de contenido
+class Panel:
+    """Una sola tarjeta que se queda en su lugar mientras cambia lo que muestra: el alto se acomoda con resorte, lo viejo sube y se
+    va, lo nuevo entra desde abajo. items = [(t0, dibujar(c, t, a), [(t_alto, alto), ...])] en orden; dibuja con el origen en el centro
+    de arriba del panel (y = 0 es el borde superior). Sale de `de` (por ejemplo la pantalla de la notebook) y se va hacia `lado`."""
+
+    def __init__(self, x, y, w, t1, items, de=(880, 1420), lado=1, r=38, giro=5.0):
+        self.x, self.y, self.w, self.t0, self.t1, self.items, self.de, self.lado, self.r, self.g = x, y, w, items[0][0], t1, items, de, lado, r, giro
+        self.al = [q for it in items for q in it[2]]; self.mov = [(self.t0, self.t0 + 0.34), (t1, t1 + 0.22)]
+
+    def alto(self, t): return self.al[0][1] + sum((b[1] - a[1]) * resorte(t - b[0], 2.3, 0.72) for a, b in zip(self.al, self.al[1:]))
+
+    def __call__(self, c, t):
+        e = resorte(t - self.t0, 2.1, 0.70); k = acelera((t - self.t1) / 0.22); h = self.alto(t)
+        if e <= 0.01: return
+        with puesta(c, self.de[0] + (self.x - self.de[0]) * e + self.lado * 640 * k, self.de[1] + (self.y - self.de[1]) * e, 0.12 + 0.88 * e, self.g * (1 - e) * self.lado + 6 * k * self.lado):
+            tarjeta(c, -self.w / 2, -h / 2, self.w, h, self.r); c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-self.w / 2, -h / 2, self.w, h), self.r, self.r), doAntiAlias=True); c.translate(0, -h / 2)
+            for i, (t0, fn, _) in enumerate(self.items):
+                fin = self.items[i + 1][0] if i + 1 < len(self.items) else 1e9; qi = 1.0 if i == 0 else lim((t - t0 - 0.05) / 0.16); qo = lim((t - fin) / 0.11)
+                if t < t0 - 0.001 or qo >= 1 or qi <= 0: continue
+                c.save(); c.translate(0, 34 * (1 - frena(qi)) - 34 * acelera(qo)); fn(c, t, qi * (1 - qo)); c.restore()
+            c.restore()
+
+
+def interruptor_nombre(c, x, y, nombre, k, h=54, tam=30, a=1.0):
+    """Interruptor con su nombre a la derecha (x = borde izquierdo)."""
+    interruptor(c, x + 0.875 * h, y, h, k, a); q = lim(k); col = tuple(APAGADO[i] + (TEXTO[i] - APAGADO[i]) * (0.35 + 0.65 * q) for i in range(3)); texto(c, nombre, x + 1.75 * h + 16, y + tam * 0.35, tam, "semibold", col, a)
+
+
+def mezcla(c1, c2, k): k = lim(k); return tuple(c1[i] + (c2[i] - c1[i]) * k for i in range(3))
+
+
+def diez(c, x, y, w, n_rojo, t, t0, a=1.0, cols=5, s=66, alto=80, paso=0.055, base=APAGADO, color=ROJO):
+    """Diez personitas en filas de `cols`; las primeras n_rojo se pintan una por una desde t0."""
+    dx = w / cols
+    for i in range(10):
+        q = resorte(t - t0 - paso * i, 3.6, 0.5) if i < n_rojo else 0.0; figura(c, x + dx * (i % cols + 0.5), y + alto * (i // cols + 0.5), s * (1 + 0.22 * math.sin(math.pi * lim(q)) if 0 < q < 1 else 1.0), mezcla(base, color, q), a)

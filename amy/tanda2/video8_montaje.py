@@ -42,7 +42,7 @@ def palabras(txt, e, n0=1, abre="«", cierra="»"):
 # ================================================================ E1 · el reel de la nutricionista y el comentario
 t_y = T("y", "E1") - 0.04                                                    # «y que si ven a alguien así»: pasa a hablarle a cámara
 r40 = C.reloj_fijo(0, 5.1); o40 = R.ojos("IMG_4740", r40, 0, t_y, 0.7)
-R.toma("IMG_4740", 0, t_y, [(0.0, 3.0, (790, 2110), (540, 940), "suave"), (0.55, 1.72, o40, (560, 800), "golpe"), (t_y, 1.82, o40, (560, 800), "lineal")], r40)
+R.toma("IMG_4740", 0, t_y, [(0.0, 2.7, (800, 2090), (520, 900), "suave"), (0.14, 2.62, (800, 2090), (520, 900), "lineal"), (0.66, 1.72, o40, (560, 800), "golpe"), (t_y, 1.82, o40, (560, 800), "lineal")], r40)
 r44 = V.reloj("E1"); o44 = R.ojos("IMG_4744", r44, t_y, CO["E2"], 0.75)
 tF, tL, tP, tCh, tI, tPe, tC = T("tomó", "E1"), T("luego", "E1"), T("pero", "E1"), T("chica", "E1"), T("es", "E1", 2), T("pero", "E1", 2), T("cuál", "E1")
 R.toma("IMG_4744", t_y, CO["E2"], [
@@ -52,7 +52,7 @@ R.toma("IMG_4744", t_y, CO["E2"], [
     (tC + 0.30, 1.80, o44, (540, 850), "golpe"), (CO["E2"], 1.86, o44, (540, 850), "lineal")], r44)
 
 P_NUTRI = palabras("no se puede estar marcada todo el año", "E1"); P_COM = palabras("Jousfit está marcada todo el año", "E1")
-tN, tNx = 0.50, t_y - 0.10
+tN, tNx = 0.50, T("es", "E1") - 0.12                                        # la frase cruza el corte y queda mientras dice «y que si ven a alguien así»
 
 
 def g_nutri(c, t):                                                          # sale del teléfono y se escribe con su voz
@@ -62,7 +62,7 @@ def g_nutri(c, t):                                                          # sa
         if a > 0: puntitos(c, -390, 22, t, a)
 
 
-R.graf(tN, tNx + 0.2, g_nutri, mov=[(tN, tN + 0.4), (tNx, tNx + 0.2)])
+R.graf(tN, tNx + 0.2, g_nutri, atras=True, mov=[(tN, tN + 0.4), (tNx, tNx + 0.2)])
 FOTOS = [("enero", tF + 0.04, 0, 0, 5), ("marzo", T("siguió", "E1") - 0.04, 16, 12, -6), ("junio", T("subiendo", "E1") - 0.04, -10, 26, 3.5), ("octubre", T("subiendo", "E1") + 0.30, 8, 40, -3)]
 tFx = tP - 0.14
 
@@ -76,7 +76,7 @@ def g_fotos(c, t):                                                          # la
 
 
 R.graf(tF, tFx + 0.24, g_fotos, atras=True, mov=[(t0, t0 + 0.2) for _, t0, *_ in FOTOS] + [(tFx, tFx + 0.24)])
-tCo = tCh - 0.06; tCox = tI - 0.03
+tCo = tCh - 0.06; tCox = tI + 0.10
 
 
 def g_com(c, t):
@@ -109,7 +109,7 @@ def g_duo(c, t):
 
 
 R.graf(tD0, tDx + 0.2, g_duo, mov=[(tD0, tD0 + 0.36), (tDx, tDx + 0.2)])
-R.ev(tN, "aire"); R.ev(tF, "camara"); [R.ev(q[1] + 0.05, "papel") for q in FOTOS[1:]]; R.ev(tCo + 0.03, "pop"); R.ev(tPo + 0.05, "aire"); R.ev(tD0 + 0.05, "pop"); R.ev(tD0 + 0.17, "pop"); R.ev(tDm, "pop")
+R.ev(tN, "aire"); R.ev(tF, "camara"); R.ev(FOTOS[2][1] + 0.05, "papel"); R.ev(tCo + 0.03, "pop"); R.ev(tPo + 0.05, "aire"); 
 
 # ================================================================ E2 · «en parte las dos»
 r46 = V.reloj("E2"); c2, c3 = CO["E2"], CO["E3"]; o46 = R.ojos("IMG_4746", r46, c2, c3, 0.8); tEs = T("estos", "E2"); LAPTOP = (1000, 2480)
@@ -125,12 +125,13 @@ def g_hojas(c, t):                                                          # lo
             with E.puesta(c, 540 + (x - 540) * e, 1380 - 500 * e, (0.2 + 0.8 * e) * (1 + 1.6 * k), g * e): E.hoja_estudio(c, 0, 0, 300, 268, f"Estudio {i + 1}")
 
 
-R.graf(tEs - 0.06, c3, g_hojas, atras=True, par=0.0, mov=[(tEs - 0.06, c3)]); R.ev(tEs - 0.02, "papel"); R.ev(T("estudios", "E2") - 0.02, "papel"); R.ev(c3, "barrido")
+R.graf(tEs - 0.06, c3, g_hojas, atras=True, par=0.0, mov=[(tEs - 0.06, c3)]); R.ev(tEs - 0.02, "papel"); R.ev(c3, "barrido")
 
 # ================================================================ E3 y E4 · el tablero: reservas llenas, todo encendido / escasez, se apaga
 r05 = V.reloj("E3"); c4, c5 = CO["E4"], CO["E5"]; o05 = R.ojos("3005DE41", r05, c3, c4, 0.75); tG, tEn, tEnc = T("gasolina", "E3"), T("entonces", "E3"), T("encendido", "E3")
-R.toma("3005DE41", c3, c4, [(c3, 1.40, o05, (540, 735), "suave"), (c3 + 0.38, 1.02, o05, (540, 735), "golpe"), (tG - 0.05, 1.05, o05, (540, 735), "lineal"), (tG + 0.27, 1.14, o05, (540, 705), "golpe"), (tEn, 1.16, o05, (540, 705), "lineal"),
-                            (tEn + 0.5, 1.02, o05, (540, 740), "suave"), (tEnc - 0.05, 1.06, o05, (540, 740), "lineal"), (tEnc + 0.28, 1.15, o05, (540, 705), "golpe"), (c4, 1.17, o05, (540, 705), "lineal")], r05, mano=3.0)
+tFe = T("algo", "E3"); PAS = np.stack([255 * (np.arange(256) / 255) ** g for g in (0.86, 0.95, 1.13)], 1).round().astype(np.uint8)      # luz del pasillo: menos naranja
+R.toma("3005DE41", c3, c4, [(c3, 1.40, o05, (540, 735), "suave"), (c3 + 0.38, 1.06, o05, (540, 735), "golpe"), (tFe - 0.05, 1.08, o05, (540, 735), "lineal"), (tFe + 0.25, 1.24, o05, (540, 760), "golpe"), (tG - 0.12, 1.27, o05, (540, 760), "lineal"),
+                            (tG + 0.38, 1.00, o05, (540, 900), "golpe"), (tEn, 1.02, o05, (540, 900), "lineal"), (tEnc - 0.05, 1.00, o05, (540, 900), "suave"), (tEnc + 0.28, 1.07, o05, (540, 900), "golpe"), (c4, 1.09, o05, (540, 900), "lineal")], r05, mano=1.0, lut=PAS)
 b51 = V.reloj("E4"); tW = V.fin("peligroso", "E4") - 0.02; sW = b51(tW)                                              # al final camina hasta tapar el lente
 r51 = lambda t: b51(t) if t <= tW else float(np.interp(t, [tW, tW + 0.10, c5 + 0.04], [sW, 18.45, 20.44]))
 o51 = R.ojos("IMG_4751", b51, c4, tW, 0.8); tS, tEm, tEsc, tAp, tRe, tPq, tPl = T("súper", "E4"), T("entrenas", "E4"), T("escasez", "E4"), T("apaga", "E4"), T("regla", "E4"), T("porque", "E4"), T("peligroso", "E4")
@@ -146,7 +147,7 @@ def g_tablero(c, t):
     for n, t0 in ON.items(): est[n] = res(t - t0 + 0.02, 3.4, 0.68) - (res(t - OFF[n], 3.4, 0.68) if n in OFF else 0); ap[n] = res(t - t0 + 0.16, 2.8, 0.70)
     av = (0.5 + 0.5 * math.cos(2 * math.pi * 1.6 * (t - tEsc))) ** 0.6 if t > tEsc else 0; e = res(t - tG + 0.06, 2.4, 0.66); k = sal(t, tTx, 0.2)
     if t > tEsc: e += 0.02 * math.sin(2 * math.pi * 9 * (t - tEsc)) * math.exp(-6 * (t - tEsc))
-    with E.puesta(c, 540, 372 - 260 * (1 - min(e, 1)) - 560 * k, 0.7 + 0.3 * e): E.tablero(c, 0, 0, lim(niv), est, ap, t, aviso=av)
+    with E.puesta(c, 540, 350 - 260 * (1 - min(e, 1)) - 560 * k, 0.7 + 0.3 * e): E.tablero(c, 0, 0, lim(niv), est, ap, t, aviso=av)
 
 
 R.graf(tG - 0.06, tTx + 0.2, g_tablero, atras=True)
@@ -158,4 +159,343 @@ def g_oscuro(x, t):                                                         # «
 
 
 R.graf(tAp - 0.02, tPq + 0.32, g_oscuro, atras=True, ctx=True, z=-1)
-R.ev(tG - 0.04, "pop"); [R.ev(q, "interruptor") for q in list(ON.values()) + [tAp] + list(OFF.values())]; R.ev(c5, "barrido")
+[R.ev(q, "interruptor") for q in list(ON.values()) + [tAp, OFF["regla"]]]; R.ev(c5, "barrido")
+
+# ================================================================ E5 · el estudio de Finlandia (columna que sale de la notebook)
+r57 = V.reloj("E5"); c6 = CO["E6"]; o57 = R.ojos("IMG_4757", r57, c5 + 0.3, c6, 0.6); IZ = (270, 770); PX, PY, PW = 792, 640, 500
+tCom, tPar, tMen, tPas, tLe, tAnt, tYd, tEse = T("comían", "E5"), T("para", "E5", 2), T("en", "E5", 4), T("qué", "E5"), T("le", "E5"), T("antes", "E5"), T("y", "E5", 3), T("ese", "E5")
+R.toma("IMG_4757", c5, c6, [(c5, 3.9, (640, 2360), (540, 900), "suave"), (c5 + 0.50, 1.40, o57, IZ, "golpe"), (tCom - 0.10, 1.46, o57, IZ, "lineal"), (tCom + 0.35, 1.58, o57, (262, 740), "golpe"), (tPar, 1.62, o57, (262, 740), "lineal"),
+                            (tPar + 0.7, 1.44, o57, IZ, "suave"), (tMen, 1.47, o57, IZ, "lineal"), (tMen + 0.35, 1.60, o57, (262, 750), "golpe"), (tPas - 0.05, 1.66, o57, (262, 750), "lineal"), (tPas + 0.22, 2.15, o57, (540, 760), "golpe"),
+                            (tLe - 0.12, 2.18, o57, (540, 760), "lineal"), (tLe + 0.25, 1.46, o57, IZ, "golpe"), (tAnt - 0.10, 1.54, o57, IZ, "lineal"), (tAnt + 0.30, 1.62, o57, (262, 750), "golpe"), (tYd - 0.1, 1.66, o57, (262, 750), "lineal"),
+                            (tYd + 0.6, 1.42, o57, IZ, "suave"), (tEse - 0.10, 1.47, o57, IZ, "lineal"), (tEse + 0.28, 2.05, o57, (500, 760), "golpe"), (c6, 2.12, o57, (500, 760), "lineal")], r57, obturador=0.7)
+
+
+def p_estudio(c, t, a):
+    x0 = -PW / 2 + 38; E.texto(c, "ESTUDIO CIENTÍFICO · 2017", x0, 58, 25, "bold", E.SALVIA, a, track=0.02)
+    for i, l in enumerate(E.partir("Pérdida de peso intensiva en competidoras de fitness", 39, PW - 72, "bold")): E.texto(c, l, x0, 112 + 47 * i, 39, "bold", E.TEXTO, a)
+    E.texto(c, "Hulmi y su equipo · Finlandia", x0, 312, 27, "light", E.GRIS, a, track=-0.01)
+
+
+t27 = T("27", "E5")
+
+
+def p_27(c, t, a):
+    dx = (PW - 60) / 7
+    for i in range(27):
+        q = res(t - t27 + 0.10 - 0.021 * i, 3.4, 0.55); f, k = divmod(i, 7); E.figura(c, -PW / 2 + 30 + dx * (k + 0.5 + (0.5 if f == 3 else 0)), 74 + 70 * f, 56 * q, E.SALVIA, a)
+
+
+tPoc, tMuc = T("súper", "E5"), T("entrenaban", "E5")
+
+
+def p_barras(c, t, a):
+    x0, w = -PW / 2 + 38, PW - 76; k1 = 0.82 - 0.66 * suave((t - tPoc) / 0.55); k2 = 0.34 + 0.62 * suave((t - tMuc) / 0.65)
+    E.texto(c, "comida", x0, 66, 32, "semibold", E.TEXTO, a); E.barra(c, x0, 84, w, 34, k1, E.mezcla(E.SALVIA, E.ROJO, (0.5 - k1) / 0.3), a)
+    E.texto(c, "entreno", x0, 180, 32, "semibold", E.TEXTO, a); E.barra(c, x0, 198, w, 34, k2, E.SALVIA_OSC, a)
+
+
+tMar, tDia = T("marcadas", "E5"), T("día", "E5")
+
+
+def p_marcada(c, t, a):
+    m = round(suave((t - tMar) / 0.75) * 24) / 24; E.foto(c, E.foto_torso(400, 440, m), -195, 34, 390, 400, 22, a); q = lim((t - tDia) / 0.2)
+    E.texto(c, "día de la competencia", 0, 484 + 10 * (1 - frena(q)), 34, "semibold", E.TEXTO, a * frena(q), "centro")
+
+
+t5, t23, t13 = T("5", "E5"), T("23", "E5"), T("13", "E5")
+
+
+def aro(c, t, a, v, cy=215, r=142, txt="de grasa corporal"):
+    E.anillo(c, 0, cy, r, 32, v, E.SALVIA, a=a); n = f"{v:.0f}"; an = E.ancho(n, 104, "bold") + 8 + E.ancho("%", 52, "bold"); E.texto(c, n, -an / 2, cy + 38, 104, "bold", E.TEXTO, a); E.texto(c, "%", an / 2, cy + 38, 52, "bold", E.SALVIA, a, "der")
+    E.texto(c, txt, 0, cy + r + 68, 30, "semibold", E.GRIS, a, "centro")
+
+
+def p_meses(c, t, a):
+    for i in range(5):                                                        # cinco meses que se van llenando
+        q = res(t - tMen - 0.16 - 0.05 * i, 3.2, 0.55); k = suave((t - t5 + 0.10 - 0.11 * i) / 0.14); x = -160 + 80 * i
+        c.drawCircle(x, 82, 31 * q, E.pintura(E.mezcla(E.LINEA, E.SALVIA, k), a)); E.texto(c, str(i + 1), x, 93, 30 * max(q, 0.1), "bold", E.mezcla(E.GRIS, E.BLANCO, k), a, "centro")
+    E.texto(c, "meses de dieta", 0, 166, 32, "semibold", E.TEXTO, a, "centro")
+
+
+def p_aro(c, t, a):
+    v = 23 * suave((t - t23 + 0.55) / 0.55) - 10 * suave((t - t13 + 0.12) / 0.85); aro(c, t, a, v)
+
+
+R1 = E.Panel(PX, PY, PW, tPas - 0.10, [(T("vio", "E5"), p_estudio, [(0, 350)]), (t27 - 0.14, p_27, [(t27 - 0.14, 360)]), (tCom - 0.06, p_barras, [(tCom - 0.06, 276)]), (tPar + 0.02, p_marcada, [(tPar + 0.02, 462), (tDia - 0.05, 516)]), (tMen - 0.04, p_meses, [(tMen - 0.04, 206)]), (t23 - 0.62, p_aro, [(t23 - 0.62, 462)])])
+R.graf(R1.t0, R1.t1 + 0.22, R1, mov=R1.mov)
+HOR = [("estrógenos", T("estrógenos", "E5") - 0.05), ("leptina", T("hormona", "E5") - 0.05), ("T3 (tiroides)", T("hormona", "E5", 2) - 0.05)]; BAJA = [T("bajaron", "E5", 2), T("bajó", "E5"), T("bajó", "E5", 2)]
+
+
+def p_hormonas(c, t, a):
+    x0 = -PW / 2 + 40
+    for i, (n, t0) in enumerate(HOR):
+        q = lim((t - t0) / 0.16); y = 74 + 92 * i; k = res(t - t0 - 0.10, 3.0, 0.5)
+        if q <= 0: continue
+        if i: c.drawLine(x0, y - 46, PW / 2 - 40, y - 46, E.pintura(E.LINEA, a * q, 2))
+        E.texto(c, n, x0 + 18 * (1 - frena(q)), y + 14, 40, "semibold", E.TEXTO, a * frena(q))
+        if k > 0: E.flecha(c, PW / 2 - 66, y - 44 * (1 - k), 54, True, E.ROJO, a * lim(k * 3))
+
+
+tHx = tAnt - 0.02; REG = [T("4", "E5"), T("6", "E5")]; tFi = T("al", "E5", 3) - 0.04
+
+
+def p_regla(c, t, a):
+    x0 = -PW / 2 + 36; E.texto(c, "regla irregular", x0, 56, 32, "bold", E.TEXTO, a); E.texto(c, "antes", x0, 108, 30, "semibold", E.GRIS, a); E.diez(c, x0 - 4, 118, PW - 64, 4, t, REG[0] - 0.04, a, s=62, alto=74)
+    q = lim((t - tFi - 0.05) / 0.18)
+    if q > 0: E.texto(c, "al final", x0, 322 + 14 * (1 - q), 30, "semibold", E.GRIS, a * q); E.diez(c, x0 - 4, 332 + 14 * (1 - q), PW - 64, 6, t, REG[1] - 0.04, a * q, s=62, alto=74)
+
+
+R2 = E.Panel(PX, PY, PW, tYd - 0.06, [(HOR[0][1] - 0.22, p_hormonas, [(0, 122), (HOR[1][1], 214), (HOR[2][1], 306)]), (tHx, p_regla, [(tHx, 296), (tFi, 510)])]); R.graf(R2.t0, R2.t1 + 0.22, R2, mov=R2.mov)
+tCu, tRec = T("cuando", "E5"), T("comer", "E5")
+R3 = E.Panel(PX, PY, PW, tEse - 0.12, [(tCu - 0.05, lambda c, t, a: aro(c, t, a, 13 + 10 * suave((t - tRec + 0.05) / 1.25)), [(0, 462)])]); R.graf(R3.t0, R3.t1 + 0.22, R3, mov=R3.mov)
+[R.ev(q[1] + 0.12, "interruptor") for q in HOR]; R.ev(REG[0], "pop")
+
+# ================================================================ E6 · la nutricionista tiene razón: un mes de doce
+r59 = V.reloj("E6"); c7 = CO["E7"]; o59 = R.ojos("IMG_4759", r59, c6, c7, 0.85); tRa, tNo, tTo, tYs, tFo, tYl = T("razón", "E6"), T("no", "E6"), T("todo", "E6"), T("y", "E6"), T("fotos", "E6"), T("y", "E6", 2)
+R.toma("IMG_4759", c6, c7, [(c6, 1.95, o59, (540, 800), "suave"), (c6 + 0.40, 1.55, o59, (540, 850), "golpe"), (tRa - 0.08, 1.58, o59, (540, 850), "lineal"), (tRa + 0.22, 1.74, o59, (540, 850), "golpe"), (tNo - 0.05, 1.76, o59, (540, 850), "lineal"),
+                            (tNo + 0.45, 1.36, o59, (540, 890), "suave"), (tTo - 0.05, 1.42, o59, (540, 890), "lineal"), (tTo + 0.28, 1.62, o59, (540, 890), "golpe"), (tYs + 0.15, 1.65, o59, (540, 890), "lineal"), (tYs + 0.65, 1.44, o59, (540, 890), "suave"), (c7, 1.54, o59, (540, 890), "lineal")], r59)
+tNu, tNuX = c6 + 0.06, tNo - 0.04
+
+
+def g_razon(c, t):
+    e = res(t - tNu, 2.2, 0.68); k = sal(t, tNuX, 0.2)
+    with E.puesta(c, 540, 385 - 560 * (1 - e) - 600 * k, 1, -4 * (1 - e)): E.tarjeta_frase(c, 890, E.icono_reel, "La nutricionista", [(w, -9) for w, _ in P_NUTRI], t, 50, True, tRa - 0.04)
+
+
+R.graf(tNu, tNuX + 0.2, g_razon, mov=[(tNu, tNu + 0.34), (tNuX, tNuX + 0.2)])
+tCa, tMe, tSu, tCaX = tNo + 0.08, T("competición", "E6") - 0.02, T("siguen", "E6") - 0.02, c7 - 0.02
+
+
+def g_mes(c, t):                                                            # solo un mes tiene la foto… hasta que la copian en los demás
+    e = res(t - tCa, 2.0, 0.70); k = sal(t, tCaX, 0.16); fo = {5: res(t - tMe, 3.0, 0.52) * (1 + 0.10 * math.sin(math.pi * lim((t - tFo) / 0.22)))}; pr = {5: res(t - tMe, 2.4, 0.8)}
+    for i in range(6): fo[6 + i] = res(t - tSu - 0.115 * i, 3.4, 0.55)
+    for i in [q for q in range(12) if q != 5]: pr[i] = 0.55 * math.sin(math.pi * lim((t - tTo - 0.045 * i) / 0.30))
+    with E.puesta(c, 540, 415 - 640 * (1 - e) - 640 * k): E.calendario(c, 0, 0, 920, fo, pr)
+
+
+R.graf(tCa, tCaX + 0.16, g_mes, atras=True)
+R.ev(tFo, "camara")
+
+# ================================================================ E7 · el otro estudio: no hay un número
+r60 = V.reloj("E7"); c8 = CO["E8"]; o60 = R.ojos("IMG_4760", r60, c7, c8, 0.55); IZ7 = (262, 800)
+tBu, tNi, tNum, tLo, tImp, tCu1, tMe1, tEn1, tRi, tPo1, tDos, tMis = T("partir", "E7"), T("ningún", "E7"), T("número", "E7"), T("lo", "E7"), T("importa", "E7"), T("cuánta", "E7"), T("menos", "E7"), T("entrenas", "E7"), T("riesgo", "E7"), T("por", "E7"), T("dos", "E7"), T("mismo", "E7")
+tUna, tBi1, tCo1, tOt, tDes, tPorq, tHa = T("una", "E7"), T("bien", "E7"), T("come", "E7"), T("y", "E7", 2), T("desaparecida", "E7"), T("porque", "E7", 2), T("hambre", "E7")
+R.toma("IMG_4760", c7, c8, [(c7, 1.18, o60, IZ7, "suave"), (tBu, 1.26, o60, IZ7, "lineal"), (tNum - 0.12, 1.36, o60, IZ7, "suave"), (tNum + 0.18, 1.52, o60, (262, 790), "golpe"), (tLo - 0.02, 1.54, o60, (262, 790), "lineal"), (tLo + 0.45, 1.70, o60, (520, 780), "suave"),
+                            (tImp - 0.10, 1.72, o60, (520, 780), "lineal"), (tImp + 0.30, 1.24, o60, IZ7, "golpe"), (tMe1 - 0.10, 1.29, o60, IZ7, "lineal"), (tRi - 0.05, 1.42, o60, IZ7, "suave"), (tRi + 0.25, 1.54, o60, (262, 790), "golpe"), (tPo1 - 0.05, 1.56, o60, (262, 790), "lineal"),
+                            (tPo1 + 0.5, 1.22, o60, IZ7, "suave"), (tDes - 0.05, 1.32, o60, IZ7, "lineal"), (tDes + 0.28, 1.46, o60, (262, 790), "golpe"), (c8, 1.54, o60, (262, 790), "lineal")], r60)
+RULETA = [22, 17, 25, 14, 19, 12, 21, 16, 24, 13, 18, 11, 20, 15]
+
+
+def p_ruleta(c, t, a):                                                      # el porcentaje no se queda quieto en ninguno
+    cy, r = 214, 142; k = max(t - tBu, 0) / 0.21; i = int(k); f = k - i; fin = t >= tNum - 0.03; v0, v1 = RULETA[i % 14], RULETA[(i + 1) % 14]; g = suave((f - 0.45) / 0.55); v = v0 + (v1 - v0) * g
+    E.anillo(c, 0, cy, r, 32, v * (1 - suave((t - tNum + 0.05) / 0.2)), E.SALVIA, a=a); E.texto(c, "grasa para perder la regla", 0, cy + r + 68, 30, "semibold", E.GRIS, a, "centro")
+    if not fin:
+        c.save(); c.clipRect(E.skia.Rect.MakeXYWH(-130, cy - 62, 260, 124))
+        for n, dy in ((v0, -118 * g), (v1, 118 * (1 - g))): E.texto(c, f"{n}", 34, cy + 38 + dy, 104, "bold", E.TEXTO, a, "der")
+        c.restore(); E.texto(c, "%", 46, cy + 38, 52, "bold", E.SALVIA, a)
+    else:
+        with E.puesta(c, 0, cy, 0.4 + 0.6 * res(t - tNum + 0.03, 3.0, 0.42)): E.texto(c, "?", 0, 58, 164, "bold", E.ROJO, a, "centro")
+
+
+def p_queda(c, t, a):
+    x0, w = -PW / 2 + 38, PW - 76; cre = lambda t0, v: v * res(t - t0, 1.9, 0.75); c1 = cre(tImp + 0.05, 0.86) - 0.44 * suave((t - tMe1) / 0.55); c2 = cre(tImp + 0.30, 0.36) + 0.02 * suave((t - tEn1) / 0.3); c3 = max(c1 - c2, 0.05) if t > tCu1 + 0.05 else 0
+    c3 *= res(t - tCu1 - 0.05, 2.2, 0.8) if t < tCu1 + 0.9 else 1; col = E.mezcla(E.SALVIA, E.ROJO, (0.34 - c3) / 0.2) if t > tMe1 else E.SALVIA
+    E.texto(c, "lo que comes", x0, 62, 31, "semibold", E.TEXTO, a); E.barra(c, x0, 78, w, 32, c1, E.VERDE, a)
+    E.texto(c, "lo que entrenas", x0, 162, 31, "semibold", E.TEXTO, a); E.barra(c, x0, 178, w, 32, c2, E.APAGADO, a); q = a * lim((t - tCu1) / 0.2); c.drawLine(x0, 240, x0 + w, 240, E.pintura(E.LINEA, q, 3))
+    E.texto(c, "lo que le queda a tu cuerpo", x0, 290, 31 * (1 + 0.035 * math.sin(math.pi * lim((t - tRi) / 0.3))), "bold", E.mezcla(E.TEXTO, E.ROJO, (t - tRi) / 0.15), q); E.barra(c, x0, 306, w, 40, c3, col, q)
+
+
+R4 = E.Panel(PX, PY, PW, tLo + 0.02, [(T("estudio", "E7"), p_ruleta, [(0, 462)])]); R.graf(R4.t0, R4.t1 + 0.22, R4, mov=R4.mov)
+
+
+def p_dos(c, t, a):                                                         # el mismo abdomen, por dentro distinto
+    lad = res(t - tBi1 + 0.42, 2.0, 0.75); ig = res(t - tMis, 3.0, 0.5) * (1 - suave((t - tBi1 + 0.45) / 0.2))      # primero al centro con un «=», después hacen lugar
+    for i in range(2):
+        y = 24 + 256 * i; e = res(t - (tDos + 0.02 + 0.16 * i), 2.8, 0.56); im = E.foto_torso(300, 330)
+        with E.puesta(c, (-PW / 2 + 24 + 104) * lad, y + 116, 0.5 + 0.5 * e): E.foto(c, im, -104, -116, 208, 232, 20, a * lim(e * 3))
+        ta = tBi1 - 0.25 if i == 0 else T("regla", "E7", 2) - 0.30; q = lim((t - ta) / 0.16) * a
+        if q <= 0: continue
+        n = (0.94 * res(t - tCo1 + 0.05, 1.3, 0.75) + 0.06) if i == 0 else 0.62 - 0.54 * suave((t - T("pasando", "E7")) / 0.8); k = 1.0 if i == 0 else 1 - res(t - tDes - 0.02, 3.2, 0.7)
+        E.medidor(c, 118, y + 104, 66, n, q, E.mezcla(E.SALVIA, E.ROJO, (0.42 - n) / 0.25) if i else E.SALVIA); E.texto(c, "energía", 118, y + 142, 26, "semibold", E.GRIS, q, "centro"); E.interruptor_nombre(c, 34, y + 192, "regla", k, 46, 32, q)
+        if i == 0: c.drawLine(20, 268, PW / 2 - 24, 268, E.pintura(E.LINEA, q, 3))
+    if ig > 0.02: c.drawCircle(0, 268, 40 * ig, E.pintura(E.BLANCO, a)); c.drawCircle(0, 268, 33 * ig, E.pintura(E.SALVIA, a)); [c.drawLine(-13 * ig, 268 + dy * ig, 13 * ig, 268 + dy * ig, E.pintura(E.BLANCO, a, 6 * ig)) for dy in (-7, 7)]
+
+
+R5 = E.Panel(PX, PY, PW, c8 - 0.24, [(tImp - 0.02, p_queda, [(0, 238), (tCu1 - 0.02, 376)]), (tPo1 + 0.10, p_dos, [(tPo1 + 0.10, 536)])]); R.graf(R5.t0, R5.t1 + 0.22, R5, mov=R5.mov)
+R.ev(R5.t0 + 0.06, "aire"); R.ev(tBi1 - 0.2, "interruptor"); R.ev(tDes, "interruptor")
+
+# ================================================================ E8 · el comentario también tiene razón: los doce meses
+r61 = V.reloj("E8"); c9 = CO["E9"] - 0.30; o61 = R.ojos("IMG_4761", r61, c8, c9, 0.8); tRa8, tHay, tMa8, tPor = T("razón", "E8"), T("hay", "E8"), T("marcadas", "E8"), T("por", "E8")
+R.toma("IMG_4761", c8, c9, [(c8, 3.2, (1225, 1920), (540, 980), "suave"), (c8 + 0.42, 1.50, o61, (540, 850), "golpe"), (tRa8 - 0.08, 1.54, o61, (540, 850), "lineal"), (tRa8 + 0.22, 1.72, o61, (540, 850), "golpe"), (tHay - 0.05, 1.74, o61, (540, 850), "lineal"),
+                            (tHay + 0.45, 1.36, o61, (540, 890), "suave"), (tPor - 0.05, 1.48, o61, (540, 890), "lineal"), (tPor + 0.26, 2.20, o61, (540, 700), "golpe"), (c9, 2.28, o61, (540, 700), "lineal")], r61)
+tC8, tC8x = c8 + 0.14, tHay - 0.04
+
+
+def g_razon2(c, t):
+    e = res(t - tC8, 2.0, 0.70); k = sal(t, tC8x, 0.2)
+    with E.puesta(c, 440 + 100 * e, 1215 - 830 * e - 640 * k, 0.10 + 0.90 * e, 8 * (1 - e)): E.tarjeta_frase(c, 890, E.icono_globo, "El comentario", [(w, -9) for w, _ in P_COM], t, 50, True, tRa8 - 0.04)
+
+
+R.graf(tC8, tC8x + 0.2, g_razon2, atras=True, mov=[(tC8, tC8 + 0.36), (tC8x, tC8x + 0.2)]); tK8, tK8x = tHay + 0.08, tPor - 0.02
+
+
+def g_doce(c, t):
+    e = res(t - tK8, 2.0, 0.70); k = sal(t, tK8x, 0.16); q = {i: res(t - tMa8 + 0.04 - 0.085 * i, 3.2, 0.55) for i in range(12)}
+    with E.puesta(c, 540, 415 - 640 * (1 - e) - 640 * k): E.calendario(c, 0, 0, 920, q, {i: lim(v) for i, v in q.items()})
+
+
+R.graf(tK8, tK8x + 0.16, g_doce, atras=True)
+R.ev(tC8 + 0.04, "aire"); R.ev(tMa8, "papel")
+
+# ================================================================ E9 · la pizarra (los trazos quedan pegados al dibujo)
+b63 = V.reloj("E9"); c10 = CO["E10"]; t91 = V.pieza("E9", 0)["t0"]; s91 = b63(t91 + 0.02)
+r63 = lambda t: b63(t) if t >= t91 + 0.02 else float(np.interp(t, [c9 - 0.05, t91 + 0.02], [3.55, s91]))      # sube la pizarra en cámara rápida
+o63 = R.ojos("IMG_4763", b63, t91, c10, 0.35); PZ = json.load(open(f"{DAT}/pizarra.json"))
+tGe, tPi, _, tPe9, tDi, tHace, tYp, tNoA, tAb9, tLu, tHi, tEnt, tAb2, tYs9, tPoq = T("genética", "E9"), T("piernas", "E9"), T("caderas", "E9"), T("perdón", "E9"), T("dibujo", "E9"), T("hacer", "E9"), T("y", "E9", 3), T("no", "E9"), T("abdomen", "E9"), T("luego", "E9"), T("hipertrofia", "E9"), T("entrena", "E9"), T("abdomen", "E9", 2), T("y", "E9", 4), T("poquito", "E9")
+
+
+def placa(t):
+    """Afín del crudo (cuadro de referencia de la pizarra) al crudo en el instante t de salida."""
+    x = (r63(t) - PZ["t0"]) * PZ["fps"]; i = int(np.clip(math.floor(x), 0, len(PZ["M"]) - 2)); f = min(max(x - i, 0.0), 1.0); return ((1 - f) * np.float64(PZ["M"][i]) + f * np.float64(PZ["M"][i + 1])).reshape(2, 3)
+
+
+def en_pizarra(x, y):                                                       # ancla de cámara pegada a un punto de la pizarra
+    return lambda t: tuple(placa(t) @ np.float64([x, y, 1]))
+
+
+AMB, DIB, DER = (1200, 1390), en_pizarra(1000, 2420), en_pizarra(1440, 2330)
+R.toma("IMG_4763", c9, c10, [(c9, 1.20, (1250, 1800), (540, 900), "suave"), (c9 + 0.42, 1.52, AMB, (452, 585), "golpe"), (tGe - 0.10, 1.56, AMB, (452, 585), "lineal"), (tGe + 0.35, 1.70, AMB, (520, 560), "golpe"), (tPe9 - 0.05, 1.74, AMB, (520, 560), "lineal"),
+                             (tDi + 0.20, 2.80, DIB, (540, 1490), "golpe"), (tHace - 0.20, 2.90, DIB, (540, 1490), "lineal"), (tHace + 0.18, 2.05, o63, (540, 600), "golpe"), (tYp - 0.10, 2.10, o63, (540, 600), "lineal"),
+                             (tYp + 0.45, 1.58, AMB, (500, 575), "suave"), (tLu - 0.05, 1.66, AMB, (500, 575), "lineal"), (tLu + 0.50, 1.78, AMB, (345, 550), "suave"), (tHi - 0.05, 1.82, AMB, (345, 550), "lineal"), (tHi + 0.30, 2.00, AMB, (330, 500), "golpe"),
+                             (tYs9 - 0.10, 2.04, AMB, (330, 500), "lineal"), (tYs9 + 0.45, 1.60, AMB, (452, 580), "suave"), (tPoq, 1.66, AMB, (452, 580), "lineal"), (tPoq + 0.35, 1.80, AMB, (420, 560), "suave"), (c10, 1.88, AMB, (420, 560), "lineal")], r63, mano=1.6)
+VERDE_ROT = (92, 132, 60)
+TRAZOS = [("genética", E.ovalo(1022, 2243, 148, 62, 1.10, -3), tGe - 0.06, 0.55, 7.0), ("piernas", E.ovalo(998, 2488, 58, 60, 1.12, 4), tPi, 0.60, 6.0), ("abdomen", E.ovalo(999, 2397, 34, 25, 1.10, -4), tAb9, 0.40, 5.5),
+          ("entreno", E.ovalo(1512, 2286, 172, 66, 1.10, 3), tHi - 0.04, 0.55, 7.0), ("marcado", E.ovalo(1518, 2418, 42, 40, 1.12, 5), tAb2 - 0.02, 0.40, 6.0)]
+BAD = [("1", (880, 2222), T("1", "E9") - 0.05), ("2", (1318, 2262), tLu + 0.02)]
+
+
+def g_tinta(x, t):
+    M = placa(t); esc = W / x.v[2]; tapa = E.piel_encima(x.img)            # el brazo pasa por encima de la tinta
+    for _, P, t0, d, g in TRAZOS:
+        k = suave((t - t0) / d)
+        if k <= 0: continue
+        Q = P @ M[:, :2].T + M[:, 2]; E.tinta(x.img, [C.a_salida(q, x.v, x.g) for q in Q], k, VERDE_ROT, max(g * esc * 0.95, 2.0), tapa)
+    with E.Capa(x.img, tapa) as c:
+        for n, p, t0 in BAD:
+            e = res(t - t0, 3.0, 0.5)
+            if e > 0.01: q = C.a_salida(tuple(M @ np.float64([*p, 1])), x.v, x.g); s = esc / 0.8 * e; E.tarjeta(c, q[0] - 29 * s, q[1] - 29 * s, 58 * s, 58 * s, 29 * s, 1, E.SALVIA, 0.25, 8, 4); E.texto(c, n, q[0], q[1] + 13 * s, 38 * s, "bold", E.BLANCO, 1, "centro")
+
+
+R.graf(T("1", "E9") - 0.10, c10, g_tinta, ctx=True)
+for i, (n, P, t0, d, g) in enumerate(TRAZOS[:3]): R.ev(t0, "rotulador", desde=0.6 + 1.05 * i, dur=d + 0.03)
+
+# ================================================================ E10 · sí, pero no como en la foto
+r66 = V.reloj("E10"); c11 = CO["E11"]; o66 = R.ojos("IMG_4766", r66, c10, c11, 0.85); tSi, tSi2, tCo10, tDe10, tFz, tCm, tNo10, tEso, tSal = T("sí", "E10"), T("si", "E10"), T("comiendo", "E10"), T("despacio", "E10"), T("entrenando", "E10"), T("como", "E10"), T("no", "E10"), T("eso", "E10"), T("salida", "E10")
+R.toma("IMG_4766", c10, c11, [(c10, 1.95, o66, (540, 740), "suave"), (c10 + 0.36, 1.50, o66, (540, 790), "golpe"), (tSi - 0.06, 1.64, o66, (540, 790), "lineal"), (tSi + 0.18, 2.35, o66, (540, 760), "golpe"), (tSi2 - 0.02, 2.38, o66, (540, 760), "lineal"),
+                              (tSi2 + 0.36, 1.42, o66, (540, 910), "golpe"), (tCm - 0.06, 1.54, o66, (540, 910), "lineal"), (tCm + 0.30, 1.58, o66, (300, 770), "golpe"), (tNo10 - 0.05, 1.64, o66, (300, 770), "lineal"), (tNo10 + 0.20, 1.84, o66, (300, 770), "golpe"),
+                              (tEso - 0.02, 1.86, o66, (300, 770), "lineal"), (tSal - 0.05, 1.92, o66, (300, 770), "lineal"), (tSal + 0.24, 2.10, o66, (540, 760), "golpe"), (c11, 2.14, o66, (540, 760), "lineal")], r66)
+
+
+def g_si(c, t):
+    e = res(t - tSi + 0.03, 3.0, 0.48); k = sal(t, tSi2 + 0.02, 0.14)
+    with E.puesta(c, 850, 470, (1.9 - 0.9 * lim(e) if e < 1 else 1 + (e - 1) * 0.6) * (1 - k)): E.signo(c, 0, 0, 92, True)
+
+
+R.graf(tSi - 0.03, tSi2 + 0.16, g_si, mov=[]); PIL = [("comiendo lo suficiente", tCo10), ("despacio", tDe10), ("entrenando fuerza", tFz)]; tPx = tCm - 0.12
+
+
+def g_pildoras(c, t):
+    k = sal(t, tPx, 0.2)
+    for i, (n, t0) in enumerate(PIL):
+        e = res(t - t0 + 0.05, 2.7, 0.58)
+        if e > 0.01:
+            with E.puesta(c, 540 - 760 * acel((t - tPx - 0.04 * i) / 0.2), 300 + 112 * i + 60 * (1 - e), 0.6 + 0.4 * e): E.pildora(c, 0, 0, n, 46, True, lim(e * 3), frena((t - t0 - 0.05) / 0.25, 2))
+
+
+R.graf(tCo10 - 0.05, tPx + 0.28, g_pildoras, atras=True, mov=[(tPx, tPx + 0.28)]); tFo10, tCae = T("foto", "E10") - 0.10, tSal - 0.02
+NOCHE = E.foto_torso(330, 380, 1.0, (46, 54, 42), E.ROJO)
+
+
+def g_competi(c, t):                                                        # la foto de competición: ✗ y se cae
+    e = res(t - tFo10, 2.8, 0.56); q = max(t - tCae, 0); g = 4 + 3.5 * math.sin(2 * math.pi * 1.1 * (t - tFo10)) * math.exp(-1.5 * (t - tFo10)) + 34 * q * q * 6
+    with E.puesta(c, 780 + 40 * q, 640 + 5600 * q * q, 0.5 + 0.5 * e, g):
+        E.foto_impresa(c, NOCHE, 330, 380, "competición", lim(e * 3)); s = res(t - tNo10 + 0.04, 3.2, 0.5)
+        if s > 0:
+            with E.puesta(c, 160, -210, 2.0 - lim(s) if s < 1 else 1 + (s - 1) * 0.6): E.signo(c, 0, 0, 62, False)
+
+
+R.graf(tFo10, min(tCae + 0.62, c11 - 0.02), g_competi, atras=True, mov=[(tFo10, tFo10 + 0.2), (tCae, tCae + 0.7)])
+[R.ev(q[1], "pop") for q in PIL]; R.ev(tFo10 + 0.02, "camara")
+
+# ================================================================ E11 · la cuenta
+r67 = V.reloj("E11"); c12 = CO["E12"]; o67 = R.ojos("IMG_4767", r67, c11, c12, 0.8); tVa, tPd, tPt, tCr, tCar = T("vas", "E11"), T("pero", "E11"), T("perdiste", "E11"), T("créeme", "E11"), T("carísimo", "E11"); IZ11 = (285, 770)
+R.toma("IMG_4767", c11, c12, [(c11, 1.36, o67, IZ11, "suave"), (tVa - 0.06, 1.52, o67, IZ11, "lineal"), (tVa + 0.24, 1.72, o67, (285, 760), "golpe"), (tPd - 0.04, 1.74, o67, (285, 760), "lineal"), (tPd + 0.45, 1.46, o67, IZ11, "suave"),
+                              (tCr - 0.05, 1.54, o67, IZ11, "lineal"), (tCar - 0.08, 1.74, o67, (285, 760), "suave"), (tCar + 0.20, 1.98, o67, (270, 750), "golpe"), (c12, 2.04, o67, (270, 750), "lineal")], r67)
+FIL = [("regla al día", T("bien", "E11")), ("duermes bien", T("bien", "E11", 2)), ("comes sin obsesión", T("comida", "E11")), ("no pasas frío", T("frío", "E11") - 0.05)]; tLi, tLiX = T("tienes", "E11") - 0.05, c12 - 0.02
+
+
+def g_lista(c, t):
+    e = res(t - tLi, 2.1, 0.68); k = sal(t, tLiX, 0.18); fl = []
+    for i, (n, t0) in enumerate(FIL):
+        tx = tPt + 0.10 + 0.17 * i; g = suave((t - tx) / 0.22); mal = g > 0.5; fl.append((n, res(t - tLi - 0.12 - 0.06 * i, 2.6, 0.7), None if t < t0 - 0.02 else (not mal), frena((t - t0 + 0.02) / 0.22, 2) if not mal else 1.0, g if g < 0.5 else 1 - g))
+    rec = suave((t - tCr + 0.05) / 0.4); tot = ("total", "€€€€", lim((t - tCar + 0.03) / 0.14)); tem = 7 * math.sin(2 * math.pi * 8 * (t - tCar)) * math.exp(-7 * (t - tCar)) if t > tCar else 0
+    with E.puesta(c, 785 + 640 * (1 - e) + 700 * k + tem, 640, 1, 5 * (1 - e)): E.lista(c, 0, 0, 510, fl, "tu cuerpo", 84, 36, 1.0, tot, rec)
+
+
+R.graf(tLi, tLiX + 0.02, g_lista, atras=True, mov=[(tLi, tLi + 0.36), (tLiX, tLiX + 0.18)])
+[R.ev(q[1], "interruptor") for q in FIL]; R.ev(tPt + 0.69, "interruptor"); R.ev(tCr, "papel")
+
+# ================================================================ E12 · cierre: la foto de Amy, el comentario y Seguir
+r76 = V.reloj("E12"); fin = V.dur; o76 = R.ojos("IMG_4776", r76, c12, fin, 0.8); tHi12, tCo12, tAb12, tTe, tGu = T("como", "E12"), T("comenta", "E12"), T("abdomen", "E12", 2), T("te", "E12"), T("guía", "E12"); F_SEG = fr(T("ya", "E12")) - CARD.TAP
+R.toma("IMG_4776", c12, fin, [(c12, 1.80, o76, (540, 760), "suave"), (c12 + 0.36, 1.46, o76, (540, 790), "golpe"), (tHi12 - 0.25, 1.54, o76, (540, 790), "lineal"), (tHi12 + 0.15, 1.58, o76, (300, 780), "golpe"), (tCo12 - 0.08, 1.62, o76, (300, 780), "lineal"),
+                              (tCo12 + 0.32, 1.66, o76, (540, 680), "golpe"), (tAb12 - 0.05, 1.70, o76, (540, 680), "lineal"), (tAb12 + 0.26, 1.92, o76, (540, 670), "golpe"), (tTe, 1.94, o76, (540, 670), "lineal"), (tTe + 0.55, 1.52, o76, (540, 720), "suave"), (fin, 1.72, o76, (540, 700), "lineal")], r76)
+_s = PNG("IMG_4647.PNG"); AMY = E.imagen(cv2.resize(_s[880:1905, 215:1115], (675, 769), interpolation=cv2.INTER_AREA)); tAm, tAmX = tHi12 - 0.10, tCo12 - 0.10
+
+
+def g_amy(c, t):
+    e = res(t - tAm, 2.6, 0.58); k = sal(t, tAmX, 0.2)
+    with E.puesta(c, 785 + 620 * k, 650, 0.45 + 0.55 * e, 4 + 7 * (1 - e) + 8 * k): E.foto_impresa(c, AMY, 380, 433, None, lim(e * 3), 18)
+
+
+R.graf(tAm, tAmX + 0.2, g_amy, atras=True); AV = E.imagen(cv2.imread(f"{S}/v1/avatar.png")[..., :3]); tBa, tBaX = tCo12 - 0.02, tTe + 0.02
+
+
+def g_caja(c, t):                                                           # escribe «abdomen» y lo publica
+    e = res(t - tBa, 2.4, 0.66); n = int(np.clip((t - tAb12 + 0.30) / 0.075, 0, 7)); k = sal(t, tBaX, 0.2); ap = 0.05 * math.sin(math.pi * lim((t - tBaX + 0.16) / 0.16))
+    with E.puesta(c, 540, 1070 + 130 * (1 - e) - 210 * k, (0.7 + 0.3 * e) * (1 - ap) * (1 - 0.25 * k)): E.barra_comentario(c, 0, 0, 900, AV, "abdomen"[:n], (t * 1.8) % 1 < 0.55 or n < 7, lim(e * 3) * (1 - k), lim(n / 3))
+
+
+R.graf(tBa, tBaX + 0.2, g_caja); tDm, tDmX = tGu - 0.12, F_SEG / FPS - 0.06
+
+
+def g_guia(c, t):                                                           # la respuesta: le llega la guía
+    e = res(t - tDm, 2.5, 0.62); k = sal(t, tDmX, 0.18); w, h = 470, 132
+    with E.puesta(c, 540, 1062 + 90 * (1 - e) - 40 * k, 0.6 + 0.4 * e):
+        a = lim(e * 3) * (1 - k); E.tarjeta(c, -w / 2, -h / 2, w, h, 40, 0.98 * a, sombra=0.3 * a); c.save(); q = E.skia.Path(); q.addCircle(-w / 2 + 66, 0, 40); c.clipPath(q, doAntiAlias=True); E.foto(c, AV, -w / 2 + 26, -40, 80, 80, 0, a); c.restore()
+        x0 = -w / 2 + 132; c.drawRRect(E.skia.RRect.MakeRectXY(E.skia.Rect.MakeXYWH(x0, -36, 58, 72), 10, 10), E.pintura(E.SALVIA, a)); [c.drawLine(x0 + 14, -14 + 15 * i, x0 + (44 if i < 2 else 32), -14 + 15 * i, E.pintura(E.BLANCO, a, 5)) for i in range(3)]
+        E.texto(c, "Aquí tienes", x0 + 78, -5, 34, "semibold", E.TEXTO, a); E.texto(c, "tu guía", x0 + 78, 33, 34, "bold", E.SALVIA_OSC, a)
+
+
+R.graf(tDm, tDmX + 0.18, g_guia); _av = cv2.imread(f"{S}/v1/avatar.png")
+R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True)
+R.ev(tAm + 0.02, "camara"); R.ev(tBaX - 0.08, "toque"); R.ev(tDm + 0.06, "pop"); R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque"); R.ev(c6, "barrido"); R.ev(c12, "aire")
+
+# ================================================================ subtítulos
+B3 = {"base": D.Y_LINEA + 86}; B9 = {"base": 975}                                # pasillo: la cara es más grande; pizarra: sobre la remera, sin tapar ni la cara ni el dibujo
+R.frases(["en este reel", "la nutricionista dice que", "[no se puede estar marcada todo el año]", "y que si ven", "a alguien así", "es porque se tomó fotos", "en un momento determinado", "y luego | *la siguió subiendo", "pero entré", "a los comentarios",
+          "y una chica le puso", "[Jousfit está marcada todo el año]", "es una influencer fitness", "que casi todos conocemos", "pero entonces", "¿cuál de las dos | *tiene razón?",
+          "en parte | *las dos", "pero veamos mejor", "qué es lo que dice", "la ciencia", "con {estos} {estudios}"]
+         + [(q, B3) for q in ("tu cuerpo no ve la grasa", "como algo feo", "la ve como | *gasolina guardada", "entonces cuando comes", "suficiente", "y tienes reservas", "tu cerebro está | ~tranquilo", "hay energía", "todo bien", "y mantienes | *encendido todo", "también tu regla", "y tus hormonas")]
+         + ["pero si comes súper poco", "y entrenas mucho", "tu cuerpo lo interpreta | *como escasez", "y apaga todo", "lo que no es necesario", "para sobrevivir", "y lo primero", "que se va a apagar | *es la regla", "porque en ese momento", "para tu cuerpo", ("un embarazo | *es peligroso", {"hasta": tW + 0.20}),
+            "esto es lo que se vio", "en un estudio | ~en Finlandia", "siguieron a | *27 mujeres", "que se preparaban", "para competir en fitness", "comían súper poco", "y entrenaban muchísimo", "para estar lo más", "marcadas posible", "el día de la competencia", "en menos de | *5 meses", "bajaron del {23} {%} de grasa", "al {13} {%} de grasa", "*¿qué pasó?",
+            "le bajaron los estrógenos", "le bajó la hormona", "que le dice al cerebro", "cuánta grasa", "tienes guardada", "y le bajó una hormona", "de la tiroides", "antes {4} de cada {10}", "tenían la regla irregular", "al final | *6 de cada 10", "y después de la competencia", "cuando volvieron a comer", "recuperaron | *la grasa perdida", "ese nivel", "*no lo pudieron mantener",
+            "en esto la nutricionista | *tiene razón", "no se puede tener", "ese abdomen", "de competición marcado", "{todo} {el} {año}", "y sí, muchas", "hacen fotos", "en ese momento", "y luego las siguen | *subiendo después",
+            "pero otro estudio buscó", "a partir de qué porcentaje", "de grasa se pierde la regla", "y no encontró | *ningún número", "lo que encontró es que", "lo que importa es", "*cuánta energía", "le dejas a tu cuerpo", "cuanto menos comes", "para lo que entrenas", "*más riesgo tienes",
+            "por eso dos mujeres", "pueden tener | *el mismo abdomen", "una estar bien", "porque come suficiente", "y la otra tiene la regla", "desaparecida", "porque llegó ahí | *pasando hambre",
+            "y aquí la del comentario | *tiene razón", "hay mujeres que pueden", "estar marcadas todo el año", "y estar bien", "por | *dos razones"]
+         + [(q.split("|corta")[0], dict(B9, hasta=V.fin("hacer", "E9") + 0.04) if "|corta" in q else B9) for q in ("*razón número 1", "cada cuerpo tiene", "un sitio favorito", "donde almacenar la grasa", "y aquí es donde entra | *la genética", "hay cuerpos que quieren", "almacenar más grasa", "en piernas y caderas", "perdón el dibujo", "esto fue lo mejor", "que pude hacer|corta", "y pues se les | *marca antes", "porque no acumulan", "tanta grasa en el abdomen",
+                              "luego está la que", "*lo hipertrofia", "porque entrena con peso", "el abdomen", "y se le marca antes", "aunque tenga un poquito", "de grasa por encima")]
+         + ["entonces ¿se puede estar | *marcada todo el año?", "*sí", "si llegas ahí", "[comiendo lo suficiente]", "[despacio]", "[y entrenando fuerza]", "¿como en la foto", "de competición?", "*no", "eso sí que tiene", "una | *fecha de salida",
+            "entonces si tienes", "tu regla bien", "duermes bien", "no piensas en comida", "todo el día", "y no te estás muriendo", "de frío", "*vas bien", "pero si perdiste | *todo eso", "créeme que ese abdomen", "te está saliendo | *carísimo",
+            "así que si quieres", "marcar el abdomen", "de forma saludable", "como {lo} {hice} {yo}", "comenta la palabra | *abdomen", "y te paso una", "{guía} {gratuita}", "para que puedas comenzar", "desde ya"])
+R.aclarar_ev(0.34)                                                              # pocos sonidos: si dos caen juntos queda el más importante
