@@ -317,3 +317,156 @@ def medidor(c, x, y, r, k, a=1.0, color=SALVIA):
     if k > 0.01: c.drawArc(o, 180, 180 * lim(k), False, pintura(color, a, g))
     an = math.pi * (1 + k); p = pintura(TEXTO, a, r * 0.085); c.drawLine(x - math.cos(an) * r * 0.10, y - math.sin(an) * r * 0.10, x + math.cos(an) * r * 0.66, y + math.sin(an) * r * 0.66, p)
     c.drawCircle(x, y, r * 0.115, pintura(TEXTO, a))
+
+
+# ================================================================ dibujos del video 8 (abdomen marcado, regla y energía)
+PIEL, PIEL_S, PIEL_L = (232, 196, 168), (205, 160, 128), (190, 140, 108)
+CREMA, LINEA = (241, 243, 235), (226, 231, 219)
+
+
+def _curva(pts):
+    """Path suave (Catmull-Rom) por una lista de puntos."""
+    q = skia.Path(); P = [pts[0]] + list(pts) + [pts[-1]]; q.moveTo(*pts[0])
+    for i in range(1, len(P) - 2):
+        a, b, c, d = P[i - 1], P[i], P[i + 1], P[i + 2]
+        q.cubicTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1])
+    return q
+
+
+def torso(c, x, y, s, marca=1.0, ropa=SALVIA_OSC, a=1.0):
+    """Dibujo plano de un torso sin cara (hombros a cadera), de alto s y centrado; marca 0..1 = abdomen marcado."""
+    c.save(); c.translate(x, y); c.scale(s, s); esp = lambda pts: [(-px, py) for px, py in reversed(pts)]
+    # brazos en jarra: van detrás del cuerpo
+    for m in (-1, 1):
+        q = skia.Path(); q.moveTo(m * 0.262, -0.335); q.cubicTo(m * 0.36, -0.22, m * 0.415, -0.10, m * 0.408, 0.00); q.cubicTo(m * 0.36, 0.12, m * 0.29, 0.20, m * 0.215, 0.255)
+        c.drawPath(q, pintura(PIEL_S, a, 0.118)); c.drawPath(q, pintura(PIEL, a, 0.098))
+    lado = [(0.075, -0.52), (0.080, -0.445), (0.17, -0.405), (0.272, -0.375), (0.268, -0.27), (0.222, -0.17), (0.188, -0.04), (0.166, 0.075), (0.186, 0.19), (0.232, 0.30), (0.252, 0.42), (0.250, 0.52)]
+    cu = _curva(lado); [cu.lineTo(*p) for p in esp(lado)[:1]]; q = _curva(esp(lado)); cu.addPath(q, skia.Path.kExtend_AddPathMode); cu.close(); c.drawPath(cu, pintura(PIEL, a))
+    c.save(); c.clipPath(cu, doAntiAlias=True)
+    for m in (-1, 1): c.drawPath(_curva([(m * 0.27, -0.12), (m * 0.182, 0.02), (m * 0.178, 0.12), (m * 0.25, 0.30)]), pintura(PIEL_S, 0.55 * a, 0.030))      # sombra de la cintura
+    if marca > 0.01:                                               # abdomen: línea media, tres cortes por lado, borde del recto y la V
+        p = pintura(PIEL_L, 0.85 * marca * a, 0.0115); f = pintura(PIEL_L, 0.40 * marca * a, 0.020)
+        c.drawPath(_curva([(0, -0.075), (0.002, 0.03), (0, 0.145)]), p)
+        for i, yy in enumerate((-0.030, 0.040, 0.112)):
+            for m in (-1, 1): c.drawPath(_curva([(m * 0.014, yy + 0.010), (m * 0.050, yy + 0.016), (m * (0.088 - 0.004 * i), yy - 0.004)]), p)
+        for m in (-1, 1):
+            c.drawPath(_curva([(m * 0.094, -0.085), (m * 0.108, 0.01), (m * 0.098, 0.12), (m * 0.078, 0.20)]), f); c.drawPath(_curva([(m * 0.172, 0.150), (m * 0.120, 0.215), (m * 0.074, 0.262)]), p)
+    c.drawOval(skia.Rect.MakeXYWH(-0.009, 0.165, 0.018, 0.026), pintura(PIEL_L, 0.8 * a))
+    t = skia.Path(); t.moveTo(-0.32, -0.255); t.cubicTo(-0.20, -0.275, -0.125, -0.30, -0.098, -0.42); t.lineTo(-0.062, -0.42); t.cubicTo(-0.075, -0.31, -0.03, -0.262, 0, -0.258)      # top deportivo
+    t.cubicTo(0.03, -0.262, 0.075, -0.31, 0.062, -0.42); t.lineTo(0.098, -0.42); t.cubicTo(0.125, -0.30, 0.20, -0.275, 0.32, -0.255); t.lineTo(0.32, -0.125); t.cubicTo(0.16, -0.098, -0.16, -0.098, -0.32, -0.125); t.close(); c.drawPath(t, pintura(ropa, a))
+    c.drawPath(_curva([(-0.30, -0.148), (0, -0.122), (0.30, -0.148)]), pintura(BLANCO, 0.22 * a, 0.012))
+    b = skia.Path(); b.moveTo(-0.32, 0.262); b.cubicTo(-0.14, 0.300, 0.14, 0.300, 0.32, 0.262); b.lineTo(0.32, 0.56); b.lineTo(-0.32, 0.56); b.close(); c.drawPath(b, pintura(ropa, a))
+    c.drawPath(_curva([(-0.30, 0.318), (0, 0.342), (0.30, 0.318)]), pintura(BLANCO, 0.22 * a, 0.012)); c.restore(); c.restore()
+
+
+@lru_cache(maxsize=16)
+def foto_torso(w=400, h=460, marca=1.0, fondo=(214, 224, 200), ropa=SALVIA_OSC):
+    """Imagen «foto» del torso dibujado (para fotos impresas, celdas de calendario, tarjetas)."""
+    buf = np.zeros((h, w, 4), np.uint8); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w, h, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), buf); c = s.getCanvas(); c.clear(rgb(*fondo))
+    c.drawCircle(w * 0.5, h * 0.46, w * 0.40, pintura(BLANCO, 0.35)); torso(c, w * 0.5, h * 0.53, h * 0.92, marca, ropa); s.flushAndSubmit(); s = None
+    return skia.Image.fromarray(cv2.cvtColor(buf, cv2.COLOR_BGRA2RGBA), colorType=skia.kRGBA_8888_ColorType, copy=True)
+
+
+def pildora(c, x, y, txt, tam=36, ok=None, a=1.0, k=1.0, al="centro", color=TEXTO, fondo=TARJETA):
+    """Píldora blanca con texto y, si se pide, ✓/✗ adelante. Devuelve el ancho."""
+    h = tam * 1.95; r = h * 0.30; w = ancho(txt, tam) + h * 0.78 + (2 * r + h * 0.18 if ok is not None else 0); x0 = x - w / 2 if al == "centro" else x if al == "izq" else x - w
+    tarjeta(c, x0, y - h / 2, w, h, h / 2, 0.97 * a, fondo, 0.26 * a, 14, 7); tx = x0 + h * 0.39
+    if ok is not None: signo(c, x0 + h * 0.24 + r, y, r, ok, k); tx = x0 + h * 0.42 + 2 * r
+    texto(c, txt, tx, y + tam * 0.35, tam, "semibold", color, a); return w
+
+
+def tablero(c, x, y, nivel, estados, apar, t=0.0, w=930, h=232, aviso=0.0):
+    """Tablero de auto del cuerpo: medidor de nafta (reservas) + interruptores. estados/apar = {nombre: 0..1}."""
+    n = len(estados); ex = [apar.get(k, 0) for k in estados]; ab = max(ex) if ex else 0; ww = 330 + (w - 330) * suave(ab); tarjeta(c, x - ww / 2, y - h / 2, ww, h, 40)
+    gx = x - ww / 2 + 165; col = tuple(SALVIA[i] + (ROJO[i] - SALVIA[i]) * lim((0.42 - nivel) / 0.25) for i in range(3))
+    medidor(c, gx, y + 34, 92, nivel, color=col); texto(c, "reservas", gx, y + 92, 30, "semibold", GRIS, 1, "centro")
+    if aviso > 0: icono_nafta(c, gx, y - 14, 22, ROJO, aviso)
+    x0 = x - ww / 2 + 345; paso = (w - 345 - 30) / max(n, 1)
+    for i, (k, v) in enumerate(estados.items()):
+        q = apar.get(k, 0)
+        if q <= 0.01: continue
+        px = x0 + paso * (i + 0.5)
+        with puesta(c, px, y, 0.55 + 0.45 * q):
+            interruptor(c, 0, -22, 66, v, lim(q * 2)); cc = tuple(APAGADO[j] + (TEXTO[j] - APAGADO[j]) * (0.35 + 0.65 * lim(v)) for j in range(3)); texto(c, k, 0, 62, 32, "semibold", cc, lim(q * 2), "centro")
+
+
+def icono_nafta(c, x, y, s, color=ROJO, a=1.0):
+    """Surtidor chiquito (testigo de reserva)."""
+    p = pintura(color, a); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 0.62 * s, y - 0.8 * s, 0.95 * s, 1.6 * s), 0.16 * s, 0.16 * s), p)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 0.44 * s, y - 0.60 * s, 0.59 * s, 0.46 * s), 0.08 * s, 0.08 * s), pintura(TARJETA, a))
+    q = skia.Path(); q.moveTo(x + 0.33 * s, y - 0.05 * s); q.lineTo(x + 0.52 * s, y - 0.05 * s); q.lineTo(x + 0.52 * s, y + 0.45 * s); q.cubicTo(x + 0.52 * s, y + 0.70 * s, x + 0.80 * s, y + 0.70 * s, x + 0.80 * s, y + 0.45 * s); q.lineTo(x + 0.80 * s, y - 0.25 * s); q.lineTo(x + 0.55 * s, y - 0.55 * s)
+    c.drawPath(q, pintura(color, a, 0.14 * s))
+
+
+MESES = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+
+
+def calendario(c, x, y, w, fotos, prende=None, titulo=None, a=1.0, ok=None, cel=None):
+    """Año en 12 casillas (2 filas de 6). fotos = {mes 0..11: aparición 0..1} pone la foto del torso; prende = {mes: 0..1} pinta la casilla."""
+    n = 6; sep = 12; m = 26; cw = (w - 2 * m - sep * (n - 1)) / n; ch = cw * 1.22; h = 2 * m + 2 * ch + sep + (46 if titulo else 0); tarjeta(c, x - w / 2, y - h / 2, w, h, 34, 0.97 * a); y0 = y - h / 2 + m
+    if titulo: texto(c, titulo, x, y0 + 24, 30, "semibold", GRIS, a, "centro"); y0 += 46
+    im = foto_torso(200, 200)
+    for i in range(12):
+        cx, cy = x - w / 2 + m + (i % n) * (cw + sep) + cw / 2, y0 + (i // n) * (ch + sep) + ch / 2; q = (prende or {}).get(i, 0); col = tuple(CREMA[j] + (VERDE[j] - CREMA[j]) * lim(q) for j in range(3))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - cw / 2, cy - ch / 2, cw, ch), 14, 14), pintura(col, a)); k = fotos.get(i, 0)
+        if k > 0.01:
+            lado = cw - 14; yy = cy - ch / 2 + 7 + lado / 2 * 0.92
+            with puesta(c, cx, yy, 0.4 + 0.6 * k): foto(c, im, -lado / 2, -lado / 2 * 0.92, lado, lado * 0.92, 10, lim(k * 2) * a)
+        texto(c, MESES[i], cx, cy + ch / 2 - 11, 24, "semibold", TEXTO if (k > 0.5 or q > 0.5) else GRIS, a, "centro")
+    return h
+
+
+def hoja_estudio(c, x, y, w, h, titulo, renglones=5, a=1.0, giro=0.0):
+    """Hoja de un estudio: título y renglones grises."""
+    with puesta(c, x, y, 1, giro):
+        tarjeta(c, -w / 2, -h / 2, w, h, 16, a, (253, 253, 250), 0.32, 16, 9); texto(c, titulo, -w / 2 + 26, -h / 2 + 54, 34, "bold", SALVIA_OSC, a)
+        for i in range(renglones):
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2 + 26, -h / 2 + 82 + i * 27, (w - 52) * (1.0, 0.92, 0.97, 0.88, 0.6, 0.9, 0.7)[i % 7], 10), 5, 5), pintura((214, 219, 208), a))
+
+
+def medio(c, x, y, r, a=1.0):
+    """Círculo «en parte»: medio lleno."""
+    c.drawCircle(x, y, r, pintura(BLANCO, a)); o = skia.Rect.MakeLTRB(x - r * 0.80, y - r * 0.80, x + r * 0.80, y + r * 0.80); c.drawArc(o, 90, 180, True, pintura(SALVIA, a)); c.drawCircle(x, y, r * 0.80, pintura(SALVIA, a, r * 0.16))
+
+
+def tarjeta_estudio(c, x, y, w, chico, titulo, sub, a=1.0):
+    """Encabezado de estudio (rótulo chico verde, título, autores) alineado a la izquierda. Devuelve el alto."""
+    ls = partir(titulo, 40, w - 72, "bold"); h = 74 + 48 * len(ls) + 54; tarjeta(c, x - w / 2, y - h / 2, w, h, 32, 0.97 * a); x0 = x - w / 2 + 36; y0 = y - h / 2
+    texto(c, chico, x0, y0 + 50, 26, "bold", SALVIA, a, track=0.02)
+    for i, l in enumerate(ls): texto(c, l, x0, y0 + 98 + 48 * i, 40, "bold", TEXTO, a)
+    texto(c, sub, x0, y0 + 98 + 48 * len(ls), 27, "light", GRIS, a, track=-0.01); return h
+
+
+def barra_comentario(c, x, y, w, avatar, txt, cursor=True, a=1.0, activo=1.0):
+    """Caja de comentario de Instagram con la foto de perfil y el texto que se va escribiendo."""
+    h = 104; tarjeta(c, x - w / 2, y - h / 2, w, h, h / 2, 0.98 * a); r = 36; ax = x - w / 2 + 16 + r
+    c.save(); q = skia.Path(); q.addCircle(ax, y, r); c.clipPath(q, doAntiAlias=True); foto(c, avatar, ax - r, y - r, 2 * r, 2 * r, 0, a); c.restore(); tx = ax + r + 24
+    an = texto(c, txt, tx, y + 15, 42, "semibold", TEXTO, a) if txt else texto(c, "Añade un comentario…", tx, y + 13, 34, "light", GRIS, a, track=-0.01) * 0
+    if cursor: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(tx + an + 5, y - 22, 4, 44), 2, 2), pintura(SALVIA, a))
+    texto(c, "Publicar", x + w / 2 - 40, y + 12, 34, "bold", tuple(APAGADO[i] + (SALVIA[i] - APAGADO[i]) * activo for i in range(3)), a, "der")
+
+
+def lista(c, x, y, w, filas, titulo=None, alto=74, tam=38, a=1.0, total=None, recibo=0.0):
+    """Lista con ✓/✗ al final de cada renglón. filas = [(texto, aparición 0..1, estado None/True/False, k del trazo, giro del signo 0..1)].
+    recibo 0..1 = el borde de abajo se vuelve ticket y aparece el total = (texto izq, texto der, aparición)."""
+    m = 40; h = m * 0.9 * 2 + (56 if titulo else 0) + alto * len(filas) + (92 * recibo if total else 0); y0 = y - h / 2; x0 = x - w / 2
+    q = skia.Path(); r = 30; q.moveTo(x0, y0 + r); q.quadTo(x0, y0, x0 + r, y0); q.lineTo(x0 + w - r, y0); q.quadTo(x0 + w, y0, x0 + w, y0 + r)
+    if recibo > 0.02:                                                  # dientes del ticket
+        n = 18; dw = w / n; d = 16 * recibo; q.lineTo(x0 + w, y0 + h - d)
+        for i in range(n): q.lineTo(x0 + w - dw * (i + 0.5), y0 + h); q.lineTo(x0 + w - dw * (i + 1), y0 + h - d)
+    else: q.lineTo(x0 + w, y0 + h - r); q.quadTo(x0 + w, y0 + h, x0 + w - r, y0 + h); q.lineTo(x0 + r, y0 + h); q.quadTo(x0, y0 + h, x0, y0 + h - r)
+    q.close(); p = skia.Paint(AntiAlias=True, Color4f=rgb(10, 14, 8, 0.30 * a)); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)); c.save(); c.translate(0, 12); c.drawPath(q, p); c.restore(); c.drawPath(q, pintura(TARJETA, 0.97 * a))
+    yy = y0 + m * 0.9
+    if titulo: texto(c, titulo, x0 + m, yy + 30, 30, "semibold", GRIS, a); yy += 56
+    for i, (tx, ap, est, k, gi) in enumerate(filas):
+        cy = yy + alto * (i + 0.5)
+        if i: c.drawLine(x0 + m, yy + alto * i, x0 + w - m, yy + alto * i, pintura(LINEA, a * lim(ap * 2), 2))
+        if ap > 0.01: texto(c, tx, x0 + m + 16 * (1 - ap), cy + tam * 0.35, tam, "semibold", TEXTO, lim(ap) * a)
+        if est is not None:
+            with puesta(c, x0 + w - m - 24, cy, max(abs(math.cos(math.pi * gi)), 0.04), 0, 1.0): signo(c, 0, 0, 25, est, k)
+    if total and recibo > 0.02:
+        ty = yy + alto * len(filas); d = pintura(GRIS, a * recibo, 3); d.setPathEffect(skia.DashPathEffect.Make([10, 10], 0)); c.drawLine(x0 + m, ty + 6, x0 + w - m, ty + 6, d)
+        if total[2] > 0.01:
+            texto(c, total[0], x0 + m, ty + 66, 40, "bold", TEXTO, a * lim(total[2] * 2)); s = 1.35 - 0.35 * lim(total[2])
+            with puesta(c, x0 + w - m, ty + 66, s): texto(c, total[1], 0, 0, 46, "bold", ROJO, a * lim(total[2] * 2), "der")
+    return h

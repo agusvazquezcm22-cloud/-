@@ -12,7 +12,12 @@ MAPA = {"clave":  ("Magnetic_Button_10.wav",      -10.0, 0.0),    # clic de 17 m
         "seguir": ("Button_Cursor_Select_5.wav",  -11.0, 0.0),    # entra la tarjeta Seguir
         "toque":  ("Magnetic_Button_7.wav",       -10.0, 0.0),    # toque del botón Seguir
         "pop":    ("qlaunch_0D.wav",              -20.0, 0.0),    # pop suave de 55 ms: entra una etiqueta de producto
-        "barrido": ("Deep_Mini_Whoosh_11.wav",    -17.0, 0.45)}   # whoosh del barrido entre tomas (pico en el centro)
+        "barrido": ("Deep_Mini_Whoosh_11.wav",    -17.0, 0.45),   # whoosh del barrido entre tomas (pico en el centro)
+        "interruptor": ("Mini_list_one_shot.wav", -17.0, 0.0),    # (video 8) tic seco del interruptor que se prende o se apaga
+        "camara": ("shutter.wav",                 -20.0, 0.0),    # (video 8) obturador: aparece una foto
+        "papel":  ("small_page.wav",              -24.0, 0.05),   # (video 8) hoja o foto que se apoya
+        "aire":   ("whoosh_light_short.wav",      -21.0, 0.21),   # (video 8) aire corto: entra o sale una tarjeta grande
+        "rotulador": ("boligrafo.wav",            -27.0, 0.0)}    # (video 8) trazo de rotulador; usar "dur" (s) y "desde" (s)
 def sfx(path, pico):
     w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     a = np.abs(x); act = np.nonzero(a > 0.03 * a.max())[0]; x = x[max(act[0] - 48, 0):]          # sin silencio inicial
@@ -28,6 +33,9 @@ def main():
         arch, pico, adel = MAPA[e["tipo"]]
         pico = niveles.get(e["tipo"], pico)
         s = cache.setdefault(e["tipo"], sfx(f"{carpeta}/{arch}", pico))
+        if "desde" in e: s = s[int(e["desde"] * SR):]
+        if "dur" in e:                                                                       # recorta el efecto al largo del gesto
+            s = s[:int(e["dur"] * SR)].copy(); n = min(len(s), int(0.05 * SR)); s[-n:] *= np.linspace(1, 0, n); s[:240] *= np.linspace(0, 1, min(240, len(s)))
         i = max(int(round((e["f"] / fps - adel) * SR)), 0); j = min(i + len(s), len(mix))
         if j > i: mix[i:j] += s[:j - i, None]
     mix = np.clip(mix, -0.89, 0.89)                                                          # tope en -1 dBFS

@@ -243,7 +243,13 @@ class Toma:
         """(imagen 1080x1920, ventana, t del crudo) del cuadro de salida f."""
         t = f / FPS; ts = self.reloj(t)
         if self.lector is None: self._abrir(f)
-        fr = self.lector.get(ts); v = ventana(*self.cam(t)); n = 1
+        vel = (self.reloj(t + 0.5 / FPS) - self.reloj(t - 0.5 / FPS)) * FPS; v = ventana(*self.cam(t)); n = 1
+        if self.ob and vel > 1.4:                                  # cámara rápida: junta varios cuadros del crudo, como un obturador real
+            m = int(min(6, np.ceil(vel * self.ob * self.fps_dec / FPS))); ac = None
+            for i in range(m):
+                q = self.lector.get(ts + (i / max(m - 1, 1) - 0.5) * self.ob * vel / FPS).astype(np.float32); ac = q if ac is None else cv2.add(ac, q)
+            fr = (ac / m + 0.5).astype(np.uint8)
+        else: fr = self.lector.get(ts)
         if self.ob:
             h = self.ob / 2 / FPS; e = ((0, 0), (RW, RH)); esq = lambda q: [a_salida((x, y), ventana(*self.cam(q)), self.giro(q)) for x, y in ((v[0], v[1]), (v[0] + v[2], v[1]), (v[0], v[1] + v[3]), (v[0] + v[2], v[1] + v[3]))]
             d = np.linalg.norm(np.float64(esq(t + h)) - np.float64(esq(t - h)), axis=1).max(); n = int(min(15, np.ceil(d / 5) + 1)) if d > 5 else 1

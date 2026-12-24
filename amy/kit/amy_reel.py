@@ -1,0 +1,221 @@
+"""Motor de montaje por escenas para los reels de Amy (desde el video 8).
+
+Un video = voz ya montada (medir/voz_crudos.py) + tomas (crudo, reloj, cámara) + gráficos con tiempo + subtítulos.
+El script de cada video solo define eso; acá está lo común: buscar palabras, componer un cuadro, revisar (hojas de
+contacto, choques con la cara y con la interfaz de Instagram), renderizar en paralelo y mezclar el sonido.
+
+  R = Reel(datos, raw, fondos=..., modelo=..., fu=...)
+  R.toma(clip, t0, t1, camara, reloj=..., nombre=...)     # imagen
+  R.graf(t0, t1, dibujar, atras=False, par=0.0)           # dibujar(c, t) sobre un lienzo Skia de 1080x1920
+  R.frases([...]); R.ev(t, "clave")                        # subtítulos y sonidos
+  R.main(sys.argv)"""
+import os, sys, json, math, subprocess, unicodedata, numpy as np, cv2
+import amy_audio as A, amy_camara as C, amy_dinamico as D, amy_escena as E, amy_seguir as CARD
+
+W, H, FPS = 1080, 1920, 30
+XF = 0.03
+fr = lambda t: int(round(t * FPS))
+
+
+def norm(w):
+    w = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn"); return "".join(c for c in w if c.isalnum() or c == "%")
+
+
+class Voz:
+    """Palabras y piezas de la voz montada (palabras.json)."""
+
+    def __init__(self, ruta):
+        d = json.load(open(ruta)); self.pal, self.pz, self.dur = d["palabras"], d["piezas"], d["dur"]
+
+    def _b(self, w, e, n):
+        ws = [q for q in self.pal if norm(q["w"]) == norm(w) and (e is None or q["esc"] == e)]
+        if not ws: raise KeyError((w, e))
+        return ws[n - 1] if n > 0 else ws[n]
+
+    def t(self, w, e=None, n=1): return self._b(w, e, n)["s"]
+    def fin(self, w, e=None, n=1): return self._b(w, e, n)["e"]
+    def corte(self, e): return next(p["t0"] for p in self.pz if p["e"] == e) + XF / 2          # mitad del fundido de la voz
+    def pieza(self, e, n): return [p for p in self.pz if p["e"] == e][n]
+
+    def reloj(self, e, desde=0, hasta=None, holgura=0.05):
+        """Reloj de imagen de las piezas [desde:hasta) de la escena e (mismo crudo), con las pausas comprimidas sin salto."""
+        ps = [p for p in self.pz if p["e"] == e][desde:hasta]; return C.reloj_bloques([(p["t0"], p["t1"], p["src0"], p["m0"], p["m1"]) for p in ps], holgura)
+
+
+class Caras:
+    """Pistas de cara (medir/caras.py): puntos del crudo suavizados para la cámara y caja sin suavizar para el control."""
+
+    def __init__(self, ruta):
+        self.d = {k.split(".")[0]: v for k, v in json.load(open(ruta)).items()}
+
+    def ojos(self, clip, s=9): v = self.d[clip]; return C.Pista(v["t0"], v["fps"], np.float64(v["cara"])[:, :2]).suave(s)
+
+    def caja(self, clip, ts):
+        """(x0, y0, x1, y1) de la cara en el crudo (frente a mentón) y puntaje, o None."""
+        v = self.d.get(clip)
+        if v is None: return None
+        i = int(np.clip(round((ts - v["t0"]) * v["fps"]), 0, len(v["cara"]) - 1)); ex, ey, mx, my, fx, fy, p = v["cara"][i][:7]
+        h = math.hypot(mx - fx, my - fy); cx = (ex + mx + fx) / 3; return cx - 0.44 * h, min(fy, my) - 0.10 * h, cx + 0.44 * h, max(fy, my) + 0.03 * h
+
+
+class X:
+    """Estado del cuadro que se está dibujando (lo reciben los gráficos que piden `ctx`)."""
+
+
+class Reel:
+    def __init__(self, voz, caras, raw, fu, fondos=None, modelo=None, mano=2.2):
+        self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano
+        self.T, self.G, self.EV, self.TR = [], [], [], []; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []
+
+    # ------------------------------------------------------------ definición
+    def ruta(self, clip): return next(f"{self.raw}/{f}" for f in sorted(os.listdir(self.raw)) if f.split(".")[0] == clip and not f.endswith(".tmp"))
+
+    def toma(self, clip, t0, t1, kf, reloj, nombre=None, mano=None, fps_dec=60, margen=(0, 0), obturador=0.6, lut=None):
+        j = len(self.T); f0, f1 = fr(t0), min(fr(t1), self.NF); cam = C.Camara(kf, self.mano if mano is None else mano, semilla=j + 1)
+        src = self.ruta(clip); fd = 30 if C.info(src)[0] < 1 else fps_dec
+        self.T.append(C.Toma(src, f0, f1, reloj, cam, nombre or clip, fd, margen, obturador, lut)); self.T[-1].clip = clip; return j
+
+    def ojos(self, clip, reloj, t0, t1, mezcla=0.8, s=9):
+        """Ancla de cámara en los ojos entre t0 y t1 (salida); con mezcla<1 acompaña sin perseguir (el resto queda en el
+        punto medio de su recorrido en ese tramo)."""
+        p = self.caras.ojos(clip, s); m = np.median([p(reloj(t)) for t in np.arange(t0, t1, 0.1)], axis=0); return C.en_salida(p, reloj, mezcla, tuple(m))
+
+    def graf(self, t0, t1, fn, atras=False, par=0.0, ref=None, mov=None, ctx=False, z=0):
+        """fn(c, t) dibuja en un lienzo; atras = pasa por detrás de Amy; par 0..1 = cuánto acompaña a la cámara respecto del
+        instante ref (0 pegado al vidrio, 1 pegado a la pared); mov = intervalos con desenfoque de movimiento."""
+        self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z))
+
+    def ev(self, t, tipo, **k): self.EV.append(dict(t=t, tipo=tipo, **k))
+
+    def transicion(self, f0, n, a, b, fn): self.TR.append((f0, n, a, b, fn))
+
+    # ------------------------------------------------------------ subtítulos
+    def frases(self, l):
+        """Cada ítem: "a | *b" (frase blanca y clave), * con clic, ~ sin clic, {palabra} verde, [palabras] = no se escriben
+        (ya están en un gráfico). También (texto, {"base":, "base_clave":, "hasta":}) para moverla o acortarla."""
+        pal = self.v.pal; cur = 0; bl = []
+        for it in l:
+            s, op = it if isinstance(it, tuple) else (it, {})
+            if s.startswith("["):
+                ws = s.strip("[]").split()
+                for w in ws: assert norm(w) == norm(pal[cur]["w"]), (w, pal[cur]["w"]); cur += 1
+                bl.append((pal[cur - len(ws)]["s"], pal[cur - 1]["e"], None, None, op)); continue
+            blanco, clave = [q.strip() for q in s.split("|")] if "|" in s else ((None, s) if s[0] in "*~" else (s, None)); b = []
+            for tok in (blanco or "").split():
+                v = tok.startswith("{"); txt = tok.strip("{}"); w = pal[cur]; assert norm(txt) == norm(w["w"]), (txt, w["w"], cur); cur += 1; b.append((txt, w["s"], v))
+            k = None
+            if clave:
+                txt = clave[1:]; ws = []
+                for tok in txt.split(): w = pal[cur]; assert norm(tok) == norm(w["w"]), (tok, w["w"], cur); cur += 1; ws.append(w)
+                k = (txt, ws[0]["s"], ws[-1]["e"], clave[0] == "*")
+            bl.append(((b[0][1] if b else k[1]) - 1 / FPS, k[2] if k else pal[cur - 1]["e"], b, k, op))
+        assert cur == len(pal), (cur, len(pal), pal[cur]["w"] if cur < len(pal) else None)
+        for i, (ini, fin, b, k, op) in enumerate(bl):
+            if b is None: continue
+            sig = bl[i + 1][0] if i + 1 < len(bl) else self.v.dur; t1 = op.get("hasta") or (min(sig, fin + 0.55) if i + 1 < len(bl) else self.v.dur); base = op.get("base", D.Y_LINEA)
+            if b:
+                an = self.SUB.linea(ini, t1, b, base)
+                if an > 960: print("¡frase ancha!", [p for p, _, _ in b], round(an))
+            if k: self.SUB.clave(k[1] - 1 / FPS, t1, k[0], base=op.get("base_clave", (base + D.Y_CLAVE - D.Y_LINEA) if b else base + D.Y_CLAVE_SOLA - D.Y_LINEA), clic=k[3], sola=not b)
+        self.EV += [dict(t=t, tipo=tp) for t, tp in self.SUB.eventos]
+
+    # ------------------------------------------------------------ composición
+    def toma_de(self, f): return next((j for j, tm in enumerate(self.T) if tm.f0 <= f < tm.f1), len(self.T) - 1)
+
+    def vista(self, j, t): tm = self.T[j]; return C.ventana(*tm.cam(t)), tm.giro(t), tm.reloj(t)
+
+    def _persona(self, clip):
+        if clip not in self._per:
+            import amy_persona as P
+            if self._red is None: self._red = P.Red(self.modelo, 1)
+            f = f"{self.fondos}/{clip}"; self._per[clip] = P.Persona(self._red, f if os.path.exists(f + ".png") else None)
+        return self._per[clip]
+
+    def _cuadro(self, j, f, suelto):
+        tm = self.T[j]
+        if not suelto: return tm.cuadro(f)
+        q = C.Toma(tm.src, f, f + 1, tm.reloj, tm.cam, tm.nombre, tm.fps_dec, (0, 0), tm.ob, tm.lut); r = q.cuadro(f); q.cerrar(); return r
+
+    def componer(self, f, suelto=False, graficos=True):
+        t = f / FPS; tr = next((q for q in self.TR if q[0] <= f < q[0] + q[1]), None); j = self.toma_de(f)
+        if tr: a, _, _ = self._cuadro(tr[2], f, suelto); b, _, _ = self._cuadro(tr[3], f, suelto); img = tr[4](a, b, (f - tr[0] + 0.5) / tr[1]); v = self.vista(j, t)[0]
+        else: img, v, _ = self._cuadro(j, f, suelto)
+        if not graficos: return img, j
+        img = np.ascontiguousarray(img).copy(); act = sorted([g for g in self.G if g["t0"] - 0.02 <= t < g["t1"]], key=lambda g: g["z"]); m = None
+        if any(g["atras"] for g in act): m = self._persona(self.T[j].clip)(img, v, self.T[j].giro(t))
+        x = X(); x.img, x.f, x.t, x.j, x.v, x.g, x.m, x.R = img, f, t, j, v, self.T[j].giro(t), m, self; x.limpio = img
+        for g in act: self._graf(x, g, t)
+        self.SUB.dibujar(img, t); return img, j
+
+    def _graf(self, x, g, t):
+        fn = g["fn"]
+        if g["ctx"]: fn(x, t); return
+        if g["par"] > 0:
+            tm = self.T[x.j]; vr = C.ventana(*tm.cam(min(max(g["ref"], tm.f0 / FPS), (tm.f1 - 1) / FPS))); q = g["par"]; fn0 = fn
+            def fn(c, ti):
+                v = C.ventana(*tm.cam(ti)); S = vr[2] / v[2]; k = W / v[2]; Tx, Ty = (vr[0] - v[0]) * k, (vr[1] - v[1]) * k; c.save(); c.translate(Tx * q, Ty * q); c.scale(1 + (S - 1) * q, 1 + (S - 1) * q); fn0(c, ti); c.restore()
+        if any(a <= t <= b for a, b in g["mov"]): E.capa_movida(x.img, fn, t, x.m if g["atras"] else None, 5, 0.6)
+        else:
+            with E.Capa(x.img, x.m if g["atras"] else None) as c: fn(c, t)
+
+    # ------------------------------------------------------------ control
+    def cara_salida(self, j, t):
+        v, g, ts = self.vista(j, t); c = self.caras.caja(self.T[j].clip, ts)
+        if c is None: return None
+        p = [C.a_salida(q, v, g) for q in ((c[0], c[1]), (c[2], c[1]), (c[0], c[3]), (c[2], c[3]))]; return min(q[0] for q in p), min(q[1] for q in p), max(q[0] for q in p), max(q[1] for q in p)
+
+    def control(self, libre=()):
+        """Cara contra subtítulos y gráficos, y gráficos fuera de la zona segura (cada 2 cuadros). libre = [(t0, t1)] sin revisar."""
+        malos = []
+        for f in range(0, self.NF, 2):
+            t = f / FPS; j = self.toma_de(f); cj = self.cara_salida(j, t)
+            if cj is None or any(a <= t <= b for a, b in libre): continue
+            for (a, b, c, d) in self.SUB.caja(t):
+                if cj[3] > b and cj[1] < d and cj[2] > a and cj[0] < c: malos.append((round(t, 2), "subtítulo", [round(q) for q in cj])); break
+            for g in self.G:
+                if g["ctx"] or not g["t0"] + 0.12 <= t < g["t1"] - 0.15: continue
+                im = np.zeros((H, W, 3), np.uint8); x = X(); x.img, x.j, x.m, x.t = im, j, None, t; s = g["mov"]; g["mov"] = []; self._graf(x, g, t); g["mov"] = s; o = im.max(2) > 90
+                x0, y0, x1, y1 = [int(np.clip(q, 0, l)) for q, l in zip(cj, (W, H, W, H))]
+                if not g["atras"] and x1 > x0 and y1 > y0 and o[y0:y1, x0:x1].mean() > 0.02: malos.append((round(t, 2), "gráfico en la cara", [round(q) for q in cj], round(float(o[y0:y1, x0:x1].mean()), 2)))
+                if o[:170].mean() > 0.002 or o[1610:].mean() > 0.002 or o[:, :24].mean() > 0.002 or o[:, -24:].mean() > 0.002: malos.append((round(t, 2), "gráfico fuera de zona segura", round(g["t0"], 2)))
+        return malos
+
+    def hoja(self, ts, salida, cols=8, alto=480, guias=True, suelto=True):
+        an = alto * 9 // 16; ims = []
+        for t in ts:
+            f = min(max(fr(t), 0), self.NF - 1); img, j = self.componer(f, suelto)
+            if guias:
+                cj = self.cara_salida(j, f / FPS)
+                if cj: cv2.rectangle(img, (int(cj[0]), int(cj[1])), (int(cj[2]), int(cj[3])), (0, 0, 255), 2)
+                cv2.putText(img, "%.2f %s" % (f / FPS, self.T[j].nombre), (20, 70), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (0, 0, 255), 4)
+            ims.append(cv2.resize(img, (an, alto), interpolation=cv2.INTER_AREA))
+        while len(ims) % cols: ims.append(np.zeros_like(ims[0]))
+        cv2.imwrite(salida, np.vstack([np.hstack(ims[i:i + cols]) for i in range(0, len(ims), cols)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+    # ------------------------------------------------------------ salida
+    def tramo(self, a, b, salida, crf=14, preset="medium", escala=1):
+        ow, oh = W // escala, H // escala
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{ow}x{oh}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-threads", "2",
+                                "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", salida], stdin=subprocess.PIPE)
+        for tm in self.T:
+            if tm.f0 < a < tm.f1: tm.rango = (a, tm.rango[1])
+        for f in range(a, b):
+            img, _ = self.componer(f); enc.stdin.write((img if escala == 1 else cv2.resize(img, (ow, oh), interpolation=cv2.INTER_AREA)).tobytes())
+            for tm in self.T:
+                if tm.lector and f >= tm.rango[1] - 1: tm.cerrar()
+            if f % 60 == 0: print(f"{f - a}/{b - a}", flush=True)
+        enc.stdin.close(); enc.wait(); [tm.cerrar() for tm in self.T]
+
+    def cortes_paralelo(self, n):
+        """Límites de n tramos parejos, siempre en un corte de toma que no caiga dentro de una transición."""
+        lim = [tm.f0 for tm in self.T if not any(q[0] < tm.f0 < q[0] + q[1] for q in self.TR)]; out = [0]
+        for i in range(1, n): q = min(lim, key=lambda f: abs(f - self.NF * i / n)); out += [q] if q > out[-1] else []
+        return out + [self.NF]
+
+    def mezclar(self, base, voz, sfx, kit, salida, trabajo, niveles):
+        """Voz (compresión suave, -14 LUFS) + efectos sobre el video base."""
+        vc = A.leer(voz, af="highpass=f=75,acompressor=threshold=-24dB:ratio=2:attack=15:release=180:makeup=2"); n = int(self.NF / FPS * A.SR); mez = np.zeros(n, np.float32); mez[:min(n, len(vc))] = vc[:n]
+        A.guardar(f"{trabajo}/mezcla.wav", mez); A.loudnorm(f"{trabajo}/mezcla.wav", f"{trabajo}/mezcla_norm.wav", I=-14, TP=-1.5)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", f"{trabajo}/mezcla_norm.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-ac", "2", "-c:a", "pcm_s16le", "-shortest", f"{trabajo}/basea.mov"], check=True)
+        ev = sorted([dict({k: v for k, v in e.items() if k != "t"}, f=fr(e["t"])) for e in self.EV], key=lambda e: e["f"]); json.dump({"fps": FPS, "eventos": ev, "niveles": niveles}, open(f"{trabajo}/eventos.json", "w"))
+        subprocess.run([sys.executable, "-I", f"{kit}/amy_sonidos.py", f"{trabajo}/basea.mov", f"{trabajo}/eventos.json", sfx, salida], check=True)
