@@ -506,16 +506,24 @@ class Panel:
     va, lo nuevo entra desde abajo. items = [(t0, dibujar(c, t, a), [(t_alto, alto), ...])] en orden; dibuja con el origen en el centro
     de arriba del panel (y = 0 es el borde superior). Sale de `de` (por ejemplo la pantalla de la notebook) y se va hacia `lado`."""
 
-    def __init__(self, x, y, w, t1, items, de=(880, 1420), lado=1, r=38, giro=5.0):
-        self.x, self.y, self.w, self.t0, self.t1, self.items, self.de, self.lado, self.r, self.g = x, y, w, items[0][0], t1, items, de, lado, r, giro
-        self.al = [q for it in items for q in it[2]]; self.mov = [(self.t0, self.t0 + 0.34), (t1, t1 + 0.22)]
+    def __init__(self, x, y, w, t1, items, de=(880, 1420), lado=1, r=38, giro=5.0, pasos=()):
+        """pasos = [(t, x, y, escala)]: la tarjeta se muda y crece en pleno plano (por ejemplo cuando la cámara se abre)."""
+        self.x, self.y, self.w, self.t0, self.t1, self.items, self.de, self.lado, self.r, self.g, self.pasos = x, y, w, items[0][0], t1, items, de, lado, r, giro, list(pasos)
+        self.al = [q for it in items for q in it[2]]; self.mov = [(self.t0, self.t0 + 0.34), (t1, t1 + 0.22)] + [(q[0], q[0] + 0.34) for q in self.pasos]
+
+    def lugar(self, t):
+        p = (self.x, self.y, 1.0); out = list(p)
+        for q in self.pasos:
+            k = resorte(t - q[0], 2.1, 0.74); out = [o + (b - a) * k for o, a, b in zip(out, p, q[1:])]; p = q[1:]
+        return out
 
     def alto(self, t): return self.al[0][1] + sum((b[1] - a[1]) * resorte(t - b[0], 2.3, 0.72) for a, b in zip(self.al, self.al[1:]))
 
     def __call__(self, c, t):
         e = resorte(t - self.t0, 2.1, 0.70); k = acelera((t - self.t1) / 0.22); h = self.alto(t)
         if e <= 0.01: return
-        with puesta(c, self.de[0] + (self.x - self.de[0]) * e + self.lado * 640 * k, self.de[1] + (self.y - self.de[1]) * e, 0.12 + 0.88 * e, self.g * (1 - e) * self.lado + 6 * k * self.lado):
+        x, y, z = self.lugar(t); fuera = max(640, 1080 - x + self.w * z / 2 + 40) if self.lado > 0 else max(640, x + self.w * z / 2 + 40)
+        with puesta(c, self.de[0] + (x - self.de[0]) * e + self.lado * fuera * k, self.de[1] + (y - self.de[1]) * e, (0.12 + 0.88 * e) * z, self.g * (1 - e) * self.lado + 6 * k * self.lado):
             tarjeta(c, -self.w / 2, -h / 2, self.w, h, self.r); c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-self.w / 2, -h / 2, self.w, h), self.r, self.r), doAntiAlias=True); c.translate(0, -h / 2)
             for i, (t0, fn, _) in enumerate(self.items):
                 fin = self.items[i + 1][0] if i + 1 < len(self.items) else 1e9; qi = 1.0 if i == 0 else lim((t - t0 - 0.05) / 0.16); qo = lim((t - fin) / 0.11)

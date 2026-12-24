@@ -128,10 +128,10 @@ def g_hojas(c, t):                                                          # lo
 R.graf(tEs - 0.06, c3, g_hojas, atras=True, par=0.0, mov=[(tEs - 0.06, c3)]); R.ev(tEs + 0.06, "papel", dur=0.5); R.ev(c3, "barrido")
 
 # ================================================================ E3 y E4 · el tablero: reservas llenas, todo encendido / escasez, se apaga
-r05 = V.reloj("E3"); c4, c5 = CO["E4"], CO["E5"]; o05 = R.ojos("3005DE41", r05, c3, c4, 0.75); tG, tEn, tEnc, tTr = T("gasolina", "E3"), T("entonces", "E3"), T("encendido", "E3"), T("tranquilo", "E3")
+r05 = V.reloj("E3"); c4, c5 = CO["E4"], CO["E5"]; o05 = R.ojos("3005DE41", r05, c3, c4, 0.75); tG, tEn, tEnc, tCb, tHy = T("gasolina", "E3"), T("entonces", "E3"), T("encendido", "E3"), T("cerebro", "E3"), T("hay", "E3")   # en «tu cerebro» se señala la cabeza
 tFe = T("algo", "E3"); PAS = np.stack([255 * (np.arange(256) / 255) ** g for g in (0.86, 0.95, 1.13)], 1).round().astype(np.uint8)      # luz del pasillo: menos naranja
 R.toma("3005DE41", c3, c4, [(c3, 1.40, o05, (540, 735), "suave"), (c3 + 0.38, 1.06, o05, (540, 735), "golpe"), (tFe - 0.05, 1.08, o05, (540, 735), "lineal"), (tFe + 0.25, 1.24, o05, (540, 760), "golpe"), (tG - 0.12, 1.27, o05, (540, 760), "lineal"),
-                            (tG + 0.38, 1.00, o05, (540, 900), "golpe"), (tEn, 1.02, o05, (540, 900), "lineal"), (tTr - 0.05, 1.03, o05, (540, 900), "lineal"), (tTr + 0.26, 1.08, o05, (540, 900), "golpe"), (tEnc - 0.35, 1.09, o05, (540, 900), "lineal"), (tEnc - 0.03, 1.01, o05, (540, 900), "suave"), (tEnc + 0.28, 1.08, o05, (540, 900), "golpe"), (c4, 1.10, o05, (540, 900), "lineal")], r05, mano=1.0, lut=PAS)
+                            (tG + 0.38, 1.00, o05, (540, 900), "golpe"), (tEn, 1.02, o05, (540, 900), "lineal"), (tCb - 0.17, 1.04, o05, (540, 900), "lineal"), (tCb + 0.10, 1.27, o05, (540, 745), "golpe"), (tHy - 0.10, 1.32, o05, (540, 745), "lineal"), (tHy + 0.20, 1.01, o05, (540, 900), "golpe"), (tEnc - 0.35, 1.05, o05, (540, 900), "lineal"), (tEnc - 0.03, 1.01, o05, (540, 900), "suave"), (tEnc + 0.28, 1.08, o05, (540, 900), "golpe"), (c4, 1.10, o05, (540, 900), "lineal")], r05, mano=1.0, lut=PAS)
 b51 = V.reloj("E4"); tW = V.fin("peligroso", "E4") - 0.02; sW = b51(tW)                                              # al final camina hasta tapar el lente
 r51 = lambda t: b51(t) if t <= tW else float(np.interp(t, [tW, tW + 0.10, c5 + 0.04], [sW, 18.45, 20.44]))
 o51 = R.ojos("IMG_4751", b51, c4, tW, 0.8); tS, tEm, tEsc, tAp, tRe, tPq, tPl = T("súper", "E4"), T("entrenas", "E4"), T("escasez", "E4"), T("apaga", "E4"), T("regla", "E4"), T("porque", "E4"), T("peligroso", "E4")
@@ -147,10 +147,11 @@ def g_tablero(c, t):
     for n, t0 in ON.items(): est[n] = res(t - t0 + 0.02, 3.4, 0.68) - (res(t - OFF[n], 3.4, 0.68) if n in OFF else 0); ap[n] = res(t - t0 + 0.16, 2.8, 0.70)
     av = (0.5 + 0.5 * math.cos(2 * math.pi * 1.6 * (t - tEsc))) ** 0.6 if t > tEsc else 0; e = res(t - tG + 0.06, 2.4, 0.66); k = sal(t, tTx, 0.2)
     if t > tEsc: e += 0.02 * math.sin(2 * math.pi * 9 * (t - tEsc)) * math.exp(-6 * (t - tEsc))
-    with E.puesta(c, 540, 312 - 260 * (1 - min(e, 1)) - 560 * k, 0.7 + 0.3 * e): E.tablero(c, 0, 0, lim(niv), est, ap, t, aviso=av)
+    g = 470 * suave((t - tCb + 0.22) / 0.22) * (1 - res(t - tHy + 0.04, 2.3, 0.70))                                       # se guarda durante el primer plano
+    with E.puesta(c, 540, 312 - 260 * (1 - min(e, 1)) - 560 * k - g, 0.7 + 0.3 * e): E.tablero(c, 0, 0, lim(niv), est, ap, t, aviso=av)
 
 
-R.graf(tG - 0.06, tTx + 0.2, g_tablero, atras=True)
+R.graf(tG - 0.06, tTx + 0.2, g_tablero, atras=True, mov=[(tG - 0.06, tG + 0.30), (tCb - 0.22, tCb + 0.02), (tHy - 0.04, tHy + 0.28), (tTx, tTx + 0.2)])
 
 
 def g_oscuro(x, t):                                                         # «apaga»: se baja la luz de la cocina, ella queda iluminada
@@ -164,10 +165,16 @@ R.graf(tAp - 0.02, tPq + 0.32, g_oscuro, atras=True, ctx=True, z=-1)
 # ================================================================ E5 · el estudio de Finlandia (columna que sale de la notebook)
 r57 = V.reloj("E5"); c6 = CO["E6"]; o57 = R.ojos("IMG_4757", r57, c5 + 0.3, c6, 0.6); IZ = (270, 770); PX, PY, PW = 792, 640, 500
 tCom, tPar, tMen, tPas, tLe, tAnt, tYd, tEse = T("comían", "E5"), T("para", "E5", 2), T("en", "E5", 4), T("qué", "E5"), T("le", "E5"), T("antes", "E5"), T("y", "E5", 3), T("ese", "E5")
-j5 = R.toma("IMG_4757", c5, c6, [(c5, 3.9, (640, 2360), (540, 900), "suave"), (c5 + 0.50, 1.40, o57, IZ, "golpe"), (tCom - 0.10, 1.46, o57, IZ, "lineal"), (tCom + 0.35, 1.58, o57, (262, 740), "golpe"), (tPar, 1.62, o57, (262, 740), "lineal"),
-                            (tPar + 0.7, 1.44, o57, IZ, "suave"), (tMen, 1.47, o57, IZ, "lineal"), (tMen + 0.35, 1.60, o57, (262, 750), "golpe"), (tPas - 0.05, 1.66, o57, (262, 750), "lineal"), (tPas + 0.22, 2.15, o57, (540, 760), "golpe"),
-                            (tLe - 0.12, 2.18, o57, (540, 760), "lineal"), (tLe + 0.25, 1.46, o57, IZ, "golpe"), (tAnt - 0.10, 1.54, o57, IZ, "lineal"), (tAnt + 0.30, 1.62, o57, (262, 750), "golpe"), (tYd - 0.1, 1.66, o57, (262, 750), "lineal"),
-                            (tYd + 0.6, 1.42, o57, IZ, "suave"), (tEse - 0.10, 1.47, o57, IZ, "lineal"), (tEse + 0.28, 2.05, o57, (500, 760), "golpe"), (c6, 2.12, o57, (500, 760), "lineal")], r57, obturador=0.7, margen=(0, 3))
+AB, MANZ = (400, 822), (1530, 2328); tSig, tEntr, tBaj, tCer, tTir, tFi, tRcu = T("siguieron", "E5"), T("entrenaban", "E5"), T("bajaron", "E5"), T("cerebro", "E5"), T("y", "E5", 2), T("al", "E5", 3) - 0.04, T("recuperaron", "E5")
+# planos: abierto (la mesa entera, con el dato grande arriba) · medio con la tarjeta al costado · cerrado sin tarjeta · detalle de la manzana
+j5 = R.toma("IMG_4757", c5, c6, [(c5, 3.9, (640, 2360), (540, 900), "suave"), (c5 + 0.55, 1.03, o57, AB, "golpe"), (tSig - 0.08, 1.08, o57, AB, "lineal"), (tSig + 0.26, 1.46, o57, IZ, "golpe"), (tCom - 0.08, 1.50, o57, IZ, "lineal"),
+                            (tCom + 0.20, 2.90, MANZ, (395, 775), "golpe"), (tEntr - 0.22, 3.02, MANZ, (395, 775), "lineal"), (tEntr + 0.10, 1.60, o57, (262, 745), "golpe"), (tPar, 1.64, o57, (262, 745), "lineal"),
+                            (tPar + 0.7, 1.44, o57, IZ, "suave"), (tMen, 1.47, o57, IZ, "lineal"), (tMen + 0.35, 1.60, o57, (262, 750), "golpe"), (tBaj - 0.08, 1.63, o57, (262, 750), "lineal"),
+                            (tBaj + 0.28, 1.02, o57, AB, "golpe"), (tPas - 0.05, 1.08, o57, AB, "lineal"), (tPas + 0.22, 2.15, o57, (540, 760), "golpe"), (tLe - 0.12, 2.18, o57, (540, 760), "lineal"),
+                            (tLe + 0.25, 1.46, o57, IZ, "golpe"), (tCer - 0.10, 1.52, o57, IZ, "lineal"), (tCer + 0.22, 1.80, o57, (258, 745), "golpe"), (tTir - 0.05, 1.85, o57, (258, 745), "lineal"), (tTir + 0.50, 1.46, o57, IZ, "suave"), (tAnt - 0.10, 1.50, o57, IZ, "lineal"),
+                            (tAnt + 0.26, 1.02, o57, AB, "golpe"), (tFi - 0.02, 1.05, o57, AB, "lineal"), (tFi + 0.30, 1.15, o57, (405, 838), "golpe"), (tYd - 0.08, 1.18, o57, (405, 838), "lineal"),
+                            (tYd + 0.35, 1.44, o57, IZ, "golpe"), (tRcu - 0.08, 1.50, o57, IZ, "lineal"), (tRcu + 0.24, 1.62, o57, (262, 750), "golpe"), (tEse - 0.10, 1.66, o57, (262, 750), "lineal"),
+                            (tEse + 0.28, 2.05, o57, (500, 760), "golpe"), (c6, 2.12, o57, (500, 760), "lineal")], r57, obturador=0.7, margen=(0, 3))
 
 
 def p_estudio(c, t, a):
@@ -221,8 +228,8 @@ def p_aro(c, t, a):
     v = 23 * suave((t - t23 + 0.55) / 0.55) - 10 * suave((t - t13 + 0.12) / 0.85); aro(c, t, a, v)
 
 
-R1 = E.Panel(PX, PY, PW, tPas - 0.10, [(T("vio", "E5"), p_estudio, [(0, 350)]), (t27 - 0.14, p_27, [(t27 - 0.14, 360)]), (tCom - 0.06, p_barras, [(tCom - 0.06, 276)]), (tPar + 0.02, p_marcada, [(tPar + 0.02, 462), (tDia - 0.05, 516)]), (tMen - 0.04, p_meses, [(tMen - 0.04, 206)]), (t23 - 0.62, p_aro, [(t23 - 0.62, 462)])])
-R.graf(R1.t0, R1.t1 + 0.22, R1, mov=R1.mov)
+R1 = E.Panel(PX, PY, PW, tPas - 0.10, [(T("vio", "E5"), p_estudio, [(0, 350)]), (t27 - 0.14, p_27, [(t27 - 0.14, 360)]), (tCom - 0.06, p_barras, [(tCom - 0.06, 276)]), (tPar + 0.02, p_marcada, [(tPar + 0.02, 462), (tDia - 0.05, 516)]), (tMen - 0.04, p_meses, [(tMen - 0.04, 206)]), (t23 - 0.62, p_aro, [(t23 - 0.62, 462)])], pasos=[(tBaj - 0.06, 712, 474, 1.25)])                    # se abre el plano y el anillo crece
+R.graf(R1.t0, R1.t1 + 0.22, R1, atras=True, mov=R1.mov)
 HOR = [("estrógenos", T("estrógenos", "E5") - 0.05), ("leptina", T("hormona", "E5") - 0.05), ("T3 (tiroides)", T("hormona", "E5", 2) - 0.05)]; BAJA = [T("bajaron", "E5", 2), T("bajó", "E5"), T("bajó", "E5", 2)]
 
 
@@ -236,16 +243,17 @@ def p_hormonas(c, t, a):
         if k > 0: E.flecha(c, PW / 2 - 66, y - 44 * (1 - k), 54, True, E.ROJO, a * lim(k * 3))
 
 
-tHx = tAnt - 0.02; REG = [T("4", "E5"), T("6", "E5")]; tFi = T("al", "E5", 3) - 0.04
+REG = [T("4", "E5"), T("6", "E5")]; BW = 960
 
 
-def p_regla(c, t, a):
-    x0 = -PW / 2 + 36; E.texto(c, "regla irregular", x0, 56, 32, "bold", E.TEXTO, a); E.texto(c, "antes", x0, 108, 30, "semibold", E.GRIS, a); E.diez(c, x0 - 4, 118, PW - 64, 4, t, REG[0] - 0.04, a, s=62, alto=74)
-    q = lim((t - tFi - 0.05) / 0.18)
-    if q > 0: E.texto(c, "al final", x0, 322 + 14 * (1 - q), 30, "semibold", E.GRIS, a * q); E.diez(c, x0 - 4, 332 + 14 * (1 - q), PW - 64, 6, t, REG[1] - 0.04, a * q, s=62, alto=74)
+def p_regla(c, t, a):                                                       # dos filas de diez, una debajo de la otra: el 4 contra el 6 se ve de un vistazo
+    x0 = -BW / 2 + 44; E.texto(c, "regla irregular", x0, 66, 36, "bold", E.TEXTO, a); q = lim((t - tFi - 0.05) / 0.18)
+    E.texto(c, "antes", x0, 150, 32, "semibold", E.GRIS, a); E.diez(c, x0 + 146, 94, BW - 226, 4, t, REG[0] - 0.04, a, cols=10, s=66, alto=88)
+    if q > 0: E.texto(c, "al final", x0, 252 + 14 * (1 - q), 32, "semibold", E.GRIS, a * q); E.diez(c, x0 + 146, 196 + 14 * (1 - q), BW - 226, 6, t, REG[1] - 0.04, a * q, cols=10, s=66, alto=88)
 
 
-R2 = E.Panel(PX, PY, PW, tYd - 0.06, [(HOR[0][1] - 0.22, p_hormonas, [(0, 122), (HOR[1][1], 214), (HOR[2][1], 306)]), (tHx, p_regla, [(tHx, 296), (tFi, 510)])]); R.graf(R2.t0, R2.t1 + 0.22, R2, mov=R2.mov)
+R2 = E.Panel(PX, PY, PW, tAnt - 0.14, [(HOR[0][1] - 0.22, p_hormonas, [(0, 122), (HOR[1][1], 214), (HOR[2][1], 306)])]); R.graf(R2.t0, R2.t1 + 0.22, R2, mov=R2.mov)
+RB = E.Panel(540, 372, BW, tYd - 0.06, [(tAnt - 0.02, p_regla, [(tAnt - 0.02, 206), (tFi, 310)])]); R.graf(RB.t0, RB.t1 + 0.22, RB, atras=True, mov=RB.mov)
 tCu, tRec = T("cuando", "E5"), T("comer", "E5")
 R3 = E.Panel(PX, PY, PW, tEse - 0.12, [(tCu - 0.05, lambda c, t, a: aro(c, t, a, 13 + 10 * suave((t - tRec + 0.05) / 1.25)), [(0, 462)])]); R.graf(R3.t0, R3.t1 + 0.22, R3, mov=R3.mov)
 [R.ev(q[1] + 0.12, "interruptor") for q in HOR]; R.ev(REG[0], "pop")
@@ -285,7 +293,8 @@ tUna, tBi1, tCo1, tOt, tDes, tPorq, tHa = T("una", "E7"), T("bien", "E7"), T("co
 R.toma("IMG_4760", c7, x71, [(c7, 1.18, o60, IZ7, "suave"), (tBu, 1.26, o60, IZ7, "lineal"), (tNum - 0.12, 1.36, o60, IZ7, "suave"), (tNum + 0.18, 1.52, o60, (262, 790), "golpe"), (x71, 1.54, o60, (262, 790), "lineal")], r60)
 R.toma("IMG_4760", x71, x72, [(x71, 2.10, o60b, (530, 760), "suave"), (x71 + 0.34, 1.74, o60b, (520, 780), "golpe"), (tImp - 0.10, 1.77, o60b, (520, 780), "lineal"), (tImp + 0.30, 1.24, o60b, IZ7, "golpe"), (tMe1 - 0.10, 1.29, o60b, IZ7, "lineal"),
                               (tRi - 0.05, 1.42, o60b, IZ7, "suave"), (tRi + 0.25, 1.54, o60b, (262, 790), "golpe"), (x72, 1.56, o60b, (262, 790), "lineal")], r60b)
-R.toma("IMG_4760", x72, c8, [(x72, 1.36, o60c, IZ7, "suave"), (x72 + 0.34, 1.20, o60c, IZ7, "golpe"), (tDes - 0.05, 1.32, o60c, IZ7, "lineal"), (tDes + 0.28, 1.46, o60c, (262, 790), "golpe"), (c8, 1.54, o60c, (262, 790), "lineal")], r60c)
+R.toma("IMG_4760", x72, c8, [(x72, 1.36, o60c, IZ7, "suave"), (x72 + 0.34, 1.20, o60c, IZ7, "golpe"), (tMis - 0.06, 1.25, o60c, IZ7, "lineal"), (tMis + 0.24, 1.44, o60c, (262, 790), "golpe"), (tUna - 0.05, 1.48, o60c, (262, 790), "lineal"), (tUna + 0.40, 1.22, o60c, IZ7, "suave"),
+                             (tDes - 0.05, 1.32, o60c, IZ7, "lineal"), (tDes + 0.28, 1.48, o60c, (262, 790), "golpe"), (tHa - 0.63, 1.50, o60c, (262, 790), "lineal"), (tHa - 0.35, 1.68, o60c, (262, 775), "golpe"), (c8, 1.74, o60c, (262, 775), "lineal")], r60c)
 RULETA = [22, 17, 25, 14, 19, 12, 21, 16, 24, 13, 18, 11, 20, 15]
 
 
@@ -432,9 +441,10 @@ R.graf(tFo10, min(tCae + 0.62, c11 - 0.02), g_competi, atras=True, mov=[(tFo10, 
 
 # ================================================================ E11 · la cuenta
 r67 = V.reloj("E11"); c12 = CO["E12"]; o67 = R.ojos("IMG_4767", r67, c11, c12, 0.8); tVa, tPd, tPt, tCr, tCar = T("vas", "E11"), T("pero", "E11"), T("perdiste", "E11"), T("créeme", "E11"), T("carísimo", "E11"); IZ11 = (285, 770)
-R.toma("IMG_4767", c11, c12, [(c11, 1.36, o67, IZ11, "suave"), (tVa - 0.06, 1.52, o67, IZ11, "lineal"), (tVa + 0.24, 1.72, o67, (285, 760), "golpe"), (tPd - 0.04, 1.74, o67, (285, 760), "lineal"), (tPd + 0.45, 1.46, o67, IZ11, "suave"),
-                              (tCr - 0.05, 1.54, o67, IZ11, "lineal"), (tCar - 0.08, 1.74, o67, (285, 760), "suave"), (tCar + 0.20, 1.98, o67, (270, 750), "golpe"), (c12, 2.04, o67, (270, 750), "lineal")], r67)
 FIL = [("regla al día", T("bien", "E11")), ("duermes bien", T("bien", "E11", 2)), ("comes sin obsesión", T("comida", "E11")), ("no pasas frío", T("frío", "E11") - 0.05)]; tLi, tLiX = T("tienes", "E11") - 0.05, c12 - 0.02
+ESC = [q for i, (_, t0) in enumerate(FIL) for q in ((t0 - 0.04, 1.35 + 0.11 * i, o67, IZ11, "lineal"), (t0 + 0.13, 1.44 + 0.11 * i, o67, IZ11, "golpe"))]      # un escalón de cámara por cada tilde
+R.toma("IMG_4767", c11, c12, [(c11, 1.32, o67, IZ11, "suave")] + ESC + [(tVa - 0.06, 1.79, o67, IZ11, "lineal"), (tVa + 0.26, 1.42, o67, IZ11, "golpe"), (tPt - 0.02, 1.46, o67, IZ11, "lineal"), (tPt + 0.30, 1.66, o67, (285, 760), "golpe"), (tCr - 0.05, 1.70, o67, (285, 760), "lineal"),
+                              (tCr + 0.42, 1.46, o67, IZ11, "suave"), (tCar - 0.08, 1.54, o67, IZ11, "lineal"), (tCar + 0.20, 1.98, o67, (270, 750), "golpe"), (c12, 2.04, o67, (270, 750), "lineal")], r67)
 
 
 def g_lista(c, t):
