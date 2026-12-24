@@ -151,9 +151,17 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
     - el «abdomen marcado» es siempre el mismo dibujo: foto, calendario de doce meses y comparación.
   - **Todo sale de algo que está en la toma**: las tarjetas, del teléfono; los estudios, de la notebook; los trazos verdes van pegados a su pizarra, y el brazo pasa por encima de la tinta.
   - **Un panel que se queda en su lugar y cambia lo que muestra** (`E.Panel`), en vez de sacar y poner tarjetas.
+    - La tarjeta también puede mudarse y crecer sin salir (`pasos=[(t, x, y, escala)]`).
   - **Detrás de Amy**: los gráficos grandes pasan por detrás de su cabeza (máscara de persona).
   - **Los cortes tienen motivo**: el gráfico cruza el corte y sigue en la toma nueva, la cámara entra en la notebook, Amy tapa el lente y la toma siguiente arranca en la remera, la pizarra sube en cámara rápida, la manzana en el aire.
   - **Se baja la luz de la cocina** cuando dice «apaga todo»; ella queda iluminada.
+  - **Variedad de planos dentro de una toma larga** (el estudio dura 36 s en la misma mesa). Cada cambio tiene un motivo:
+    - plano abierto con el dato en grande arriba («del 23 al 13 %», «4 de cada 10 / 6 de cada 10» en dos filas de diez, una debajo de la otra);
+    - plano medio con la tarjeta al costado mientras explica;
+    - primer plano sin tarjeta para la pregunta o el gesto («¿qué pasó?», «tu cerebro», cuando se señala la cabeza);
+    - detalle de un objeto que está en la toma y viene al caso (la manzana en «comían súper poco»), menos de un segundo;
+    - un escalón de cámara por cada tilde de una lista, y se abre de golpe al completarla («vas bien»).
+    - Se mide con `--variedad`: ninguna toma debería pasar 5 s seguidos sin cambiar de tamaño de plano al menos un 12 %.
   - Frases ni gráficos pasan un solo cuadro a la toma siguiente, salvo los que hacen de puente a propósito.
   - Algo cambia en pantalla cada 1,3 s en promedio, pero hay una clave con clic cada 7 s (25 en 175 s); las demás claves van sin clic.
   - Un estudio se muestra con sus números, no con una captura. Si Amy no deja la referencia, se le pide: no se inventa el nombre.
@@ -331,7 +339,7 @@ El volumen va de −12,8 a −22,8 LUFS: no hay un nivel fijo. Para entregar, no
 
 1. `medir/voz_crudos.py` arma la voz con los pedazos elegidos de cada crudo y guarda `piezas.json` y `palabras.json` con los tiempos de salida.
 2. `medir/caras.py` sigue la cara en cada crudo (`caras.json`); `medir/plano.py` sigue una superficie plana, como la pizarra (`pizarra.json`).
-3. El script se revisa sin renderizar: `--t 12.5,13,14` (hoja de cuadros), `--cuadro 42.8` (un cuadro a tamaño real) y `--control` (subtítulos o gráficos sobre la cara o fuera de la zona segura de Instagram).
+3. El script se revisa sin renderizar: `--t 12.5,13,14` (hoja de cuadros), `--cuadro 42.8` (un cuadro a tamaño real), `--control` (subtítulos o gráficos sobre la cara, cara cortada por el borde, gráficos fuera de la zona segura de Instagram) y `--variedad` (tomas que quedan quietas demasiado tiempo).
 4. `--par 4` renderiza por tramos en paralelo y mezcla. Para una corrección, `--solo 80-84` rehace solo los tramos que tocan esos segundos, y `--mezcla` rehace solo el sonido.
 5. `medir/qc_final.py` da la ficha técnica, el volumen y la transcripción del resultado contra el guion.
 

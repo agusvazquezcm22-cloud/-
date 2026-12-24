@@ -194,6 +194,14 @@ class Reel:
                 if o[:170].mean() > 0.002 or o[1610:].mean() > 0.002 or o[:, :24].mean() > 0.002 or o[:, -24:].mean() > 0.002: malos.append((round(t, 2), "gráfico fuera de zona segura", round(g["t0"], 2)))
         return malos
 
+    def variedad(self, salto=0.12):
+        """Por toma: el rato más largo en que el tamaño de plano no cambia al menos `salto`. Más de 5 s seguidos se siente quieto."""
+        for j, tm in enumerate(self.T):
+            z = [self.vista(j, f / FPS)[0][2] for f in range(tm.f0, tm.f1, 3)]; i = 0; largo = (0, 0, 0)
+            for k in range(1, len(z) + 1):
+                if k == len(z) or max(z[i:k + 1]) / min(z[i:k + 1]) > 1 + salto: largo = max(largo, (3 * (k - 1 - i) / FPS, (tm.f0 + 3 * i) / FPS, (tm.f0 + 3 * (k - 1)) / FPS)); i = k
+            yield tm.nombre, round(tm.f0 / FPS, 1), round(tm.f1 / FPS, 1), round(largo[0], 1), (round(largo[1], 1), round(largo[2], 1))
+
     def hoja(self, ts, salida, cols=8, alto=480, guias=True, suelto=True):
         an = alto * 9 // 16; ims = []
         for t in ts:
@@ -248,6 +256,9 @@ class Reel:
             else: ts = [float(q) for q in op("--t")[0].split(",")]
             self.hoja(ts, sal_, int((op("--cols") or [8])[0]), int((op("--alto") or [480])[0]), "--limpia" not in arg, "--seguido" not in arg); return
         if "--cuadro" in arg: cv2.imwrite(sal_, self.componer(fr(float(op("--cuadro")[0])), True)[0]); return
+        if "--variedad" in arg:
+            for q in self.variedad(): print("%-10s %6.1f-%6.1f s · más quieto %4.1f s, entre %s" % q, "  <-- revisar" if q[3] > 5 else "")
+            return
         if "--control" in arg:
             m = self.control(libre); print("CONTROL:", len(m), "avisos"); [print("  ", *q) for q in m[:60]]; return
         if "--tramo" in arg: a, b, o = op("--tramo", 3); self.tramo(int(a), int(b), o, 24 if rap else 14, "veryfast" if rap else "medium", 2 if rap else 1); return

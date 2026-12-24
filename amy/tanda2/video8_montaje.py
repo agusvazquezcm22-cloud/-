@@ -48,7 +48,7 @@ tF, tL, tP, tCh, tI, tPe, tC = T("tomó", "E1"), T("luego", "E1"), T("pero", "E1
 R.toma("IMG_4744", t_y, CO["E2"], [
     (t_y, 1.66, o44, (540, 700), "suave"), (tF - 0.42, 1.70, o44, (540, 700), "lineal"), (tF + 0.02, 1.64, o44, (330, 720), "golpe"), (tP - 0.10, 1.70, o44, (330, 720), "lineal"),
     (tP + 0.26, 2.10, o44, (540, 640), "golpe"), (tCh - 0.25, 2.14, o44, (540, 640), "lineal"), (tCh + 0.25, 1.62, o44, (540, 810), "suave"), (tI - 0.05, 1.67, o44, (540, 810), "lineal"),
-    (tI + 0.33, 1.66, o44, (315, 740), "golpe"), (tPe - 0.16, 1.72, o44, (315, 740), "lineal"), (tPe + 0.26, 1.55, o44, (540, 810), "golpe"), (tC - 0.02, 1.57, o44, (540, 810), "lineal"),
+    (tI + 0.33, 1.92, o44, (300, 715), "golpe"), (tPe - 0.16, 1.99, o44, (300, 715), "lineal"), (tPe + 0.26, 1.50, o44, (540, 810), "golpe"), (tC - 0.02, 1.57, o44, (540, 810), "lineal"),
     (tC + 0.30, 1.80, o44, (540, 850), "golpe"), (CO["E2"], 1.86, o44, (540, 850), "lineal")], r44)
 
 P_NUTRI = palabras("no se puede estar marcada todo el año", "E1"); P_COM = palabras("Jousfit está marcada todo el año", "E1")
