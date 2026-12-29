@@ -105,17 +105,27 @@ def disco_plano(c, x, y, w, h, txt, claro=E.TARJETA, letra=E.TEXTO, tam=32, a=1.
     if txt: texto(c, txt, x, y + tam * 0.35, tam, "semibold", letra, a, "centro")
 
 
+def cable(c, x, y0, y1, a=1.0): c.drawLine(x, y0, x, y1, pintura((44, 50, 46), a, 7)); c.drawLine(x - 1.6, y0, x - 1.6, y1, pintura((168, 174, 170), 0.8 * a, 1.6))
+
+
+def corazon(late=(), color=(196, 92, 84)):
+    """Ícono para un plato: un corazón que da un latido doble en cada instante de `late`."""
+    def dib(c, x, y, tam, t, a):
+        k = 1 + sum(0.30 * math.exp(-((t - q) / 0.045) ** 2) + 0.18 * math.exp(-((t - q - 0.15) / 0.045) ** 2) for q in late); s = tam * 0.5 * k; q = skia.Path(); q.moveTo(x, y + s * 0.95); q.cubicTo(x - s * 1.62, y - s * 0.12, x - s * 0.80, y - s * 1.20, x, y - s * 0.40); q.cubicTo(x + s * 0.80, y - s * 1.20, x + s * 1.62, y - s * 0.12, x, y + s * 0.95); q.close(); c.drawPath(q, pintura(color, a))
+    return dib
+
+
 class Balanza:
     """Barra colgada de un cable: a cada lado, un soporte con nombre y platos apilados encima.
 
     lados = ("lo que comes", "lo que gastas"). platos = [(lado -1/+1, texto, peso, t_entra, t_sale|None, estilo, alto)]; el lado pesa la suma de lo
-    que tiene puesto. El ángulo sigue a la diferencia de peso como un resorte amortiguado y cada plato que llega da un golpe.
+    que tiene puesto; un 8.º dato {"ico": fn(c, x, y, tam, t, a), "esc": fn(t)} le agrega un dibujo o lo hace latir. El ángulo sigue a la diferencia de peso como un resorte amortiguado y cada plato que llega da un golpe.
     altura = [(t, y del eje)]: la barra sube y baja con el cable (fuera de cuadro = y muy negativo)."""
 
     ANCHO, LARGO, ALTO_BASE, SEP = 236, 320, 58, 3
 
     def __init__(self, lados, platos, altura, dur, por_peso=5.2, tope=13.5, frec=0.95, amort=0.42, brazo=362, golpe=0.55, extra=()):
-        self.lados, self.platos, self.alt, self.brazo = lados, [dict(l=p[0], txt=p[1], w=p[2], t0=p[3], t1=p[4], est=p[5] if len(p) > 5 else "claro", h=p[6] if len(p) > 6 else 54) for p in platos], altura, brazo
+        self.lados, self.platos, self.alt, self.brazo = lados, [dict(l=p[0], txt=p[1], w=p[2], t0=p[3], t1=p[4], est=p[5] if len(p) > 5 else "claro", h=p[6] if len(p) > 6 else 54, ico=(p[7] if len(p) > 7 else {}).get("ico"), esc=(p[7] if len(p) > 7 else {}).get("esc")) for p in platos], altura, brazo
         n = int(dur * 240) + 480; th = np.zeros(n); v = 0.0; a = 0.0; w0 = 2 * math.pi * frec; ys = np.zeros(n); y = altura[0][1]; vy = 0.0; LL = 0.12
         for i in range(n):
             t = i / 240; dif = sum(p["l"] * p["w"] for p in self.platos if p["t0"] + LL <= t < (p["t1"] or 1e9)) + sum(q[1] for q in extra if q[0] <= t < q[2]); obj = tope * math.tanh(dif * por_peso / tope)
@@ -145,9 +155,14 @@ class Balanza:
     def __call__(self, c, t, a=1.0):
         Y = self.eje(t); g = self.angulo(t)
         if Y < -760: return
-        p = pintura((44, 50, 46), a, 7); c.drawLine(540, -20, 540, Y - 26, p); c.drawLine(538.4, -20, 538.4, Y - 26, pintura((168, 174, 170), 0.8 * a, 1.6))      # cable del techo
-        for m in (-1, 1):                                          # soportes: cuelgan derechos aunque la barra se incline
-            x, y = self.punta(t, m); s = self._v(self.sw, t) * m; L = self.LARGO; W = self.ANCHO
+        cable(c, 540, -900, Y - 26, a)                             # cable del techo
+        for m in ((-1, 1) if self.lados else ()): x, y = self.punta(t, m); self._soporte(c, t, m, x, y, self._v(self.sw, t) * m, a)      # soportes: cuelgan derechos aunque la barra se incline
+        self._barra(c, Y, g, a)
+
+    def _soporte(self, c, t, m, x, y, s, a=1.0):
+        """Un lado: el fierro que cuelga de (x, y), la base con su nombre y los platos que tiene puestos en t."""
+        if self.lados:
+            L = self.LARGO; W = self.ANCHO
             with puesta(c, x, y, 1.0, s):
                 pila = sorted([q for q in self.platos if q["l"] == m and q["t0"] <= t and (q["t1"] is None or t < q["t1"] + 0.6)], key=lambda q: q["t0"]); alto = sum((q["h"] + self.SEP) for q in pila if q["t1"] is None or t < q["t1"])
                 sm = skia.Paint(AntiAlias=True, Color4f=rgb(8, 12, 6, 0.26 * a)); sm.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 20)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-W / 2, L - alto + 14, W / 2, L + self.ALTO_BASE + 14), 16, 16), sm)
@@ -159,7 +174,16 @@ class Balanza:
                         with puesta(c, dx, yy - q["h"] / 2 + dy, 1, gi): disco_plano(c, 0, 0, W, q["h"], q["txt"] if q["est"] != "liso" else "", *self.COL[q["est"]], 32, a * (1 - lim((s1 - 0.34) / 0.2)))
                         q["_y"] = yy; continue
                     s0 = t - q["t0"]; e = frena(s0 / 0.14, 3); cae = lim((s0 - 0.10) / 0.06); dx = m * 560 * (1 - e); dy = -16 * (1 - cae * cae)
-                    disco_plano(c, dx, yy - q["h"] / 2 + dy, W, q["h"], q["txt"] if q["est"] != "liso" else "", *self.COL[q["est"]], 32, a); yy -= q["h"] + self.SEP
+                    if cae >= 1 and yy < L: c.drawRect(skia.Rect.MakeLTRB(-W / 2 + 7, yy - 6, W / 2 - 7, yy + self.SEP + 6), pintura((150, 156, 146), a))      # junta entre platos: que no se vea el fondo por la rendija
+                    k = q["esc"](t) if q["esc"] else 1.0
+                    with puesta(c, dx, yy + dy, k): self._plato(c, 0, -q["h"] / 2, W, q, t, a)
+                    yy -= q["h"] + self.SEP
+
+    def _plato(self, c, x, y, W, q, t, a):
+        claro, letra = self.COL[q["est"]]; disco_plano(c, x, y, W, q["h"], "" if q["est"] == "liso" or q["ico"] else q["txt"], claro, letra, 32, a)
+        if q["ico"]: tw = ancho(q["txt"], 32, "semibold"); d = 40; x0 = x - (tw + d) / 2; q["ico"](c, x0 + 14, y, 30, t, a); texto(c, q["txt"], x0 + d, y + 11, 32, "semibold", letra, a)
+
+    def _barra(self, c, Y, g, a=1.0):
         c.save(); c.translate(540, Y); c.rotate(g)
         sm = skia.Paint(AntiAlias=True, Color4f=rgb(8, 12, 6, 0.28 * a)); sm.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 11)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-self.brazo - 40, 2, self.brazo + 40, 26), 12, 12), sm)
         _barra_metal(c, -self.brazo - 46, self.brazo + 46, 0, 12, a)
@@ -167,6 +191,56 @@ class Balanza:
             X = m * self.brazo; _barra_metal(c, X - 17, X + 17, 0, 19, a, 0.86)
             for i in range(9): u = m * (92 + i * 10); c.drawLine(u, -9, u, 9, pintura((60, 66, 62), 0.22 * a, 2))      # moleteado del agarre
         _barra_metal(c, -30, 30, 0, 21, a, 0.80); c.restore(); c.drawCircle(540, Y, 8, pintura((40, 46, 42), a)); c.drawArc(skia.Rect.MakeLTRB(526, Y - 46, 554, Y - 18), 0, 360, False, pintura((52, 58, 54), a, 6))
+
+
+class Soporte(Balanza):
+    """Un solo lado de la balanza, visto de cerca: cuelga de su propio cable en x y baja un poquito con cada plato que recibe."""
+
+    def __init__(self, nombre, x, platos, altura, dur, por_plato=7.0, extra=()): self.x = x; super().__init__((nombre, nombre), [(1, *p) for p in platos], altura, dur, por_peso=por_plato * 0.12, tope=40, frec=1.7, amort=0.30, golpe=0.10, extra=extra)
+
+    def __call__(self, c, t, a=1.0):
+        y = self.eje(t) + self.angulo(t) * 8
+        if y < -760: return
+        cable(c, self.x, -900, y - 6, a); self._soporte(c, t, 1, self.x, y, self._v(self.sw, t) * 2, a); _barra_metal(c, self.x - 26, self.x + 26, y, 15, a, 0.85)
+
+
+class Perchero(Balanza):
+    """La misma barra con cosas colgadas en las puntas: cosas = [(lado -1/+1, t_entra, fn(c, t))] y fn dibuja la pieza con el gancho en el origen."""
+
+    def __init__(self, cosas, altura, dur, peso=1.0, **k): self.cosas = cosas; super().__init__(None, [(l, "", peso, t0, None) for l, t0, _ in cosas], altura, dur, **k)
+
+    def __call__(self, c, t, a=1.0):
+        Y = self.eje(t); g = self.angulo(t)
+        if Y < -760: return
+        cable(c, 540, -900, Y - 26, a)
+        for m, t0, fn in self.cosas:
+            if t < t0: continue
+            x, y = self.punta(t, m); e = frena((t - t0) / 0.20, 3)
+            with puesta(c, x + m * 420 * (1 - e), y, 1.0, self._v(self.sw, t) * m * 1.6 - m * 10 * (1 - e)): fn(c, t)
+        self._barra(c, Y, g, a)
+
+
+def colgada(im, w, h, pie=None, largo=46, a=1.0, base=58):
+    """fn(c, t) para Perchero: foto con marco blanco que cuelga de dos hilos."""
+    def dib(c, t):
+        W = w + 32
+        for s in (-1, 1): c.drawLine(0, 0, s * W * 0.32, largo + 6, pintura((44, 50, 46), a, 4))
+        c.save(); c.translate(0, largo + (h + 16 + (base if pie else 16)) / 2); E.foto_impresa(c, im, w, h, pie, a, 16, *((base,) if pie else ())); c.restore()
+    return dib
+
+
+# ---------------------------------------------------------------- «tu peso» dibujado en la pared
+def linea_peso(c, P, k, y0, x0, x1, rot, a=1.0, exceso=0.0, grosor=11):
+    """Una línea a mano (sin números: es un esquema) contra el punto de partida. P = puntos; k 0..1 = cuánto se dibujó; y0 = altura del punto
+    de partida; rot = [(texto, x, y, al, k0)] rótulos que aparecen cuando la línea pasa por k0; exceso 0..1 = se pinta lo que quedó de más."""
+    ap = lim(k * 14); n = int((x1 - x0) / 34)
+    for i in range(n): X = x0 + 34 * i; c.drawLine(X, y0, X + 18, y0, pintura(E.GRIS, 0.85 * a * lim(k * 14 - i * 0.25 + 2), 4))
+    q = E._curva(P); m = skia.PathMeasure(q, False); L = m.getLength(); d = L * lim(k); s = skia.Path(); m.getSegment(0, d, s, True); pos, _ = m.getPosTan(d)
+    if exceso > 0:
+        z = skia.Path(s); z.lineTo(pos.x(), y0 + 400); z.lineTo(P[0][0], y0 + 400); z.close(); c.save(); c.clipRect(skia.Rect.MakeLTRB(x0, 0, x1 + 40, y0 - 2)); z2 = skia.Path(s); z2.lineTo(pos.x(), y0); z2.lineTo(P[0][0], y0); z2.close(); c.drawPath(z2, pintura((214, 170, 96), 0.55 * a * exceso)); c.restore()
+    c.save(); c.translate(0, 5); c.drawPath(s, pintura((20, 28, 14), 0.16 * a, grosor)); c.restore(); c.drawPath(s, pintura(E.SALVIA_OSC, a, grosor)); c.drawCircle(pos.x(), pos.y(), 21, pintura(E.TARJETA, a * ap)); c.drawCircle(pos.x(), pos.y(), 14, pintura(E.SALVIA_OSC, a * ap))
+    for txt, x, y, al, k0 in rot: q = lim((k - k0) / 0.05); (texto(c, txt, x, y + 8 * (1 - q), 40, "semibold", E.TEXTO, a * q, al) if q > 0 else None)
+    return pos.x(), pos.y()
 
 
 # ---------------------------------------------------------------- hoja que se rasga
@@ -180,11 +254,12 @@ def partir_hoja(c, dibujar, w, h, k, suelta=0.0, semilla=5, borde=(236, 238, 230
     """dibujar(c) pinta la hoja centrada en el origen. k 0..1 = cuánto se rasgó (de arriba abajo): las mitades se abren girando sobre lo que
     todavía está unido; suelta = segundos desde que se separó del todo; hacia = velocidad lateral (px/s) de la mitad izquierda y la derecha (que caigan lejos de ella)."""
     if k <= 0: dibujar(c); return
-    P = _rasgo(int(w), int(h), semilla); m = 80; k = lim(k); yk = -h / 2 + h * k; u = max(suelta, 0.0)
+    P = _rasgo(int(w), int(h), semilla); m = 80; k = lim(k); yk = -h / 2 + h * k; u = max(suelta, 0.0); px = float(np.interp(yk, [b for _, b in P], [a for a, _ in P]))
+    if k < 1: c.save(); c.clipRect(skia.Rect.MakeLTRB(-w / 2 - m, yk, w / 2 + m, h / 2 + m), doAntiAlias=True); dibujar(c); c.restore()      # lo que todavía está unido no se mueve
     for s in (-1, 1):
         q = skia.Path(); q.moveTo(s * (w / 2 + m), -h / 2 - m); q.lineTo(P[0][0], -h / 2 - m); [q.lineTo(a, b) for a, b in P]; q.lineTo(P[-1][0], h / 2 + m); q.lineTo(s * (w / 2 + m), h / 2 + m); q.close()
-        px = float(np.interp(yk, [b for _, b in P], [a for a, _ in P])); c.save(); c.translate(hacia[0 if s < 0 else 1] * u, 2700 * u * u - 90 * u); c.translate(px, yk); c.rotate(s * (8.5 * k + u * (22 if s > 0 else 95))); c.translate(-px, -yk)
-        c.save(); c.clipPath(q, doAntiAlias=True); dibujar(c); c.restore()
+        c.save(); c.translate(hacia[0 if s < 0 else 1] * u, 2700 * u * u - 90 * u); c.translate(px, yk); c.rotate(s * (8.5 * k + u * (22 if s > 0 else 95))); c.translate(-px, -yk)
+        c.save(); c.clipPath(q, doAntiAlias=True); (c.clipRect(skia.Rect.MakeLTRB(-w / 2 - m, -h / 2 - m, w / 2 + m, yk + 1), doAntiAlias=True) if k < 1 else None); dibujar(c); c.restore()
         l = skia.Path(); l.moveTo(P[0][0], P[0][1]); [l.lineTo(a, b) for a, b in P if b <= yk + 1]; c.drawPath(l, pintura(borde, 1, 5)); c.restore()      # fibra blanca del papel en el corte
 
 
@@ -247,8 +322,26 @@ def selector(c, w, h, opciones, k, a=1.0):
     for i, s in enumerate(opciones): act = max(0.0, 1 - abs(k - i)); texto(c, s, x0 + an * (i + 0.5), h / 2 + 44 * 0.35, 44, "semibold", E.mezcla(E.GRIS, OSCURO, act), a, "centro")
 
 
+# ---------------------------------------------------------------- personas genéricas (avatares)
+PIEL = ((246, 221, 199), (229, 190, 160), (203, 154, 122), (250, 230, 212)); PELO = ((58, 42, 34), (104, 70, 46), (30, 27, 26), (158, 114, 70)); ROPA = ((253, 253, 250), (88, 120, 62), (236, 226, 206), (46, 62, 38))
+
+
+def persona(c, x, y, r, i=0, fondo=None, a=1.0):
+    """Avatar redondo de radio r: una chica distinta para cada i (peinado, piel, ropa), sin rasgos."""
+    if r < 1 or a <= 0: return
+    fondo = fondo or ((188, 205, 157), (155, 184, 124), (212, 222, 190), (127, 163, 95), (170, 194, 138), (200, 213, 174))[i % 6]; piel, pelo, ropa = PIEL[(i * 3 + 1) % 4], PELO[(i * 3) % 4], ROPA[(i + (i // 4)) % 4]; peinado = ("largo", "mono", "melena", "coleta")[(i * 3 + 1) % 4]
+    c.save(); c.translate(x, y); c.scale(r / 100, r / 100); q = skia.Path(); q.addCircle(0, 0, 100); c.clipPath(q, doAntiAlias=True); c.drawCircle(0, 0, 101, pintura(fondo, a)); H, P, R = pintura(pelo, a), pintura(piel, a), pintura(ropa, a)
+    if peinado == "largo": h = skia.Path(); h.moveTo(-46, -18); h.cubicTo(-48, -74, 48, -74, 46, -18); h.cubicTo(46, 14, 54, 34, 60, 62); h.lineTo(-60, 62); h.cubicTo(-54, 34, -46, 14, -46, -18); h.close(); c.drawPath(h, H)
+    elif peinado == "mono": c.drawCircle(4, -70, 21, H); c.drawOval(skia.Rect.MakeLTRB(-44, -62, 44, 16), H)
+    elif peinado == "melena": h = skia.Path(); h.moveTo(-48, -14); h.cubicTo(-50, -76, 50, -76, 48, -14); h.cubicTo(50, 8, 50, 20, 44, 34); h.cubicTo(20, 40, -20, 40, -44, 34); h.cubicTo(-50, 20, -50, 8, -48, -14); h.close(); c.drawPath(h, H)
+    else: h = skia.Path(); h.moveTo(26, -52); h.cubicTo(78, -52, 72, 10, 58, 48); h.cubicTo(50, 22, 44, -6, 30, -22); h.close(); c.drawPath(h, H); c.drawOval(skia.Rect.MakeLTRB(-44, -63, 44, 14), H)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-15, 6, 15, 56), 12, 12), pintura(E.mezcla(piel, (120, 82, 60), 0.18), a)); b = skia.Path(); b.moveTo(-78, 112); b.cubicTo(-76, 60, -48, 46, -19, 41); b.quadTo(0, 60, 19, 41); b.cubicTo(48, 46, 76, 60, 78, 112); b.close(); c.drawPath(b, R)
+    c.drawOval(skia.Rect.MakeLTRB(-32, -50, 32, 28), P); f = skia.Path(); f.moveTo(-38, -4)      # cara y flequillo con raya al costado
+    f.cubicTo(-46, -64, 44, -70, 38, -4); f.cubicTo(34, -20, 22, -34, 8, -40); f.cubicTo(-6, -30, -28, -26, -38, -4); f.close(); c.drawPath(f, H); c.restore()
+
+
 # ---------------------------------------------------------------- la comunidad como red
-def red_apoyo(c, xs, y, sag, apar, foto_i, avatar, r=46, a=1.0, tonos=((188, 205, 157), (155, 184, 124), (205, 217, 180), (127, 163, 95), (170, 194, 138), (196, 210, 168))):
+def red_apoyo(c, xs, y, sag, apar, foto_i, avatar, r=46, a=1.0):
     """Fila de personas tomadas de la mano que se hunde donde cae el peso. xs = centros; sag = cuánto baja el medio (px); apar = [0..1];
     foto_i = cuál es Amy (con su foto)."""
     n = len(xs); cx = (xs[0] + xs[-1]) / 2; hw = (xs[-1] - xs[0]) / 2; f = lambda x: y + sag * (1 - min(abs((x - cx) / (hw * 1.12)), 1) ** 1.35)
@@ -261,13 +354,13 @@ def red_apoyo(c, xs, y, sag, apar, foto_i, avatar, r=46, a=1.0, tonos=((188, 205
         with puesta(c, x, yy, k):
             p = skia.Paint(AntiAlias=True, Color4f=rgb(8, 12, 6, 0.32 * a)); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 11)); c.drawCircle(0, 7, R, p); c.drawCircle(0, 0, R, pintura(E.TARJETA, a)); c.save(); q = skia.Path(); q.addCircle(0, 0, R - 5); c.clipPath(q, doAntiAlias=True)
             if i == foto_i: E.foto(c, avatar, -R, -R, 2 * R, 2 * R, 0, a)
-            else: c.drawCircle(0, 0, R, pintura(tonos[i % len(tonos)], a)); E.figura(c, 0, R * 0.24, R * 1.62, (74, 100, 52), a)
+            else: persona(c, 0, 0, R - 4, i, a=a)
             c.restore()
 
 
 def comentario(c, w, h, txt, corazon=0.0, a=1.0):
     """Un comentario como se ve en la lista: avatar, «tú», el texto y el corazón que se llena."""
-    E.tarjeta(c, -w / 2, -h / 2, w, h, 38, 0.98 * a); r = h * 0.32; x = -w / 2 + 28 + r; c.drawCircle(x, 0, r, pintura(E.VERDE, a)); c.save(); q = skia.Path(); q.addCircle(x, 0, r); c.clipPath(q, doAntiAlias=True); E.figura(c, x, r * 0.24, r * 1.62, (74, 100, 52), a); c.restore()
+    E.tarjeta(c, -w / 2, -h / 2, w, h, 38, 0.98 * a); r = h * 0.32; x = -w / 2 + 28 + r; persona(c, x, 0, r, 1, a=a)
     texto(c, "tú", x + r + 26, -h * 0.13, 32, "semibold", E.GRIS, a); texto(c, txt, x + r + 26, h * 0.27, 60, "bold", E.TEXTO, a); X = w / 2 - 66; s = 26 * (1 + 0.35 * math.sin(math.pi * lim(corazon)))
     q = skia.Path(); q.moveTo(X, s * 0.80); q.cubicTo(X - s * 1.55, -s * 0.20, X - s * 0.78, -s * 1.18, X, -s * 0.38); q.cubicTo(X + s * 0.78, -s * 1.18, X + s * 1.55, -s * 0.20, X, s * 0.80); q.close()
     if corazon > 0: c.drawPath(q, pintura(E.SALVIA, a * lim(corazon * 3)))

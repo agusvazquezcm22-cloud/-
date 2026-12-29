@@ -69,7 +69,7 @@ class X:
 class Reel:
     def __init__(self, voz, caras, raw, fu, fondos=None, modelo=None, mano=2.2):
         self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano
-        self.T, self.G, self.EV, self.TR = [], [], [], []; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []
+        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []
 
     # ------------------------------------------------------------ definición
     def ruta(self, clip): return next(f"{self.raw}/{f}" for f in sorted(os.listdir(self.raw)) if f.split(".")[0] == clip and not f.endswith(".tmp"))
@@ -84,10 +84,28 @@ class Reel:
         punto medio de su recorrido en ese tramo)."""
         p = self.caras.ojos(clip, s); m = np.median([p(reloj(t)) for t in np.arange(t0, t1, 0.1)], axis=0); return C.en_salida(p, reloj, mezcla, tuple(m))
 
-    def graf(self, t0, t1, fn, atras=False, par=0.0, ref=None, mov=None, ctx=False, z=0):
+    def graf(self, t0, t1, fn, atras=False, par=0.0, ref=None, mov=None, ctx=False, z=0, nm=9):
         """fn(c, t) dibuja en un lienzo; atras = pasa por detrás de Amy; par 0..1 = cuánto acompaña a la cámara respecto del
-        instante ref (0 pegado al vidrio, 1 pegado a la pared); mov = intervalos con desenfoque de movimiento."""
-        self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z))
+        instante ref (0 pegado al vidrio, 1 pegado a la pared); mov = intervalos con desenfoque de movimiento (nm = muestras: más si va rápido y lleva texto)."""
+        self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z, nm=nm))
+
+    def limpiar(self, clip, punto, radio, desde):
+        """Tapa algo chico y fijo del fondo (un detector, un enchufe) que hace ruido al lado de un gráfico, con la textura de al lado: punto y radio
+        en px del crudo (ya dado vuelta), desde = (dx, dy) de dónde se copia. Solo sirve si la cámara estaba en trípode; nunca sobre la persona."""
+        self.LIMP.append((clip, punto, radio, desde))
+
+    def _limpiar(self, img, clip, v, g):
+        L = [q for q in self.LIMP if q[0] == clip]
+        if not L: return img
+        img = np.ascontiguousarray(img).copy(); k = W / v[2]
+        for _, p, r, d in L:
+            cx, cy = C.a_salida(p, v, g); r = r * k; n = int(np.ceil(r * 1.7)); ox, oy = int(round(cx)), int(round(cy)); xa, xb, ya, yb = max(ox - n, 0), min(ox + n + 1, W), max(oy - n, 0), min(oy + n + 1, H)
+            if xa >= xb or ya >= yb: continue
+            yy, xx = np.mgrid[ya:yb, xa:xb].astype(np.float32); dst = img[ya:yb, xa:xb].astype(np.float32); src = cv2.remap(img, xx + d[0] * k, yy + d[1] * k, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+            q = np.hypot(xx - cx, yy - cy) / r; a = np.clip((1.35 - q) / 0.35, 0, 1); a = (a * a * (3 - 2 * a))[..., None]; an = (q > 1.25) & (q < 1.65)
+            if an.sum() > 20: src += dst[an].mean(0) - src[an].mean(0)                      # misma luz que alrededor
+            img[ya:yb, xa:xb] = np.clip(dst + (src - dst) * a + 0.5, 0, 255).astype(np.uint8)
+        return img
 
     def ev(self, t, tipo, **k): self.EV.append(dict(t=t, tipo=tipo, **k))
 
@@ -103,7 +121,7 @@ class Reel:
     # ------------------------------------------------------------ subtítulos
     def frases(self, l):
         """Cada ítem: "a | *b" (frase blanca y clave), * con clic, ~ sin clic, {palabra} verde, [palabras] = no se escriben
-        (ya están en un gráfico). También (texto, {"base":, "base_clave":, "hasta":}) para moverla o acortarla."""
+        (ya están en un gráfico). También (texto, {"base":, "base_clave":, "hasta":, "claro": True}) para moverla, acortarla o reforzar la sombra sobre una imagen clara."""
         pal = self.v.pal; cur = 0; bl = []
         for it in l:
             s, op = it if isinstance(it, tuple) else (it, {})
@@ -127,9 +145,9 @@ class Reel:
             sig = bl[i + 1][0] if i + 1 < len(bl) else self.v.dur; t1 = op.get("hasta") or (min(sig, fin + 0.55) if i + 1 < len(bl) else self.v.dur); base = op.get("base", D.Y_LINEA)
             if not op.get("hasta"): t1 = next((c for c in cortes if fin - 0.10 <= c < t1), t1)
             if b:
-                an = self.SUB.linea(ini, t1, b, base)
+                an = self.SUB.linea(ini, t1, b, base, op.get("claro", False))
                 if an > 960: print("¡frase ancha!", [p for p, _, _ in b], round(an))
-            if k: self.SUB.clave(k[1] - 1 / FPS, t1, k[0], base=op.get("base_clave", (base + D.Y_CLAVE - D.Y_LINEA) if b else base + D.Y_CLAVE_SOLA - D.Y_LINEA), clic=k[3], sola=not b)
+            if k: self.SUB.clave(k[1] - 1 / FPS, t1, k[0], base=op.get("base_clave", (base + D.Y_CLAVE - D.Y_LINEA) if b else base + D.Y_CLAVE_SOLA - D.Y_LINEA), clic=k[3], sola=not b, claro=op.get("claro", False))
         self.EV += [dict(t=t, tipo=tp) for t, tp in self.SUB.eventos]
 
     # ------------------------------------------------------------ composición
@@ -152,7 +170,7 @@ class Reel:
     def componer(self, f, suelto=False, graficos=True):
         t = f / FPS; tr = next((q for q in self.TR if q[0] <= f < q[0] + q[1]), None); j = self.toma_de(f)
         if tr: a, _, _ = self._cuadro(tr[2], f, suelto); b, _, _ = self._cuadro(tr[3], f, suelto); img = tr[4](a, b, (f - tr[0] + 0.5) / tr[1]); v = self.vista(j, t)[0]
-        else: img, v, _ = self._cuadro(j, f, suelto)
+        else: img, v, _ = self._cuadro(j, f, suelto); img = self._limpiar(img, self.T[j].clip, v, self.T[j].giro(t))
         if not graficos: return img, j
         img = np.ascontiguousarray(img).copy(); act = sorted([g for g in self.G if g["t0"] - 0.02 <= t and f < fr(g["t1"])], key=lambda g: g["z"]); m = None
         if any(g["atras"] for g in act): m = self._persona(self.T[j].clip)(img, v, self.T[j].giro(t))
@@ -167,7 +185,7 @@ class Reel:
             tm = self.T[x.j]; vr = C.ventana(*tm.cam(min(max(g["ref"], tm.f0 / FPS), (tm.f1 - 1) / FPS))); q = g["par"]; fn0 = fn
             def fn(c, ti):
                 v = C.ventana(*tm.cam(ti)); S = vr[2] / v[2]; k = W / v[2]; Tx, Ty = (vr[0] - v[0]) * k, (vr[1] - v[1]) * k; c.save(); c.translate(Tx * q, Ty * q); c.scale(1 + (S - 1) * q, 1 + (S - 1) * q); fn0(c, ti); c.restore()
-        if any(a <= t <= b for a, b in g["mov"]): E.capa_movida(x.img, fn, t, x.m if g["atras"] else None, 9, 0.6)
+        if any(a <= t <= b for a, b in g["mov"]): E.capa_movida(x.img, fn, t, x.m if g["atras"] else None, g["nm"], 0.6)
         else:
             with E.Capa(x.img, x.m if g["atras"] else None) as c: fn(c, t)
 
@@ -177,10 +195,10 @@ class Reel:
         if c is None: return None
         p = [C.a_salida(q, v, g) for q in ((c[0], c[1]), (c[2], c[1]), (c[0], c[3]), (c[2], c[3]))]; return min(q[0] for q in p), min(q[1] for q in p), max(q[0] for q in p), max(q[1] for q in p)
 
-    def control(self, libre=()):
+    def control(self, libre=(), a=0, b=None):
         """Cara contra subtítulos y gráficos, cara cortada por el borde y gráficos fuera de la zona segura (cada 2 cuadros). libre = [(t0, t1)] sin revisar."""
         malos = []
-        for f in range(0, self.NF, 2):
+        for f in range(a, min(b or self.NF, self.NF), 2):
             t = f / FPS; j = self.toma_de(f); cj = self.cara_salida(j, t)
             if cj is None or any(a <= t <= b for a, b in libre): continue
             if cj[1] < -20 or cj[0] < -20 or cj[2] > W + 20: malos.append((round(t, 2), "cara cortada por el borde", [round(q) for q in cj]))
@@ -193,6 +211,19 @@ class Reel:
                 if not g["atras"] and x1 > x0 and y1 > y0 and o[y0:y1, x0:x1].mean() > 0.02: malos.append((round(t, 2), "gráfico en la cara", [round(q) for q in cj], round(float(o[y0:y1, x0:x1].mean()), 2)))
                 if o[:170].mean() > 0.002 or o[1610:].mean() > 0.002 or o[:, :24].mean() > 0.002 or o[:, -24:].mean() > 0.002: malos.append((round(t, 2), "gráfico fuera de zona segura", round(g["t0"], 2)))
         return malos
+
+    def choque_cuerpo(self, red, a=0, b=None, paso=3, margen=5, libre=()):
+        """Gráficos encima de Amy: resta el cuadro con y sin gráficos y lo cruza con la máscara de persona (sin subtítulos ni tarjeta
+        Seguir). Devuelve [(t, puntos tapados, caja)]. En los videos sin recortes tiene que dar vacío, salvo lo que se apoya a propósito."""
+        out = []; g0, s0 = self.G, self.SUB; self.SUB = type("Nada", (), {"dibujar": lambda *_: None})(); g1 = [g for g in self.G if g["t0"] < self.v.dur and not g.get("tarjeta")]
+        for f in range(a, min(b or self.NF, self.NF), paso):
+            t = f / FPS
+            if any(p <= t <= q for p, q in libre) or not any(g["t0"] - 0.02 <= t and f < fr(g["t1"]) for g in g1): continue
+            lim_, j = self.componer(f, True, False); x = X(); im = np.ascontiguousarray(lim_).copy(); x.img, x.f, x.t, x.j, x.v, x.g, x.m, x.R, x.limpio = im, f, t, j, self.vista(j, t)[0], self.T[j].giro(t), None, self, im
+            for g in sorted([g for g in g1 if g["t0"] - 0.02 <= t and f < fr(g["t1"])], key=lambda g: g["z"]): self._graf(x, g, t)
+            d = np.abs(im.astype(np.int16) - lim_).max(2) > 46; m = cv2.resize(red(lim_), (W, H), interpolation=cv2.INTER_CUBIC) > 0.55; m = cv2.dilate(m.astype(np.uint8), np.ones((2 * margen + 1, 2 * margen + 1), np.uint8)) > 0; h = d & m; n = int(h.sum())
+            if n > 250: ys, xs = np.nonzero(h); out.append((round(t, 2), self.T[j].nombre, n, [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]))
+        self.G, self.SUB = g0, s0; return out
 
     def variedad(self, salto=0.12):
         """Por toma: el rato más largo en que el tamaño de plano no cambia al menos `salto`. Más de 5 s seguidos se siente quieto."""
@@ -256,11 +287,16 @@ class Reel:
             else: ts = [float(q) for q in op("--t")[0].split(",")]
             self.hoja(ts, sal_, int((op("--cols") or [8])[0]), int((op("--alto") or [480])[0]), "--limpia" not in arg, "--seguido" not in arg); return
         if "--cuadro" in arg: cv2.imwrite(sal_, self.componer(fr(float(op("--cuadro")[0])), True)[0]); return
+        if "--eventos" in arg:
+            cl = [e["t"] for e in self.EV if e["tipo"] == "clave"]; [print("%6.2f %s" % (e["t"], e["tipo"])) for e in self.EV]; print(len(self.EV), "sonidos,", len(cl), "clics de clave; el par más junto:", round(min(np.diff(cl)), 2) if len(cl) > 1 else None); return
         if "--variedad" in arg:
             for q in self.variedad(): print("%-10s %6.1f-%6.1f s · más quieto %4.1f s, entre %s" % q, "  <-- revisar" if q[3] > 5 else "")
             return
         if "--control" in arg:
-            m = self.control(libre); print("CONTROL:", len(m), "avisos"); [print("  ", *q) for q in m[:60]]; return
+            r = op("--control"); r = [fr(float(q)) for q in r[0].split(",")] if r and "," in r[0] else (0, None); m = self.control(libre, *r); print("CONTROL:", len(m), "avisos"); [print("  ", *q) for q in m[:60]]; return
+        if "--cuerpo" in arg:                                      # --cuerpo a,b (segundos) --red selfie_segmentation.tflite
+            import amy_persona as P
+            a, b = map(float, op("--cuerpo")[0].split(",")); m = self.choque_cuerpo(P.Red(op("--red")[0], 1), fr(a), fr(b), int((op("--paso") or [3])[0]), libre=libre); print("CUERPO %.0f-%.0f s: %d cuadros con gráficos sobre ella" % (a, b, len(m))); [print("  ", *q) for q in m[:80]]; return
         if "--tramo" in arg: a, b, o = op("--tramo", 3); self.tramo(int(a), int(b), o, 24 if rap else 14, "veryfast" if rap else "medium", 2 if rap else 1); return
         n = int((op("--par") or [4])[0]); tr = self.tramos(); arch = lambda q: f"{trabajo}/seg_{q[0]:05d}_{q[1]:05d}.mp4"
         if "--mezcla" not in arg:

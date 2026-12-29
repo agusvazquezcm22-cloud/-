@@ -47,21 +47,21 @@ def g_pelota(c, t):
     x, y, ap = REB(t); g = 7 * math.sin(1.9 * t + 0.4) if t < tSu else 7 * math.sin(1.9 * tSu + 0.4) + 16 * (t - tSu) * (1 if t < tPeso else 0.2); O.bola(c, x, y, DP, "tu peso", g, ap)
 
 
-R.graf(0, q1, g_pelota, mov=[(tSu, q1)]); R.SUB.golpes += [(tPeso, 15), (tMal, 13)]; R.ev(tPeso, "pelota"); R.ev(tMal, "pelota")
+R.graf(0, q1, g_pelota, mov=[(tSu, q1)], nm=21); R.SUB.golpes += [(tPeso, 15), (tMal, 13)]; R.ev(tPeso, "pelota"); R.ev(tMal, "pelota")
 
 # ================================================================ E2 · la dieta que no vas a aguantar
 c3 = CO["E3"]; r93 = V.reloj("E2"); o93 = R.ojos("IMG_4993", r93, c2, c3, 0.9); tDi, tAg, tEm, tNo, tAca = T("dieta", "E2"), T("aguantar", "E2"), T("empezaste", "E2"), T("pero", "E2", 2), T("acaba", "E2")
 R.toma("IMG_4993", c2, c3, [(c2, 1.62, o93, (770, 700), "suave"), (tDi - 0.30, 1.70, o93, (770, 700), "lineal"), (tDi + 0.10, 1.86, o93, (775, 690), "golpe"), (tEm - 0.10, 1.90, o93, (770, 690), "lineal"), (tEm + 0.35, 1.62, o93, (760, 690), "suave"), (tNo - 0.05, 1.66, o93, (760, 690), "lineal"), (tAca + 0.10, 1.86, o93, (740, 690), "golpe"), (c3, 1.94, o93, (720, 690), "lineal")], r93, "E2")
 
-FIL = [("pan", tDi + 0.02), ("pasta", tDi + 0.24), ("postre", tDi + 0.46), ("cenas fuera", tDi + 0.70)]; tHo, tRa = T("esa", "E2") - 0.10, tAca - 0.02; dRa = 0.20
+FIL = [("pan", tDi + 0.02), ("pasta", tDi + 0.24), ("postre", tDi + 0.46), ("cenar", tDi + 0.70)]; tHo, tRa = T("esa", "E2") - 0.10, tAca - 0.02; dRa = 0.20
 
 
 def g_dieta(c, t):                                                          # la dieta de siempre: se rompe cuando dice «eso acaba hoy»
     e = res(t - tHo, 2.2, 0.68); k = suave((t - tRa) / dRa)
-    with E.puesta(c, 232 - 420 * (1 - e), 610, 1, -4 - 14 * (1 - e)): O.partir_hoja(c, lambda q: O.hoja_dieta(q, 372, 486, FIL, t), 372, 486, k, max(t - tRa - dRa, 0))
+    with E.puesta(c, 216 - 420 * (1 - e), 610, 1, -4 - 14 * (1 - e)): O.partir_hoja(c, lambda q: O.hoja_dieta(q, 350, 486, FIL, t), 350, 486, k, max(t - tRa - dRa, 0), hacia=(-780, -640))
 
 
-R.graf(tHo, c3, g_dieta, par=0.25, ref=tHo + 0.3, mov=[(tHo, tHo + 0.3), (tRa, c3)]); R.ev(tHo + 0.06, "papel", dur=0.5); R.ev(tRa, "rasga")
+R.graf(tHo, c3, g_dieta, par=0.10, ref=tHo + 0.3, mov=[(tHo, tHo + 0.3), (tRa, c3)]); R.ev(tHo + 0.06, "papel", dur=0.5); R.ev(tRa, "rasga")
 
 # ================================================================ E3 · yo soy Amy
 c4 = CO["E4"]; r98 = V.reloj("E3"); o98 = R.ojos("IMG_4998", r98, c3, c4, 0.85); tAmy, tEsp, tPer = T("Amy", "E3"), T("especialista", "E3"), T("pérdida", "E3")
@@ -83,7 +83,7 @@ def recorte(n, x0, y0, w, h, W2, H2): im = PNG(n)[y0:y0 + h, x0:x0 + w]; return 
 
 ANTES, DESP = recorte("foto_79426bca.jpg", 62, 0, 682, 910, 580, 774), recorte("IMG_4357.JPG", 0, 0, 805, 1074, 580, 774)      # misma escala en las dos: el cuerpo mide lo mismo
 tFo, tFoX, tHit = tMa - 0.10, tIg - 0.10, tRb + 0.05; NUM = [(1, T("probar", "E4") - 0.06), (2, T("probar", "E4") + 0.12), (3, tMil - 0.06), (27, tMil + 0.12), (1000, T("dietas", "E4") - 0.02)]
-XP, YP = 890, 772; POS = [(-16, 10, -9), (14, -4, 7), (-6, 6, -4), (12, -8, 10), (0, 0, -2)]
+XP, YP = 906, 772; POS = [(-16, 10, -9), (14, -4, 7), (-6, 6, -4), (12, -8, 10), (0, 0, -2)]
 
 
 def g_mari(c, t):                                                           # la foto de Mari aparece donde señala
@@ -95,7 +95,7 @@ def g_pila(c, t):                                                           # mi
     u = max(t - tHit, 0)
     for i, ((n, t0), (dx, dy, g)) in enumerate(zip(NUM, POS)):
         if t < t0: continue
-        q = frena((t - t0) / 0.16, 3); hun = 10 * math.sin(math.pi * lim((t - tHit) / 0.10)) if u < 0.1 else 0; v = max(u - 0.03, 0); m = 0.5 + 0.55 * i
+        q = frena((t - t0) / 0.16, 3); hun = 10 * math.sin(math.pi * lim((t - tHit) / 0.10)) if u < 0.1 else 0; v = max(u - 0.03, 0); m = 1.0 + 0.5 * i
         with E.puesta(c, XP + dx + m * 300 * v, YP + dy - 420 * (1 - q) + hun - 420 * v + 4300 * v * v, 1.14 - 0.14 * q, g + 26 * (1 - q) * (1 if i % 2 else -1) + m * 90 * v): O.hoja_numero(c, 236, 300, n, lim(q * 2.5))
 
 
@@ -105,7 +105,7 @@ REB4 = O.Rebote(tRb - 0.34, (XP + 10, -110), [tHit, tHit + 1.06], YP - 150 - 80,
 def g_rebote(c, t): x, y, ap = REB4(t); O.bola(c, x, y, 172, "tu peso", 14 * (t - tHit) - 4, ap)
 
 
-R.graf(tFo, tFoX + 0.2, g_mari); R.graf(NUM[0][1], tHit + 0.72, g_pila, mov=[(q[1], q[1] + 0.14) for q in NUM] + [(tHit, tHit + 0.75)]); R.graf(tRb - 0.34, tHit + 0.72, g_rebote, mov=[(tRb - 0.34, tHit + 0.75)], z=1)
+R.graf(tFo, tFoX + 0.2, g_mari); R.graf(NUM[0][1], tHit + 0.72, g_pila, mov=[(q[1], q[1] + 0.14) for q in NUM] + [(tHit, tHit + 0.75)]); R.graf(tRb - 0.34, tHit + 0.72, g_rebote, mov=[(tRb - 0.34, tHit + 0.75)], z=1, nm=21)
 R.ev(tFo + 0.03, "camara"); [R.ev(q[1] + 0.12, "papel", dur=0.3) for q in NUM[::2]]; R.ev(tHit, "pelota")
 tK, tKx = tCu - 0.06, tA2 - 0.03; tF1, tF2 = tEs - 0.14, tEs2 - 0.10
 
@@ -155,7 +155,7 @@ def g_preg(c, t):                                                           # su
         e = res(t - t0, 2.7, 0.60) if not (im is not None and t >= tB2) else 1.0; x = 236
         with E.puesta(c, x + (540 - x) * k, y + (300 - y) * k, (0.4 + 0.6 * e) * (1 - 0.72 * k), -6 * (1 - e)):
             a = lim(e * 3) * (1 - lim((k - 0.6) / 0.4)); O.globo(c, 404, 176, E.VERDE, a); E.texto(c, l1, -168, -14, 45, "semibold", O.OSCURO, a); E.texto(c, l2, -168, 42, 45, "bold", O.OSCURO, a)
-            if im is not None and t >= tB2: q = res(t - tB2 - 0.02, 3.0, 0.55); c.save(); c.translate(140, 30); c.scale(max(q, 0.01), max(q, 0.01)); c.drawCircle(0, 0, 60, E.pintura(E.TARJETA, a)); z = sk.Path(); z.addCircle(0, 0, 54); c.clipPath(z, doAntiAlias=True); E.foto(c, im, -54, -54, 108, 108, 0, a); c.restore()
+            if im is not None and t >= tB2: q = res(t - tB2 - 0.02, 3.0, 0.55); c.save(); c.translate(146, 38); c.scale(max(q, 0.01), max(q, 0.01)); c.drawCircle(0, 0, 41, E.pintura(E.TARJETA, a)); z = sk.Path(); z.addCircle(0, 0, 36); c.clipPath(z, doAntiAlias=True); E.foto(c, im, -36, -36, 72, 72, 0, a); c.restore()
 
 
 R.graf(tQ1, tB1, g_preg, mov=[(tQ1, tQ1 + 0.2)]); R.graf(tB2, tQx + 0.24, g_preg, mov=[(tQ2, tQ2 + 0.2), (tQx, tQx + 0.24)]); R.ev(tQ1 + 0.04, "pop"); R.ev(tQ2 + 0.04, "pop")
@@ -175,12 +175,12 @@ PL = ("comida", "fuerza", "cabeza"); tL0, tL1 = tQx + 0.14, tC2 - 0.02; tL2, tL3
 
 
 def g_plan(c, t):                                                           # el plan en tres pasos: siempre en el mismo lugar, cambia lo que muestra
-    a0, a1 = (tL0, tL1) if t < tL1 + 0.3 else (tL2, tL3); e = res(t - a0, 2.4, 0.66) if a0 != tL2 else res(t - a0, 2.2, 0.72); k = sal(t, a1, 0.2); q = lim((t - tS0) / 0.18) if a0 == tL0 else 0.0
+    a0, a1 = (tL0, tL1) if t < tL1 + 0.3 else (tL2, tL3); e = res(t - a0, 2.4, 0.66) if a0 != tL2 else res(t - a0, 2.2, 0.72); k = sal(t, a1, 0.2); q = lim((t - tS0) / 0.26) if a0 == tL0 else 0.0
     with E.puesta(c, 540, YPL + HPL / 2 - (0 if a0 == tL0 else 330 * (1 - e)) - 420 * k, (0.35 + 0.65 * e) if a0 == tL0 else 1.0):
         E.tarjeta(c, -470, -HPL / 2, 940, HPL, 42, 0.98 * lim(e * 3)); c.save(); c.clipRRect(sk.RRect.MakeRectXY(sk.Rect.MakeXYWH(-470, -HPL / 2, 940, HPL), 42, 42), doAntiAlias=True); c.translate(0, -HPL / 2)
         if a0 == tL0:
-            if q < 1: c.save(); c.translate(0, -HPL * acel(q)); O.pasos(c, 940, HPL, PL, res(t - c7 - 0.02, 2.4, 0.74), {0: lim((t - c7 + 0.10) / 0.25)}, t, 1 - q); c.restore()
-            if q > 0: c.save(); c.translate(0, HPL * (1 - frena(q))); O.selector(c, 940, HPL, ("en casa", "en gimnasio"), res(t - tS1, 2.6, 0.74), frena(q)); c.restore()
+            if q < 0.45: u = q / 0.45; c.save(); c.translate(0, -30 * acel(u)); O.pasos(c, 940, HPL, PL, res(t - c7 - 0.02, 2.4, 0.74), {0: lim((t - c7 + 0.10) / 0.25)}, t, 1 - u); c.restore()
+            if q > 0.45: u = (q - 0.45) / 0.55; c.save(); c.translate(0, 30 * (1 - frena(u))); O.selector(c, 940, HPL, ("en casa", "en gimnasio"), res(t - tS1, 2.6, 0.74), u); c.restore()
         else: O.pasos(c, 940, HPL, PL, 1 + res(t - tUl, 2.4, 0.74), {0: 1.0, 1: lim((t - tUl + 0.06) / 0.25)}, t)
         c.restore()
 
@@ -192,7 +192,7 @@ c10 = CO["E10"]; r06 = V.reloj("E9"); o06 = R.ojos("IMG_5006", r06, c9, c10, 0.8
 tMi, tComu, tChi, tMis, tPara, tApo, tTro, tSien = T("mí", "E9"), T("comunidad", "E9"), T("chicas", "E9"), T("mismo", "E9"), T("para", "E9"), T("apoyarte", "E9"), T("tropiezo", "E9"), T("sientas", "E9")
 tD1, tD2 = tCuan - 0.03, tSi - 0.10
 R.toma("IMG_5006", c9, tD1, [(c9, 2.0, o06, (560, 720), "suave"), (tD1, 2.1, o06, (560, 720), "lineal")], r06, "E9a")
-R.toma("IMG_5775", tD1, tD2, [(tD1, 1.55, (1000, 2800), (540, 1000), "suave"), (tD2, 1.12, (1080, 2300), (540, 1100), "suave")], C.reloj_fijo(tD1, 3.2), "piso", mano=0)
+R.toma("IMG_5775", tD1, tD2, [(tD1, 1.0, (1080, 1920), (540, 960), "suave"), (tD2, 1.16, (1080, 2700), (540, 1400), "lineal")], C.reloj_fijo(tD1, 3.2), "piso", mano=0)
 R.toma("IMG_5006", tD2, c10, [(tD2, 2.05, o06, (520, 690), "suave"), (tCre - 0.05, 2.10, o06, (520, 690), "lineal"), (tCre + 0.30, 1.62, o06, (420, 740), "suave"), (tDif9 - 0.05, 1.66, o06, (420, 740), "lineal"), (tDif9 + 0.24, 2.0, o06, (430, 700), "golpe"), (tMi - 0.25, 2.04, o06, (420, 700), "lineal"), (tMi + 0.15, 1.64, o06, (250, 760), "golpe"), (tMis, 1.70, o06, (250, 760), "lineal"),
                               (tPara - 0.10, 1.74, o06, (250, 760), "lineal"), (tPara + 0.30, 1.92, o06, (255, 730), "suave"), (tTro - 0.10, 1.96, o06, (255, 730), "lineal"), (tTro + 0.35, 1.70, o06, (250, 760), "golpe"), (tSien + 0.2, 1.74, o06, (250, 760), "lineal"), (c10 - 0.35, 1.94, o06, (330, 720), "suave"), (c10, 1.96, o06, (330, 720), "lineal")], r06, "E9b")
 
@@ -216,7 +216,7 @@ def g_red(c, t):                                                            # el
         O.bola(c, XM, y, DR, "tu peso", 10 * math.sin(2.2 * (t - tCae)) * math.exp(-1.2 * max(-u, 0)), 0.10 * math.exp(-((t - tCae - 0.03) / 0.05) ** 2))
 
 
-R.graf(tN0, tNx, g_red, mov=[(tCae - 0.44, tCae + 0.25)]); R.ev(tN0 + 0.05, "camara"); R.ev(tJ + 0.12, "pop"); R.ev(tCae, "pelota")
+R.graf(tN0, tNx, g_red, mov=[(tCae - 0.44, tCae + 0.25)], nm=15); R.ev(tN0 + 0.05, "camara"); R.ev(tJ + 0.12, "pop"); R.ev(tCae, "pelota")
 
 # ================================================================ E10 · cierre
 fin = V.dur; r08 = V.reloj("E10"); o08 = R.ojos("IMG_5008", r08, c10, fin, 0.85); qz = corte("E10", 1); tRei, tSeg, tHasta, tAho, tEmp, tBien, tComen, tMet, tPon, tConti = T("reina", "E10"), T("seguir", "E10"), T("hasta", "E10"), T("ahora", "E10"), T("empezar", "E10"), T("bien", "E10"), T("comenta", "E10"), T("método", "E10"), T("pongo", "E10"), T("contigo", "E10")
@@ -232,7 +232,7 @@ def g_final(c, t):                                                          # re
     x, y, ap = REB10(t); k = lim((t - GZ[-1]) / 0.3); O.bola(c, x, y, DZ, "tu peso", -11 * (1 - suave((t - GZ[0]) / (GZ[-1] - GZ[0]))) * (1 - k), ap)
 
 
-R.graf(tSeg - 0.40, qz + 0.005, g_final, mov=[(tSeg - 0.40, GZ[-1] + 0.05)]); [R.ev(q, "pelota") for q in GZ[:3]]; tCo, tCoX = tMet - 0.16, F_SEG / FPS + 0.55
+R.graf(tSeg - 0.40, qz + 0.005, g_final, mov=[(tSeg - 0.40, GZ[-1] + 0.05)], nm=21); [R.ev(q, "pelota") for q in GZ[:3]]; tCo, tCoX = tMet - 0.16, F_SEG / FPS + 0.55
 
 
 def g_coment(c, t):                                                         # el comentario que tiene que dejar
@@ -241,15 +241,15 @@ def g_coment(c, t):                                                         # el
 
 
 R.graf(tCo, tCoX + 0.2, g_coment, mov=[(tCoX, tCoX + 0.2)]); R.ev(tCo + 0.05, "pop"); R.ev(tPon, "interruptor"); _av = cv2.imread(f"{S}/v1/avatar.png")
-R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True); R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
+R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
 
 # ================================================================ subtítulos
 R.frases(["lamento ser yo", "la que lo diga", "pero siempre que", ("~pierdes peso", {"base_clave": 1311}), "lo terminas | ~recuperando", "porque", ("~lo haces mal", {"base_clave": 1311}), "y lo sabes",
           "y es que tú sabes", "que esa dieta", "no la vas a | *aguantar", "pero la empezaste", "de todas formas", "pero {eso} acaba | *hoy",
           "yo soy | ~Amy", "especialista en", "pérdida de {grasa} en mujeres", "y ella es | *Mari", "venía de probar", "mil dietas", "y siempre sufrir", "efecto | *rebote", "igual que tú",
-          "[en cuatro meses]", "conseguimos pasar", "de esto", "a esto", "sin pasar hambre", "comiendo | ~lo que le gusta", "y entrenando", "*dos días en casa",
-          "¿y qué hicimos | ~diferente?", "pues lo mismo", "que voy a hacer | *contigo", "no te voy a dar", "una dieta en un PDF", "que ni siquiera", "entiendes", "*te voy a conocer", "te voy a hacer preguntas", "quiero saber", "qué es lo que", "~te gusta comer", "qué te hizo | *abandonar", "la última vez",
-          "y entonces", "vamos a crear un plan", "100 % | *adaptado a ti", "y que puedas | ~mantener", "entrenamiento de | *fuerza", "en casa", "o en gimnasio", "dependiendo de", "tus circunstancias", "y tu tiempo", "para que esté | ~adaptado a ti",
+          "[en cuatro meses]", "conseguimos pasar", "de esto", "a esto", "sin pasar hambre", ("comiendo | ~lo que le gusta", {"claro": True}), "y entrenando", "*dos días en casa",
+          "¿y qué hicimos | ~diferente?", "pues lo mismo", "que voy a hacer | ~contigo", "no te voy a dar", "una dieta en un PDF", "que ni siquiera", "entiendes", "*te voy a conocer", "te voy a hacer preguntas", "quiero saber", "qué es lo que", "~te gusta comer", "qué te hizo | *abandonar", "la última vez",
+          "y entonces", "vamos a crear un plan", "100 % | ~adaptado a ti", ("y que puedas | ~mantener", {"claro": True}), "entrenamiento de | *fuerza", "en casa", "o en gimnasio", "dependiendo de", "tus circunstancias", "y tu tiempo", "para que esté | ~adaptado a ti",
           "y por último", "pero no menos importante", "*tu cabeza", "¿qué pasa cuando", "no tienes ganas", "o todo se complica?", "si antes abandonabas", "créeme que esta vez", "va a ser | *diferente", "me tienes a mí", "y a una | ~comunidad", "de chicas", "que está pasando", "por el mismo proceso", "que tú",
           "para ayudarte | *y apoyarte", "cada vez que haya", "un tropiezo", "o sientas que", "no quieres seguir", "así que mi reina", "puedes seguir haciéndolo", "como hasta ahora", "o puedes empezar a", ("*hacerlo bien", {"base_clave": 1247}), "comenta | *método", "y me pongo en contacto", "contigo"])
 R.aclarar_ev(0.34)

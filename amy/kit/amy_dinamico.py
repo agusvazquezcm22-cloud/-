@@ -141,17 +141,17 @@ class Subtitulos:
         self.items = []; self.eventos = []
         self.golpes = []                                            # [(t, px)]: algo cae sobre la clave que está en pantalla y la hunde un instante
 
-    def _verde(self, img, r, x, base, o, s, centro, desenfoque=0.0, grande=True):
+    def _verde(self, img, r, x, base, o, s, centro, desenfoque=0.0, grande=True, claro=False):
         """Dibuja una palabra verde (clave grande o palabra dentro de la frase) con el estilo elegido."""
         if self.estilo == "degrade":
             d3 = (3.0, 4.0) if grande else (2.0, 2.5)
-            pegar_degrade(img, r, x, base, o, s, centro, desenfoque, d3=d3, suave=0.42 if grande else 0.5)
+            pegar_degrade(img, r, x, base, o, s, centro, desenfoque, d3=d3, suave=0.72 if claro else 0.42 if grande else 0.5)
         elif grande:
             pegar(img, r, VERDE, x, base, o, s, centro, desenfoque, sombra=0.72, dy_sombra=4)
         else:
             pegar(img, r, VERDE, x, base, o, s, centro)
 
-    def linea(self, t0, t1, palabras, base=Y_LINEA):
+    def linea(self, t0, t1, palabras, base=Y_LINEA, claro=False):
         """palabras = [(texto, t_dice, verde)]; cada una aparece 1 cuadro antes de que la diga. verde = la
         palabra va en SemiBold verde dentro de la frase (entra con un golpe chico)."""
         sp = rotulo("i i", self.FL, self.tam).adv - 2 * rotulo("i", self.FL, self.tam).adv
@@ -159,14 +159,14 @@ class Subtitulos:
         total = sum(advs) + sp * (len(advs) - 1); x = 540 - total / 2; out = []
         for (p, t, v), a in zip(palabras, advs):
             out.append((p, t - 1 / FPS, x, v)); x += a + sp
-        self.items.append(dict(tipo="linea", t0=t0, t1=t1, base=base, palabras=out, ancho=total))
+        self.items.append(dict(tipo="linea", t0=t0, t1=t1, base=base, palabras=out, ancho=total, claro=claro))      # claro = va sobre una imagen clara (un plato): sombra más ancha
         return total
 
-    def clave(self, t0, t1, texto, base=None, clic=True, sola=False):
+    def clave(self, t0, t1, texto, base=None, clic=True, sola=False, claro=False):
         tam = self.tam_clave
         while rotulo(texto, self.FK, tam, 10.0, 2.6).adv > self.ancho_max and tam > 70: tam -= 2
         base = base or (Y_CLAVE_SOLA if sola else Y_CLAVE)
-        self.items.append(dict(tipo="clave", t0=t0, t1=t1, base=base, texto=texto, tam=tam))
+        self.items.append(dict(tipo="clave", t0=t0, t1=t1, base=base, texto=texto, tam=tam, claro=claro))
         if clic: self.eventos.append((t0, "clave"))
 
     def visibles(self, t):
@@ -194,14 +194,15 @@ class Subtitulos:
                         r = rotulo(p, self.FK, self.tam); s = 1.28 - 0.28 * _back(k / 6, 1.3)
                         self._verde(img, r, x, it["base"] + dy, o, s, (x + r.adv / 2, it["base"] - r.asc * 0.4), grande=False)
                     else:
-                        pegar(img, rotulo(p, self.FL, self.tam), BLANCO, x, it["base"] + dy, o)
+                        if it.get("claro"): h = rotulo(p, self.FL, self.tam, 17.0, 4.2); comp(img, h.s * (0.55 * o), (0, 0, 0), int(round(x + h.ox)), int(round(it["base"] + dy + h.oy)) + 2)
+                        pegar(img, rotulo(p, self.FL, self.tam), BLANCO, x, it["base"] + dy, o, sombra=0.95 if it.get("claro") else 0.8)
             else:
                 k = (t - it["t0"]) * FPS
                 if k < 0: continue
                 r = rotulo(it["texto"], self.FK, it["tam"], 10.0, 2.6)
                 s = 1.32 - 0.32 * _back(k / 7, 1.2); o = _ease_out(k / 3, 2); bl = 2.6 * max(0.0, 1 - k / 3)
                 x = 540 - r.adv / 2; dy = sum(px * math.exp(-8.5 * (t - q)) * math.sin(2 * math.pi * 3.0 * (t - q)) for q, px in self.golpes if 0 <= t - q < 0.8 and it["t0"] <= q)
-                self._verde(img, r, x, it["base"] + dy, o, s, (540, it["base"] + dy - r.asc * 0.4), bl)
+                self._verde(img, r, x, it["base"] + dy, o, s, (540, it["base"] + dy - r.asc * 0.4), bl, claro=it.get("claro", False))
 
 
 # ---------------------------------------------------------------- piezas redondeadas
