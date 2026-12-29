@@ -177,6 +177,14 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Se comprueba con `--cuerpo a,b --red selfie_segmentation.tflite`: resta el cuadro con y sin gráficos y lo cruza con la máscara de persona. Tiene que dar 0, salvo un contacto a propósito (la pelota apoyada en su mano).
   - **El fondo real también cuenta.** Un cartel que asoma por detrás de un gráfico o que queda cortado por el borde se arregla con el encuadre: la cámara se ancla a ese punto del crudo para que quede tapado del todo, o se corre para que entre entero.
   - Si la cámara estaba en trípode y es algo chico (un detector de humo pegado a la punta de la balanza), `R.limpiar(clip, punto, radio, desde)` lo tapa con la textura de al lado. Nunca sobre la persona.
+  - **Pared limpia** (video 9 v02): antes de poner un gráfico, mirar qué hay atrás. Restos de pegamento de un cartel, cintas, un cable enrollado o la sombra de la punta de un tubo que quedó sin tubo en cuadro ensucian el gráfico aunque él esté bien.
+    1. `medir/pared.py` arma el mapa: `--tapar` copia la pared viva de al lado con la luz que corresponde a ese lugar, `--luz` empareja una sombra. Se aplica en el crudo, antes del zoom y del desenfoque, y sigue la vibración del celular (hasta 1 px aunque haya trípode). En el montaje: `R.pared(clip, archivo)`.
+    2. Copiar de una pared con la misma altura de luz y sin marcas propias; si al lado hay otra mancha, primero la grande y después la chica.
+    3. `medir/zonas_libres.py` revisa todos los cuadros usados: si Amy, su pelo o su mano pasan por la zona, **no se tapa** (el soporte negro del cierre del video 10 y el cable azul del 9 quedaron por eso).
+    4. Control: un cuadro del 4K a tamaño real y el mismo con el contraste local por 4. Si ahí no aparece ningún rectángulo, no se ve en el celular.
+    5. Las órdenes exactas quedan en `videoN_datos/paredes.sh`. Es solo para el fondo: nunca para la persona ni para las fotos de sus clientas.
+  - **Nada de escalones en lo que entra o sale rápido**: una hoja o una foto que cruza la pantalla en un par de cuadros se veía a rayas al pausar. `capa_movida` ahora suma muestras según lo que recorre (3 px como máximo entre una y otra). `medir/recorrido.py` dice qué tramos de un video anterior lo necesitan.
+  - **Al hacer una v02**, `medir/cambios.py viejo nuevo a b salida.npz selfie.tflite` compara las dos versiones cuadro por cuadro: tiene que cambiar solo lo que se quiso cambiar y dar cero cuadros con cambios sobre ella.
   - Un objeto con texto que se mueve rápido lleva más muestras de desenfoque (`nm=21` a `31` en `R.graf`): con pocas se ven rayas.
   - Texto fino sobre comida o envases: opción `claro` en la frase (sombra suave más fuerte) y correr el clip para que atrás quede algo liso. Que la frase no caiga encima de una marca o de otro texto impreso.
   - Nombres dentro de un gráfico: 38 px como mínimo. Se revisa achicando el cuadro a 390 px de ancho, que es como se ve en el celular.

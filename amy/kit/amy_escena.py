@@ -67,15 +67,20 @@ def pegar(img, bgra, mascara=None, opacidad=1.0):
     img[y0:y1, x0:x1] = np.clip(r * (1 - c[..., 3:4] / 255) + c[..., :3] + 0.5, 0, 255).astype(np.uint8)
 
 
-def capa_movida(img, dibujar, t, mascara=None, n=5, obturador=0.5):
-    """Dibuja `dibujar(canvas, t)` con desenfoque de movimiento real: promedia n instantes dentro de medio cuadro."""
-    ac = None
-    for i in range(n):
-        ti = t + (i / max(n - 1, 1) - 0.5) * obturador / FPS
-        buf = np.zeros((*img.shape[:2], 4), np.uint8)
-        s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(buf.shape[1], buf.shape[0], skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), buf)
-        dibujar(s.getCanvas(), ti); s.flushAndSubmit(); s = None
-        ac = buf.astype(np.float32) if ac is None else ac + buf
+def _bordes(b):
+    a = b[..., 3]; y = np.flatnonzero(a.max(1) > 8); x = np.flatnonzero(a.max(0) > 8); return (x[0], y[0], x[-1], y[-1]) if len(y) else None
+
+
+def capa_movida(img, dibujar, t, mascara=None, n=5, obturador=0.5, paso=3.0, tope=65):
+    """Dibuja `dibujar(canvas, t)` con desenfoque de movimiento real: promedia instantes dentro de medio cuadro. n es el mínimo: si lo dibujado
+    recorre mucho, suma muestras para que entre una y otra haya como máximo `paso` px (con menos se ven escalones al pausar)."""
+    def uno(u):
+        buf = np.zeros((*img.shape[:2], 4), np.uint8); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(buf.shape[1], buf.shape[0], skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), buf)
+        dibujar(s.getCanvas(), t + (u - 0.5) * obturador / FPS); s.flushAndSubmit(); s = None; return buf
+    a, b = uno(0.0), uno(1.0); ca, cb = _bordes(a), _bordes(b)
+    if ca and cb: n = max(n, min(int(np.ceil(max(abs(int(p) - int(q)) for p, q in zip(ca, cb)) / paso)) + 1, tope))
+    n = max(n, 2); ac = a.astype(np.float32) + b
+    for i in range(1, n - 1): ac += uno(i / (n - 1))
     pegar(img, ac / n, mascara)
 
 

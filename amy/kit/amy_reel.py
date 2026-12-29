@@ -69,7 +69,7 @@ class X:
 class Reel:
     def __init__(self, voz, caras, raw, fu, fondos=None, modelo=None, mano=2.2):
         self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano
-        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []
+        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.FIX, self.REF = {}, {}; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []
 
     # ------------------------------------------------------------ definición
     def ruta(self, clip): return next(f"{self.raw}/{f}" for f in sorted(os.listdir(self.raw)) if f.split(".")[0] == clip and not f.endswith(".tmp"))
@@ -77,7 +77,7 @@ class Reel:
     def toma(self, clip, t0, t1, kf, reloj, nombre=None, mano=None, fps_dec=60, margen=(0, 0), obturador=0.6, lut=None):
         j = len(self.T); f0, f1 = fr(t0), min(fr(t1), self.NF); cam = C.Camara(kf, self.mano if mano is None else mano, semilla=j + 1)
         src = self.ruta(clip); fd = 30 if C.info(src)[0] < 1 else fps_dec
-        self.T.append(C.Toma(src, f0, f1, reloj, cam, nombre or clip, fd, margen, obturador, lut)); self.T[-1].clip = clip; return j
+        self.T.append(C.Toma(src, f0, f1, reloj, cam, nombre or clip, fd, margen, obturador, lut)); self.T[-1].clip = clip; self.T[-1].pre = lambda *a: self._arreglar(clip, *a); self._incluir(self.T[-1], clip); return j
 
     def ojos(self, clip, reloj, t0, t1, mezcla=0.8, s=9):
         """Ancla de cámara en los ojos entre t0 y t1 (salida); con mezcla<1 acompaña sin perseguir (el resto queda en el
@@ -93,6 +93,44 @@ class Reel:
         """Tapa algo chico y fijo del fondo (un detector, un enchufe) que hace ruido al lado de un gráfico, con la textura de al lado: punto y radio
         en px del crudo (ya dado vuelta), desde = (dx, dy) de dónde se copia. Solo sirve si la cámara estaba en trípode; nunca sobre la persona."""
         self.LIMP.append((clip, punto, radio, desde))
+
+    def pared(self, clip, archivo):
+        """Pared limpia con un archivo de medir/pared.py: empareja sombras sueltas y borra restos de pegamento o cinta, en el crudo (antes del zoom
+        y del desenfoque). Solo tomas en trípode y zonas por donde la persona no pasa nunca (medir/zonas_libres.py)."""
+        q = np.load(archivo); self.FIX.setdefault(clip, []).extend(dict(tipo=str(q[f"tipo{i}"]), pos=tuple(map(float, q[f"pos{i}"])), **{k: np.float32(q[f"{k}{i}"]) for k in "gak" if f"{k}{i}" in q}) for i in range(int(q["n"])))
+        if "ref" in q: g = np.float32(q["ref"]); self.REF[clip] = (g - g.mean(), tuple(map(float, q["refpos"])), cv2.createHanningWindow(g.shape[::-1], cv2.CV_32F))
+
+    def _incluir(self, tm, clip):
+        """Lo que se decodifica tiene que llegar hasta la pared de donde se copia (y hasta la zona que mide la vibración), aunque quede fuera de cuadro."""
+        x0, y0, x1, y1 = c = list(tm.caja); L = [(q["pos"][:3], q["pos"][3:], q["a"].shape[:2]) for q in self.FIX.get(clip, []) if q["tipo"] == "tapar"]
+        L = [(a, b, a + n[1] * e, b + n[0] * e, d) for (a, b, e), d, n in L]; L = [q for q in L if q[2] > x0 and q[0] < x1 and q[3] > y0 and q[1] < y1]
+        R = [(a + d[0], b + d[1], A + d[0], B + d[1]) for a, b, A, B, d in L]
+        if L and clip in self.REF: g, (a, b, e), _ = self.REF[clip]; R.append((a, b, a + g.shape[1] * e, b + g.shape[0] * e))
+        for r in R: c = [min(c[0], r[0]), min(c[1], r[1]), max(c[2], r[2]), max(c[3], r[3])]
+        tm.caja = (max(int(c[0]), 0) // 4 * 4, max(int(c[1]), 0) // 4 * 4, min(-(-int(c[2]) // 4) * 4, C.RW), min(-(-int(c[3]) // 4) * 4, C.RH)); return tm
+
+    def _deriva(self, clip, fr, ox, oy, sx, sy):
+        """Cuánto vibró el celular en este cuadro (px del crudo) respecto de la mediana con la que se armó la pared."""
+        if clip not in self.REF: return 0.0, 0.0
+        g, (x0, y0, e), h = self.REF[clip]; A = np.float64([[e * sx, 0, (x0 - ox) * sx + 0.5 * e * sx - 0.5], [0, e * sy, (y0 - oy) * sy + 0.5 * e * sy - 0.5]])
+        q = np.float32(cv2.cvtColor(cv2.warpAffine(fr, A, g.shape[::-1], flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE), cv2.COLOR_BGR2GRAY)); (dx, dy), r = cv2.phaseCorrelate(g, q - q.mean(), h)
+        return (dx * e, dy * e) if r > 0.15 and max(abs(dx), abs(dy)) < 4 else (0.0, 0.0)
+
+    def _arreglar(self, clip, fr, ox, oy, sx, sy):
+        L = self.FIX.get(clip)
+        if not L: return fr
+        ddx, ddy = self._deriva(clip, fr, ox, oy, sx, sy); fr = fr.copy(); hh, ww = fr.shape[:2]; ref = lambda v, n: np.where(np.abs(v) >= n, 2 * n - 2 - np.abs(v), np.abs(v))
+        for q in L:
+            x0, y0, e, dx, dy = q["pos"]; b = q["g"] if q["tipo"] == "luz" else q["a"]; ny, nx = b.shape[:2]; xa, ya = (x0 + ddx - ox) * sx, (y0 + ddy - oy) * sy
+            ia, ja, ib, jb = max(int(np.floor(xa)), 0), max(int(np.floor(ya)), 0), min(int(np.ceil(xa + nx * e * sx)), ww), min(int(np.ceil(ya + ny * e * sy)), hh)
+            if ia >= ib or ja >= jb: continue
+            A = np.float64([[e * sx, 0, xa + 0.5 * e * sx - 0.5 - ia], [0, e * sy, ya + 0.5 * e * sy - 0.5 - ja]]); lle = lambda m, bm=cv2.BORDER_REPLICATE: cv2.warpAffine(m, A, (ib - ia, jb - ja), flags=cv2.INTER_LINEAR, borderMode=bm)
+            d = fr[ja:jb, ia:ib].astype(np.float32)
+            if q["tipo"] == "luz": d *= lle(q["g"])
+            else:
+                f = fr[np.ix_(ref(np.arange(ja, jb) + int(round(dy * sy)), hh), ref(np.arange(ia, ib) + int(round(dx * sx)), ww))].astype(np.float32); d += (f + lle(q["k"]) - d) * lle(q["a"], cv2.BORDER_CONSTANT)[..., None]
+            fr[ja:jb, ia:ib] = np.clip(d + 0.5, 0, 255).astype(np.uint8)
+        return fr
 
     def _limpiar(self, img, clip, v, g):
         L = [q for q in self.LIMP if q[0] == clip]
@@ -165,7 +203,7 @@ class Reel:
     def _cuadro(self, j, f, suelto):
         tm = self.T[j]
         if not suelto: return tm.cuadro(f)
-        q = C.Toma(tm.src, f, f + 1, tm.reloj, tm.cam, tm.nombre, tm.fps_dec, (0, 0), tm.ob, tm.lut); r = q.cuadro(f); q.cerrar(); return r
+        q = C.Toma(tm.src, f, f + 1, tm.reloj, tm.cam, tm.nombre, tm.fps_dec, (0, 0), tm.ob, tm.lut); q.pre = tm.pre; self._incluir(q, tm.clip); r = q.cuadro(f); q.cerrar(); return r
 
     def componer(self, f, suelto=False, graficos=True):
         t = f / FPS; tr = next((q for q in self.TR if q[0] <= f < q[0] + q[1]), None); j = self.toma_de(f)

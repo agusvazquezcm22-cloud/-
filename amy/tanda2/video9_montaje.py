@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 9 v01: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
+"""Amy · Tanda 2 · video 9 v02: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
 
 Uso: python3 -I video9_montaje.py <carpeta_trabajo> <kit> <version> [--prox] [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
   <carpeta_trabajo>/v9/raw   crudos de la carpeta «9.» del Drive + clips suyos de stock (IMG_4173, 7082, 5126, 1718, 5775) y las dos fotos de Mari
@@ -9,7 +9,8 @@ Salida: <carpeta_trabajo>/out/AMY_T2_video9_<version>_master.mp4
 
 Idea: un solo hilo. «Tu peso» es una pelota de gimnasio: ella la suelta, cae cuando «pierdes peso» y rebota más alto cuando lo
 recuperas; vuelve con el efecto rebote de Mari, la comunidad la ataja como una red y al final se queda quieta.
-Ningún gráfico toca a Amy (salvo la pelota sobre su mano): no hay recortes de persona en este video."""
+Ningún gráfico toca a Amy (salvo la pelota sobre su mano): no hay recortes de persona en este video.
+v02: paredes limpias (la sombra suelta del tubo, un cable enrollado y los restos de cartel del cierre) y pies de foto más grandes."""
 import sys, os, json, math, numpy as np, cv2
 S, KIT, VER = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, KIT)
@@ -21,6 +22,7 @@ C.ESPEJO |= {f"IMG_{n}" for n in (4990, 4993, 4998, 5001, 5002, 5003, 5004, 5006
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
 R = M.Reel(V, CA, f"{S}/v9/prox" if "--prox" in ARG else f"{S}/v9/raw", FU)
+[R.pared(f"IMG_{n}", f"{DAT}/pared_{n}.npz") for n in (5001, 5002, 5006, 5008)]      # sombra del tubo, cable enrollado y restos de cartel (medir/pared.py, órdenes en video9_datos/paredes.sh)
 CO = {f"E{i}": V.corte(f"E{i}") for i in range(2, 11)}; CO["E1"] = 0.0; CO["FIN"] = V.dur
 res, lim, suave, frena, acel, sk = E.resorte, E.lim, E.suave, E.frena, E.acelera, E.skia
 sal = lambda t, t1, d=0.20: acel((t - t1) / d)                                # avance de la salida de una pieza
@@ -116,7 +118,7 @@ def g_cambio(c, t):                                                         # 4 
     for im, t0, x, g, pie in ((ANTES, tF1, 206, -3, "antes"), (DESP, tF2, 874, 3, "después")):
         if t < t0: continue
         q = res(t - t0, 2.6, 0.60)
-        with E.puesta(c, x + (-260 if x < 540 else 260) * (1 - min(q, 1)), 408, 0.6 + 0.4 * q, g + (-10 if x < 540 else 10) * (1 - q)): E.foto_impresa(c, im, 284, 379, pie, lim(q * 3), 16, 58)
+        with E.puesta(c, x + (-260 if x < 540 else 260) * (1 - min(q, 1)), 408, 0.6 + 0.4 * q, g + (-10 if x < 540 else 10) * (1 - q)): E.foto_impresa(c, im, 284, 379, pie, lim(q * 3), 16, 64, 38)
     k = frena((t - tF2 + 0.10) / 0.42, 2)
     if k > 0: q = sk.Path(); q.moveTo(398, 276); q.quadTo(540, 176, 676, 268); p = E.pintura(E.SALVIA_OSC, 1, 9); E.trazo_parcial(c, q, k, p); h = lim((k - 0.86) / 0.14); r = sk.Path(); r.moveTo(676 - 40 * h, 268 - 6 * h); r.lineTo(678, 270); r.lineTo(676 - 12 * h, 268 - 38 * h); (c.drawPath(r, p) if h > 0 else None)
 

@@ -187,7 +187,7 @@ class Lector:
 
     def __init__(self, src, t0, t1, caja, esc, fps=30, lut=None):
         x0, y0, x1, y1 = caja; cw, ch = x1 - x0, y1 - y0; nat, hdr = info(src); esc = min(esc, nat)
-        self.w, self.h = int(round(cw * esc / 2)) * 2, int(round(ch * esc / 2)) * 2
+        self.w, self.h = int(round(cw * esc / 2)) * 2, int(round(ch * esc / 2)) * 2; self.pre = None
         self.ox, self.oy, self.sx, self.sy = x0, y0, self.w / cw, self.h / ch
         self.t0, self.fps, self.i, self.cur, self.lut = t0, fps, -1, None, None if lut is None else np.ascontiguousarray(lut, np.uint8).reshape(1, 256, 3)
         q = lambda v: int(round(v * nat))
@@ -205,6 +205,7 @@ class Lector:
                 self.i = k; break
             self.cur = np.frombuffer(b, np.uint8).reshape(self.h, self.w, 3); self.i += 1
             if self.i == k and self.lut is not None: self.cur = cv2.LUT(self.cur, self.lut)
+            if self.i == k and self.pre: self.cur = self.pre(self.cur, self.ox, self.oy, self.sx, self.sy)      # arreglos del fondo: antes del zoom y del desenfoque
         return self.cur
 
     def recortar(self, fr, vent, giro=0.0, fino=True):
@@ -240,13 +241,13 @@ class Toma:
         self.caja = (x0, y0, x1, y1)
         zmax = min(max(RW / v[2] for v in vs), zmax_dec) if obturador else max(RW / v[2] for v in vs)
         self.esc = min(1.0, max(0.45, zmax / 2.0))                # a zoom máximo queda 1:1 (sin agrandar)
-        self.rango = (a, b); self.lector = None
+        self.rango = (a, b); self.lector = None; self.pre = None
 
     def giro(self, t): return self.cam.giro(t) if hasattr(self.cam, "giro") else 0.0
 
     def _abrir(self, f):
         ts = [self.reloj(q / FPS) for q in range(max(self.rango[0], min(f, self.rango[1])), self.rango[1] + 1)]
-        self.lector = Lector(self.src, max(min(ts) - 0.04, 0.0), max(ts) + 0.1, self.caja, self.esc, self.fps_dec, self.lut)
+        self.lector = Lector(self.src, max(min(ts) - 0.04, 0.0), max(ts) + 0.1, self.caja, self.esc, self.fps_dec, self.lut); self.lector.pre = self.pre
 
     def cuadro(self, f):
         """(imagen 1080x1920, ventana, t del crudo) del cuadro de salida f."""
