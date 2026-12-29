@@ -178,7 +178,8 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - **El fondo real también cuenta.** Un cartel que asoma por detrás de un gráfico o que queda cortado por el borde se arregla con el encuadre: la cámara se ancla a ese punto del crudo para que quede tapado del todo, o se corre para que entre entero.
   - Si la cámara estaba en trípode y es algo chico (un detector de humo pegado a la punta de la balanza), `R.limpiar(clip, punto, radio, desde)` lo tapa con la textura de al lado. Nunca sobre la persona.
   - Un objeto con texto que se mueve rápido lleva más muestras de desenfoque (`nm=21` a `31` en `R.graf`): con pocas se ven rayas.
-  - Texto fino sobre comida o envases: opción `claro` en la frase (sombra suave más fuerte) y correr el clip para que atrás quede algo liso.
+  - Texto fino sobre comida o envases: opción `claro` en la frase (sombra suave más fuerte) y correr el clip para que atrás quede algo liso. Que la frase no caiga encima de una marca o de otro texto impreso.
+  - Nombres dentro de un gráfico: 38 px como mínimo. Se revisa achicando el cuadro a 390 px de ancho, que es como se ve en el celular.
 - **Tomas espejadas**: los crudos de los videos 9 y 10 vinieron dados vuelta (se nota en los carteles y en la marca de las máquinas). Se enderezan con `C.ESPEJO |= {clips}` y todo se escribe en coordenadas ya enderezadas (x → 2160 − x). Si Amy señala «de esto a esto», conviene mirar qué versión hace que el gesto vaya de izquierda a derecha.
 - **Un objeto con peso de verdad por video** (videos 9 y 10, `kit/amy_objetos.py`). Una sola idea física cuenta todo el guion y su movimiento sale de una simulación, no de una curva:
   - 9, «efecto rebote»: una pelota «tu peso» que pica con sus palabras, golpea la pila de mil dietas y termina quieta. Alrededor: la hoja «dieta» que se rasga, las preguntas en globos, el plan en tres pasos, la red de apoyo que ataja la pelota.

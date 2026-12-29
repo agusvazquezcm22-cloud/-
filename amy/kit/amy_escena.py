@@ -328,11 +328,11 @@ def tarjeta_frase(c, w, icono, titulo, palabras, t, tam=44, veredicto=None, t_ve
 
 
 # ---------------------------------------------------------------- foto impresa (borde blanco)
-def foto_impresa(c, im, w, h, pie=None, a=1.0, borde=16, base=62):
+def foto_impresa(c, im, w, h, pie=None, a=1.0, borde=16, base=62, tam=32):
     """Foto con borde blanco y pie, centrada en el origen."""
     W2, H2 = w + 2 * borde, h + borde + (base if pie else borde); x, y = -W2 / 2, -H2 / 2
     tarjeta(c, x, y, W2, H2, 10, a, (253, 253, 250), 0.38 * a, 18, 12); foto(c, im, x + borde, y + borde, w, h, 4, a)
-    if pie: texto(c, pie, 0, y + borde + h + base * 0.64, 32, "semibold", TEXTO, a, "centro")
+    if pie: texto(c, pie, 0, y + borde + h + base * 0.50 + tam * 0.28, tam, "semibold", TEXTO, a, "centro")
 
 
 # ---------------------------------------------------------------- barra de energía («lo que comes menos lo que entrenas»)

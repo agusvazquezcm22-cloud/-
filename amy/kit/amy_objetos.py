@@ -122,7 +122,7 @@ class Balanza:
     que tiene puesto; un 8.º dato {"ico": fn(c, x, y, tam, t, a), "esc": fn(t)} le agrega un dibujo o lo hace latir. El ángulo sigue a la diferencia de peso como un resorte amortiguado y cada plato que llega da un golpe.
     altura = [(t, y del eje)]: la barra sube y baja con el cable (fuera de cuadro = y muy negativo)."""
 
-    ANCHO, LARGO, ALTO_BASE, SEP = 236, 320, 58, 3
+    ANCHO, LARGO, ALTO_BASE, SEP = 236, 320, 58, 3; LETRA = 38
 
     def __init__(self, lados, platos, altura, dur, por_peso=5.2, tope=13.5, frec=0.95, amort=0.42, brazo=362, golpe=0.55, extra=()):
         self.lados, self.platos, self.alt, self.brazo = lados, [dict(l=p[0], txt=p[1], w=p[2], t0=p[3], t1=p[4], est=p[5] if len(p) > 5 else "claro", h=p[6] if len(p) > 6 else 54, ico=(p[7] if len(p) > 7 else {}).get("ico"), esc=(p[7] if len(p) > 7 else {}).get("esc")) for p in platos], altura, brazo
@@ -167,11 +167,11 @@ class Balanza:
                 pila = sorted([q for q in self.platos if q["l"] == m and q["t0"] <= t and (q["t1"] is None or t < q["t1"] + 0.6)], key=lambda q: q["t0"]); alto = sum((q["h"] + self.SEP) for q in pila if q["t1"] is None or t < q["t1"])
                 sm = skia.Paint(AntiAlias=True, Color4f=rgb(8, 12, 6, 0.26 * a)); sm.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 20)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-W / 2, L - alto + 14, W / 2, L + self.ALTO_BASE + 14), 16, 16), sm)
                 c.drawLine(0, 8, 0, L, pintura((44, 50, 46), a, 9)); c.drawLine(-1.6, 8, -1.6, L, pintura((178, 184, 180), 0.8 * a, 2.2))
-                disco_plano(c, 0, L + self.ALTO_BASE / 2, W + 26, self.ALTO_BASE, self.lados[0 if m < 0 else 1], E.SALVIA_OSC, E.BLANCO, 32, a, 16); yy = L
+                disco_plano(c, 0, L + self.ALTO_BASE / 2, W + 26, self.ALTO_BASE, self.lados[0 if m < 0 else 1], E.SALVIA_OSC, E.BLANCO, self.LETRA, a, 16); yy = L
                 for q in pila:
                     if q["t1"] is not None and t >= q["t1"]:       # se va: resbala hacia afuera y cae girando
                         s1 = t - q["t1"]; dx = m * (520 * s1 + 1500 * s1 * s1); dy = -70 * math.sin(math.pi * lim(s1 / 0.30)) * 0.4 + 1150 * s1 * s1; gi = m * 150 * s1 * s1 + m * 20 * s1
-                        with puesta(c, dx, yy - q["h"] / 2 + dy, 1, gi): disco_plano(c, 0, 0, W, q["h"], q["txt"] if q["est"] != "liso" else "", *self.COL[q["est"]], 32, a * (1 - lim((s1 - 0.34) / 0.2)))
+                        with puesta(c, dx, yy - q["h"] / 2 + dy, 1, gi): disco_plano(c, 0, 0, W, q["h"], q["txt"] if q["est"] != "liso" else "", *self.COL[q["est"]], self.LETRA, a * (1 - lim((s1 - 0.34) / 0.2)))
                         q["_y"] = yy; continue
                     s0 = t - q["t0"]; e = frena(s0 / 0.14, 3); cae = lim((s0 - 0.10) / 0.06); dx = m * 560 * (1 - e); dy = -16 * (1 - cae * cae)
                     if cae >= 1 and yy < L: c.drawRect(skia.Rect.MakeLTRB(-W / 2 + 7, yy - 6, W / 2 - 7, yy + self.SEP + 6), pintura((150, 156, 146), a))      # junta entre platos: que no se vea el fondo por la rendija
@@ -180,8 +180,8 @@ class Balanza:
                     yy -= q["h"] + self.SEP
 
     def _plato(self, c, x, y, W, q, t, a):
-        claro, letra = self.COL[q["est"]]; disco_plano(c, x, y, W, q["h"], "" if q["est"] == "liso" or q["ico"] else q["txt"], claro, letra, 32, a)
-        if q["ico"]: tw = ancho(q["txt"], 32, "semibold"); d = 40; x0 = x - (tw + d) / 2; q["ico"](c, x0 + 14, y, 30, t, a); texto(c, q["txt"], x0 + d, y + 11, 32, "semibold", letra, a)
+        claro, letra = self.COL[q["est"]]; disco_plano(c, x, y, W, q["h"], "" if q["est"] == "liso" or q["ico"] else q["txt"], claro, letra, self.LETRA, a)
+        if q["ico"]: tm = self.LETRA; tw = ancho(q["txt"], tm, "semibold"); d = tm * 1.2; x0 = x - (tw + d) / 2; q["ico"](c, x0 + tm * 0.42, y, tm * 0.9, t, a); texto(c, q["txt"], x0 + d, y + tm * 0.35, tm, "semibold", letra, a)
 
     def _barra(self, c, Y, g, a=1.0):
         c.save(); c.translate(540, Y); c.rotate(g)
@@ -220,12 +220,12 @@ class Perchero(Balanza):
         self._barra(c, Y, g, a)
 
 
-def colgada(im, w, h, pie=None, largo=46, a=1.0, base=58):
+def colgada(im, w, h, pie=None, largo=46, a=1.0, base=64, tam=38):
     """fn(c, t) para Perchero: foto con marco blanco que cuelga de dos hilos."""
     def dib(c, t):
         W = w + 32
         for s in (-1, 1): c.drawLine(0, 0, s * W * 0.32, largo + 6, pintura((44, 50, 46), a, 4))
-        c.save(); c.translate(0, largo + (h + 16 + (base if pie else 16)) / 2); E.foto_impresa(c, im, w, h, pie, a, 16, *((base,) if pie else ())); c.restore()
+        c.save(); c.translate(0, largo + (h + 16 + (base if pie else 16)) / 2); E.foto_impresa(c, im, w, h, pie, a, 16, base, tam); c.restore()
     return dib
 
 

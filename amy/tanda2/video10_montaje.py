@@ -59,7 +59,7 @@ R.transicion(fr(c3) - 4, 8, j2, j3, lambda a, b, p: C.barrido(a, b, p, -1, 8)); 
 c5 = CO["E5"]; r18 = V.reloj("E4"); o18 = R.ojos("IMG_5018", r18, c4, c5, 0.75); o18b = R.ojos("IMG_5018", r18, T("un", "E4"), c5, 0.25); tDej, tPor, tAgu, tVue, tAnt, tPer4, tHam, tY4, tGa4, tMe4 = T("dejas", "E4"), T("porque", "E4"), T("aguanta", "E4"), T("vuelves", "E4"), T("antes", "E4"), T("pero", "E4"), T("hambre", "E4"), T("y", "E4", 1), T("gasta", "E4"), T("menos", "E4")
 tQP, tVas, tPerd, tInc, tMas = V.pieza("E4", 1)["t0"] + 0.015, T("vas", "E4"), T("perdiste", "E4"), T("incluso", "E4"), T("más", "E4", 2); SAL = (1486, 870); tV1, tV2, tV3 = tVue - 0.05, tPer4 - 0.02, tY4 - 0.03; tQ2 = V.pieza("E4", 2)["t0"] + 0.015
 R.toma("IMG_5018", c4, tV1, [(c4, 1.26, o18, (470, 780), "suave"), (tDej, 1.30, o18, (462, 780), "lineal"), (tPor + 0.02, 1.36, o18, (452, 780), "lineal"), (tPor + 0.32, 1.94, o18, (555, 700), "golpe"), (tAgu - 0.05, 2.00, o18, (555, 700), "lineal"), (tAgu + 0.24, 2.30, o18, (540, 690), "golpe"), (tV1, 2.37, o18, (540, 690), "lineal")], r18, "E4a")
-R.toma("IMG_4055", tV1, tV2, [(tV1, 1.20, (935, 2300), (540, 980), "suave"), (tV2, 1.36, (800, 2650), (540, 980), "lineal")], C.reloj_fijo(tV1, 0.12, 1.25), "chocolate", mano=0)
+R.toma("IMG_4055", tV1, tV2, [(tV1, 1.22, (930, 2420), (540, 940), "suave"), (tV2, 1.36, (800, 2650), (540, 980), "lineal")], C.reloj_fijo(tV1, 0.52, 1.10), "chocolate", mano=0)
 R.toma("IMG_2856", tV2, tV3, [(tV2, 1.60, (1130, 2350), (540, 900), "suave"), (tV3, 1.84, (1130, 2350), (540, 880), "lineal")], C.reloj_fijo(tV2, 0.45, 1.15), "bizcocho", mano=0)
 R.toma("IMG_5018", tV3, tQP, [(tV3, 1.22, SAL, (900, 448), "suave"), (tGa4 - 0.06, 1.27, SAL, (900, 448), "lineal"), (tGa4 + 0.24, 1.43, SAL, (900, 448), "golpe"), (tQP, 1.48, SAL, (900, 448), "lineal")], r18, "E4b")
 R.toma("IMG_5018", tQP, c5, [(tQP, 1.92, o18, (600, 700), "suave"), (tQ2 - 0.04, 2.04, o18, (606, 700), "lineal"), (tQ2 + 0.34, 1.20, o18b, (490, 930), "suave"), (tPerd, 1.26, o18b, (482, 935), "lineal"), (tInc - 0.04, 1.28, o18b, (480, 935), "lineal"), (tInc + 0.24, 1.42, o18b, (468, 940), "golpe"), (c5, 1.47, o18b, (462, 940), "lineal")], r18, "E4c")
@@ -117,4 +117,4 @@ R.frases(["cada vez que", "haces dieta", "le pasa algo a | ~tu metabolismo", "qu
 R.aclarar_ev(0.34)
 
 # ================================================================ salida
-R.main(ARG, os.path.abspath(__file__), [S, KIT, VER], f"{OUT}/AMY_T2_video10_{VER}_master.mp4", WB, f"{S}/v10/voz/voz.wav", f"{S}/sfx/wav", KIT, {"clave": -17, "pop": -21, "barrido": -18, "seguir": -15, "toque": -14, "rotulador": -20})
+R.main(ARG, os.path.abspath(__file__), [S, KIT, VER], f"{OUT}/AMY_T2_video10_{VER}_master.mp4", WB, f"{S}/v10/voz/voz.wav", f"{S}/sfx/wav", KIT, {"clave": -17, "pop": -21, "barrido": -18, "seguir": -15, "toque": -14, "rotulador": -20, "plato": -17})
