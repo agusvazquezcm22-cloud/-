@@ -91,7 +91,7 @@ class Reel:
 
     def ev(self, t, tipo, **k): self.EV.append(dict(t=t, tipo=tipo, **k))
 
-    def aclarar_ev(self, sep=0.34, orden=("seguir", "toque", "clave", "camara", "barrido", "rotulador", "interruptor", "aire", "pop", "papel")):
+    def aclarar_ev(self, sep=0.34, orden=("seguir", "toque", "pelota", "plato", "rasga", "clave", "camara", "barrido", "rotulador", "interruptor", "aire", "pop", "papel")):
         """Deja respirar los sonidos: si dos caen a menos de `sep` s, queda el más importante según `orden`."""
         out = []
         for e in sorted(self.EV, key=lambda e: (orden.index(e["tipo"]), e["t"])):

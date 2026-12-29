@@ -9,9 +9,17 @@ la acción, y la cara nunca baja a la zona de los subtítulos. También:
 Desde la v0.3: desenfoque real en los golpes de cámara (`obturador`), giro leve por cuadro clave, pulso de mano
 (`mano`), pausas comprimidas sin salto (`reloj_bloques`) y crudos SDR o de 1080x1920 (se tratan como si fueran 2160x3840).
 
+Desde los videos 9 y 10: `ESPEJO` = clips que el teléfono grabó espejados (cámara frontal o app con espejo). Se dan vuelta al
+leerlos y TODO lo demás (caras, cámara, fondos, recortes) se escribe ya en coordenadas dadas vuelta (x -> 2160 - x).
+
 Coordenadas: «crudo» = píxeles del crudo girado 2160x3840; «salida» = 1080x1920; t = tiempo de salida (s)."""
-import subprocess, numpy as np, cv2
+import os, subprocess, numpy as np, cv2
 from amy_montaje import TM
+
+ESPEJO = set()                                                      # nombres de clip sin extensión, p. ej. {"IMG_4990"}
+
+
+def espejado(src): return os.path.basename(src).split(".")[0] in ESPEJO
 
 W, H, FPS = 1080, 1920, 30
 RW, RH = 2160, 3840
@@ -183,7 +191,8 @@ class Lector:
         self.ox, self.oy, self.sx, self.sy = x0, y0, self.w / cw, self.h / ch
         self.t0, self.fps, self.i, self.cur, self.lut = t0, fps, -1, None, None if lut is None else np.ascontiguousarray(lut, np.uint8).reshape(1, 256, 3)
         q = lambda v: int(round(v * nat))
-        vf = f"fps={fps},crop={q(cw)}:{q(ch)}:{q(x0)}:{q(y0)}:exact=1,scale={self.w}:{self.h}:flags=area," + (TM if hdr else "format=yuv420p")
+        esp = espejado(src); cx = q(RW) - q(x0) - q(cw) if esp else q(x0)
+        vf = f"fps={fps},crop={q(cw)}:{q(ch)}:{cx}:{q(y0)}:exact=1,scale={self.w}:{self.h}:flags=area," + ("hflip," if esp else "") + (TM if hdr else "format=yuv420p")
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{t0:.4f}", "-t", f"{t1 - t0 + 0.3:.4f}", "-i", src, "-map", "0:v:0", "-vf", vf,
                                    "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
 

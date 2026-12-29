@@ -8,7 +8,7 @@ vuelve a la clave SemiBold verde plana del video 6 v02. Lo nuevo es el movimient
   - la clave entra grande y frena (1,3 -> 1,0 con un pequeño rebote) y se va en seco con su frase;
   - todo vive en la franja 1185-1365 de la salida, debajo de la cara (la cámara deja la barbilla arriba de 1080).
 Todo dibuja sobre cuadros BGR uint8 1080x1920 en su lugar."""
-import numpy as np, cv2
+import math, numpy as np, cv2
 from functools import lru_cache
 import amytext as T
 
@@ -139,6 +139,7 @@ class Subtitulos:
         self.FK = fuentes.get("bold", self.FS) if estilo_clave == "degrade" else self.FS     # letra de las claves
         self.tam, self.tam_clave, self.ancho_max = tam, tam_clave, ancho_max
         self.items = []; self.eventos = []
+        self.golpes = []                                            # [(t, px)]: algo cae sobre la clave que está en pantalla y la hunde un instante
 
     def _verde(self, img, r, x, base, o, s, centro, desenfoque=0.0, grande=True):
         """Dibuja una palabra verde (clave grande o palabra dentro de la frase) con el estilo elegido."""
@@ -199,8 +200,8 @@ class Subtitulos:
                 if k < 0: continue
                 r = rotulo(it["texto"], self.FK, it["tam"], 10.0, 2.6)
                 s = 1.32 - 0.32 * _back(k / 7, 1.2); o = _ease_out(k / 3, 2); bl = 2.6 * max(0.0, 1 - k / 3)
-                x = 540 - r.adv / 2
-                self._verde(img, r, x, it["base"], o, s, (540, it["base"] - r.asc * 0.4), bl)
+                x = 540 - r.adv / 2; dy = sum(px * math.exp(-8.5 * (t - q)) * math.sin(2 * math.pi * 3.0 * (t - q)) for q, px in self.golpes if 0 <= t - q < 0.8 and it["t0"] <= q)
+                self._verde(img, r, x, it["base"] + dy, o, s, (540, it["base"] + dy - r.asc * 0.4), bl)
 
 
 # ---------------------------------------------------------------- piezas redondeadas

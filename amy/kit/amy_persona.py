@@ -27,7 +27,7 @@ def fondo_limpio(red, src, salida, instantes, tm):
     F, M = [], []; nat, hdr = C.info(src)
     for t in instantes:
         b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", src, "-map", "0:v:0", "-frames:v", "1", "-vf",
-                            f"scale={W}:{H}:flags=area," + (tm if hdr else "format=yuv420p"), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+                            f"scale={W}:{H}:flags=area," + ("hflip," if C.espejado(src) else "") + (tm if hdr else "format=yuv420p"), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
         if len(b) < W * H * 3: continue
         im = np.frombuffer(b, np.uint8).reshape(H, W, 3); m = cv2.resize(red(im), (W, H)); F.append(im); M.append(cv2.dilate(m, np.ones((41, 41), np.uint8)) > 0.12)
     F, M = np.stack(F), np.stack(M); fondo = np.zeros((H, W, 3), np.uint8)

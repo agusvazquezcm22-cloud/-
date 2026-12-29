@@ -1,0 +1,1258 @@
+{
+"dur": 37.129979166666665,
+"piezas": [
+{
+"clip": "IMG_5010.MOV",
+"t0": 0.0,
+"t1": 3.87,
+"src0": 7.48,
+"m0": 0.06,
+"m1": 0.17,
+"e": "E1"
+},
+{
+"clip": "IMG_5013.MOV",
+"t0": 3.84,
+"t1": 8.38,
+"src0": 0.27,
+"m0": 0.06,
+"m1": 0.19,
+"e": "E2"
+},
+{
+"clip": "IMG_5015.MOV",
+"t0": 8.35,
+"t1": 13.86,
+"src0": 2.4,
+"m0": 0.02,
+"m1": 0.19,
+"e": "E3"
+},
+{
+"clip": "IMG_5018.MOV",
+"t0": 13.83,
+"t1": 20.61,
+"src0": 6.31,
+"m0": 0.06,
+"m1": 0.21,
+"e": "E4"
+},
+{
+"clip": "IMG_5018.MOV",
+"t0": 20.58,
+"t1": 21.33,
+"src0": 13.21,
+"m0": 0.06,
+"m1": 0.15,
+"e": "E4"
+},
+{
+"clip": "IMG_5018.MOV",
+"t0": 21.3,
+"t1": 24.15,
+"src0": 14.0,
+"m0": 0.06,
+"m1": 0.21,
+"e": "E4"
+},
+{
+"clip": "IMG_5019.MOV",
+"t0": 24.12,
+"t1": 27.18,
+"src0": 6.46,
+"m0": 0.06,
+"m1": 0.19,
+"e": "E5"
+},
+{
+"clip": "IMG_5020.MOV",
+"t0": 27.15,
+"t1": 29.46,
+"src0": 8.54,
+"m0": 0.06,
+"m1": 0.15,
+"e": "E6"
+},
+{
+"clip": "IMG_5020.MOV",
+"t0": 29.43,
+"t1": 33.91,
+"src0": 10.9,
+"m0": 0.06,
+"m1": 0.23,
+"e": "E6"
+},
+{
+"clip": "IMG_5020.MOV",
+"t0": 33.88,
+"t1": 37.13,
+"src0": 15.5,
+"m0": 0.06,
+"m1": 0.57,
+"e": "E6"
+}
+],
+"palabras": [
+{
+"w": "Cada",
+"p": 0,
+"esc": "E1",
+"s": 0.06,
+"e": 0.28,
+"ok": true,
+"oido": "Cada"
+},
+{
+"w": "vez",
+"p": 0,
+"esc": "E1",
+"s": 0.28,
+"e": 0.48,
+"ok": true,
+"oido": "vez"
+},
+{
+"w": "que",
+"p": 0,
+"esc": "E1",
+"s": 0.48,
+"e": 0.56,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "haces",
+"p": 0,
+"esc": "E1",
+"s": 0.56,
+"e": 0.78,
+"ok": false,
+"oido": "a"
+},
+{
+"w": "dieta",
+"p": 0,
+"esc": "E1",
+"s": 0.78,
+"e": 0.9,
+"ok": false,
+"oido": "Ceyeta"
+},
+{
+"w": "le",
+"p": 0,
+"esc": "E1",
+"s": 0.9,
+"e": 1.12,
+"ok": true,
+"oido": "le"
+},
+{
+"w": "pasa",
+"p": 0,
+"esc": "E1",
+"s": 1.12,
+"e": 1.34,
+"ok": true,
+"oido": "pasa"
+},
+{
+"w": "algo",
+"p": 0,
+"esc": "E1",
+"s": 1.34,
+"e": 1.62,
+"ok": true,
+"oido": "algo"
+},
+{
+"w": "a",
+"p": 0,
+"esc": "E1",
+"s": 1.66,
+"e": 1.72,
+"ok": true,
+"oido": "a"
+},
+{
+"w": "tu",
+"p": 0,
+"esc": "E1",
+"s": 1.72,
+"e": 1.82,
+"ok": true,
+"oido": "tu"
+},
+{
+"w": "metabolismo",
+"p": 0,
+"esc": "E1",
+"s": 1.82,
+"e": 2.3,
+"ok": true,
+"oido": "metabolismo"
+},
+{
+"w": "que",
+"p": 0,
+"esc": "E1",
+"s": 2.3,
+"e": 2.6,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "nadie",
+"p": 0,
+"esc": "E1",
+"s": 2.6,
+"e": 2.88,
+"ok": true,
+"oido": "nadie"
+},
+{
+"w": "te",
+"p": 0,
+"esc": "E1",
+"s": 2.88,
+"e": 3.04,
+"ok": true,
+"oido": "te"
+},
+{
+"w": "está",
+"p": 0,
+"esc": "E1",
+"s": 3.04,
+"e": 3.24,
+"ok": true,
+"oido": "está"
+},
+{
+"w": "contando.",
+"p": 0,
+"esc": "E1",
+"s": 3.24,
+"e": 3.68,
+"ok": true,
+"oido": "contando."
+},
+{
+"w": "Tu",
+"p": 1,
+"esc": "E2",
+"s": 3.9,
+"e": 3.95,
+"ok": true,
+"oido": "tu"
+},
+{
+"w": "cuerpo",
+"p": 1,
+"esc": "E2",
+"s": 3.95,
+"e": 4.33,
+"ok": true,
+"oido": "cuerpo"
+},
+{
+"w": "gasta",
+"p": 1,
+"esc": "E2",
+"s": 4.33,
+"e": 4.57,
+"ok": true,
+"oido": "gasta"
+},
+{
+"w": "energía",
+"p": 1,
+"esc": "E2",
+"s": 4.57,
+"e": 4.93,
+"ok": true,
+"oido": "energía"
+},
+{
+"w": "simplemente",
+"p": 1,
+"esc": "E2",
+"s": 4.93,
+"e": 5.43,
+"ok": true,
+"oido": "simplemente"
+},
+{
+"w": "por",
+"p": 1,
+"esc": "E2",
+"s": 5.46,
+"e": 5.69,
+"ok": true,
+"oido": "por"
+},
+{
+"w": "estar",
+"p": 1,
+"esc": "E2",
+"s": 5.76,
+"e": 5.87,
+"ok": true,
+"oido": "estar"
+},
+{
+"w": "viva:",
+"p": 1,
+"esc": "E2",
+"s": 5.87,
+"e": 6.11,
+"ok": true,
+"oido": "viva,"
+},
+{
+"w": "que",
+"p": 1,
+"esc": "E2",
+"s": 6.13,
+"e": 6.21,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "tu",
+"p": 1,
+"esc": "E2",
+"s": 6.25,
+"e": 6.33,
+"ok": true,
+"oido": "tu"
+},
+{
+"w": "corazón",
+"p": 1,
+"esc": "E2",
+"s": 6.33,
+"e": 6.73,
+"ok": true,
+"oido": "corazón"
+},
+{
+"w": "lata,",
+"p": 1,
+"esc": "E2",
+"s": 6.73,
+"e": 7.15,
+"ok": true,
+"oido": "lata,"
+},
+{
+"w": "respirar,",
+"p": 1,
+"esc": "E2",
+"s": 7.45,
+"e": 7.81,
+"ok": true,
+"oido": "respirar,"
+},
+{
+"w": "etc.",
+"p": 1,
+"esc": "E2",
+"s": 7.93,
+"e": 8.05,
+"ok": true,
+"oido": "etc."
+},
+{
+"w": "Cuando",
+"p": 2,
+"esc": "E3",
+"s": 8.37,
+"e": 8.87,
+"ok": true,
+"oido": "Cuando"
+},
+{
+"w": "comes",
+"p": 2,
+"esc": "E3",
+"s": 8.87,
+"e": 9.13,
+"ok": true,
+"oido": "comes"
+},
+{
+"w": "poquito,",
+"p": 2,
+"esc": "E3",
+"s": 9.19,
+"e": 9.63,
+"ok": true,
+"oido": "poquito,"
+},
+{
+"w": "pierdes",
+"p": 2,
+"esc": "E3",
+"s": 9.85,
+"e": 9.99,
+"ok": true,
+"oido": "pierdes"
+},
+{
+"w": "peso,",
+"p": 2,
+"esc": "E3",
+"s": 9.99,
+"e": 10.27,
+"ok": true,
+"oido": "peso,"
+},
+{
+"w": "sí,",
+"p": 2,
+"esc": "E3",
+"s": 10.51,
+"e": 10.55,
+"ok": true,
+"oido": "sí,"
+},
+{
+"w": "pero",
+"p": 2,
+"esc": "E3",
+"s": 10.75,
+"e": 10.85,
+"ok": true,
+"oido": "pero"
+},
+{
+"w": "también",
+"p": 2,
+"esc": "E3",
+"s": 10.85,
+"e": 11.11,
+"ok": true,
+"oido": "también"
+},
+{
+"w": "pierdes",
+"p": 2,
+"esc": "E3",
+"s": 11.11,
+"e": 11.39,
+"ok": true,
+"oido": "pierdes"
+},
+{
+"w": "músculo",
+"p": 2,
+"esc": "E3",
+"s": 11.39,
+"e": 11.73,
+"ok": true,
+"oido": "musculo"
+},
+{
+"w": "y",
+"p": 2,
+"esc": "E3",
+"s": 11.73,
+"e": 11.89,
+"ok": true,
+"oido": "y"
+},
+{
+"w": "tu",
+"p": 2,
+"esc": "E3",
+"s": 11.89,
+"e": 11.95,
+"ok": true,
+"oido": "tu"
+},
+{
+"w": "cuerpo",
+"p": 2,
+"esc": "E3",
+"s": 11.95,
+"e": 12.25,
+"ok": true,
+"oido": "cuerpo"
+},
+{
+"w": "empieza",
+"p": 2,
+"esc": "E3",
+"s": 12.25,
+"e": 12.67,
+"ok": true,
+"oido": "empieza"
+},
+{
+"w": "a",
+"p": 2,
+"esc": "E3",
+"s": 12.67,
+"e": 13.05,
+"ok": true,
+"oido": "a"
+},
+{
+"w": "funcionar",
+"p": 2,
+"esc": "E3",
+"s": 13.05,
+"e": 13.23,
+"ok": true,
+"oido": "funcionar"
+},
+{
+"w": "con",
+"p": 2,
+"esc": "E3",
+"s": 13.23,
+"e": 13.41,
+"ok": true,
+"oido": "con"
+},
+{
+"w": "menos.",
+"p": 2,
+"esc": "E3",
+"s": 13.41,
+"e": 13.67,
+"ok": true,
+"oido": "menos."
+},
+{
+"w": "Entonces",
+"p": 3,
+"esc": "E4",
+"s": 13.89,
+"e": 14.26,
+"ok": true,
+"oido": "Entonces"
+},
+{
+"w": "dejas",
+"p": 3,
+"esc": "E4",
+"s": 14.26,
+"e": 14.48,
+"ok": false,
+"oido": "deja"
+},
+{
+"w": "la",
+"p": 3,
+"esc": "E4",
+"s": 14.48,
+"e": 14.64,
+"ok": true,
+"oido": "la"
+},
+{
+"w": "dieta",
+"p": 3,
+"esc": "E4",
+"s": 14.64,
+"e": 14.82,
+"ok": true,
+"oido": "dieta"
+},
+{
+"w": "porque",
+"p": 3,
+"esc": "E4",
+"s": 14.82,
+"e": 15.1,
+"ok": true,
+"oido": "porque"
+},
+{
+"w": "eso",
+"p": 3,
+"esc": "E4",
+"s": 15.1,
+"e": 15.3,
+"ok": true,
+"oido": "eso"
+},
+{
+"w": "no",
+"p": 3,
+"esc": "E4",
+"s": 15.3,
+"e": 15.36,
+"ok": true,
+"oido": "no"
+},
+{
+"w": "lo",
+"p": 3,
+"esc": "E4",
+"s": 15.36,
+"e": 15.5,
+"ok": false,
+"oido": "la"
+},
+{
+"w": "aguanta",
+"p": 3,
+"esc": "E4",
+"s": 15.5,
+"e": 15.8,
+"ok": true,
+"oido": "aguanta"
+},
+{
+"w": "nadie,",
+"p": 3,
+"esc": "E4",
+"s": 15.8,
+"e": 16.2,
+"ok": true,
+"oido": "nadie,"
+},
+{
+"w": "vuelves",
+"p": 3,
+"esc": "E4",
+"s": 16.3,
+"e": 16.54,
+"ok": false,
+"oido": "volvés"
+},
+{
+"w": "a",
+"p": 3,
+"esc": "E4",
+"s": 16.54,
+"e": 16.66,
+"ok": true,
+"oido": "a"
+},
+{
+"w": "comer",
+"p": 3,
+"esc": "E4",
+"s": 16.66,
+"e": 16.88,
+"ok": true,
+"oido": "comer"
+},
+{
+"w": "como",
+"p": 3,
+"esc": "E4",
+"s": 16.93,
+"e": 17.1,
+"ok": true,
+"oido": "como"
+},
+{
+"w": "antes,",
+"p": 3,
+"esc": "E4",
+"s": 17.1,
+"e": 17.46,
+"ok": true,
+"oido": "antes"
+},
+{
+"w": "pero",
+"p": 3,
+"esc": "E4",
+"s": 17.51,
+"e": 17.64,
+"ok": true,
+"oido": "pero"
+},
+{
+"w": "ahora",
+"p": 3,
+"esc": "E4",
+"s": 17.64,
+"e": 17.82,
+"ok": true,
+"oido": "ahora"
+},
+{
+"w": "con",
+"p": 3,
+"esc": "E4",
+"s": 17.82,
+"e": 17.98,
+"ok": true,
+"oido": "con"
+},
+{
+"w": "más",
+"p": 3,
+"esc": "E4",
+"s": 17.98,
+"e": 18.34,
+"ok": true,
+"oido": "más"
+},
+{
+"w": "hambre",
+"p": 3,
+"esc": "E4",
+"s": 18.34,
+"e": 18.52,
+"ok": true,
+"oido": "hambre"
+},
+{
+"w": "y",
+"p": 3,
+"esc": "E4",
+"s": 18.56,
+"e": 18.76,
+"ok": true,
+"oido": "y"
+},
+{
+"w": "con",
+"p": 3,
+"esc": "E4",
+"s": 18.76,
+"e": 18.88,
+"ok": true,
+"oido": "con"
+},
+{
+"w": "un",
+"p": 3,
+"esc": "E4",
+"s": 18.88,
+"e": 19.08,
+"ok": true,
+"oido": "un"
+},
+{
+"w": "cuerpo",
+"p": 3,
+"esc": "E4",
+"s": 19.08,
+"e": 19.28,
+"ok": true,
+"oido": "cuerpo"
+},
+{
+"w": "que",
+"p": 3,
+"esc": "E4",
+"s": 19.34,
+"e": 19.46,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "gasta",
+"p": 3,
+"esc": "E4",
+"s": 19.46,
+"e": 19.78,
+"ok": true,
+"oido": "gasta"
+},
+{
+"w": "menos.",
+"p": 3,
+"esc": "E4",
+"s": 19.78,
+"e": 20.4,
+"ok": true,
+"oido": "menos."
+},
+{
+"w": "¿Y",
+"p": 4,
+"esc": "E4",
+"s": 20.64,
+"e": 20.75,
+"ok": true,
+"oido": "Y"
+},
+{
+"w": "qué",
+"p": 4,
+"esc": "E4",
+"s": 20.75,
+"e": 20.89,
+"ok": true,
+"oido": "qué"
+},
+{
+"w": "pasa?",
+"p": 4,
+"esc": "E4",
+"s": 20.89,
+"e": 21.18,
+"ok": true,
+"oido": "pasa,"
+},
+{
+"w": "Que",
+"p": 5,
+"esc": "E4",
+"s": 21.36,
+"e": 21.46,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "vas",
+"p": 5,
+"esc": "E4",
+"s": 21.46,
+"e": 21.6,
+"ok": true,
+"oido": "vas"
+},
+{
+"w": "a",
+"p": 5,
+"esc": "E4",
+"s": 21.6,
+"e": 21.76,
+"ok": true,
+"oido": "a"
+},
+{
+"w": "recuperar",
+"p": 5,
+"esc": "E4",
+"s": 21.76,
+"e": 22.2,
+"ok": true,
+"oido": "recuperar"
+},
+{
+"w": "todo",
+"p": 5,
+"esc": "E4",
+"s": 22.2,
+"e": 22.36,
+"ok": true,
+"oido": "todo"
+},
+{
+"w": "lo",
+"p": 5,
+"esc": "E4",
+"s": 22.36,
+"e": 22.54,
+"ok": true,
+"oido": "lo"
+},
+{
+"w": "que",
+"p": 5,
+"esc": "E4",
+"s": 22.62,
+"e": 22.68,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "perdiste",
+"p": 5,
+"esc": "E4",
+"s": 22.68,
+"e": 23.0,
+"ok": true,
+"oido": "perdiste"
+},
+{
+"w": "e",
+"p": 5,
+"esc": "E4",
+"s": 23.06,
+"e": 23.18,
+"ok": true,
+"oido": "e"
+},
+{
+"w": "incluso",
+"p": 5,
+"esc": "E4",
+"s": 23.18,
+"e": 23.6,
+"ok": true,
+"oido": "incluso"
+},
+{
+"w": "más.",
+"p": 5,
+"esc": "E4",
+"s": 23.6,
+"e": 23.94,
+"ok": true,
+"oido": "más."
+},
+{
+"w": "¿Y",
+"p": 6,
+"esc": "E5",
+"s": 24.18,
+"e": 24.28,
+"ok": true,
+"oido": "Y"
+},
+{
+"w": "qué",
+"p": 6,
+"esc": "E5",
+"s": 24.32,
+"e": 24.4,
+"ok": true,
+"oido": "qué"
+},
+{
+"w": "haces",
+"p": 6,
+"esc": "E5",
+"s": 24.4,
+"e": 24.6,
+"ok": true,
+"oido": "haces"
+},
+{
+"w": "tú?",
+"p": 6,
+"esc": "E5",
+"s": 24.64,
+"e": 24.78,
+"ok": true,
+"oido": "tú,"
+},
+{
+"w": "Otra",
+"p": 6,
+"esc": "E5",
+"s": 24.92,
+"e": 25.02,
+"ok": true,
+"oido": "otra"
+},
+{
+"w": "dieta",
+"p": 6,
+"esc": "E5",
+"s": 25.02,
+"e": 25.28,
+"ok": true,
+"oido": "dieta"
+},
+{
+"w": "aún",
+"p": 6,
+"esc": "E5",
+"s": 25.28,
+"e": 25.58,
+"ok": true,
+"oido": "aún"
+},
+{
+"w": "más",
+"p": 6,
+"esc": "E5",
+"s": 25.58,
+"e": 25.8,
+"ok": true,
+"oido": "más"
+},
+{
+"w": "restrictiva",
+"p": 6,
+"esc": "E5",
+"s": 25.8,
+"e": 26.24,
+"ok": true,
+"oido": "restrictiva"
+},
+{
+"w": "que",
+"p": 6,
+"esc": "E5",
+"s": 26.32,
+"e": 26.38,
+"ok": true,
+"oido": "que"
+},
+{
+"w": "la",
+"p": 6,
+"esc": "E5",
+"s": 26.38,
+"e": 26.48,
+"ok": true,
+"oido": "la"
+},
+{
+"w": "anterior.",
+"p": 6,
+"esc": "E5",
+"s": 26.48,
+"e": 26.92,
+"ok": true,
+"oido": "anterior."
+},
+{
+"w": "A",
+"p": 7,
+"esc": "E6",
+"s": 27.21,
+"e": 27.41,
+"ok": true,
+"oido": "a"
+},
+{
+"w": "Yandy",
+"p": 7,
+"esc": "E6",
+"s": 27.41,
+"e": 27.67,
+"ok": true,
+"oido": "Yandy"
+},
+{
+"w": "le",
+"p": 7,
+"esc": "E6",
+"s": 27.67,
+"e": 27.85,
+"ok": true,
+"oido": "le"
+},
+{
+"w": "pasaba",
+"p": 7,
+"esc": "E6",
+"s": 27.85,
+"e": 28.15,
+"ok": true,
+"oido": "pasaba"
+},
+{
+"w": "exactamente",
+"p": 7,
+"esc": "E6",
+"s": 28.15,
+"e": 28.73,
+"ok": true,
+"oido": "exactamente"
+},
+{
+"w": "lo",
+"p": 7,
+"esc": "E6",
+"s": 28.75,
+"e": 29.01,
+"ok": true,
+"oido": "lo"
+},
+{
+"w": "mismo,",
+"p": 7,
+"esc": "E6",
+"s": 29.01,
+"e": 29.31,
+"ok": true,
+"oido": "mismo,"
+},
+{
+"w": "conseguimos",
+"p": 8,
+"esc": "E6",
+"s": 29.49,
+"e": 30.01,
+"ok": true,
+"oido": "conseguimos"
+},
+{
+"w": "pasar",
+"p": 8,
+"esc": "E6",
+"s": 30.07,
+"e": 30.35,
+"ok": true,
+"oido": "pasar"
+},
+{
+"w": "de",
+"p": 8,
+"esc": "E6",
+"s": 30.35,
+"e": 30.51,
+"ok": true,
+"oido": "de"
+},
+{
+"w": "esto",
+"p": 8,
+"esc": "E6",
+"s": 30.51,
+"e": 30.89,
+"ok": true,
+"oido": "esto"
+},
+{
+"w": "a",
+"p": 8,
+"esc": "E6",
+"s": 30.92,
+"e": 31.05,
+"ok": true,
+"oido": "a"
+},
+{
+"w": "esto",
+"p": 8,
+"esc": "E6",
+"s": 31.05,
+"e": 31.43,
+"ok": true,
+"oido": "esto"
+},
+{
+"w": "en",
+"p": 8,
+"esc": "E6",
+"s": 31.47,
+"e": 31.65,
+"ok": true,
+"oido": "en"
+},
+{
+"w": "4",
+"p": 8,
+"esc": "E6",
+"s": 31.74,
+"e": 32.05,
+"ok": true,
+"oido": "4"
+},
+{
+"w": "meses",
+"p": 8,
+"esc": "E6",
+"s": 32.05,
+"e": 32.39,
+"ok": true,
+"oido": "meses"
+},
+{
+"w": "sin",
+"p": 8,
+"esc": "E6",
+"s": 32.39,
+"e": 32.67,
+"ok": true,
+"oido": "sin"
+},
+{
+"w": "un",
+"p": 8,
+"esc": "E6",
+"s": 32.67,
+"e": 32.87,
+"ok": true,
+"oido": "un"
+},
+{
+"w": "efecto",
+"p": 8,
+"esc": "E6",
+"s": 32.98,
+"e": 33.25,
+"ok": true,
+"oido": "efecto"
+},
+{
+"w": "rebote.",
+"p": 8,
+"esc": "E6",
+"s": 33.25,
+"e": 33.68,
+"ok": true,
+"oido": "rebote,"
+},
+{
+"w": "Sígueme",
+"p": 9,
+"esc": "E6",
+"s": 33.94,
+"e": 34.42,
+"ok": false,
+"oido": "siguesme"
+},
+{
+"w": "y",
+"p": 9,
+"esc": "E6",
+"s": 34.42,
+"e": 34.5,
+"ok": true,
+"oido": "y"
+},
+{
+"w": "te",
+"p": 9,
+"esc": "E6",
+"s": 34.53,
+"e": 34.68,
+"ok": true,
+"oido": "te"
+},
+{
+"w": "cuento",
+"p": 9,
+"esc": "E6",
+"s": 34.68,
+"e": 34.88,
+"ok": true,
+"oido": "cuento"
+},
+{
+"w": "cómo",
+"p": 9,
+"esc": "E6",
+"s": 34.95,
+"e": 35.14,
+"ok": true,
+"oido": "como"
+},
+{
+"w": "lograrlo",
+"p": 9,
+"esc": "E6",
+"s": 35.14,
+"e": 35.54,
+"ok": true,
+"oido": "lograrlo"
+},
+{
+"w": "tú",
+"p": 9,
+"esc": "E6",
+"s": 35.61,
+"e": 35.74,
+"ok": true,
+"oido": "tu"
+},
+{
+"w": "también.",
+"p": 9,
+"esc": "E6",
+"s": 35.74,
+"e": 36.14,
+"ok": true,
+"oido": "también."
+}
+]
+}
