@@ -190,7 +190,7 @@ class Lector:
         self.w, self.h = int(round(cw * esc / 2)) * 2, int(round(ch * esc / 2)) * 2; self.pre = None
         self.ox, self.oy, self.sx, self.sy = x0, y0, self.w / cw, self.h / ch
         self.t0, self.fps, self.i, self.cur, self.lut = t0, fps, -1, None, None if lut is None else np.ascontiguousarray(lut, np.uint8).reshape(1, 256, 3)
-        q = lambda v: int(round(v * nat))
+        q = lambda v: int(round(v * nat / 2)) * 2                    # siempre par: con un recorte impar el color (4:2:0) sale roto en los crudos que no son 4K justos
         esp = espejado(src); cx = q(RW) - q(x0) - q(cw) if esp else q(x0)
         vf = f"fps={fps},crop={q(cw)}:{q(ch)}:{cx}:{q(y0)}:exact=1,scale={self.w}:{self.h}:flags=area," + ("hflip," if esp else "") + (TM if hdr else "format=yuv420p")
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{t0:.4f}", "-t", f"{t1 - t0 + 0.3:.4f}", "-i", src, "-map", "0:v:0", "-vf", vf,
@@ -241,13 +241,15 @@ class Toma:
         self.caja = (x0, y0, x1, y1)
         zmax = min(max(RW / v[2] for v in vs), zmax_dec) if obturador else max(RW / v[2] for v in vs)
         self.esc = min(1.0, max(0.45, zmax / 2.0))                # a zoom máximo queda 1:1 (sin agrandar)
-        self.rango = (a, b); self.lector = None; self.pre = None
+        self.rango = (a, b); self.lector = None; self.pre = None; self.fase = None      # fase = arranque fijo de lectura (tomas con recorte de cine: siempre los mismos cuadros)
 
     def giro(self, t): return self.cam.giro(t) if hasattr(self.cam, "giro") else 0.0
 
     def _abrir(self, f):
         ts = [self.reloj(q / FPS) for q in range(max(self.rango[0], min(f, self.rango[1])), self.rango[1] + 1)]
-        self.lector = Lector(self.src, max(min(ts) - 0.04, 0.0), max(ts) + 0.1, self.caja, self.esc, self.fps_dec, self.lut); self.lector.pre = self.pre
+        ini = max(min(ts) - 0.04, 0.0)
+        if self.fase is not None: ini = self.fase + max(int(np.floor((ini - self.fase) * 60)), 0) / 60
+        self.lector = Lector(self.src, ini, max(ts) + 0.1, self.caja, self.esc, self.fps_dec, self.lut); self.lector.pre = self.pre
 
     def cuadro(self, f):
         """(imagen 1080x1920, ventana, t del crudo) del cuadro de salida f."""
@@ -271,6 +273,12 @@ class Toma:
 
     def cerrar(self):
         if self.lector: self.lector.cerrar(); self.lector = None
+
+
+def funde(a, b, p, za=0.10, zb=0.06):
+    """Paso suave entre dos tomas (desde el video 9 v03): la que se va se acerca apenas mientras la nueva se asienta; sin golpe y sin flash."""
+    e = p * p * (3 - 2 * p); z = lambda im, k: cv2.warpAffine(im, np.float64([[k, 0, (1 - k) * W / 2], [0, k, (1 - k) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return cv2.addWeighted(z(a, 1 + za * p * p), 1 - e, z(b, 1 + zb * (1 - p) ** 2), e, 0)
 
 
 def barrido(a, b, p, direccion=-1, n=7):

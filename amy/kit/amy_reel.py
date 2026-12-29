@@ -7,6 +7,7 @@ contacto, choques con la cara y con la interfaz de Instagram), renderizar en par
   R = Reel(datos, raw, fondos=..., modelo=..., fu=...)
   R.toma(clip, t0, t1, camara, reloj=..., nombre=...)     # imagen
   R.graf(t0, t1, dibujar, atras=False, par=0.0)           # dibujar(c, t) sobre un lienzo Skia de 1080x1920
+  R.recorte(j, t0, t1); R.film(t, 1)                      # recorte de cine para lo que va detrás de ella · quemado de película sobre un corte
   R.frases([...]); R.ev(t, "clave")                        # subtítulos y sonidos
   R.main(sys.argv)"""
 import os, sys, json, math, time, subprocess, unicodedata, numpy as np, cv2
@@ -69,7 +70,7 @@ class X:
 class Reel:
     def __init__(self, voz, caras, raw, fu, fondos=None, modelo=None, mano=2.2):
         self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano
-        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.FIX, self.REF = {}, {}; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []
+        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.FIX, self.REF = {}, {}; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []; self.MATE, self._mt, self.dir_mate, self.dir_film = {}, {}, None, None
 
     # ------------------------------------------------------------ definición
     def ruta(self, clip): return next(f"{self.raw}/{f}" for f in sorted(os.listdir(self.raw)) if f.split(".")[0] == clip and not f.endswith(".tmp"))
@@ -88,6 +89,47 @@ class Reel:
         """fn(c, t) dibuja en un lienzo; atras = pasa por detrás de Amy; par 0..1 = cuánto acompaña a la cámara respecto del
         instante ref (0 pegado al vidrio, 1 pegado a la pared); mov = intervalos con desenfoque de movimiento (nm = muestras: más si va rápido y lleva texto)."""
         self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z, nm=nm))
+
+    def recorte(self, j, t0, t1, cabeza=None, sombra=0.24):
+        """Entre t0 y t1 (salida) lo que va `atras` en la toma j usa el recorte de cine (amy_mate; hay que correr --mates una vez). cabeza = (cx, cy, alto)
+        de la cara en px del crudo si el clip no tiene pista de cara. sombra = cuánta sombra deja ella sobre lo de atrás."""
+        tm = self.T[j]; ts = [tm.reloj(f / FPS) for f in range(tm.rango[0], tm.rango[1] + 1)]; tm.fase = (np.floor(max(min(ts) - 0.04, 0.0) * 60) + 0.5) / 60
+        self.MATE[j] = dict(f0=max(fr(t0), tm.f0), f1=min(fr(t1) + 1, tm.f1), cab=cabeza, sombra=sombra)
+
+    def _npz(self, j): return f"{self.dir_mate}/{self.T[j].nombre}.npz"
+
+    def _mate(self, j, f, t, v, g, img):
+        import amy_mate as MT
+        if j not in self._mt: self._mt[j] = MT.Mate(self._npz(j))
+        return self._mt[j](f, self.T[j].reloj(t), v, g, img, self.MATE[j]["sombra"])
+
+    def hacer_mate(self, j, red, hilos):
+        """Fondo vacío del clip (si falta) y un recorte por cuadro de la toma j."""
+        import amy_mate as MT
+        q, tm = self.MATE[j], self.T[j]; fo = f"{self.dir_mate}/fondo_{tm.clip}.png"
+        if not os.path.exists(fo): MT.fondo(tm.src, red, fo, hilos=hilos, ref=tm.reloj((q["f0"] + q["f1"]) / 2 / FPS))
+        cab = (lambda ts: q["cab"]) if q["cab"] else (lambda ts: (lambda c: None if c is None else ((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, c[3] - c[1]))(self.caras.caja(tm.clip, ts)))
+        MT.recortes(tm.src, red, fo, [tm.reloj(f / FPS) for f in range(q["f0"], q["f1"])], tm.fase, self._npz(j), q["f0"], cab, hilos)
+
+    FILM = {1: ((-6, 0.6), (-4, 2.4), (-2, 4.5), (0, 7), (1, 10), (2, 11.4), (4, 13), (6, 15), (8, 16.4), (10, 18)), 2: ((-5, 4.6), (-3, 6.4), (-1, 8), (0, 9.5), (1, 11.4), (3, 12.4), (5, 13.6), (7, 15.4)),
+            3: ((-5, 1.6), (-3, 2.8), (-1, 4), (1, 5.2), (3, 6.6), (5, 7.8), (7, 9.4)), 4: ((-6, 6.4), (-4, 8.2), (-2, 9.6), (0, 11.5), (1, 14.2), (2, 15), (4, 16.4), (6, 17.4), (8, 19.4))}
+
+    def film(self, t, n, giro=1, espejo=False, k=0.94, sat=0.14):
+        """Quemado de película (los overlays de NXT, burn1..4.mov) sobre el corte que cae en t: lo más claro tapa justo el cambio de toma. giro = 1 o -1 (los
+        originales son apaisados). El color se lleva a crema y durazno (Amy es minimalista; los originales tiran a naranja, azul o verde y ensucian la piel): sat = cuánto
+        queda del color original. Nunca dos iguales en un video."""
+        m = self.FILM[n]; f0 = fr(t)
+        def dib(x, _):
+            p = float(np.interp(x.f - f0, [a for a, _ in m], [b for _, b in m])); B = self._film(n, giro, espejo); a = int(p); b = min(a + 1, len(B) - 1); q = B[a].astype(np.float32) * (1 - p + a) + B[b].astype(np.float32) * (p - a)
+            g = q.mean(2); q = np.stack([np.interp(g, (0, 60, 150, 236, 255), c) for c in ((0, 30, 118, 226, 246), (0, 44, 156, 240, 251), (0, 74, 208, 252, 255))], 2).astype(np.float32) * (1 - sat) + q * sat; q = cv2.resize(np.clip(q * k, 0, 255), (W, H), interpolation=cv2.INTER_CUBIC); q = np.clip(q, 0, 255); x.img[:] = np.clip(255 - (255 - x.img.astype(np.float32)) * (255 - q) / 255 + 0.5, 0, 255).astype(np.uint8)
+        self.graf(t + m[0][0] / FPS, t + (m[-1][0] + 1) / FPS, dib, ctx=True, z=90)
+
+    def _film(self, n, giro, espejo):
+        c = (n, giro, espejo)
+        if c not in self._mt:
+            r = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{self.dir_film}/burn{n}.mov", "-vf", f"transpose={1 if giro > 0 else 2},scale=270:480:flags=area" + (",hflip" if espejo else ""), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+            a = np.frombuffer(r, np.uint8).reshape(-1, 480, 270, 3).astype(np.float32); base = np.minimum(a[0].reshape(-1, 3).mean(0), a[-1].reshape(-1, 3).mean(0)); a = np.clip((a - base) * 255 / (236 - base), 0, 255); self._mt[c] = np.stack([cv2.GaussianBlur(q, (0, 0), 1.6) for q in a])
+        return self._mt[c]
 
     def limpiar(self, clip, punto, radio, desde):
         """Tapa algo chico y fijo del fondo (un detector, un enchufe) que hace ruido al lado de un gráfico, con la textura de al lado: punto y radio
@@ -203,7 +245,7 @@ class Reel:
     def _cuadro(self, j, f, suelto):
         tm = self.T[j]
         if not suelto: return tm.cuadro(f)
-        q = C.Toma(tm.src, f, f + 1, tm.reloj, tm.cam, tm.nombre, tm.fps_dec, (0, 0), tm.ob, tm.lut); q.pre = tm.pre; self._incluir(q, tm.clip); r = q.cuadro(f); q.cerrar(); return r
+        q = C.Toma(tm.src, f, f + 1, tm.reloj, tm.cam, tm.nombre, tm.fps_dec, (0, 0), tm.ob, tm.lut); q.pre = tm.pre; q.fase = tm.fase; self._incluir(q, tm.clip); r = q.cuadro(f); q.cerrar(); return r
 
     def componer(self, f, suelto=False, graficos=True):
         t = f / FPS; tr = next((q for q in self.TR if q[0] <= f < q[0] + q[1]), None); j = self.toma_de(f)
@@ -211,7 +253,8 @@ class Reel:
         else: img, v, _ = self._cuadro(j, f, suelto); img = self._limpiar(img, self.T[j].clip, v, self.T[j].giro(t))
         if not graficos: return img, j
         img = np.ascontiguousarray(img).copy(); act = sorted([g for g in self.G if g["t0"] - 0.02 <= t and f < fr(g["t1"])], key=lambda g: g["z"]); m = None
-        if any(g["atras"] for g in act): m = self._persona(self.T[j].clip)(img, v, self.T[j].giro(t))
+        if any(g["atras"] for g in act):
+            assert not (tr and j in self.MATE), ("algo va detrás de ella en plena transición", round(t, 2)); m = self._mate(j, f, t, v, self.T[j].giro(t), img) if j in self.MATE else self._persona(self.T[j].clip)(img, v, self.T[j].giro(t))
         x = X(); x.img, x.f, x.t, x.j, x.v, x.g, x.m, x.R = img, f, t, j, v, self.T[j].giro(t), m, self; x.limpio = img
         for g in act: self._graf(x, g, t)
         self.SUB.dibujar(img, t); return img, j
@@ -253,7 +296,7 @@ class Reel:
     def choque_cuerpo(self, red, a=0, b=None, paso=3, margen=5, libre=()):
         """Gráficos encima de Amy: resta el cuadro con y sin gráficos y lo cruza con la máscara de persona (sin subtítulos ni tarjeta
         Seguir). Devuelve [(t, puntos tapados, caja)]. En los videos sin recortes tiene que dar vacío, salvo lo que se apoya a propósito."""
-        out = []; g0, s0 = self.G, self.SUB; self.SUB = type("Nada", (), {"dibujar": lambda *_: None})(); g1 = [g for g in self.G if g["t0"] < self.v.dur and not g.get("tarjeta")]
+        out = []; g0, s0 = self.G, self.SUB; self.SUB = type("Nada", (), {"dibujar": lambda *_: None})(); g1 = [g for g in self.G if g["t0"] < self.v.dur and not g.get("tarjeta") and not g["atras"] and g["z"] < 90]
         for f in range(a, min(b or self.NF, self.NF), paso):
             t = f / FPS
             if any(p <= t <= q for p, q in libre) or not any(g["t0"] - 0.02 <= t and f < fr(g["t1"]) for g in g1): continue
@@ -324,6 +367,16 @@ class Reel:
             if "--hoja" in arg: a, b, p = map(float, op("--hoja")[0].split(",")); ts = np.arange(a, b, p)
             else: ts = [float(q) for q in op("--t")[0].split(",")]
             self.hoja(ts, sal_, int((op("--cols") or [8])[0]), int((op("--alto") or [480])[0]), "--limpia" not in arg, "--seguido" not in arg); return
+        if "--mate" in arg: self.hacer_mate(int(op("--mate")[0]), op("--rvm")[0], int((op("--hilos") or [2])[0])); return
+        if "--mates" in arg:                                       # recortes de cine que faltan (o todos con --rehacer), de a dos
+            os.makedirs(self.dir_mate, exist_ok=True); cola = [j for j in self.MATE if "--rehacer" in arg or not os.path.exists(self._npz(j))]; act = {}; print("recortes por hacer:", [self.T[j].nombre for j in cola], flush=True)
+            while cola or act:
+                en = {self.T[j].clip for j in act}; sig = next((j for j in cola if self.T[j].clip not in en), None)      # dos del mismo clip no van a la vez: comparten el fondo
+                if len(act) < 2 and sig is not None: cola.remove(sig); act[sig] = subprocess.Popen([sys.executable, "-I", script, *base_args, "--mate", str(sig), "--rvm", op("--rvm")[0], "--hilos", "2"]); continue
+                for j, p in list(act.items()):
+                    if p.poll() is not None: del act[j]; print("hecho" if p.returncode == 0 else "FALLÓ", self.T[j].nombre, flush=True)
+                time.sleep(0.4)
+            return
         if "--cuadro" in arg: cv2.imwrite(sal_, self.componer(fr(float(op("--cuadro")[0])), True)[0]); return
         if "--eventos" in arg:
             cl = [e["t"] for e in self.EV if e["tipo"] == "clave"]; [print("%6.2f %s" % (e["t"], e["tipo"])) for e in self.EV]; print(len(self.EV), "sonidos,", len(cl), "clics de clave; el par más junto:", round(min(np.diff(cl)), 2) if len(cl) > 1 else None); return

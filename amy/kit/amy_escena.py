@@ -62,6 +62,9 @@ def pegar(img, bgra, mascara=None, opacidad=1.0):
     if len(ys) == 0: return
     y0, y1, x0, x1 = ys[0], ys[-1] + 1, xs[0], xs[-1] + 1
     c = bgra[y0:y1, x0:x1].astype(np.float32); k = opacidad
+    if hasattr(mascara, "P"):                                      # recorte de cine (amy_mate): el borde de ella va sin el color del fondo viejo
+        q = c[..., 3:4] / 255 * k; r = img[y0:y1, x0:x1].astype(np.float32); f = 1.0 if mascara.s is None else mascara.s[y0:y1, x0:x1]
+        img[y0:y1, x0:x1] = np.clip(r * (1 - q) + mascara.P[y0:y1, x0:x1] * q + (1 - mascara.a[y0:y1, x0:x1]) * c[..., :3] * k * f + 0.5, 0, 255).astype(np.uint8); return
     if mascara is not None: k = (1 - mascara[y0:y1, x0:x1, None]) * opacidad
     c *= k; r = img[y0:y1, x0:x1].astype(np.float32)
     img[y0:y1, x0:x1] = np.clip(r * (1 - c[..., 3:4] / 255) + c[..., :3] + 0.5, 0, 255).astype(np.uint8)
