@@ -153,7 +153,7 @@ def g_flecha(c, t):                                                         # de
 
 R.graf(tF1 - 0.02, tA2, g_foto(ANTES, 268, tF1, -1, "antes"), atras=True, par=1.0, ref=tEs2, mov=[(tF1, tF1 + 0.4)], z=1, nm=11); R.graf(tF2 - 0.02, tA2, g_foto(DESP, 812, tF2, 1, "después"), atras=True, par=1.0, ref=tEs2, mov=[(tF2, tF2 + 0.4)], z=1, nm=11)
 R.graf(tK, tA2, g_meses, atras=True, par=1.0, ref=tEs2, mov=[(tK, tK + 0.2), (tF1 - 0.1, tF1 + 0.34)], z=2); R.graf(tF2, tA2, g_flecha, atras=True, par=1.0, ref=tEs2, mov=[], z=3)
-R.graf(tA4, c5, g_foto(ANTES, 268, None, -1, "antes"), atras=True, par=1.0, ref=tA4, mov=[]); R.graf(tA4, c5, g_foto(DESP, 812, None, 1, "después"), atras=True, par=1.0, ref=tA4, mov=[])
+R.graf(tA4, c5, g_foto(ANTES, 268, None, -1, "antes"), atras=True, par=0.3, ref=tA4, mov=[]); R.graf(tA4, c5, g_foto(DESP, 812, None, 1, "después"), atras=True, par=0.3, ref=tA4, mov=[])      # crecen menos que ella: los carteles no se salen
 R.ev(tK + 0.04, "pop"); R.ev(tF1 + 0.10, "camara"); R.ev(tF2 + 0.10, "camara")
 
 # ================================================================ E5 · ¿y qué hicimos diferente?
@@ -167,7 +167,7 @@ jC = suya("IMG_4061", tB1, tB1b, 14.35, 1.0, "carros", (tB1, 1.52, (1440, 1560),
 jA = suya("IMG_5126", tB1b, tB2, 4.35, 1.2, "arandanos", (tB1b, 1.05, (1080, 1800)), (tB2, 1.18, (1130, 1740)))
 habla("IMG_5002", tB2, tNb, r02b, "E6d", (tB2, 2.10, 690), (tNb, 1.42, 740, "lineal"))
 rL2 = C.reloj_fijo(tNb, 0.10, 0.94); jL2 = suya("IMG_8524", tNb, tPt, rL2, 1, "libreta2", (tNb, 2.02, (560, 1010), (540, 860)), (tPt, 1.72, (610, 1080), (540, 860)))
-suya("IMG_4173", tPt, c7, 0.30, 1.25, "plato", (tPt, 1.0, (1080, 1920)), (c7, 1.12, (1080, 2040))); pasa(jC, n=6)
+suya("IMG_4173", tPt, c7, 0.30, 1.25, "plato", (tPt, 1.0, (1080, 1920)), (c7, 1.12, (1080, 2040)))
 
 
 def g_pdf(c, t):                                                            # el PDF de siempre, gigante detrás de ella: renglones que no se entienden
@@ -195,7 +195,7 @@ R.graf(tNb - 0.1, tPt, g_si, ctx=True); [R.ev(q[3] + 0.02, "rotulador", dur=0.34
 r03 = V.reloj("E7"); tC1, tDep, tTuc, tY7, tPq = T("en", "E7") - 0.04, T("dependiendo", "E7"), T("tus", "E7") - 0.04, T("y", "E7"), T("para", "E7") - 0.04
 suya("IMG_1718", c7, tC1, 0.55, 1.05, "curl", (c7, 1.50, (1180, 2300), (540, 765)), (tC1, 1.66, (1230, 2330), (540, 690)))
 habla("IMG_5003", tC1, tTuc, r03, "E7b", (tC1, 1.95, 700), (tTuc, 1.42, 740, "lineal"), mezcla=0.96, s=16)
-j58 = suya("IMG_5758", tTuc, tPq, 2.35, 1.35, "polea", (tTuc, 1.58, (760, 2230), (540, 680)), (tPq, 1.80, (760, 2130), (540, 670)), lut=curva(10, 255, 0.92)); habla("IMG_5003", tPq, c8, r03, "E7d", (tPq, 1.50, 730), (c8, 1.88, 700, "lineal")); pasa(j58)
+j58 = suya("IMG_5758", tTuc, tPq, 2.35, 1.35, "polea", (tTuc, 1.58, (760, 2230), (540, 680)), (tPq, 1.80, (760, 2130), (540, 670)), lut=curva(10, 255, 0.92)); habla("IMG_5003", tPq, c8, r03, "E7d", (tPq, 1.50, 730), (c8, 1.88, 700, "lineal"))
 
 # ================================================================ E8 · tu cabeza
 r04 = V.reloj("E8"); tTu8, tCab = T("tu", "E8"), T("cabeza", "E8")
@@ -203,7 +203,7 @@ habla("IMG_5004", c8, c9, r04, "E8", (c8, 2.24, 700), (c8 + 0.95, 1.40, 760), (t
 
 # ================================================================ E9 · cuando no hay ganas
 r06 = V.reloj("E9"); tO, tCre, tMi, tComu, tTro, tSien = T("o", "E9") - 0.03, T("créeme", "E9"), T("mí", "E9"), T("comunidad", "E9"), T("tropiezo", "E9"), T("quieres", "E9") - 0.16; qc = corte("E9", 1)
-suya("IMG_5775", c9, tO, 3.2, 1.0, "piso", (c9, 1.02, (1080, 2050)), (tO, 1.30, (1060, 2760), (540, 1250)))
+suya("IMG_5775", c9, tO, 3.2, 1.0, "piso", (c9, 2.10, (655, 2960), (540, 985)), (tO, 2.32, (660, 2960), (540, 985)))      # cerca de ella: afuera quedan las pelotas del salón
 habla("IMG_5006", tO, qc, r06, "E9b", (tO, 1.50, 730), (qc, 2.20, 690, "lineal"), s=16)
 jR = habla("IMG_5006", qc, tSien, r06, "E9c", (qc, 2.05, 700), (qc + 0.16, 2.03, 700, "lineal"), (tComu + 0.28, 1.40, 800), (T("tú", "E9") + 0.25, 1.57, 800, "lineal"), (T("apoyarte", "E9") + 0.40, 1.38, 800), (tSien, 1.52, 800, "lineal"), s=16); R.recorte(jR, qc, tSien)
 PS = C.Pista.de_claves([(2.8, 690, 1100), (2.95, 740, 1085), (3.2, 815, 1040), (3.4, 836, 1010), (3.5, 845, 960)]).suave(8); rS = C.reloj_fijo(tSien, 3.43 - 0.5 * (c10 - tSien), 0.5)      # hasta 3,43 s: después el teléfono sube de golpe y le corta la cabeza
@@ -231,8 +231,8 @@ R.graf(tJ, tSien, g_red, atras=True, par=1.0, ref=tComu + 0.4, mov=[(tCae, tCae 
 r08 = V.reloj("E10"); qz = corte("E10", 1); tHac, tO10, tMet, tPon, tConti = T("haciéndolo", "E10") - 0.03, T("o", "E10") - 0.03, T("método", "E10"), T("pongo", "E10"), T("contigo", "E10"); F_SEG = fr(tConti + 0.10) - CARD.TAP
 habla("IMG_5008", c10, tHac, r08, "E10a", (c10, 2.42, 690), (tHac, 1.70, 720, "lineal"), mezcla=1.0, s=16)
 jV = suya("IMG_2461", tHac, tO10, 4.62, 0.92, "bascula2", (tHac, 2.62, (490, 1100), (540, 760)), (tO10, 2.40, (490, 1110), (540, 760)), lut=CASA)
-suya("IMG_3960", tO10, qz, 32.05, 1.15, "sonrie", (tO10, 1.72, (690, 1480), (540, 660)), (qz, 2.10, (670, 1470), (540, 640)), lut=curva(14, 250, 0.96)); pasa(jV)
-R.graf(tHac - 0.02, tO10 + 0.14, lambda x, t: E.blanco_y_negro(x.img, 1.0 - suave((t - tO10 + 0.12) / 0.24)), ctx=True, z=-5)      # «como hasta ahora», en blanco y negro
+suya("IMG_3960", tO10, qz, 32.05, 1.15, "sonrie", (tO10, 1.72, (690, 1480), (540, 660)), (qz, 2.10, (670, 1470), (540, 640)), lut=curva(14, 250, 0.96))
+R.graf(tHac - 0.02, tO10 + 0.14, lambda x, t: E.blanco_y_negro(x.img, 1.0) if t < tO10 - 0.001 else None, ctx=True, z=-5)      # «como hasta ahora», en blanco y negro
 habla("IMG_5008", qz, fin, r08, "E10d", (qz, 1.36, 800), (tPon + 0.2, 1.66, 760, "lineal"), (fin, 1.52, 740)); tCo, tCoX = tMet - 0.18, F_SEG / FPS + 0.55
 
 
@@ -245,7 +245,8 @@ R.graf(tCo, tCoX + 0.24, g_coment, mov=[(tCoX, tCoX + 0.24)]); R.ev(tCo + 0.05, 
 R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True, z=99); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
 
 # ================================================================ película: polvo, rayas, grano y color de film en cada toma suya; en cada corte entra una luz distinta
-for a, b, n in ((tPero, tPor, 0), (tEsa, tPe2, 60), (tPe2, tP3, 100), (tEsp, c4, 160), (tA2, tA3, 30), (tA3, tA4, 55), (tB1, tB1b, 90), (tB1b, tB2, 120), (tNb, tPt, 10), (tPt, c7, 75), (c7, tC1, 115), (tTuc, tPq, 145), (c9, tO, 170), (tSien, c10, 20), (tO10, qz, 135)): R.textura(a, b, desde=n)
+R.textura(tPero, tPor, grano=2.5)      # el clip de la báscula ya trae su propio ruido
+for a, b, n in ((tEsa, tPe2, 60), (tPe2, tP3, 100), (tEsp, c4, 160), (tA2, tA3, 30), (tA3, tA4, 55), (tB1, tB1b, 90), (tB1b, tB2, 120), (tNb, tPt, 10), (tPt, c7, 75), (c7, tC1, 115), (tTuc, tPq, 145), (c9, tO, 170), (tSien, c10, 20), (tO10, qz, 135)): R.textura(a, b, desde=n)
 R.textura(tHac, tO10, polvo=1.3, raya=0.9, grano=7.0, desde=45, color=0.45)      # «como hasta ahora»: blanco y negro, película más gastada
 DER, IZQ, TODO = (0.45, 0, 1, 1), (0, 0, 0.55, 1), (0, 0, 1, 1); B35, LK = "burn35mm.mp4", "leakspack.mp4"
 
@@ -257,9 +258,9 @@ def luz(t, archivo, pico, antes, desp, zona=TODO, k=0.92, **kw):
 
 luz(tPero, B35, 0.72, 0.30, 0.34, DER, espejo=True); luz(tPor, LK, 71.05, 0.16, 0.34, DER, k=0.80); luz(tEsa, B35, 3.66, 0.28, 0.56, IZQ, cabeza=True); luz(tPe2, LK, 38.22, 0.20, 0.50, k=0.80)
 luz(tEsp, B35, 2.40, 0.24, 0.22, DER, cabeza=True); luz(tA2, LK, 75.20, 0.02, 0.50, IZQ, k=0.80, entra=0.02); luz(tA4, B35, 1.45, 0.22, 0.03, DER, espejo=True)      # estas dos, solo del lado de la comida: nunca sobre las fotos de Mari
-luz(tB1, B35, 5.92, 0.34, 0.34, DER, cabeza=True); luz(tB2, LK, 64.10, 0.12, 0.50, IZQ, k=0.80, espejo=True); luz(tNb, B35, 3.02, 0.36, 0.32, DER); luz(tPt, B35, 5.10, 0.12, 0.26, DER, espejo=True)
-luz(c7, LK, 32.38, 0.24, 0.20, DER, k=0.80, espejo=True, cabeza=True); luz(tTuc, B35, 5.45, 0.16, 0.30, TODO, giro=-1); luz(tO, LK, 14.62, 0.14, 0.22, DER, k=0.80, cabeza=True); luz(tSien, B35, 1.74, 0.12, 0.30, TODO, giro=1)
-luz(tHac, LK, 36.72, 0.16, 0.80, IZQ, sat=0.0, espejo=True); luz(qz, B35, 0.70, 0.30, 0.30, TODO, giro=1, k=0.85)
+luz(tB1, B35, 5.92, 0.34, 0.34, DER, cabeza=True); luz(tB1b, LK, 69.62, 0.12, 0.14, k=0.62, sale=0.14); luz(tPq, LK, 73.80, 0.16, 0.13, k=0.62, sale=0.13, espejo=True); luz(tB2, LK, 64.28, 0.12, 0.44, IZQ, k=0.66, espejo=True); luz(tNb, B35, 3.02, 0.36, 0.32, DER); luz(tPt, B35, 5.10, 0.12, 0.26, DER, espejo=True)
+luz(c7, LK, 32.38, 0.24, 0.20, DER, k=0.80, espejo=True, cabeza=True); luz(tTuc, B35, 5.45, 0.16, 0.30, TODO, giro=-1); luz(tO, LK, 14.70, 0.12, 0.20, DER, k=0.62, cabeza=True); luz(tSien, B35, 1.74, 0.12, 0.30, TODO, giro=1)
+luz(tHac, LK, 36.72, 0.16, 0.80, IZQ, sat=0.0, espejo=True); luz(tO10, LK, 22.90, 0.12, 0.20, IZQ, k=0.75); luz(qz, B35, 0.70, 0.30, 0.30, TODO, giro=1, k=0.68)      # en tO10 la luz trae el color de vuelta
 
 # ================================================================ film: uno por cambio de tema, siempre distinto
 for t, n, g, esp in ((c4, 2, 1, False), (c5, 1, -1, False), (c9, 4, 1, True), (c10, 3, 1, False)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")

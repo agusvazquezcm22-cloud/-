@@ -414,7 +414,9 @@ class Reel:
             for q in self.variedad(): print("%-10s %6.1f-%6.1f s · más quieto %4.1f s, entre %s" % q, "  <-- revisar" if q[3] > 5 else "")
             return
         if "--control" in arg:
-            r = op("--control"); r = [fr(float(q)) for q in r[0].split(",")] if r and "," in r[0] else (0, None); m = self.control(libre, *r); print("CONTROL:", len(m), "avisos"); [print("  ", *q) for q in m[:60]]; return
+            r = op("--control"); r = [fr(float(q)) for q in r[0].split(",")] if r and "," in r[0] else (0, None); m = self.control(libre, *r); print("CONTROL:", len(m), "avisos"); tipo = lambda q: q[1] if "zona segura" not in q[1] else f"{q[1]}: el que entra a los {q[2]} s"
+            for k in sorted({tipo(q) for q in m}): L = [q for q in m if tipo(q) == k]; print(f"  {len(L):4d} · {k} · entre {L[0][0]} y {L[-1][0]} s", "" if "zona segura" in k else L[:12])
+            return
         if "--cuerpo" in arg:                                      # --cuerpo a,b (segundos) --red selfie_segmentation.tflite
             import amy_persona as P
             a, b = map(float, op("--cuerpo")[0].split(",")); m = self.choque_cuerpo(P.Red(op("--red")[0], 1), fr(a), fr(b), int((op("--paso") or [3])[0]), libre=libre); print("CUERPO %.0f-%.0f s: %d cuadros con gráficos sobre ella" % (a, b, len(m))); [print("  ", *q) for q in m[:80]]; return

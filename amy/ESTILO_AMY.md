@@ -28,7 +28,7 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 - El final no se recorta: la última palabra entra completa y después hay cierre.
 - **Respiraciones**: cada toma arranca unos 60 ms antes del primer sonido de voz. Si el corte arranca antes, se oye la inhalación (pasó en «y estas fueron», video 3). Medir el arranque real, no fiarse del tiempo de la transcripción.
 - **Enumeraciones**: cuando Amy dice primero / segundo / número 3, va el número grande en verde (SemiBold 250 px) sobre el subtítulo.
-- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. El video 6 (cocina, picoteo) usa sus tomas de la carpeta «6.» (IMG_3244, 3245, 3247, 3249, 3250, 3253 y 3256; IMG_3254 es otra toma del final y quedó sin usar): no repetirlas como overlay en otros videos. El video 7 (capítulo 2: comer mirando el móvil) usa las de la carpeta «7.»: IMG_3258, 3259, 3260, 3264, 3271, 3272, 3275 y 3276. IMG_3259 (come parada mirando el móvil, sin hablar) va como toma muda a 1,6x sobre «comes rapidito mirando el móvil». En esa carpeta también hay copias de IMG_3247 e IMG_3250, que son del 6: no usarlas. Sin usar todavía: IMG_8755 (Amy en el espejo, carpeta Crudos) e IMG_1719, IMG_4046, 4061, 8524 y 5758 (stock). El video 8 (marcada todo el año) usa las de la carpeta «8.»: IMG_4740, 4744, 4746, 4751, 4757, 4759, 4760, 4761, 4763, 4766, 4767, 4776 y 3005DE41, más su foto IMG_4647 y la publicación IMG_4777; la captura del estudio (IMG_4779) se rehízo con su estilo. Tampoco repetir los dibujos del 8 (tablero, calendario, cuenta) como relleno en otros videos. El video 9 (efecto rebote) usa las tomas de la carpeta «9.» y de stock IMG_7082 (fresas), 5126 (arándanos), 4173 (plato), 1718 (curl) y 5775 (tirada en el suelo). El video 10 (metabolismo) usa las de la carpeta «10.» y de stock IMG_4055 (chocolate en la cesta) e IMG_2856 (bizcocho de frutos rojos).
+- **Overlays**: usarlos en todos los videos largos. El clip tiene que coincidir con el tema: cuando habla de alimentación, clips de comida o de Amy cocinando o comiendo; cuando habla de entrenar, clips de entreno. **No repetir clips ya usados en videos anteriores** (pedido de Amy, 29/11). El stock está en Drive, en «TANDA - 1 / Videos - Stock» (unos 60 clips) y «TANDA - 2 / Videos - Stock». Usados hasta ahora: IMG_1700, 1701, 1722 (video 1), IMG_1698 (video 2), IMG_3142, 2813, 2842, 2755, 3870 y copy_4C4D4608 (video 3). Los videos 4 y 5 usan solo su propia toma. El video 6 (cocina, picoteo) usa sus tomas de la carpeta «6.» (IMG_3244, 3245, 3247, 3249, 3250, 3253 y 3256; IMG_3254 es otra toma del final y quedó sin usar): no repetirlas como overlay en otros videos. El video 7 (capítulo 2: comer mirando el móvil) usa las de la carpeta «7.»: IMG_3258, 3259, 3260, 3264, 3271, 3272, 3275 y 3276. IMG_3259 (come parada mirando el móvil, sin hablar) va como toma muda a 1,6x sobre «comes rapidito mirando el móvil». En esa carpeta también hay copias de IMG_3247 e IMG_3250, que son del 6: no usarlas. Sin usar todavía: IMG_1719 (stock). El video 8 (marcada todo el año) usa las de la carpeta «8.»: IMG_4740, 4744, 4746, 4751, 4757, 4759, 4760, 4761, 4763, 4766, 4767, 4776 y 3005DE41, más su foto IMG_4647 y la publicación IMG_4777; la captura del estudio (IMG_4779) se rehízo con su estilo. Tampoco repetir los dibujos del 8 (tablero, calendario, cuenta) como relleno en otros videos. El video 9 (efecto rebote, v04) usa las tomas de la carpeta «9.» y de stock IMG_2461 (Amy en la báscula), 8524 (avena y libreta), 4027 (entra al súper), 3959 y 3960 (posa), 4046 y 4061 (carros), 7082 (fresas), 5126 (arándanos), 4173 (plato), 1718 (curl), 5758 (polea), 5775 (tirada en el suelo) y 3144 (selfie). El video 10 (metabolismo, v02) usa las de la carpeta «10.» y de stock IMG_4040, 4032, 4055 y 4058 (el carro del súper), 5792 y 8755 (Amy en el espejo) y 2856 (bizcocho de frutos rojos). **No usar:** IMG_3141 (sale otra persona), IMG_5761 (hay alguien entrenando detrás) y copy_5C5A5BA6 (trae texto pegado).
   - **Usados por el editor anterior** en videos ya publicados (encontrados comparando el stock con esos videos), tampoco repetir: IMG_5185, 5186, 5187, 5192, 5194, 5196, 5198, 5199, 5241, 5260, 5261, 5263, 5266, 4582, 4054, 4927, 3843, 3844, 4099, 4100, 4035, 9751, 3092, 7729, 8785, 0447, 2811, 6052, 9261, 3857 y probablemente 9026.
 - **Ropa clara**: si Amy lleva musculosa blanca, reforzar la sombra del texto (opacidad 0,8, ganancia 3).
 - Antes de entregar: transcribir el audio del resultado y comparar con el guion, y medir el nivel en cada unión. Si una unión cae sobre voz, se corrige.
@@ -82,9 +82,10 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 | Aparece una foto (video 8) | shutter — obturador de 0,2 s | −20 dBFS |
 | Se apoya una hoja o una foto (video 8) | small page, solo los primeros 0,5 s | −24 dBFS |
 | Entra una tarjeta grande (video 8) | whoosh light short | −21 dBFS |
-| Pica la pelota (video 9) | pelota — golpe seco de 78 ms hecho con `kit/amy_sintesis.py` | −14 dBFS |
-| Se apoya o se va un plato de la balanza (video 10) | plato — golpe de goma de 87 ms, mismo script | −14 dBFS |
-| Se rasga una hoja (video 9) | rasga — mismo script | −20 dBFS |
+| Algo pesado se apoya (video 9: sube a la báscula) | plato — golpe de goma de 87 ms hecho con `kit/amy_sintesis.py` | −14 dBFS |
+| Un latido (video 10) | latido — «tum-tum» de la biblioteca de NXT, con armónicos para que salga en el parlante del celular. Baja con lo que cuenta: `R.ev(t, "latido", db=-7)` | −14 dBFS el más fuerte |
+| Película (luces, polvo, film burn) | sin sonido propio: el film burn lleva solo un `aire`, las luces nada | — |
+| Se rasga una hoja | rasga — mismo script que el plato | −20 dBFS |
 | Trazo de rotulador en la pizarra (video 8) | boligrafo, un pedazo con trazo de verdad recortado al largo de la línea | −17 dBFS (medido: unos 16 dB bajo la voz mientras suena) |
 
 - **Sonidos prohibidos, para todos los clientes de NXT** (Agus): «ese ruido mágico que se escucha de fondo, sacalo, no lo pongas nunca más». Nada de brillos, destellos, arpas, campanitas ni cascabeles: shimmer, sparkle, glimmer, magic, fairy, twinkle, harp, chime, jingle. En su lugar, clics secos sin cola ni tono.
@@ -173,8 +174,8 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Algo cambia en pantalla cada 1,3 s en promedio, pero hay una clave con clic cada 7 s (25 en 175 s); las demás claves van sin clic.
   - Un estudio se muestra con sus números, no con una captura. Si Amy no deja la referencia, se le pide: no se inventa el nombre.
 - **Nada de ruido visual** (Agus, sobre el video 8: «a veces haces los recortes y como que se hacen mal, la toma de ella lo superpone y se ve mal. Eso da ruido visual»). Regla fija desde el video 9:
-  - Los gráficos **no pasan ni por detrás ni por delante de Amy**: van arriba, sobre la pared limpia, o al costado. Un recorte de persona solo se usa si queda perfecto cuadro por cuadro. Los videos 9 y 10 no tienen ninguno.
-  - Se comprueba con `--cuerpo a,b --red selfie_segmentation.tflite`: resta el cuadro con y sin gráficos y lo cruza con la máscara de persona. Tiene que dar 0, salvo un contacto a propósito (la pelota apoyada en su mano).
+  - Nada pasa por **delante** de Amy. Lo grande va **por detrás** (Agus, 30/12), y solo con un recorte perfecto cuadro por cuadro: el método está en «Recortes limpios». Si una toma no da un recorte limpio, el gráfico va arriba, sobre la pared.
+  - Se comprueba con `--cuerpo a,b --red selfie_segmentation.tflite`: resta el cuadro con y sin gráficos y lo cruza con la máscara de persona. Tiene que dar 0.
   - **El fondo real también cuenta.** Un cartel que asoma por detrás de un gráfico o que queda cortado por el borde se arregla con el encuadre: la cámara se ancla a ese punto del crudo para que quede tapado del todo, o se corre para que entre entero.
   - Si la cámara estaba en trípode y es algo chico (un detector de humo pegado a la punta de la balanza), `R.limpiar(clip, punto, radio, desde)` lo tapa con la textura de al lado. Nunca sobre la persona.
   - **Pared limpia** (video 9 v02): antes de poner un gráfico, mirar qué hay atrás. Restos de pegamento de un cartel, cintas, un cable enrollado o la sombra de la punta de un tubo que quedó sin tubo en cuadro ensucian el gráfico aunque él esté bien.
@@ -189,11 +190,28 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Texto fino sobre comida o envases: opción `claro` en la frase (sombra suave más fuerte) y correr el clip para que atrás quede algo liso. Que la frase no caiga encima de una marca o de otro texto impreso.
   - Nombres dentro de un gráfico: 38 px como mínimo. Se revisa achicando el cuadro a 390 px de ancho, que es como se ve en el celular.
 - **Tomas espejadas**: los crudos de los videos 9 y 10 vinieron dados vuelta (se nota en los carteles y en la marca de las máquinas). Se enderezan con `C.ESPEJO |= {clips}` y todo se escribe en coordenadas ya enderezadas (x → 2160 − x). Si Amy señala «de esto a esto», conviene mirar qué versión hace que el gesto vaya de izquierda a derecha.
-- **Un objeto con peso de verdad por video** (videos 9 y 10, `kit/amy_objetos.py`). Una sola idea física cuenta todo el guion y su movimiento sale de una simulación, no de una curva:
-  - 9, «efecto rebote»: una pelota «tu peso» que pica con sus palabras, golpea la pila de mil dietas y termina quieta. Alrededor: la hoja «dieta» que se rasga, las preguntas en globos, el plan en tres pasos, la red de apoyo que ataja la pelota.
-  - 10, «metabolismo»: una balanza hecha con una barra que cuelga del techo («comes» / «gastas»). Cada frase le pone o le saca un plato; al final sostiene las dos fotos y queda nivelada. La subida y bajada de «tu peso» es una línea sin números sobre la pared.
-  - Ya están gastados: no se repiten en otro video de Amy ni en otro cliente.
-- Con los subtítulos en esa franja, la tarjeta Seguir va en **cy = 1490**.
+- **La línea desde el 30/12** (Agus, sobre los videos 9 y 10: «las animaciones quedan vacías en los costados. Ella tiene que estar en el centro, zoom in, zoom out, overlay, film, de toma a toma, que no sea tan repetitivo y que los zooms sean suaves… que las animaciones vayan en base a lo que diga y aplica tomas b-rolls de ella por encima y cosas de comida de ella, que sea todo de ella»):
+  - **Amy al centro** en todas las tomas (x ≈ 540). Nada de correrla para hacerle lugar a un gráfico: el gráfico llena la pared de punta a punta, detrás de ella.
+  - **Zooms suaves**, uno entra y el siguiente sale. Sin golpes de cámara.
+  - **B-roll suyo a pantalla completa** sobre la voz, cada 3–5 s y un 30 % del tiempo: comida, súper, entreno, espejo, libreta. Cada clip dice lo mismo que la frase y ninguno se repite.
+  - **Las animaciones salen de lo que dice.** Antes de dibujar algo, buscar si está filmado: «una lista de prohibidos» se escribe a mano sobre su libreta de verdad (video 9), «tu corazón late» es una línea que late en esa palabra (video 10). La pelota no gustó («la pelota no me gusta»): no vuelve, y tampoco pueden asomar pelotas de gimnasio en un b-roll.
+  - **Caso de éxito: «de esto… a esto»**, con las dos fotos **grandes y detrás de ella**, de punta a punta de la pared, los dos cuerpos a la misma escala, «antes» y «después» debajo y el tiempo arriba. Una foto chica en un costado queda vacía. La foto se muestra tal cual, solo recortada; ninguna luz ni polvo le pasa por encima.
+  - Los carteles («antes», «después», «4 meses», «tu peso») tienen que quedar **enteros en todos los cuadros**: si la cámara entra mucho, el gráfico sigue a la cámara a medias (`par=0.3` a `0.5`).
+  - Las frases no caen sobre ropa blanca, un logo ni otro texto impreso.
+- **Film = film overlays** (Agus, 30/12): película de verdad encima de la imagen, no solo el film burn entre tomas. Tres capas, en `kit/amy_pelicula.py`:
+  1. **Polvo, rayas y grano** (`R.textura`): suave, en el b-roll y en las tomas sin gráficos. En el pedazo en blanco y negro va más gastada. Si el clip ya trae ruido propio, menos grano (`grano=2.5`).
+  2. **Una luz en cada corte** (`R.luz(t0, t1, archivo, desde, …)`): una fuga de luz cálida, distinta cada vez, que entra por un borde justo antes del corte y se va justo después. Nunca sobre la cara, el subtítulo ni una foto de clienta: al lado de una foto la luz **nace** en el corte. Si parece fuego o tapa, bajar `k` o elegir otro momento.
+  3. **Film burn** (`R.film`) solo en los cambios de tema: 4 por video.
+  - Material en el Drive de NXT, carpeta de overlays `1JuCccyAljXGOEOo3vd361Z9P8qyprPJn`: «35mm film burn» (`1qHSLGPHwZMqfJKmZwMPr7AUnQg_EL37Y`), «light leaks pack» (`15muDyMiYxk00l73ltQG3qma-14vs5AAo`: los primeros 7 s traen el logo del canal, usar desde el segundo 8) y «film particules 02» (`1iyUEqh-kGeCF40hVO7aRYn5IFW_7ZUSs`). Los film burns, en `1NUx063G0L6h5xizO4AW3OMrqbw0XcTpc`. Van sin su sonido y no se suben a git.
+  - **Entre dos tomas de Amy, corte seco con luz.** Un fundido entre dos imágenes suyas deja doble imagen: es ruido visual.
+- **Recortes limpios** (`kit/amy_mate.py`), para que algo pase por detrás de ella:
+  1. `--mates --rvm rvm_mobilenetv3_fp32.onnx` hace la máscara de cada toma marcada con `R.recorte(...)`: red de video, más el fondo vacío del mismo crudo para separar los pelos uno por uno. Guarda un `.npz` por toma. El modelo es GPL-3: no va al repo.
+  2. `--previa` da un recorte rápido para acomodar; el definitivo es siempre el de `--mates`.
+  3. **Se revisa a tamaño real, a los dos lados del pelo**, en varios cuadros por toma: sin halo, sin pedazos de máquina pegados, sin mechones cortados, con las mangas enteras. Pelo contra vidrio claro: `rescate=False`.
+  4. Si la toma dura más o arranca antes, hay que rehacer la máscara; si solo cambia el zoom, no.
+  5. Un gráfico de atrás no puede empezar un cuadro antes que la toma con recorte: usar `cu(t)` del montaje del 10.
+- **Cada video tiene su idea dibujada, y no se repite** en otro video de Amy ni en otro cliente. Ya usadas: 9, los kilos en la pared (−5 / +5), la pila de mil dietas, el PDF con preguntas y la ronda de clientas; 10, la línea de «tu peso» y el latido. También quedaron gastadas la pelota, la balanza y las fotos colgadas de las primeras versiones.
+- Con los subtítulos en esa franja, la tarjeta Seguir va en **cy = 1490**, y siempre encima de la película (`z=99`).
 
 **Entre clientes**
 
@@ -215,7 +233,7 @@ Qué tan firme es cada dato:
   - `n` es la posición en la página: nunca se renumera.
   - Una corrección reemplaza el archivo y sube la versión, conservando `n`.
 - Formato de los archivos: 1080×1920, H.264 en dos pasadas a 2,5 Mbps + AAC 128 kbps (unos 13 MB para 40 s).
-  - Los hace `kit/medir/web.sh master.mp4 salida.mp4`.
+  - Los hace `kit/medir/web.sh master.mp4 salida.mp4`. Con grano de película y menos de 45 s, `VMAX=4500` adelante: a 2,5 Mbps el grano se empasta.
   - **Cloudflare Pages no acepta archivos de más de 25 MiB** ([límites](https://developers.cloudflare.com/pages/platform/limits/)). A 2,5 Mbps eso alcanza para 1:17. En los videos más largos el script baja el bitrate para que entren y, si hace falta, sale en 720×1280. Es solo la copia de revisión: el master no se toca.
 - **Quién publica**: la Mac de Agus, con su `publicar.py`. Sube la carpeta del sitio a Cloudflare, arma el `manifest.json` y avisa a la copia de GitHub.
 - **Desde una sesión en la nube no se puede publicar ahí**:
@@ -371,7 +389,8 @@ El volumen va de −12,8 a −22,8 LUFS: no hay un nivel fijo. Para entregar, no
 2. `medir/caras.py` sigue la cara en cada crudo (`caras.json`); `medir/plano.py` sigue una superficie plana, como la pizarra (`pizarra.json`).
 3. El script se revisa sin renderizar: `--t 12.5,13,14` (hoja de cuadros), `--cuadro 42.8` (un cuadro a tamaño real), `--control` (subtítulos o gráficos sobre la cara, cara cortada por el borde, gráficos fuera de la zona segura de Instagram) y `--variedad` (tomas que quedan quietas demasiado tiempo).
 4. `--par 4` renderiza por tramos en paralelo y mezcla. Para una corrección, `--solo 80-84` rehace solo los tramos que tocan esos segundos, y `--mezcla` rehace solo el sonido.
-5. `medir/qc_final.py` da la ficha técnica, el volumen y la transcripción del resultado contra el guion.
+5. Si algo pasa por detrás de Amy, primero `--mates` (ver «Recortes limpios»). No tocar el script ni el kit mientras corre un render: cada tramo los vuelve a leer.
+6. `medir/qc_final.py` da la ficha técnica, el volumen y la transcripción del resultado contra el guion.
 
 Necesita además `skia-python` (en Linux, el paquete `libegl1`), `ai-edge-litert` con el modelo `selfie_segmentation.tflite` para la máscara de Amy, y Whisper para la transcripción.
 

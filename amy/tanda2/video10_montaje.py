@@ -4,12 +4,13 @@
 Uso: python3 -I video10_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
   <carpeta_trabajo>/v10/raw  crudos de la carpeta «10.» del Drive + clips suyos de stock (la lista está en SUYOS) y las dos fotos de la clienta
-  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT · v10/voz/voz.wav (medir/voz_crudos.py)
-  video10_datos/ (junto a este script): piezas de voz, palabras con tiempos y caras
+  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT; film/ov: burn35mm, leakspack y particulas02 (film overlays de NXT) · v10/voz/voz.wav (medir/voz_crudos.py)
+  video10_datos/ (junto a este script): piezas de voz, palabras con tiempos, caras y paredes
 Salida: <carpeta_trabajo>/out/AMY_T2_video10_<version>_master.mp4
 
-Línea nueva (Agus, 29/12), la misma del video 9 v03: Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, toma suya por
-encima de la voz (su compra, su comida, ella), film entre temas y la clienta GRANDE y por detrás de ella. Sin la balanza de la v01.
+Línea nueva (Agus, 29 y 30/12), la misma del video 9: Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, toma suya por
+encima de la voz (su compra, su comida, ella), película de verdad encima (polvo, grano y una luz distinta en cada corte; el quemado, solo
+entre temas) y la clienta GRANDE y por detrás de ella. Sin la balanza de la v01.
 Dos líneas que llenan la pared de punta a punta y pasan por detrás de ella cuentan la idea: el latido (lo que gasta tu cuerpo: late
 fuerte, se debilita con la dieta) y el peso (baja, vuelve y se pasa de donde empezó; con la dieta siguiente, otra vez)."""
 import sys, os, json, math, numpy as np, cv2
@@ -29,6 +30,7 @@ R = M.Reel(V, CA, f"{S}/v10/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/
 c2, c3, c4, c5, c6 = [V.corte(f"E{i}") for i in range(2, 7)]; fin = V.dur
 res, lim, suave, frena, acel, sk = E.resorte, E.lim, E.suave, E.frena, E.acelera, E.skia
 PNG = lambda n: cv2.imread(f"{S}/v10/raw/{n}")
+cu = lambda t: fr(t) / FPS - 0.001                                       # el primer cuadro de la toma que empieza en t (ni uno antes: ahí todavía está la toma anterior)
 corte = lambda e, n: V.pieza(e, n)["t0"] + M.XF / 2                           # empalme dentro de una escena
 VERDE_PARED = (51, 71, 42)
 
@@ -117,7 +119,7 @@ r40 = C.reloj_fijo(tDie, 0.22, 1.0); P40 = C.Pista.de_claves([(0.0, 1110, 1920),
 suya("IMG_4040", tDie, tA1, r40, 1, "yogur", (tDie, 1.46, lambda t: P40(r40(t)), (540, 640)), (tA1, 1.62, lambda t: P40(r40(t)), (540, 640)))
 j1 = habla("IMG_5010", tA1, c2, r10, "E1c", (tA1, 1.95, 700), (tA1 + 0.95, 1.26, 735), (tNad + 0.10, 1.28, 735, "lineal"), (c2, 1.86, 700))
 R.recorte(j1, tA1, c2)
-R.graf(tA1 - 0.02, c2, latidos([(tA1 - 0.02, [(tMet + 0.14, 1.0), (tNad + 0.05, 1.0)], []), (tA1 + 1.28, [(tA1 + 1.58, 1.0), (tA1 + 2.30, 0.9)], [])]), atras=True, mov=[]); R.ev(tMet + 0.14, "latido", db=-4); R.ev(tNad + 0.05, "latido", db=-6)
+R.graf(cu(tA1), c2, latidos([(tA1 - 0.02, [(tMet + 0.14, 1.0), (tNad + 0.05, 1.0)], []), (tA1 + 1.28, [(tA1 + 1.58, 1.0), (tA1 + 2.30, 0.9)], [])]), atras=True, mov=[]); R.ev(tMet + 0.14, "latido", db=-4); R.ev(tNad + 0.05, "latido", db=-6)
 
 # ================================================================ E2 · gastas por estar viva
 r13 = V.reloj("E2"); tSim, tQue, tCor, tLat, tRes, tEtc = T("simplemente", "E2") - 0.04, T("que", "E2") - 0.03, T("corazón", "E2"), T("lata", "E2"), T("respirar", "E2"), T("etc", "E2")
@@ -126,7 +128,7 @@ habla("IMG_5013", c2, tSim, r13, "E2a", (c2, 1.34, 740), (tSim, 1.62, 710, "line
 suya("IMG_5792", tSim, tQue, 16.15, 1.0, "sonrie", (tSim, 1.62, (1000, 1790), (540, 640)), (tQue, 1.92, (1000, 1790), (540, 600)), lut=BRUMA)
 j2 = habla("IMG_5013", tQue, c3, r13, "E2c", (tQue, 2.05, 700), (tQue + 0.90, 1.46, 720), (tRes, 1.47, 720, "lineal"), (c3, 1.72, 705))
 R.recorte(j2, tQue, c3); L1, L2 = tQue + 0.29, tQue + 0.95
-R.graf(tQue - 0.02, c3, latidos([(tQue - 0.02, [(L1, 1.0), (L2, 1.0)], []), (tRes - 0.10, [(tRes + 0.80, 0.9)], [(tRes + 0.24, 120, 92)])]), atras=True, mov=[])
+R.graf(cu(tQue), c3, latidos([(tQue - 0.02, [(L1, 1.0), (L2, 1.0)], []), (tRes - 0.10, [(tRes + 0.80, 0.9)], [(tRes + 0.24, 120, 92)])]), atras=True, mov=[])
 R.ev(L1, "latido"); R.ev(L2, "latido", db=-1)
 
 # ================================================================ E3 · comes poquito: se va el peso y se va el músculo
@@ -137,7 +139,7 @@ r57 = C.tiempo_rampa(tPer, 7.86, [(tPer, 1.5), (tPer + 0.30, 1.1), (tPer + 0.55,
 suya("IMG_5792", tPer, tY3, r57, 1, "biceps", (tPer, 2.00, (985, 2040), (540, 760)), (tY3, 2.55, (965, 1985), (540, 740)), lut=BRUMA)
 j3 = habla("IMG_5015", tY3, c4, r15, "E3d", (tY3, 1.86, 700), (tY3 + 0.90, 1.50, 720), (tCo3 - 0.05, 1.51, 720, "lineal"), (c4, 1.72, 705))
 R.recorte(j3, tY3, c4); L3, L4, L5 = tY3 + 0.29, tY3 + 1.00, tCo3 + 0.16
-R.graf(tY3 - 0.02, c4, latidos([(tY3 - 0.02, [(L3, 1.0), (L4, 0.62)], []), (tCo3 - 0.17, [(L5, 0.26)], [])]), atras=True, mov=[])
+R.graf(cu(tY3), c4, latidos([(tY3 - 0.02, [(L3, 1.0), (L4, 0.62)], []), (tCo3 - 0.17, [(L5, 0.26)], [])]), atras=True, mov=[])
 R.ev(L3, "latido", db=-3); R.ev(L4, "latido", db=-7); R.ev(L5, "latido", db=-12)
 
 # ================================================================ E4 · vuelves a comer: con más hambre y gastando menos
@@ -152,7 +154,7 @@ j4 = habla("IMG_5018", tY4, tQP, r18, "E4b", (tY4, 1.95, 700), (tY4 + 0.90, 1.32
 habla("IMG_5018", tQP, tQ2, r18, "E4c", (tQP, 2.20, 690), (tQ2, 2.44, 690, "lineal"))
 j5 = habla("IMG_5018", tQ2, c5, r18, "E4d", (tQ2, 1.32, 760), (tPerd, 1.36, 755, "lineal"), (c5, 1.52, 740))
 R.recorte(j4, tY4, tQP); R.recorte(j5, tQ2, c5)
-R.graf(tY4 - 0.02, tQP, latidos([(tY4 - 0.02, [(tY4 + 0.42, 0.26), (tGa4 + 0.62, 0.20)], []), (tQP - 0.38, [], [])], vel=640), atras=True, mov=[]); R.ev(tY4 + 0.42, "latido", db=-10); R.ev(tGa4 + 0.62, "latido", db=-13)
+R.graf(cu(tY4), tQP, latidos([(tY4 - 0.02, [(tY4 + 0.42, 0.26), (tGa4 + 0.62, 0.20)], []), (tQP - 0.38, [], [])], vel=640), atras=True, mov=[]); R.ev(tY4 + 0.42, "latido", db=-10); R.ev(tGa4 + 0.62, "latido", db=-13)
 P1, Y1 = [(-60, 458), (60, 470), (150, 548), (235, 730), (325, 905), (430, 1005), (545, 1035), (660, 995), (758, 880), (835, 690), (905, 470), (985, 305), (1130, 205)], 470
 R.graf(tQ2, c5, peso(P1, Y1, [(tQ2 + 0.02, -40), (tVas + 0.22, 300), (tRec + 0.06, 660), (tPerd + 0.24, 893), (tInc + 0.12, 908), (tMas + 0.18, 1060)], ("tu peso", 100, 392), [(890, 1200, tInc + 0.10)]), atras=True, par=1.0, ref=tPerd, mov=[]); R.ev(tInc + 0.16, "aire")
 
