@@ -89,8 +89,8 @@ R.graf(tEsa - 0.1, tPe2, g_no, ctx=True); [R.ev(q[3] + 0.02, "rotulador", dur=0.
 
 # ================================================================ E3 · yo soy Amy
 r98 = V.reloj("E3"); tEsp = T("especialista", "E3") - 0.05
-j3 = habla("IMG_4998", c3, tEsp, r98, "E3a", (c3, 1.30, 730), (tEsp, 1.72, 700, "lineal"))
-suya("IMG_3959", tEsp, c4, 8.35, 0.80, "posa", (tEsp, 1.92, (815, 1430), (540, 560)), (c4, 1.44, (820, 1430), (540, 520)), lut=curva(38, 250, 1.06)); pasa(j3)
+habla("IMG_4998", c3, tEsp, r98, "E3a", (c3, 1.30, 730), (tEsp, 1.72, 700, "lineal"))
+suya("IMG_3959", tEsp, c4, 8.35, 0.80, "posa", (tEsp, 1.66, (815, 1430), (540, 410)), (c4, 1.40, (820, 1430), (540, 520)), lut=curva(38, 250, 1.06))      # la frase blanca cae en el abdomen, no en el top blanco
 
 # ================================================================ E4 · Mari, grande y detrás de ella
 r01 = V.reloj("E4", 0, 1); r01b = V.reloj("E4", 1, 4); qa = corte("E4", 1); tMa, tMil, tDie, tRb, tIg = T("Mari", "E4"), T("mil", "E4"), T("dietas", "E4"), T("rebote", "E4"), T("igual", "E4")
@@ -161,7 +161,7 @@ r02 = V.reloj("E5"); tCon = T("contigo", "E5"); habla("IMG_5002", c5, c6, r02, "
 
 # ================================================================ E6 · nada de PDF: te voy a conocer
 r02b = V.reloj("E6"); tUn, tPdf, tEnti, tCono, tPreg, tQue = T("una", "E6"), T("pdf", "E6"), T("entiendes", "E6"), T("conocer", "E6"), T("preguntas", "E6"), T("quiero", "E6"); tAban, tCrear, tPlan, tCien, tAda, tMan = T("abandonar", "E6"), T("crear", "E6"), T("plan", "E6"), T("100", "E6"), T("adaptado", "E6"), T("mantener", "E6")
-tB1, tB1b, tB2 = tQue - 0.04, T("te", "E6", -3) if False else T("gusta", "E6") - 0.22, V.pieza("E6", 2)["t0"] + 0.015; tP0, tP1 = tUn - 0.14, T("te", "E6", 2) - 0.04; tNb, tPt = tCrear + 0.02, T("y", "E6", -1) - 0.03
+tB1, tB1b, tB2 = tQue - 0.04, T("gusta", "E6") - 0.22, V.pieza("E6", 2)["t0"] + 0.015; tP0, tP1 = tUn - 0.14, T("te", "E6", 2) - 0.04; tNb, tPt = tCrear + 0.02, T("y", "E6", -1) - 0.03
 jP = habla("IMG_5002", c6, tB1, r02b, "E6a", (c6, 1.18, 770), (tP1 - 0.02, 1.26, 770, "lineal"), (tCono + 0.55, 1.62, 730), (tB1, 1.92, 700, "lineal")); R.recorte(jP, c6, tP1 + 0.5)
 jC = suya("IMG_4061", tB1, tB1b, 14.35, 1.0, "carros", (tB1, 1.52, (1440, 1560), (540, 900)), (tB1b, 1.66, (1440, 1500), (540, 880)))
 jA = suya("IMG_5126", tB1b, tB2, 4.35, 1.2, "arandanos", (tB1b, 1.05, (1080, 1800)), (tB2, 1.18, (1130, 1740)))
@@ -172,14 +172,14 @@ suya("IMG_4173", tPt, c7, 0.30, 1.25, "plato", (tPt, 1.0, (1080, 1920)), (c7, 1.
 
 def g_pdf(c, t):                                                            # el PDF de siempre, gigante detrás de ella: renglones que no se entienden
     e = res(t - tP0, 1.8, 0.80); k = acel((t - tP1) / 0.42, 2); d = suave((t - tEnti + 0.05) / 0.30); w, h = 780, 920; r = np.random.RandomState(4)
-    with E.puesta(c, 540 + 60 * k, 512 - 900 * (1 - e) + 1500 * k, 1.0, 1.2 - 5 * (1 - e) + 9 * k):
+    with E.puesta(c, 540 + 90 * k, 512 - 900 * (1 - e) - 1180 * k, 1.0, 1.2 - 5 * (1 - e) + 7 * k):      # se va por arriba: por abajo pasaría por detrás de la manga
         O.hoja(c, w, h, 1.0, 0.42); x0, y = -w / 2 + 52, -h / 2 + 50; c.drawRRect(sk.RRect.MakeRectXY(sk.Rect.MakeXYWH(x0, y, 152, 78), 16, 16), E.pintura(VERDE_PARED)); E.texto(c, "PDF", x0 + 76, y + 57, 50, "bold", E.BLANCO, 1, "centro", 0.0); E.texto(c, "tu dieta", x0 + 180, y + 58, 60, "semibold", E.TEXTO); y += 124
         for i in range(21):                                                 # la tabla: kcal, gramos, códigos; en «entiendes» se vuelve un borrón
             for j in range(6):
                 X = x0 + (w - 104) * (0, 0.27, 0.43, 0.58, 0.73, 0.88)[j]; L = (w - 104) * ((0.22 if j == 0 else 0.10) * r.uniform(0.6, 1)); c.drawRRect(sk.RRect.MakeRectXY(sk.Rect.MakeXYWH(X, y + 34 * i, L, 12), 6, 6), E.pintura(E.mezcla((176, 184, 168), (216, 220, 210), d)))
             c.drawLine(x0, y + 34 * i + 23, x0 + w - 104, y + 34 * i + 23, E.pintura((222, 226, 216), 1, 2))
         if d > 0:
-            for X, Y, s, g in ((-236, -210, 230, -10), (232, -236, 270, 9), (-6, -300, 190, 3)): E.texto(c, "?", X, Y + s * 0.36 + 40 * (1 - d), s, "bold", E.SALVIA_OSC, d, "centro")
+            for X, Y, s, g in ((-236, -210, 230, -10), (232, -236, 270, 9), (-6, -196, 190, 3)): E.texto(c, "?", X, Y + s * 0.36 + 40 * (1 - d), s, "bold", E.SALVIA_OSC, d, "centro")
 
 
 R.graf(tP0, tP1 + 0.42, g_pdf, atras=True, par=0.5, ref=tP0 + 0.4, mov=[(tP0, tP0 + 0.4), (tP1, tP1 + 0.42)], nm=11); R.ev(tP0 + 0.10, "papel", dur=0.5); R.ev(tEnti, "pop"); R.ev(tP1 + 0.10, "aire")
@@ -193,9 +193,9 @@ R.graf(tNb - 0.1, tPt, g_si, ctx=True); [R.ev(q[3] + 0.02, "rotulador", dur=0.34
 
 # ================================================================ E7 · fuerza
 r03 = V.reloj("E7"); tC1, tDep, tTuc, tY7, tPq = T("en", "E7") - 0.04, T("dependiendo", "E7"), T("tus", "E7") - 0.04, T("y", "E7"), T("para", "E7") - 0.04
-suya("IMG_1718", c7, tC1, 0.55, 1.05, "curl", (c7, 1.22, (1180, 2300), (540, 900)), (tC1, 1.44, (1230, 2330), (540, 900)))
+suya("IMG_1718", c7, tC1, 0.55, 1.05, "curl", (c7, 1.50, (1180, 2300), (540, 765)), (tC1, 1.66, (1230, 2330), (540, 690)))
 habla("IMG_5003", tC1, tTuc, r03, "E7b", (tC1, 1.95, 700), (tTuc, 1.42, 740, "lineal"), mezcla=0.96, s=16)
-j58 = suya("IMG_5758", tTuc, tPq, 2.35, 1.35, "polea", (tTuc, 1.58, (760, 2230), (540, 800)), (tPq, 1.80, (760, 2130), (540, 800)), lut=curva(10, 255, 0.92)); habla("IMG_5003", tPq, c8, r03, "E7d", (tPq, 1.50, 730), (c8, 1.88, 700, "lineal")); pasa(j58)
+j58 = suya("IMG_5758", tTuc, tPq, 2.35, 1.35, "polea", (tTuc, 1.58, (760, 2230), (540, 680)), (tPq, 1.80, (760, 2130), (540, 670)), lut=curva(10, 255, 0.92)); habla("IMG_5003", tPq, c8, r03, "E7d", (tPq, 1.50, 730), (c8, 1.88, 700, "lineal")); pasa(j58)
 
 # ================================================================ E8 · tu cabeza
 r04 = V.reloj("E8"); tTu8, tCab = T("tu", "E8"), T("cabeza", "E8")
@@ -205,18 +205,17 @@ habla("IMG_5004", c8, c9, r04, "E8", (c8, 2.24, 700), (c8 + 0.95, 1.40, 760), (t
 r06 = V.reloj("E9"); tO, tCre, tMi, tComu, tTro, tSien = T("o", "E9") - 0.03, T("créeme", "E9"), T("mí", "E9"), T("comunidad", "E9"), T("tropiezo", "E9"), T("quieres", "E9") - 0.16; qc = corte("E9", 1)
 suya("IMG_5775", c9, tO, 3.2, 1.0, "piso", (c9, 1.02, (1080, 2050)), (tO, 1.30, (1060, 2760), (540, 1250)))
 habla("IMG_5006", tO, qc, r06, "E9b", (tO, 1.50, 730), (qc, 2.20, 690, "lineal"), s=16)
-jR = habla("IMG_5006", qc, tSien, r06, "E9c", (qc, 2.05, 700), (qc + 0.16, 2.03, 700, "lineal"), (tComu + 0.28, 1.42, 800), (tSien, 1.60, 800, "lineal"), s=16); R.recorte(jR, qc, tSien)
+jR = habla("IMG_5006", qc, tSien, r06, "E9c", (qc, 2.05, 700), (qc + 0.16, 2.03, 700, "lineal"), (tComu + 0.28, 1.40, 800), (T("tú", "E9") + 0.25, 1.57, 800, "lineal"), (T("apoyarte", "E9") + 0.40, 1.38, 800), (tSien, 1.52, 800, "lineal"), s=16); R.recorte(jR, qc, tSien)
 PS = C.Pista.de_claves([(2.8, 690, 1100), (2.95, 740, 1085), (3.2, 815, 1040), (3.4, 836, 1010), (3.5, 845, 960)]).suave(8); rS = C.reloj_fijo(tSien, 3.43 - 0.5 * (c10 - tSien), 0.5)      # hasta 3,43 s: después el teléfono sube de golpe y le corta la cabeza
-suya("IMG_3144", tSien, c10, rS, 1, "selfie", (tSien, 1.52, lambda t: PS(rS(t)), (540, 575)), (c10, 1.36, lambda t: PS(rS(t)), (540, 575)), lut=curva(20, 252, 1.05)); pasa(jR - 1, n=6) if False else None
-NP = 8; ANG = [math.radians(200 + 140 * i / (NP - 1)) for i in range(NP)]; RX, RY, YC = 400, 430, 806; ORD = [3, 4, 2, 5, 1, 6, 0, 7]; tJ = T("y", "E9") - 0.02; tCae = tTro + 0.02; IC = 6; tPro = T("proceso", "E9") - 0.12; PRO = (0.46, 0.78, 0.60, 0.94, 0.70, 0.88, 0.52, 0.82)
+suya("IMG_3144", tSien, c10, rS, 1, "selfie", (tSien, 1.52, lambda t: PS(rS(t)), (540, 575)), (c10, 1.36, lambda t: PS(rS(t)), (540, 575)), lut=curva(20, 252, 1.05))
+NP = 9; ANG = [math.radians(165 + 210 * i / (NP - 1)) for i in range(NP)]; RX, RY, YC = 408, 432, 808; ORD = [4, 3, 5, 2, 6, 1, 7, 0, 8]; tJ = T("y", "E9") - 0.02; tCae = tTro + 0.02; IC = 5; tPro = T("proceso", "E9") - 0.12; PRO = (0.46, 0.78, 0.60, 0.94, 0.70, 0.88, 0.52, 0.82, 0.64)
 
 
 def g_red(c, t):                                                            # la comunidad la rodea; cuando una tropieza, las de al lado la levantan
     ap = [res(t - tJ - 0.055 * ORD.index(i), 2.2, 0.72) for i in range(NP)]; u = t - tCae; cae = 0.0 if u < 0 else suave(u / 0.24) * (1 - suave((u - 0.34) / 0.52)); P = []
     for i, a in enumerate(ANG):
-        d = {IC: 1.0, IC - 1: 0.42, IC + 1: 0.36, IC - 2: 0.12}.get(i, 0.0) * cae; P.append((540 + RX * math.cos(a) + (10 if i == IC else 0) * cae, YC + RY * math.sin(a) + 150 * d))
-    puntas = [(452, 1000)] + P + [(628, 1000)]; aa = [ap[0]] + ap + [ap[-1]]
-    for (p, a), (q, b) in zip(zip(puntas, aa), list(zip(puntas, aa))[1:]):  # brazos: la cadena empieza y termina en ella
+        d = {IC: 1.0, IC - 1: 0.34, IC + 1: 0.42, IC + 2: 0.12}.get(i, 0.0) * cae; P.append((540 + RX * math.cos(a) + (10 if i == IC else 0) * cae, YC + RY * math.sin(a) + 150 * d))
+    for (p, a), (q, b) in zip(zip(P, ap), list(zip(P, ap))[1:]):            # tomadas de la mano, en ronda alrededor de ella
         k = lim(min(a, b))
         if k > 0.05: L = sk.Path(); L.moveTo(*p); L.lineTo(p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k); c.drawPath(L, E.pintura((20, 30, 16), 0.30, 17)); c.drawPath(L, E.pintura(E.TARJETA, 0.96, 11))
     for i, (X, Y) in enumerate(P):

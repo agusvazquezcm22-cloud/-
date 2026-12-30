@@ -1,120 +1,233 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 10 v01: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
+"""Amy · Tanda 2 · video 10 v02: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
 
-Uso: python3 -I video10_montaje.py <carpeta_trabajo> <kit> <version> [--prox] [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
-  <carpeta_trabajo>/v10/raw   crudos de la carpeta «10.» del Drive + clips suyos de stock (IMG_4055, 2856) y las dos fotos de la clienta
-  <carpeta_trabajo>/v10/prox  copias livianas 1080x1920 (solo con --prox) · v10/voz/voz.wav (medir/voz_crudos.py)
+Uso: python3 -I video10_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
+     antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
+  <carpeta_trabajo>/v10/raw  crudos de la carpeta «10.» del Drive + clips suyos de stock (la lista está en SUYOS) y las dos fotos de la clienta
+  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT · v10/voz/voz.wav (medir/voz_crudos.py)
   video10_datos/ (junto a este script): piezas de voz, palabras con tiempos y caras
 Salida: <carpeta_trabajo>/out/AMY_T2_video10_<version>_master.mp4
 
-Idea: una balanza hecha con una barra que cuelga del techo del gimnasio: de un lado lo que comes, del otro lo que gastas. Cada frase le
-saca o le pone un plato y el ángulo sale de una simulación con peso de verdad. Al final sostiene las dos fotos y queda quieta.
-Ningún gráfico toca a Amy: no hay recortes de persona en este video."""
+Línea nueva (Agus, 29/12), la misma del video 9 v03: Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, toma suya por
+encima de la voz (su compra, su comida, ella), film entre temas y la clienta GRANDE y por detrás de ella. Sin la balanza de la v01.
+Dos líneas que llenan la pared de punta a punta y pasan por detrás de ella cuentan la idea: el latido (lo que gasta tu cuerpo: late
+fuerte, se debilita con la dieta) y el peso (baja, vuelve y se pasa de donde empezó; con la dieta siguiente, otra vez)."""
 import sys, os, json, math, numpy as np, cv2
 S, KIT, VER = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, KIT)
-import amy_camara as C, amy_dinamico as D, amy_escena as E, amy_objetos as O, amy_seguir as CARD, amy_reel as M
+import amy_camara as C, amy_escena as E, amy_seguir as CARD, amy_reel as M
 from amy_reel import fr, FPS, W, H
 
 ARG = sys.argv[4:]; AQUI = os.path.dirname(os.path.abspath(__file__)); DAT = f"{AQUI}/video10_datos"; WB = f"{S}/v10/w"; OUT = f"{S}/out"; os.makedirs(OUT, exist_ok=True)
+SUYOS = {4040: "yogur ligero al carro", 5792: "espejo: marca bíceps y sonríe", 4032: "huevos en el carro casi vacío", 4055: "chocolate", 4058: "carro lleno", 2856: "bizcocho de frutos rojos", 8755: "espejo: terminó de entrenar"}
 C.ESPEJO |= {f"IMG_{n}" for n in (5010, 5013, 5015, 5018, 5019)}             # grabados espejados: se dan vuelta. IMG_5020 no: así «de esto» señala a la izquierda y «a esto» a la derecha
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
 for q in CA.d["IMG_5020"]["cara"]: q[0], q[2], q[4] = 2160 - q[0], 2160 - q[2], 2160 - q[4]      # las caras se midieron con el video dado vuelta
-R = M.Reel(V, CA, f"{S}/v10/prox" if "--prox" in ARG else f"{S}/v10/raw", FU)
-CO = {f"E{i}": V.corte(f"E{i}") for i in range(2, 7)}; CO["E1"] = 0.0; CO["FIN"] = fin = V.dur
+R = M.Reel(V, CA, f"{S}/v10/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/v10/mates", f"{S}/film"
+c2, c3, c4, c5, c6 = [V.corte(f"E{i}") for i in range(2, 7)]; fin = V.dur
 res, lim, suave, frena, acel, sk = E.resorte, E.lim, E.suave, E.frena, E.acelera, E.skia
 PNG = lambda n: cv2.imread(f"{S}/v10/raw/{n}")
-LADOS = ("comes", "gastas"); FUERA = -1000
+corte = lambda e, n: V.pieza(e, n)["t0"] + M.XF / 2                           # empalme dentro de una escena
+VERDE_PARED = (51, 71, 42)
 
 
-def escala(b, k, x=540):                                                    # la misma pieza vista más grande o más chica (cuelga del mismo cable)
-    def f(c, t):
-        with E.puesta(c, x, 0, k): c.translate(-x, 0); b(c, t)
-    return f
+def habla(clip, t0, t1, reloj, nombre, *k, mezcla=0.92, s=12, **kw):
+    """Toma hablada con ella siempre en el medio: k = (t, zoom, alto de los ojos en pantalla[, curva]); la cámara acompaña la cara."""
+    o = R.ojos(clip, reloj, t0, t1, mezcla, s); return R.toma(clip, t0, t1, [(q[0], q[1], o, (540, q[2]), q[3] if len(q) > 3 else "suave") for q in k], reloj, nombre, **kw)
+
+
+def suya(clip, t0, t1, src, vel, nombre, *k, **kw):
+    """Clip suyo por encima de la voz: k = (t, zoom, punto del crudo que queda en el centro (o dónde), [en, curva])."""
+    return R.toma(clip, t0, t1, [(q[0], q[1], q[2], q[3] if len(q) > 3 else (540, 960), q[4] if len(q) > 4 else "lineal") for q in k], src if callable(src) else C.reloj_fijo(t0, src, vel), nombre, mano=0, **kw)
+
+
+def curva(negro, blanco=255, g=1.0, bgr=(1, 1, 1)):
+    """Color de un clip: saca la bruma del lente (negro, blanco), aclara (g < 1) y corrige la dominante (potencia por canal, B G R)."""
+    x = np.clip((np.arange(256) - negro) / (blanco - negro), 0, 1); return np.uint8(np.round(np.stack([x ** (g * q) * 255 for q in bgr], 1)))
+
+
+# ---------------------------------------------------------------- las dos líneas
+CLARO, GRISLINEA = (226, 238, 203), (214, 217, 206)
+
+
+def trazo(c, q, col, a=1.0, an=13, sombra=0.55):
+    """Un trazo claro con borde verde oscuro: se lee igual sobre la pared clara y sobre las máquinas."""
+    c.drawPath(q, E.pintura(VERDE_PARED, sombra * a, an + 11)); c.drawPath(q, E.pintura(col, a, an))
+
+
+ONDA = ((-92, 19, 0.12), (-23, 8, -0.13), (0, 10.5, 1.0), (22, 9, -0.27), (112, 30, 0.23))      # la forma de un latido (posición, ancho, alto)
+
+
+def latidos(barridos, y=862, alto=238, vel=900, x0=-60):
+    """El pulso: un punto cruza la pared de lado a lado y deja la línea; cada latido cae en su palabra. barridos = [(t0, [(t, fuerza)], [(t, alto, ancho)])]:
+    latidos y respiraciones (una loma ancha y suave). Lo ya dibujado se va apagando y la pasada siguiente lo borra."""
+    B = []
+    for t0, la, lo in barridos: B.append((t0, [(x0 + vel * (t - t0), f) for t, f in la], [(x0 + vel * (t - t0), h, w) for t, h, w in lo]))
+
+    def fn(c, t):
+        for i, (t0, la, lo) in enumerate(B):
+            if t < t0: continue
+            cab = x0 + vel * (t - t0); desde = x0 if i + 1 >= len(B) or t < B[i + 1][0] else x0 + vel * (t - B[i + 1][0]) + 70; hasta = min(cab, W + 40)
+            if hasta - desde < 8: continue
+            xs = np.arange(desde, hasta + 2.5, 2.5); f = np.zeros_like(xs); g = np.ones_like(xs)
+            for xb, fu in la:
+                d = xs - xb; f += fu * alto * sum(h * np.exp(-((d - p) / s) ** 2 / 2) for p, s, h in ONDA)
+            for xc, h, w in lo: f += h * np.exp(-((xs - xc) / w) ** 2 / 2)
+            q = sk.Path(); q.moveTo(float(xs[0]), float(y - f[0])); [q.lineTo(float(a), float(y - b)) for a, b in zip(xs[1:], f[1:])]
+            fu = float(np.interp(cab, [a for a, _ in la] or [0], [b for _, b in la] or [1])); col = E.mezcla(GRISLINEA, CLARO, (fu - 0.25) / 0.6)
+            for cc, a, an in ((VERDE_PARED, 0.55, 23), (col, 1.0, 12)):
+                p = E.pintura(cc, 1.0, an); k = lambda v: sk.Color(*[int(round(z)) for z in cc], int(255 * a * v)); p.setShader(sk.GradientShader.MakeLinear([sk.Point(cab - 1250, 0), sk.Point(cab, 0)], [k(0.0), k(0.16), k(0.80), k(1.0)], [0.0, 0.44, 0.76, 1.0])); c.drawPath(q, p)
+            if cab < W + 30: yc = float(y - f[-1]); c.drawCircle(cab, yc, 21, E.pintura(VERDE_PARED, 0.55)); c.drawCircle(cab, yc, 14, E.pintura(E.BLANCO))
+    return fn
+
+
+def rotulo(c, s, x, y, e=1.0):
+    """Etiqueta clara con letra verde: se lee sobre pared y sobre máquinas."""
+    w = E.ancho(s, 44, "semibold") + 60; k = 0.7 + 0.3 * res(e * 0.35, 2.4, 0.7) if e < 1 else 1.0
+    with E.puesta(c, x + w / 2, y, k): E.tarjeta(c, -w / 2, -37, w, 74, 37, 0.98 * e, E.TARJETA, 0.32 * e, 20, 10); E.texto(c, s, 0, 15, 44, "semibold", E.SALVIA_OSC, e, "centro")
+
+
+def peso(P, y0, claves, rot=None, exceso=None):
+    """«Tu peso»: una sola línea gigante contra la altura de donde partió (rayitas), sin números: es un esquema. P = puntos; claves = [(t, x)] por dónde va la punta;
+    exceso = [(x0, x1, t)]: lo que quedó por encima de la partida se pinta desde t."""
+    q = E._curva(P); pm = sk.PathMeasure(q, False); L = pm.getLength(); X = np.array([pm.getPosTan(L * i / 600)[0].x() for i in range(601)]); kt = [a for a, _ in claves]; kx = [float(np.interp(b, X, np.arange(601) / 600)) for _, b in claves]
+
+    def fn(c, t):
+        e = lim((t - kt[0] + 0.12) / 0.3); k = float(np.interp(t, kt, kx))
+        for i in range(34):
+            x = -20 + 34 * i; a = lim(e * 5 - i * 0.12)
+            if a > 0: c.drawLine(x, y0, x + 17, y0, E.pintura(VERDE_PARED, 0.42 * a, 12)); c.drawLine(x, y0, x + 17, y0, E.pintura(E.BLANCO, 0.95 * a, 5))
+        s = sk.Path(); pm.getSegment(0, L * k, s, True); pos, _ = pm.getPosTan(L * k)
+        for xa, xb, te in exceso or ():
+            a = suave((t - te) / 0.35)
+            if a <= 0 or pos.x() <= xa: continue
+            z = sk.Path(s); z.lineTo(pos.x(), y0); z.lineTo(P[0][0], y0); z.close(); c.save(); c.clipRect(sk.Rect.MakeLTRB(xa, -200, xb, y0 - 3)); c.drawPath(z, E.pintura((231, 178, 120), 0.72 * a)); c.restore()
+        trazo(c, s, CLARO, 1.0, 15); c.drawCircle(pos.x(), pos.y(), 25, E.pintura(VERDE_PARED, 0.6)); c.drawCircle(pos.x(), pos.y(), 17, E.pintura(E.BLANCO))
+        if rot: rotulo(c, *rot, e)
+    return fn
 
 
 # ================================================================ E1 · le pasa algo a tu metabolismo
-c2 = CO["E2"]; r10 = V.reloj("E1"); o10 = R.ojos("IMG_5010", r10, 0, c2, 0.25); o10b = R.ojos("IMG_5010", r10, 2.4, c2, 0.8); tDie, tAlgo, tMet, tNad = T("dieta", "E1"), T("algo", "E1"), T("metabolismo", "E1"), T("nadie", "E1")
-R.toma("IMG_5010", 0, c2, [(0.0, 1.05, o10, (540, 905), "suave"), (tMet - 0.12, 1.12, o10, (540, 905), "lineal"), (tMet + 0.26, 1.34, o10b, (540, 850), "golpe"), (tNad - 0.06, 1.38, o10b, (540, 850), "lineal"), (tNad + 0.24, 2.10, o10b, (540, 690), "golpe"), (c2, 2.22, o10b, (540, 690), "lineal")], r10, "E1")
-B1 = O.Balanza(LADOS, [(-1, "", 1, -1, None, "liso"), (-1, "", 1, -1, tDie + 0.16, "liso"), (-1, "", 1, -1, tDie - 0.02, "liso"), (1, "", 1, -1, None, "liso"), (1, "", 1, -1, None, "liso"), (1, "", 1, -1, tAlgo + 0.16, "liso")], [(0, 262), (tNad - 0.20, FUERA)], c2 + 1)
-R.limpiar("IMG_5010", (1785, 684), 38, (96, 4))                              # detector de humo del techo: quedaba pegado a la punta de la barra
-R.graf(0, tNad + 0.35, escala(B1, 0.92), par=0.30, ref=0, mov=[(tDie - 0.02, tNad + 0.35)], nm=31); R.ev(tDie, "plato"); R.ev(tAlgo + 0.18, "plato"); R.ev(tNad - 0.10, "aire")
+r10 = V.reloj("E1"); tDie, tA1, tMet, tNad = T("dieta", "E1") - 0.08, T("a", "E1") + 0.02, T("metabolismo", "E1"), T("nadie", "E1")
+habla("IMG_5010", 0, tDie, r10, "E1a", (0.0, 1.62, 700), (tDie, 2.05, 700, "lineal"))
+r40 = C.reloj_fijo(tDie, 0.22, 1.0); P40 = C.Pista.de_claves([(0.0, 1110, 1920), (0.3, 1150, 1950), (0.8, 1200, 2090), (1.3, 990, 2330), (1.8, 900, 2230), (2.4, 830, 2010)]).suave(10)
+suya("IMG_4040", tDie, tA1, r40, 1, "yogur", (tDie, 1.46, lambda t: P40(r40(t)), (540, 640)), (tA1, 1.62, lambda t: P40(r40(t)), (540, 640)))
+j1 = habla("IMG_5010", tA1, c2, r10, "E1c", (tA1, 1.95, 700), (tA1 + 0.95, 1.26, 735), (tNad + 0.10, 1.28, 735, "lineal"), (c2, 1.86, 700))
+R.recorte(j1, tA1, c2)
+R.graf(tA1 - 0.02, c2, latidos([(tA1 - 0.02, [(tMet + 0.14, 1.0), (tNad + 0.05, 1.0)], []), (tA1 + 1.28, [(tA1 + 1.58, 1.0), (tA1 + 2.30, 0.9)], [])]), atras=True, mov=[]); R.ev(tMet + 0.14, "latido", db=-4); R.ev(tNad + 0.05, "latido", db=-6)
 
 # ================================================================ E2 · gastas por estar viva
-c3 = CO["E3"]; r13 = V.reloj("E2"); o13 = R.ojos("IMG_5013", r13, c2, c3, 1.0); tGas, tSim, tViva, tCor, tLat, tRes, tEtc = T("gasta", "E2"), T("simplemente", "E2"), T("viva", "E2"), T("corazón", "E2"), T("lata", "E2"), T("respirar", "E2"), T("etc", "E2")
-j2 = R.toma("IMG_5013", c2, c3, [(c2, 1.34, o13, (500, 740), "suave"), (tGas + 0.15, 1.42, o13, (340, 730), "suave"), (tViva - 0.05, 1.50, o13, (330, 730), "lineal"), (tCor - 0.02, 1.54, o13, (330, 725), "lineal"), (tCor + 0.26, 1.76, o13, (320, 700), "golpe"), (tRes - 0.05, 1.82, o13, (320, 700), "lineal"), (c3, 1.92, o13, (330, 700), "lineal")], r13, "E2")
-late = [tLat + 0.04, tLat + 0.74, tLat + 1.44]; sopla = lambda t: 1 + 0.055 * math.sin(math.pi * lim((t - tRes - 0.10) / 0.62)) ** 2
-SO = O.Soporte("gastas", 838, [("corazón", 1, tCor - 0.10, None, "claro", 58, {"ico": O.corazon(late)}), ("respirar", 1, tRes - 0.10, None, "claro", 58, {"esc": sopla}), ("", 0.5, tEtc - 0.10, None, "liso", 26), ("", 0.5, tEtc + 0.02, None, "liso", 26), ("", 0.5, tEtc + 0.14, None, "liso", 26)], [(0, FUERA), (tGas - 0.18, 120), (c3 + 2, FUERA)], c3 + 1); SO.LARGO = 400
-R.graf(tGas - 0.20, c3, escala(SO, 1.18, 838), mov=[(tGas - 0.2, tGas + 0.5)] + [(q - 0.12, q + 0.08) for q in (tCor, tRes, tEtc, tEtc + 0.12)], nm=31); R.ev(tGas, "aire"); R.ev(tCor + 0.02, "plato"); R.ev(tRes + 0.02, "plato"); R.ev(tEtc + 0.04, "plato")
+r13 = V.reloj("E2"); tSim, tQue, tCor, tLat, tRes, tEtc = T("simplemente", "E2") - 0.04, T("que", "E2") - 0.03, T("corazón", "E2"), T("lata", "E2"), T("respirar", "E2"), T("etc", "E2")
+BRUMA = curva(30, 246, 0.90)
+habla("IMG_5013", c2, tSim, r13, "E2a", (c2, 1.34, 740), (tSim, 1.62, 710, "lineal"))
+suya("IMG_5792", tSim, tQue, 16.15, 1.0, "sonrie", (tSim, 1.62, (1000, 1790), (540, 640)), (tQue, 1.92, (1000, 1790), (540, 600)), lut=BRUMA)
+j2 = habla("IMG_5013", tQue, c3, r13, "E2c", (tQue, 2.05, 700), (tQue + 0.90, 1.46, 720), (tRes, 1.47, 720, "lineal"), (c3, 1.72, 705))
+R.recorte(j2, tQue, c3); L1, L2 = tQue + 0.29, tQue + 0.95
+R.graf(tQue - 0.02, c3, latidos([(tQue - 0.02, [(L1, 1.0), (L2, 1.0)], []), (tRes - 0.10, [(tRes + 0.80, 0.9)], [(tRes + 0.24, 120, 92)])]), atras=True, mov=[])
+R.ev(L1, "latido"); R.ev(L2, "latido", db=-1)
 
 # ================================================================ E3 · comes poquito: se va el peso y se va el músculo
-c4 = CO["E4"]; r15 = V.reloj("E3"); o15 = R.ojos("IMG_5015", r15, c3, c4, 0.15); o15b = R.ojos("IMG_5015", r15, T("funcionar", "E3"), c4, 0.8); tPoq, tPeso, tSi, tPero, tMus, tEmp, tFun, tMen = T("poquito", "E3"), T("peso", "E3"), T("sí", "E3"), T("pero", "E3"), T("músculo", "E3"), T("empieza", "E3"), T("funcionar", "E3"), T("con", "E3")
-j3 = R.toma("IMG_5015", c3, c4, [(c3, 1.06, o15, (560, 900), "suave"), (tPoq - 0.05, 1.12, o15, (560, 900), "lineal"), (tPoq + 0.28, 1.30, o15, (560, 905), "golpe"), (tSi - 0.05, 1.34, o15, (560, 905), "lineal"), (tPero + 0.20, 1.12, o15, (550, 900), "suave"), (tMus - 0.05, 1.15, o15, (550, 900), "lineal"), (tMus + 0.28, 1.30, o15, (550, 905), "golpe"), (tMen - 0.08, 1.36, o15, (550, 905), "lineal"), (tMen + 0.20, 1.98, o15b, (540, 700), "golpe"), (c4, 2.06, o15b, (540, 700), "lineal")], r15, "E3", margen=(6, 0))
-B3 = O.Balanza(LADOS, [(-1, "desayuno", 1, -1, None), (-1, "comida", 1, -1, tPoq + 0.16), (-1, "cena", 1, -1, tPoq - 0.04), (1, "respirar", 0.5, -1, None), (1, "corazón", 0.5, -1, None, "claro", 54, {"ico": O.corazon()}), (1, "músculo", 2, -1, tMus + 0.08, "musculo", 84)], [(0, FUERA), (c3 - 0.10, 236), (tMen - 0.14, FUERA)], c4 + 1)
-R.graf(c3, tMen + 0.40, B3, par=0.12, ref=tPoq, mov=[(c3, c3 + 0.6), (tPoq - 0.06, tPoq + 0.7), (tMus, tMus + 0.7), (tMen - 0.14, tMen + 0.4)], nm=31); R.ev(tPoq, "plato"); R.ev(tMus + 0.12, "plato"); R.ev(tMen - 0.04, "aire")
-R.transicion(fr(c3) - 4, 8, j2, j3, lambda a, b, p: C.barrido(a, b, p, -1, 8)); R.ev(c3, "barrido")      # se va hacia la derecha y la cámara la encuentra entrando
+r15 = V.reloj("E3"); tPie, tPer, tEmp, tCo3 = T("pierdes", "E3") - 0.04, T("pero", "E3") - 0.04, T("empieza", "E3"), T("con", "E3"); tY3 = T("tu", "E3") - 0.03
+suya("IMG_4032", c3, tPie, 0.86, 1.02, "carro vacio", (c3, 1.42, (1010, 2330)), (tPie, 1.12, (1060, 2200)))
+habla("IMG_5015", tPie, tPer, r15, "E3b", (tPie, 2.05, 700), (tPer, 1.55, 715, "lineal"))
+r57 = C.tiempo_rampa(tPer, 7.86, [(tPer, 1.5), (tPer + 0.30, 1.1), (tPer + 0.55, 0.62), (tY3, 0.62)], tY3 + 0.5)      # levanta el brazo y se queda marcando justo en «músculo»
+suya("IMG_5792", tPer, tY3, r57, 1, "biceps", (tPer, 2.00, (985, 2040), (540, 760)), (tY3, 2.55, (965, 1985), (540, 740)), lut=BRUMA)
+j3 = habla("IMG_5015", tY3, c4, r15, "E3d", (tY3, 1.86, 700), (tY3 + 0.90, 1.50, 720), (tCo3 - 0.05, 1.51, 720, "lineal"), (c4, 1.72, 705))
+R.recorte(j3, tY3, c4); L3, L4, L5 = tY3 + 0.29, tY3 + 1.00, tCo3 + 0.16
+R.graf(tY3 - 0.02, c4, latidos([(tY3 - 0.02, [(L3, 1.0), (L4, 0.62)], []), (tCo3 - 0.17, [(L5, 0.26)], [])]), atras=True, mov=[])
+R.ev(L3, "latido", db=-3); R.ev(L4, "latido", db=-7); R.ev(L5, "latido", db=-12)
 
 # ================================================================ E4 · vuelves a comer: con más hambre y gastando menos
-c5 = CO["E5"]; r18 = V.reloj("E4"); o18 = R.ojos("IMG_5018", r18, c4, c5, 0.75); o18b = R.ojos("IMG_5018", r18, T("un", "E4"), c5, 0.25); tDej, tPor, tAgu, tVue, tAnt, tPer4, tHam, tY4, tGa4, tMe4 = T("dejas", "E4"), T("porque", "E4"), T("aguanta", "E4"), T("vuelves", "E4"), T("antes", "E4"), T("pero", "E4"), T("hambre", "E4"), T("y", "E4", 1), T("gasta", "E4"), T("menos", "E4")
-tQP, tVas, tPerd, tInc, tMas = V.pieza("E4", 1)["t0"] + 0.015, T("vas", "E4"), T("perdiste", "E4"), T("incluso", "E4"), T("más", "E4", 2); SAL = (1486, 870); tV1, tV2, tV3 = tVue - 0.05, tPer4 - 0.02, tY4 - 0.03; tQ2 = V.pieza("E4", 2)["t0"] + 0.015
-R.toma("IMG_5018", c4, tV1, [(c4, 1.26, o18, (470, 780), "suave"), (tDej, 1.30, o18, (462, 780), "lineal"), (tPor + 0.02, 1.36, o18, (452, 780), "lineal"), (tPor + 0.32, 1.94, o18, (555, 700), "golpe"), (tAgu - 0.05, 2.00, o18, (555, 700), "lineal"), (tAgu + 0.24, 2.30, o18, (540, 690), "golpe"), (tV1, 2.37, o18, (540, 690), "lineal")], r18, "E4a")
-R.toma("IMG_4055", tV1, tV2, [(tV1, 1.22, (930, 2420), (540, 940), "suave"), (tV2, 1.36, (800, 2650), (540, 980), "lineal")], C.reloj_fijo(tV1, 0.52, 1.10), "chocolate", mano=0)
-R.toma("IMG_2856", tV2, tV3, [(tV2, 1.60, (1130, 2350), (540, 900), "suave"), (tV3, 1.84, (1130, 2350), (540, 880), "lineal")], C.reloj_fijo(tV2, 0.45, 1.15), "bizcocho", mano=0)
-R.toma("IMG_5018", tV3, tQP, [(tV3, 1.22, SAL, (900, 448), "suave"), (tGa4 - 0.06, 1.27, SAL, (900, 448), "lineal"), (tGa4 + 0.24, 1.43, SAL, (900, 448), "golpe"), (tQP, 1.48, SAL, (900, 448), "lineal")], r18, "E4b")
-R.toma("IMG_5018", tQP, c5, [(tQP, 1.92, o18, (600, 700), "suave"), (tQ2 - 0.04, 2.04, o18, (606, 700), "lineal"), (tQ2 + 0.34, 1.20, o18b, (490, 930), "suave"), (tPerd, 1.26, o18b, (482, 935), "lineal"), (tInc - 0.04, 1.28, o18b, (480, 935), "lineal"), (tInc + 0.24, 1.42, o18b, (468, 940), "golpe"), (c5, 1.47, o18b, (462, 940), "lineal")], r18, "E4c")
-B4 = O.Balanza(LADOS, [(-1, "desayuno", 1, -1, None), (-1, "comida", 1, -1, None), (-1, "cena", 1, -1, None), (-1, "hambre", 1.6, tV3 + 0.10, None, "hambre", 66), (1, "respirar", 0.5, -1, None), (1, "corazón", 0.5, -1, None, "claro", 54, {"ico": O.corazon()})], [(0, 228), (tQP - 0.30, FUERA)], c5 + 1)
-R.graf(tV3, tQP, B4, par=0.12, ref=tV3, mov=[(tV3, tV3 + 0.7), (tQP - 0.3, tQP)], nm=31); R.ev(tV3 + 0.24, "plato"); R.ev(tQP - 0.22, "aire")
-PT = [(96, 338), (190, 352), (300, 430), (420, 486), (540, 452), (660, 356), (800, 246), (962, 196)]; Y0 = 338; _q = E._curva(PT); _pm = sk.PathMeasure(_q, False); _L = _pm.getLength(); _xs = np.array([_pm.getPosTan(_L * i / 400)[0].x() for i in range(401)]); frac = lambda x: float(np.interp(x, _xs, np.arange(401) / 400))
-tl0, tl1 = tQ2 + 0.22, tMas + 0.16; KL = ([tl0, tVas + 0.42, tPerd + 0.22, tInc + 0.10, tl1], [0.0, frac(430), frac(676), frac(720), 1.0])
-
-
-def g_linea(c, t):                                                          # tu peso: baja, vuelve y se pasa
-    O.linea_peso(c, PT, suave_tramos(t), Y0, 60, 1010, [("tu peso", 96, 292, "izq", 0.0)], lim((t - tl0) / 0.12), lim((t - tInc + 0.05) / 0.3))
-
-
-def suave_tramos(t): return float(np.interp(t, *KL))
-
-
-R.graf(tl0, c5, g_linea, par=0.35, ref=tQ2 + 0.5, mov=[]); R.ev(tl0 + 0.05, "rotulador", dur=tl1 - tl0, desde=0.0)
+r18 = V.reloj("E4"); tPor, tVue, tPe4, tY4, tGa4 = T("porque", "E4") - 0.03, T("vuelves", "E4") - 0.04, T("pero", "E4") - 0.03, T("y", "E4", 1) - 0.03, T("gasta", "E4"); tQP, tQ2 = corte("E4", 1), corte("E4", 2)
+tVas, tRec, tPerd, tInc, tMas = T("vas", "E4"), T("recuperar", "E4"), T("perdiste", "E4"), T("incluso", "E4"), T("más", "E4", 2)
+r55 = C.reloj_fijo(c4, 1.02, 0.87); P55 = C.Pista.de_claves([(0.9, 815, 3110), (1.1, 815, 3078), (1.3, 805, 3032), (1.5, 795, 2988), (1.75, 785, 2942), (1.95, 783, 2935)]).suave(8)      # el marrón liso de la tableta, entre el dibujo y la marca: ahí va la frase
+suya("IMG_4055", c4, tPor, r55, 1, "chocolate", (c4, 1.93, lambda t: P55(r55(t)), (540, 1206)), (tPor, 2.14, lambda t: P55(r55(t)), (540, 1206)))
+habla("IMG_5018", tPor, tVue, r18, "E4a", (tPor, 1.52, 715), (tVue, 2.10, 690))
+suya("IMG_4058", tVue, tPe4, 0.18, 1.0, "carro lleno", (tVue, 1.34, (1080, 1500)), (tPe4, 1.06, (1080, 1880)))
+suya("IMG_2856", tPe4, tY4, 0.45, 1.15, "bizcocho", (tPe4, 1.34, (1130, 2350), (540, 830)), (tY4, 1.66, (1140, 2380), (540, 800)))
+j4 = habla("IMG_5018", tY4, tQP, r18, "E4b", (tY4, 1.95, 700), (tY4 + 0.90, 1.32, 735), (tQP, 1.40, 730, "lineal"))
+habla("IMG_5018", tQP, tQ2, r18, "E4c", (tQP, 2.20, 690), (tQ2, 2.44, 690, "lineal"))
+j5 = habla("IMG_5018", tQ2, c5, r18, "E4d", (tQ2, 1.32, 760), (tPerd, 1.36, 755, "lineal"), (c5, 1.52, 740))
+R.recorte(j4, tY4, tQP); R.recorte(j5, tQ2, c5)
+R.graf(tY4 - 0.02, tQP, latidos([(tY4 - 0.02, [(tY4 + 0.42, 0.26), (tGa4 + 0.62, 0.20)], []), (tQP - 0.38, [], [])], vel=640), atras=True, mov=[]); R.ev(tY4 + 0.42, "latido", db=-10); R.ev(tGa4 + 0.62, "latido", db=-13)
+P1, Y1 = [(-60, 458), (60, 470), (150, 548), (235, 730), (325, 905), (430, 1005), (545, 1035), (660, 995), (758, 880), (835, 690), (905, 470), (985, 305), (1130, 205)], 470
+R.graf(tQ2, c5, peso(P1, Y1, [(tQ2 + 0.02, -40), (tVas + 0.22, 300), (tRec + 0.06, 660), (tPerd + 0.24, 893), (tInc + 0.12, 908), (tMas + 0.18, 1060)], ("tu peso", 44, 392), [(890, 1200, tInc + 0.10)]), atras=True, par=1.0, ref=tPerd, mov=[]); R.ev(tInc + 0.16, "aire")
 
 # ================================================================ E5 · otra dieta
-c6 = CO["E6"]; r19 = V.reloj("E5"); o19 = R.ojos("IMG_5019", r19, c5, c6, 0.45); o19b = R.ojos("IMG_5019", r19, T("la", "E5"), c6, 0.8); tOt, tAun, tRest, tQue5 = T("otra", "E5"), T("aún", "E5"), T("restrictiva", "E5"), T("que", "E5", 2)
-R.toma("IMG_5019", c5, c6, [(c5, 1.05, o19, (600, 830), "suave"), (tOt - 0.06, 1.09, o19, (590, 840), "lineal"), (tOt + 0.24, 1.18, o19, (580, 850), "golpe"), (tAun - 0.04, 1.20, o19, (570, 850), "lineal"), (tRest + 0.10, 1.26, o19, (560, 860), "lineal"), (tQue5 - 0.04, 1.28, o19, (550, 860), "lineal"), (tQue5 + 0.26, 1.72, o19b, (540, 720), "golpe"), (c6, 1.80, o19b, (540, 720), "lineal")], r19, "E5")
-B5 = O.Balanza(LADOS, [(-1, "desayuno", 1, -1, tRest - 0.02), (-1, "comida", 1, -1, tOt + 0.22), (-1, "cena", 1, -1, tOt + 0.04), (1, "respirar", 0.5, -1, None), (1, "corazón", 0.5, -1, None, "claro", 54, {"ico": O.corazon()})], [(0, FUERA), (c5 - 0.06, 196), (tQue5 - 0.16, FUERA)], c6 + 1)
-R.graf(c5, tQue5 + 0.40, B5, par=0.12, ref=tOt, mov=[(c5, c5 + 0.6), (tOt, tOt + 0.7), (tRest - 0.05, tRest + 0.6), (tQue5 - 0.16, tQue5 + 0.4)], nm=31); R.ev(tOt + 0.08, "plato"); R.ev(tRest + 0.02, "plato"); R.ev(tQue5 - 0.04, "aire")
+r19 = V.reloj("E5"); tOt, tRest, tLa5, tAnt5 = T("otra", "E5") - 0.05, T("restrictiva", "E5") - 0.03, T("la", "E5"), T("anterior", "E5")
+habla("IMG_5019", c5, tOt, r19, "E5a", (c5, 1.96, 700), (tOt, 1.62, 715, "lineal"))
+r41 = C.reloj_fijo(tOt, 1.42, 1.0); suya("IMG_4040", tOt, tRest, r41, 1, "pina", (tOt, 1.22, (1120, 1980), (540, 830)), (tRest, 1.40, (1090, 1900), (540, 800)))
+j6 = habla("IMG_5019", tRest, c6, r19, "E5c", (tRest, 1.42, 730), (tRest + 0.80, 1.12, 770), (c6, 1.16, 770, "lineal")); R.recorte(j6, tRest, c6)
+P2, Y2 = [(-60, 452), (20, 470), (95, 560), (170, 610), (250, 545), (320, 400), (395, 318), (470, 372), (545, 560), (640, 800), (725, 850), (810, 700), (890, 430), (975, 215), (1130, 120)], 470
+R.graf(tRest, c6, peso(P2, Y2, [(tRest - 0.40, 200), (tRest + 0.06, 396), (tRest + 0.46, 640), (tLa5 + 0.02, 760), (tAnt5 + 0.36, 1066)], ("tu peso", 44, 392), [(283, 508, tRest - 0.4), (878, 1200, tAnt5 + 0.12)]), atras=True, par=1.0, ref=c6 - 0.1, mov=[])
 
 # ================================================================ E6 · de esto a esto, sin rebote
-r20 = V.reloj("E6"); o20 = R.ojos("IMG_5020", r20, c6, fin, 0.6); tPas, tExa, tMis, tCons, tE1, tE2, t4, tMes, tSin, tReb, tSig, tCue, tCom, tTu, tTam = T("pasaba", "E6"), T("exactamente", "E6"), T("mismo", "E6"), T("conseguimos", "E6"), T("esto", "E6"), T("esto", "E6", 2), T("4", "E6"), T("meses", "E6"), T("sin", "E6"), T("rebote", "E6"), T("sígueme", "E6"), T("cuento", "E6"), T("cómo", "E6"), T("tú", "E6"), T("también", "E6")
-F_SEG = fr(tTam + 0.10) - CARD.TAP
-R.toma("IMG_5020", c6, fin, [(c6, 1.05, o20, (540, 800), "suave"), (tExa - 0.06, 1.10, o20, (540, 800), "lineal"), (tExa + 0.26, 1.26, o20, (540, 860), "golpe"), (tMis + 0.2, 1.30, o20, (540, 860), "lineal"), (tCons + 0.42, 1.05, o20, (540, 800), "suave"), (tE2 - 0.05, 1.08, o20, (540, 800), "lineal"), (tE2 + 0.26, 1.20, o20, (540, 840), "golpe"), (tSin - 0.05, 1.24, o20, (540, 845), "lineal"), (tReb + 0.1, 1.36, o20, (540, 880), "lineal"),
-                             (tSig - 0.06, 1.40, o20, (540, 880), "lineal"), (tSig + 0.24, 2.02, o20, (540, 700), "golpe"), (tCom - 0.05, 2.08, o20, (540, 700), "lineal"), (tCom + 0.45, 1.56, o20, (540, 720), "suave"), (fin, 1.68, o20, (540, 710), "lineal")], r20, "E6")
+qa, qb = corte("E6", 1), corte("E6", 2); r20, r20b, r20c = V.reloj("E6", 0, 1), V.reloj("E6", 1, 2), V.reloj("E6", 2); tYa, tPas, tExa, tE1, tE2, t4, tMes, tSin, tReb = T("a", "E6"), T("pasaba", "E6"), T("exactamente", "E6"), T("esto", "E6"), T("esto", "E6", 2), T("4", "E6"), T("meses", "E6"), T("sin", "E6"), T("rebote", "E6")
+tSig, tCue, tCom, tTu, tTam = T("sígueme", "E6"), T("cuento", "E6"), T("cómo", "E6"), T("tú", "E6"), T("también", "E6"); F_SEG = fr(tTam + 0.10) - CARD.TAP
+j7 = habla("IMG_5020", c6, qa, r20, "E6a", (c6, 1.72, 715), (c6 + 1.0, 1.15, 735), (qa, 1.24, 728, "lineal"))
+j8 = habla("IMG_5020", qa, qb, r20b, "E6b", (qa, 1.55, 715), (tE1 - 0.05, 1.15, 735), (tMes + 0.2, 1.17, 735, "lineal"), (qb, 1.40, 715))
+R.recorte(j7, c6, qa); R.recorte(j8, qa, qb)
 
 
-def recorte(n, x0, y0, w, h, W2, H2): im = PNG(n)[y0:y0 + h, x0:x0 + w]; return E.imagen(cv2.resize(im, (W2, H2), interpolation=cv2.INTER_AREA))
+def recorte(n, x0, y0, w, h, W2, H2): im = PNG(n)[y0:y0 + h, x0:x0 + w]; return E.imagen(cv2.resize(im, (W2, H2), interpolation=cv2.INTER_AREA if w > W2 else cv2.INTER_CUBIC))
 
 
-AF, HF = 270, 354; ANTES, DESP = recorte("foto_b19be2e5.jpg", 628, 133, 686, 899, 2 * AF, 2 * HF), recorte("IMG_4657.JPG", 486, 92, 1098, 1439, 2 * AF, 2 * HF)      # misma escala: del pecho a la cadera miden lo mismo
+FW, FH = 520, 860; ANTES, DESP = recorte("foto_b19be2e5.jpg", 690, 133, 543, 899, 2 * FW, 2 * FH), recorte("IMG_4657.JPG", 545, 92, 870, 1439, 2 * FW, 2 * FH)      # misma escala en las dos: el cuerpo mide lo mismo
 
 
-def cartel(c, t):                                                           # «4 meses»: un platito que cuelga del centro de la barra
-    e = res(t - t4 + 0.10, 2.4, 0.62)
-    with E.puesta(c, 540, B6.eje(t), 1, 9 * math.exp(-3.2 * max(t - t4, 0)) * math.cos(2 * math.pi * 1.5 * (t - t4))): O.cable(c, 0, 20, 20 + 74 * lim(e)); O.disco_plano(c, 0, 20 + 74 * lim(e) + 46, 226, 92, "4 meses", E.SALVIA_OSC, E.BLANCO, 48, lim(e * 3), 20, 0.26)
+def g_foto(im, x, t0, lado, pie=None, k=1.0, y=512):
+    """Una foto que llena media pared; entra desde su lado y queda colgada atrás. El pie va corrido hacia afuera: hacia adentro lo tapan los hombros de ella."""
+    def f(c, t):
+        q = res(t - t0, 1.9, 0.78) if t0 is not None else 1.0
+        with E.puesta(c, x + lado * 640 * (1 - q), y, k, lado * (0.7 + 5 * (1 - q))):
+            E.foto_impresa(c, im, FW, FH, " " if pie else None, 1.0, 11, 74, 42)
+            if pie: E.texto(c, pie, lado * 112, (FH + 11 + 74) / 2 - 24, 46, "semibold", E.TEXTO, 1.0, "centro")
+    return f
 
 
-B6 = O.Perchero([(-1, c6 + 0.10, O.colgada(ANTES, AF, HF, "antes")), (1, tE2 - 0.16, O.colgada(DESP, AF, HF, "después"))], [(0, FUERA), (c6 - 0.16, 128), (tSig - 0.22, FUERA)], fin + 1, peso=1.15, brazo=336)
-R.graf(t4 - 0.12, tSig + 0.30, cartel, par=0.12, ref=c6 + 0.4, mov=[(t4 - 0.12, t4 + 0.2), (tSig - 0.22, tSig + 0.3)], nm=31); R.graf(c6, tSig + 0.30, B6, par=0.12, ref=c6 + 0.4, mov=[(c6, c6 + 0.6), (tE2 - 0.18, tE2 + 0.3), (tSig - 0.22, tSig + 0.3)], nm=31)
-R.ev(c6 + 0.16, "camara"); R.ev(tE2 - 0.06, "camara"); R.ev(t4 + 0.04, "plato"); R.ev(tSig - 0.12, "aire"); _av = cv2.imread(f"{S}/v1/avatar.png")
+def g_meses(c, t):                                                          # 4 meses: arriba, entre las dos fotos
+    e = res(t - t4 + 0.10, 2.2, 0.66)
+    with E.puesta(c, 540, 176, 0.55 + 0.45 * e): a = lim(e * 3); E.tarjeta(c, -196, -62, 392, 124, 62, 0.98 * a, E.TARJETA, 0.34 * a, 30, 14); E.texto(c, "4 meses", 0, 27, 76, "bold", E.SALVIA_OSC, a, "centro")
+
+
+tF1, tF2 = tE1 - 0.16, tE2 - 0.16
+
+
+def g_flecha(c, t):                                                         # de esto a esto
+    k = frena((t - tF2 + 0.02) / 0.46, 2)
+    if k <= 0: return
+    Y = 398; q = sk.Path(); q.moveTo(424, Y); q.quadTo(540, Y - 84, 648, Y - 8); h = lim((k - 0.84) / 0.16); r = sk.Path(); r.moveTo(648 - 44 * h, Y - 10 * h - 8 * (1 - h)); r.lineTo(651, Y - 6); r.lineTo(648 - 16 * h, Y - 8 - 42 * h)
+    for col, an, a in ((VERDE_PARED, 22, 0.55), (E.BLANCO, 13, 1.0)): p = E.pintura(col, a, an); E.trazo_parcial(c, q, k, p); (c.drawPath(r, p) if h > 0 else None)
+
+
+tY6 = tYa + 0.04
+R.graf(c6, qa, peso(P2, Y2, [(c6 - 2, 1000), (c6 - 1, 1066)], None, [(283, 508, 0), (878, 1200, 0)]), atras=True, par=1.0, ref=c6 + 1.2, mov=[])      # «exactamente lo mismo»: la misma línea sigue atrás
+R.graf(tY6, qa, g_foto(ANTES, 296, tY6, -1, None, 1.16, 560), atras=True, par=1.0, ref=c6 + 1.2, mov=[(tY6, tY6 + 0.4)], z=1, nm=11); R.ev(tY6 + 0.12, "camara")
+R.graf(tF1 - 0.02, qb, g_foto(ANTES, 268, tF1, -1, "antes"), atras=True, par=1.0, ref=tE2, mov=[(tF1, tF1 + 0.4)], z=1, nm=11); R.graf(tF2 - 0.02, qb, g_foto(DESP, 812, tF2, 1, "después"), atras=True, par=1.0, ref=tE2, mov=[(tF2, tF2 + 0.4)], z=1, nm=11)
+R.graf(t4 - 0.10, qb, g_meses, atras=True, par=1.0, ref=tE2, mov=[(t4 - 0.1, t4 + 0.2)], z=3); R.graf(tF2, qb, g_flecha, atras=True, par=1.0, ref=tE2, mov=[], z=2)
+R.ev(tF1 + 0.10, "camara"); R.ev(tF2 + 0.10, "camara"); R.ev(t4 + 0.02, "pop")
+
+# ================================================================ E6c · sígueme
+tG0, tG1 = T("te", "E6") - 0.05, tTu - 0.04
+habla("IMG_5020", qb, tG0, r20c, "E6c", (qb, 1.72, 710), (tG0, 2.02, 695, "lineal"))
+r87 = C.reloj_fijo(tG0, 5.92, 1.0); P87 = C.Pista.de_claves([(5.8, 1235, 1540), (6.0, 1275, 1560), (6.2, 1312, 1588), (6.5, 1265, 1598), (6.8, 1176, 1598), (7.0, 1114, 1598), (7.5, 1059, 1577)]).suave(10)
+suya("IMG_8755", tG0, tG1, r87, 1, "espejo", (tG0, 1.72, lambda t: P87(r87(t)), (540, 590)), (tG1, 2.08, lambda t: P87(r87(t)), (540, 560)), lut=curva(16, 246, 0.98))
+habla("IMG_5020", tG1, fin, r20c, "E6d", (tG1, 1.82, 700), (fin, 1.46, 730)); _av = cv2.imread(f"{S}/v1/avatar.png")
 R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
 
+# ================================================================ film entre temas (los cuatro son distintos)
+for t, n, g, esp in ((c2, 4, -1, False), (c4, 3, -1, True), (c6, 1, 1, True), (qb, 2, -1, True)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")
+
 # ================================================================ subtítulos
-R.frases(["cada vez que", "haces dieta", "le pasa algo a | ~tu metabolismo", "que nadie", "te está contando",
+CL = {"claro": True}
+R.frases(["cada vez que", ("haces dieta", CL), ("le pasa algo a | ~tu metabolismo", CL), "que nadie", "te está contando",
           "tu cuerpo | *gasta energía", "simplemente", "por estar viva", "que tu corazón lata", "respirar", "etc.",
-          "cuando comes | ~poquito", "pierdes peso, sí", "pero también pierdes | ~músculo", "y tu cuerpo empieza", "a funcionar | ~con menos",
-          "entonces dejas la dieta", "porque eso no lo | ~aguanta nadie", ("vuelves a comer | *como antes", {"claro": True}), ("pero ahora con | ~más hambre", {"claro": True}), "y con un cuerpo", "que | *gasta menos", "¿y qué pasa?", "que vas a recuperar", "todo lo que perdiste", "e | *incluso más",
-          "¿y qué haces tú?", "~otra dieta", "aún más | ~restrictiva", "que la anterior",
+          ("cuando comes | ~poquito", CL), "pierdes peso, sí", ("pero también pierdes | *músculo", {"hasta": tY3}), "[y]", "tu cuerpo empieza", "a funcionar | ~con menos",
+          ("entonces dejas la dieta", CL), "porque eso no lo | ~aguanta nadie", ("vuelves a comer | *como antes", CL), ("pero ahora con | ~más hambre", CL), "y con un cuerpo", "que | *gasta menos", "¿y qué pasa?", "que vas a recuperar", "todo lo que perdiste", "e | *incluso más",
+          "¿y qué haces tú?", ("~otra dieta", CL), ("aún más | ~restrictiva", CL), "que la anterior",
           "[a yandy]", "le pasaba exactamente", "lo mismo", "conseguimos pasar", "de esto", "a esto", "[en 4 meses]", "sin un | *efecto rebote", "~sígueme", "y te cuento", "cómo lograrlo", "tú también"])
 R.aclarar_ev(0.34)
 
 # ================================================================ salida
-R.main(ARG, os.path.abspath(__file__), [S, KIT, VER], f"{OUT}/AMY_T2_video10_{VER}_master.mp4", WB, f"{S}/v10/voz/voz.wav", f"{S}/sfx/wav", KIT, {"clave": -17, "pop": -21, "barrido": -18, "seguir": -15, "toque": -14, "rotulador": -20, "plato": -17})
+if __name__ == "__main__": R.main(ARG, os.path.abspath(__file__), [S, KIT, VER], f"{OUT}/AMY_T2_video10_{VER}_master.mp4", WB, f"{S}/v10/voz/voz.wav", f"{S}/sfx/wav", KIT, {"clave": -17, "pop": -22, "barrido": -18, "seguir": -15, "toque": -14, "aire": -25, "latido": -13})

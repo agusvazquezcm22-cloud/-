@@ -19,6 +19,7 @@ MAPA = {"clave":  ("Magnetic_Button_10.wav",      -10.0, 0.0),    # clic de 17 m
         "aire":   ("whoosh_light_short.wav",      -21.0, 0.10),   # (video 8) aire corto: entra o sale una tarjeta grande
         "pelota": ("pelota.wav",                  -14.0, 0.004),  # (video 9) goma que rebota (amy_sintesis.py)
         "plato":  ("plato.wav",                   -14.0, 0.004),  # (video 10) plato de goma que se apoya (amy_sintesis.py)
+        "latido": ("latido.wav",                  -14.0, 0.036),  # (video 10) un latido (tum-tum) de la biblioteca de NXT, con armónicos para que se oiga en el celular
         "rasga":  ("rasga.wav",                   -20.0, 0.02),   # (video 9) papel que se parte (amy_sintesis.py)
         "rotulador": ("boligrafo.wav",            -17.0, 0.0)}    # (video 8) trazo de rotulador, unos 20 dB bajo la voz; usar "dur" (s) y "desde" (s)
 def sfx(path, pico):
@@ -39,6 +40,7 @@ def main():
         if "desde" in e: s = s[int(e["desde"] * SR):]
         if "dur" in e:                                                                       # recorta el efecto al largo del gesto
             s = s[:int(e["dur"] * SR)].copy(); n = min(len(s), int(0.05 * SR)); s[-n:] *= np.linspace(1, 0, n); s[:240] *= np.linspace(0, 1, min(240, len(s)))
+        if e.get("db"): s = s * 10 ** (e["db"] / 20)                                         # este más suave (o más fuerte) que los demás de su tipo
         i = max(int(round((e["f"] / fps - adel) * SR)), 0); j = min(i + len(s), len(mix))
         if j > i: mix[i:j] += s[:j - i, None]
     mix = np.clip(mix, -0.89, 0.89)                                                          # tope en -1 dBFS

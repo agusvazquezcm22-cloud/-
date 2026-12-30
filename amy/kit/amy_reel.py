@@ -70,7 +70,7 @@ class X:
 class Reel:
     def __init__(self, voz, caras, raw, fu, fondos=None, modelo=None, mano=2.2):
         self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano
-        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.FIX, self.REF = {}, {}; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []; self.MATE, self._mt, self.dir_mate, self.dir_film = {}, {}, None, None
+        self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.FIX, self.REF = {}, {}; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []; self.MATE, self._mt, self.dir_mate, self.dir_film, self.previa = {}, {}, None, None, None
 
     # ------------------------------------------------------------ definición
     def ruta(self, clip): return next(f"{self.raw}/{f}" for f in sorted(os.listdir(self.raw)) if f.split(".")[0] == clip and not f.endswith(".tmp"))
@@ -100,6 +100,9 @@ class Reel:
 
     def _mate(self, j, f, t, v, g, img):
         import amy_mate as MT
+        if self.previa and not os.path.exists(self._npz(j)):       # vista previa sin el recorte hecho: la red sola sobre este cuadro (alcanza para ver la composición, no para entregar)
+            if "previa" not in self._mt: self._mt["previa"] = MT.Red(self.previa, 2)
+            r = self._mt["previa"]; r.nueva(); return [r(img) for _ in range(3)][-1]
         if j not in self._mt: self._mt[j] = MT.Mate(self._npz(j))
         return self._mt[j](f, self.T[j].reloj(t), v, g, img, self.MATE[j]["sombra"])
 
@@ -189,7 +192,7 @@ class Reel:
 
     def ev(self, t, tipo, **k): self.EV.append(dict(t=t, tipo=tipo, **k))
 
-    def aclarar_ev(self, sep=0.34, orden=("seguir", "toque", "pelota", "plato", "rasga", "clave", "camara", "barrido", "rotulador", "interruptor", "aire", "pop", "papel")):
+    def aclarar_ev(self, sep=0.34, orden=("seguir", "toque", "latido", "pelota", "plato", "rasga", "clave", "camara", "barrido", "rotulador", "interruptor", "aire", "pop", "papel")):
         """Deja respirar los sonidos: si dos caen a menos de `sep` s, queda el más importante según `orden`."""
         out = []
         for e in sorted(self.EV, key=lambda e: (orden.index(e["tipo"]), e["t"])):
@@ -359,9 +362,10 @@ class Reel:
     # ------------------------------------------------------------ línea de comandos
     def main(self, arg, script, base_args, salida, trabajo, voz, sfx, kit, niveles, libre=()):
         """--hoja a,b,paso | --t a,b,c  (hoja de contacto a --salida x.jpg [--cols n] [--alto n] [--limpia])
+           con --previa <rvm.onnx> las tomas que todavía no tienen su recorte usan uno rápido, solo para mirar
            --cuadro t (1080x1920 a --salida x.png) · --tramo f0 f1 x.mp4 [--rapido] · --control · --par n (todo, en n procesos)
            --solo 12-15,80-84 (rehace solo los tramos que tocan esos segundos) · --mezcla (solo vuelve a mezclar el sonido)"""
-        op = lambda k, n=1: arg[arg.index(k) + 1:arg.index(k) + 1 + n] if k in arg else None
+        op = lambda k, n=1: arg[arg.index(k) + 1:arg.index(k) + 1 + n] if k in arg else None; self.previa = (op("--previa") or [None])[0]
         sal_ = (op("--salida") or [f"{trabajo}/hoja.jpg"])[0]; rap = "--rapido" in arg
         if "--hoja" in arg or "--t" in arg:
             if "--hoja" in arg: a, b, p = map(float, op("--hoja")[0].split(",")); ts = np.arange(a, b, p)
