@@ -52,3 +52,11 @@ fuentes Inter Display y Noto Color Emoji.
   Las carpetas de trabajo se indican con las variables `GAB_SP` (carpeta de trabajo) y `GAB_M` (carpeta de los videos).
 - `estudio3d/escenas/`: las de los ocho videos. Para copiar: `mas73.js` (cartel, hoja, sello, calendario, contador, almanaque, chat sobre video real), `globo76.js` (globo que habla, flecha, chulo, racimo), `taller.js` (cinta, estantes, carteles, monedas),
   `gente.js` (siluetas), `fondo.js` (video real de fondo), `envases.js` (pote, frasco, lata, botella, cajita).
+- Con el crudo en la mano, también en `material/banco/`: `arreglar_pal.py` (une cifras partidas y corrige nombres en la transcripción), `escribir_base.py`, `cual_dijo.py` (qué frases cambió respecto de la guía), `desfase.py`
+  (dónde se separan guion y transcripción), `ver_subs.py` (cada tarjeta con su duración y su clave), `hoja_todas.py` (hojas de todas las tomas), `grande.py` (cuadros sueltos en grande o una zona ampliada),
+  `componer.py` (un video apaisado en vertical, más ancho o más arriba, con el fondo continuado abajo), `sobre.py` (recorte de prensa, placa, marcas, tachado, sobre el video), `cuadros_fr.py` (cuadros de una toma para usarla de fondo de un contador 3D),
+  `manos.py` (manos cortadas por el borde del crudo).
+- `material/banco/guardar_material.py <config.py> <carpeta>`: junta solo los archivos que ese config usa de verdad y no se pueden volver a bajar (3D, capturas, recortes, transcripción), con las mismas rutas que la carpeta de trabajo, y anota en
+  `reproducibles.txt` los clips del banco que rehace `rearmar.py`. Va al repo privado de entregas (`material_72-79/NN`); cómo volver a armar todo está en su `RESTAURAR.md`. `--listar` muestra la lista sin copiar.
+- `ejemplos/gabriel72_v01.py` a `gabriel79_v01.py` y sus `sonidoNN_v01.py`: listas de tomas completas de la tanda, todas con la misma estructura. La más ordenada para copiar: `gabriel79_v01.py`.
+- `estudio3d/escenas/cifra.js`: el contador de dinero sobre cualquier video (cartel claro, etiqueta chica arriba, recuadro rojo dibujado al llegar). `mas75.js`, `mas78.js`, `monte79.js`, `uno79.js`: objetos de esta tanda.

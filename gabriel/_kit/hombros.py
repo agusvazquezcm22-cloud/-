@@ -13,15 +13,49 @@ def _tapa(m, col, desde, largo=24):
     return desde + int(k[0]) if len(k) else None
 
 
-def activar(RV, cabeza, margen=46, rx=250, ry=400, cae=250, pluma=5.0, afuera=140, romo=0):
+def _huellas(raw, tramos, fps=30):
+    """miniaturas de los cuadros de cada tramo (t0, t1, lado): asi el recorte sabe que esta en ese momento sin conocer el tiempo."""
+    import subprocess
+    out = []
+    for t0, t1, lado in tramos:
+        b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-i', raw, '-t', f'{t1 - t0:.3f}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE).stdout
+        v = np.frombuffer(b, np.uint8).reshape(-1, 1920, 1080, 3)
+        out += [(_mini(q), -1 if lado == 'I' else 1) for q in v]
+    return out
+
+
+def _mini(fr): return fr[8::48, 8::24].astype(np.int16)
+
+
+def _motas(a, chico):
+    """borra los pedacitos sueltos (puntas de dedos que deja la pantalla verde de la app): todo lo que no toca al cuerpo y mide menos de `chico` px."""
+    g = 4; m = (cv2.resize(a, None, fx=1 / g, fy=1 / g, interpolation=cv2.INTER_AREA) > .12).astype(np.uint8)
+    n, L, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    if n <= 2: return a
+    mayor = 1 + int(st[1:, 4].argmax()); q = np.zeros_like(m)
+    for i in range(1, n):
+        if i != mayor and st[i, 4] * g * g < chico: q |= (L == i).astype(np.uint8)
+    if not q.any(): return a
+    q = cv2.dilate(q, np.ones((3, 3), np.uint8)); q[L == mayor] = 0
+    return a * (1 - cv2.resize(q, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_NEAREST).astype(np.float32))
+
+
+def activar(RV, cabeza, margen=46, rx=250, ry=400, cae=250, pluma=5.0, afuera=140, romo=0, motas=0, sin_mano=(), raw=None):
     """margen: cuanto queda adentro del borde recto · rx, ry: radios de la elipse · cae: cuanto baja su centro respecto del hombro en el borde
     (px del crudo). Con la escala 0,74 del lugar 'C' el hombro termina ~50 px antes de donde estaba el corte.
     romo: radio (px del crudo) para redondear el pico que queda cuando levanta el brazo y la costura del hombro se marca justo en el corte
-    (74: remera negra sobre fondo claro). 0 = como siempre."""
+    (74: remera negra sobre fondo claro). 0 = como siempre.
+    motas: borra los pedacitos sueltos de menos de esos px (79: 9000) · sin_mano: [(t0, t1, 'I'|'D')] con raw=RAW, tramos donde una mano entra
+    cortada por el borde del crudo y queda como un dedo suelto (py/manos.py los lista): ahi ese costado se cierra como si la mano no estuviera."""
+    huellas = _huellas(raw, sin_mano) if sin_mano else []
     viejo, Y0 = RV.recortar, RV.Y0; est = {-1: [None, None], 1: [None, None]}                  # [fila del hombro en el borde, peso]
 
     def recortar(fr):
-        rgb, a = viejo(fr); h, w = a.shape; cuerpo = a > .5; c = cabeza - Y0; y0, y1 = c + 640, min(h, c + 860)      # pecho: ahi siempre hay cuerpo
+        rgb, a = viejo(fr); h, w = a.shape
+        if motas: a = _motas(a, motas)
+        fuera = set()
+        if huellas: z = _mini(fr); fuera = {l for q, l in huellas if np.abs(q - z).mean() < .8}
+        cuerpo = a > .5; c = cabeza - Y0; y0, y1 = c + 640, min(h, c + 860)      # pecho: ahi siempre hay cuerpo
         cols = np.flatnonzero(cuerpo[y0:y1].mean(0) > .30)
         if len(cols) < 300: return rgb, a
         M = None; picos = []
@@ -31,9 +65,10 @@ def activar(RV, cabeza, margen=46, rx=250, ry=400, cae=250, pluma=5.0, afuera=14
             piel = ((z[..., 0] - z[..., 2] > 26) & (z[..., 0] - z[..., 1] > 10) & (z[..., 0] > 80) & cuerpo[f0:f1, x0:x1]).astype(np.uint8)
             d = np.arange(piel.shape[1]) if lado < 0 else np.arange(piel.shape[1])[::-1]; piel[:340, d > 150] = 0            # ahi arriba, mas adentro, es su propia cara
             mano = int(cv2.erode(piel, np.ones((9, 9), np.uint8)).sum()) > 500
-            ye = None if mano else _tapa(cuerpo, int(np.clip(xb - lado * 10, 0, w - 1)), c + 420)
+            if lado in fuera: mano = False
+            ye = None if mano or lado in fuera else _tapa(cuerpo, int(np.clip(xb - lado * 10, 0, w - 1)), c + 420)
             recto = True
-            if abs(xb - fin) > 6 and not mano:                                      # termina antes del cuadro: ¿vertical (corte de la app) o su silueta?
+            if abs(xb - fin) > 6 and not mano and lado not in fuera:                                      # termina antes del cuadro: ¿vertical (corte de la app) o su silueta?
                 k0 = (ye if ye is not None else c + 700) + 25; q = cuerpo[min(k0, y1 - 50):y1]; k = q.any(1)
                 bo = (q.argmax(1) if lado < 0 else w - 1 - q[:, ::-1].argmax(1))[k]; recto = len(bo) >= 40 and np.percentile(bo, 85) - np.percentile(bo, 15) <= 6
             meta = 1.0 if recto and not mano else 0.0; peso = meta if peso is None else peso + float(np.clip(meta - peso, -.5, .12))
@@ -47,6 +82,7 @@ def activar(RV, cabeza, margen=46, rx=250, ry=400, cae=250, pluma=5.0, afuera=14
             q = np.clip(.5 + (1 - np.sqrt(ax * ax + ay * ay)) * rx / pluma, 0, 1); q = np.maximum(q, np.clip((np.abs(np.arange(w, dtype=np.float32) - xb) - 150) / 50, 0, 1)[None, :])   # solo la esquina: la cara, aunque se incline, no se toca
             if M is None: M = np.ones((h, w), np.float32)
             M[techo:] = np.minimum(M[techo:], q)
+            if lado in fuera: M[:techo] = np.minimum(M[:techo], np.clip((np.abs(np.arange(w, dtype=np.float32) - fin) - 170) / 40, 0, 1)[None, :])
             if romo and s > .6: picos.append((lado, xb, int(ye), s))
         if M is None: return rgb, a
         a = a * M

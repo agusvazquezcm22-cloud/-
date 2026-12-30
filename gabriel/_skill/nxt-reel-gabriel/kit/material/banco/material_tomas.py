@@ -54,12 +54,12 @@ class Material:
         f = f'{self.C}/3d/{nombre}.mp4'; usar(f'3d:{nombre}')
         return Clip(f, ss) if os.path.exists(f) else self.falta(k, f'3D {nombre}')
 
-    def d3(self, k, dur=None, ss=0.0):
+    def d3(self, k, dur=None, ss=0.0, **kw):
         """Clip 3D ya grabado. La animacion dura lo que dice el nombre (…-1.6.mp4) y despues queda 0,6 s quieta: con dur se acelera o frena apenas para que termine con la frase."""
         f = sorted((x for x in glob.glob(f'{self.C}/3d/{k}_*.mp4') if not x.endswith('.tmp.mp4')), key=os.path.getmtime)
         if not f: return self.falta(k, '3D sin renderizar: ' + (self.T.get(str(k), {}).get('grafico') or ''))
         n = os.path.basename(f[-1]); q = re.search(r'-(\d+(?:\.\d+)?)', n); D = float(q.group(1)) if q else None; usar(f'3d:{n[:-4]}')
-        return Clip(f[-1], ss, vel=1.0 if not dur or not D else round(min(1.18, max(.85, D / dur)), 3))
+        return Clip(f[-1], ss, vel=1.0 if not dur or not D else round(min(1.18, max(.85, D / dur)), 3), **kw)
 
     def falta(self, k, que=None):
         t = self.T.get(str(k), {}); txt = que or t.get('grafico') or t.get('pide', ''); self.pend.append((str(k), txt[:110]))

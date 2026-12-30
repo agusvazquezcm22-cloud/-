@@ -212,6 +212,30 @@ Cuando hay guías escritas y los crudos todavía no llegaron, no se espera: se d
 - **Muchos clips del banco existen solo en 720p**: sirven a pantalla completa pero no se acercan más. Para una toma larga o de cerca, buscar primero 4K.
 - Lo que un gráfico ya dice (cifra, palabra, frase) el subtítulo lo calla con `~`.
 
+**De la lista al video terminado (72–75, 78 y 79 v01, 2026-12-30)** · orden que funcionó, de punta a punta en el día:
+1. `transcribir.py` **de a un crudo por vez** (dos Whisper juntos se traban) → `arreglar_pal.py` (une cifras partidas, corrige nombres) → `armar_base.py` → tiempos reales a `tiempos.json` → `render3d.py NN --solo a,b` (los 3D se rehacen con la duración exacta de cada frase).
+2. Config con la estructura de `gabriel/75/gabriel75_v01.py`; hojas con `hoja_todas.py` (todas las tomas en tres momentos) y `grande.py` (cuadros grandes); `ver_subs.py` lista cada tarjeta con su duración; `--control`; sonido; `entregar.sh`; `hoja_final.sh` y mirar un cuadro por segundo del mp4 final.
+3. **El subtítulo no se mueve nunca** (`SUB_LUGARES = [None]`): si una cara queda debajo, se sube la imagen (`M('11', subir=125)`) o se recompone con `componer.py`. Después del control se lee `salida/caras.log` y se miran esos cuadros.
+4. **Fondos de los 3D en tono medio, nunca casi blancos**: el subtítulo blanco se pierde. Lo mismo con capturas de papel blanco: van como recorte de prensa (`prensa`) sobre un video, no a pantalla llena.
+5. **Un fondo de video nunca se estira**: se recorta para llenar 9:16 (`fondo.js` ya lo hace).
+6. **La fecha o la fuente obligatoria de una cifra va DENTRO del cartel**, chica, arriba del número (`cifra` con `^enero_de_2021`), no suelta por la pantalla.
+7. Primera tarjeta visible después de un tramo callado: no arranca en 0. Las tarjetas de menos de 0,7 s piden prestado hasta 0,3 s a la vecina; si no alcanza, se juntan o se le saca la palabra clave.
+8. `cannot reshape array of size 0` = el clip no existe o es más corto que la toma: revisar que cada `elegido.archivo` esté en `clips/`.
+9. El audio arranca con un fundido de 12 ms (el 73 tenía un pico en el primer milisegundo). Camiseta negra: `hombros.activar(RV, CABEZA, romo=64)`.
+10. **Manos cortadas por el borde del crudo**: `manos.py crudo.mp4 CABEZA` lista cuándo entra una mano por el costado. Si es un gesto entero se deja; si queda un dedo suelto (79, comillas con los dedos sobre un fondo lleno de cosas) se cierra ese costado solo en ese tramo: `hombros.activar(RV, CABEZA, motas=9000, raw=RAW, sin_mano=[(60.55, 61.47, 'I')])`. `motas` además borra los pedacitos sueltos que deja la pantalla verde de la app: va siempre.
+11. **Que se vea entero lo que cuenta la frase** antes que un primer plano: con `componer.py video desde cuadros salida.mp4 --alto H --y Y --cx X` entra más ancho del original y abajo se continúa solo el fondo (79: el perrito mimado y el perro enorme en el mismo cuadro; el deportista agotado con la cara arriba del subtítulo).
+12. **Fondo quemado** (heladeras, vidrieras): el subtítulo blanco se pierde. Bajar solo las luces con `curves=all='0/0 0.35/0.24 0.7/0.46 1/0.68'` en el clip, nunca oscurecer a Gabriel.
+13. **Dos palabras clave no entran en 1,5 s**: la segunda tarjeta va sin clave. `ver_subs.py` lo muestra antes del control (clave de menos de 0,8 s).
+14. Si `desfase.py config.py pal.json` avisa una palabra, el guion y la transcripción se separan ahí (casi siempre una cifra: "4.100 millones de dólares" son cinco `~`).
+15. En las hojas de cuadros salteados puede verse una cuña oscura en la mandíbula de Gabriel: es de la hoja, no del video. Se confirma en el mp4 final antes de tocar nada.
+16. Un clip rehecho a otra resolución tiene que quedar con el mismo tamaño en `material.json` (`ancho`, `alto`): si el recorte es más grande que el archivo, da el mismo error del punto 8.
+
+**Portadas de esta tanda** (el texto es un objeto del lugar, la persona siempre delante): "SABÍA MAL" en letras azules detrás de la cara de asco (74, `portada74.py`), "BUENA RACHA" escrito en la pantalla gigante del lugar mientras el hombre festeja (75, `pantalla75.py`), "NADIE LE CREE" detrás del hombre a contraluz del sol, con la máscara sacada de la luz del propio video (78, `portada78.py`).
+
+**Objetos que cuentan sin palabras sueltas**: el cartel de la puerta que se da vuelta de CERRADO a ABIERTO (`mas75`), la claqueta con el nombre del cliente escrito a marcador (`mas78`; sirve para nombrar una marca sin usar su logo), la lata real a oscuras que se prende cuando la nombra (`lata24.py`), el contador que abraza en rojo solo la cifra ("1.500 de 150.000", `cifra` con el parámetro 14).
+
+**Si el banco no tiene el lugar** (un sauna, una bodega vacía), se arma en 3D sin personas.
+
 **3D más rápido**: `node r3d.js <escena> --op x,<segundos> --n 1 --m 1 --out clip.mp4`. Con `--m 1` los bordes salen suaves por hardware y se ve igual que `--n 4` en la mitad del tiempo; las partes rápidas se borronean solas (`rapido: [[0, .25]]`). Todas las escenas aceptan la duración como segundo dato, así la animación termina con la frase.
 
 ## Íconos 3D pegados al subtítulo (Agus, 2026-12-09)
@@ -308,52 +332,40 @@ Agus (2026-11-21): "el cliente suele pedir muchos detalles, así que cada vez qu
 
 Y al entregar: decir en dos líneas qué se hizo con cada cosa que pidió, y avisar lo que no se pudo conseguir. Gabriel numera los videos distinto que las carpetas: identificar el video por lo que se ve en su captura.
 
-## Web de revisión, estado al 2026-12-09
+## Web de revisión (estado al 2026-12-30)
 
-- La web que usa Agus ahora es la de **Cloudflare Pages** (`nxt-revision.pages.dev`, proyecto `nxt-revision`), publicada desde su Mac con `publicar.py`. El repo `agusvazquezcm22-cloud/agusvazquezcm22-cloud.github.io` solo la copia a GitHub Pages (por los bloqueos de LaLiga en España); no guarda videos.
-- **Netlify** (`nxt-revision.netlify.app`) quedó vieja: la API responde "Account credit usage exceeded – new deploys are blocked until credits are added".
-- Página actual: https://nxt-revision.pages.dev/gabriel (62→32, 63→33, 64→34, 65→35, 67→36, 68→37, 66→38, 69→39, 70→40, 71→41: desde el 66 ya no es número − 30).
-- Desde la nube no se llega a `nxt-revision.pages.dev` (la red lo bloquea y el servicio de entornos rechazó agregarlo) y la llave de Cloudflare guardada da "Invalid format for Authorization header" (hace falta un API Token con Cloudflare Pages: Edit). Mientras tanto: entregar el video en formato web (H.264 1080×1920, ~1,15 Mbps, AAC 128k, faststart; ~8–14 MB) con el nombre `video-NN-v01.mp4` y la línea para su lista: `{"n": NN−30, "titulo": "Video NN", "version": "v01", "archivo": "videos/gabriel/video-NN-v01.mp4"}`. No mandarle un `gabriel.json` armado con la lista de Netlify: la de Cloudflare tiene las correcciones.
+Gabriel ve sus videos y deja el feedback por segundo en su propio link de NXT: **https://nxt-revision.pages.dev/gabriel**
 
-### Cómo se entrega desde la nube (el camino que funciona, tandas 62–71)
+### Qué va a dónde (Agus, 2026-12-30)
 
-1. **Repo privado `agusvazquezcm22-cloud/nxt-entregas`** (rama `main`), carpeta `gabriel_<tanda>/`: `video-NN-vNN.mp4` (copia web, ~1,15 Mbps, 8–12 MB) y `completos/GABRIEL_NN_vNN.mp4` (el entregado, 50–90 MB, un commit por archivo; GitHub no acepta más de 100 MB por archivo).
-   - Clonar con `git clone --depth 1`. Si el push da HTTP 413: `git fetch --unshallow origin main` y de nuevo. Si lo rechaza porque otra sesión subió algo (pasó el 2026-12-30 con Amy): `git fetch --shallow-since=<fecha anterior al commit base> origin main && git merge --no-edit FETCH_HEAD` y push. Nunca forzar.
-2. **Los completos por el chat** (`SendUserFile`), todos juntos cuando están todos ("cuando termines todos pásame todos juntos").
-3. **Texto para pegar en la sesión de la Mac** (es la que publica y copia al Drive; desde la nube no se le puede escribir):
-   > Bajá de agusvazquezcm22-cloud/nxt-entregas (main), carpeta gabriel_<tanda>/, estos archivos y publicalos en la web de Gabriel como videos nuevos, al final, sin borrar ni renumerar nada: video-NN-v01.mp4 → posición P (Video NN, v01)… Después copiá los de la subcarpeta completos/ a su carpeta de Drive ("tanda 3 (41 en adelante)") con el mismo nombre.
-   - En una corrección: misma posición, versión nueva.
-   - **Al Drive van los COMPLETOS**, no las copias web: del 62 al 68 quedaron las livianas (10–12 MB) porque el texto no lo aclaraba, y Agus ya había dicho "no me sirve la versión liviana".
+- **Video nuevo → la web de Gabriel.** Cuando está publicado se le avisa a Agus con el link: él le escribe a Gabriel. No va al Drive hasta que Gabriel lo apruebe.
+- **Aprobado por Gabriel → su carpeta de Drive** "tanda 3 (41 en adelante)" (id `1jVPWyH5btcyEL-wdSOQWjR8lLhrB8YdN`), el COMPLETO ("no me sirve la versión liviana"), con el nombre `GABRIEL_NN_vNN.mp4`.
+- **A Agus por el chat**: los completos (`SendUserFile`), todos juntos cuando están todos ("cuando termines todos pásame todos juntos").
 
-## Al terminar cada video: subirlo a la web de revisión (SIEMPRE, sin que Agus lo pida)
+### Cómo funciona
 
-Agus (2026-11-23). Le pasa al cliente un link propio de NXT donde ve sus videos y deja el feedback por segundo:
-**https://nxt-revision.netlify.app/#gabriel**
+- Es **Cloudflare Pages** (proyecto `nxt-revision`) y se publica **desde la Mac de Agus** con `publicar.py`, que además genera la portada, la tira y la miniatura. Netlify (`nxt-revision.netlify.app`) quedó vieja y bloqueada: no usarla. No hay token en la nube y no se le pide a Agus ("no quiero que me des claves ni eso").
+- **Regla de oro**: la página nunca queda vacía ni pierde videos. El nuevo se SUMA al final; una corrección reemplaza solo ese video y conserva su lugar. El campo `n` NO se renumera nunca: los comentarios quedan atados a ese número.
+- **La lista en vivo se lee desde la nube**: `curl -s "https://nxt-revision.pages.dev/entregas/gabriel.json"`. De ahí sale el `n` de cada video; no calcularlo (no siempre es número − 30). Al 2026-12-30: 43→13, 44→14, 45→15, 46→16, 50→17, 48→18, 49→19, 47→20, 51→21, 52→22, 54→23, 53→24, 55→25, 56→26, 57→27 … 61→31, 62→32, 63→33, 64→34, 65→35, 67→36, 68→37, 66→38, 69→39, 70→40, 71→41. Pedidos para la tanda siguiente: 72→42, 73→43, 74→44, 75→45, 78→46, 79→47 (76 y 77, cuando estén los crudos, siguen).
 
-La página de Gabriel es **https://nxt-revision.netlify.app/gabriel** (lista en `entregas/gabriel.json` del sitio). Desde el 2026-11-29 muestra solo del Video 40 en adelante (Agus: "dejame de 40 en adelante"). El campo `n` de cada video NO se renumera: los comentarios de la planilla quedan atados a ese `n` (Video 40 = 10, 41 = 11 … 50 = 20, es decir n = número − 30). Archivo nuevo: `videos/gabriel/video-NN-v01.mp4`.
+### Cómo se entrega desde la nube (el camino que funciona, tandas 62–79)
 
-Regla de oro: la página NUNCA queda vacía ni pierde videos. Cada video nuevo se SUMA (Video 1, 2, 3…). Una corrección del mismo video reemplaza solo ese video y conserva su número.
+1. **Copia web**: `entregar.sh NN vNN DUR` la deja lista (`video-NN-vNN.mp4`: H.264 1080×1920, ~1,15 Mbps, AAC 128k, faststart; 8–14 MB).
+2. **Repo privado `agusvazquezcm22-cloud/nxt-entregas`** (rama `main`), carpeta `gabriel_<tanda>/`: la copia web, y en `completos/` el entregado (50–95 MB, un commit por archivo).
+   - GitHub no acepta archivos de más de 100 MB: el 79 pesaba 106 y se rehízo en dos pasadas a 9.600k con el mismo audio (SSIM 0,997). Mirar el peso ANTES de entregarlo, así es un solo archivo en todos lados.
+   - Clonar con `git clone --depth 1`. Si el push da HTTP 413: `git fetch --unshallow origin main` y de nuevo. Si lo rechaza porque otra sesión subió algo (pasa con Amy): `git fetch origin main && git merge --no-edit FETCH_HEAD` y push. Nunca forzar.
+3. **Texto para que Agus pegue en la sesión de su Mac** (la que publicó la vez anterior; desde la nube no se le puede escribir: `send_message` la rechaza por ser una sesión de su computadora, no insistir ni pedir más permisos):
+   > Publicá en la web de Gabriel (nxt-revision.pages.dev/gabriel) los videos nuevos. Están en agusvazquezcm22-cloud/nxt-entregas (main), carpeta gabriel_<tanda>/. Van al final, en este orden, sin borrar ni renumerar nada: video-NN-v01.mp4 → Video NN v01, n P (bytes)… Solo la página de Gabriel. Verificá en vivo que queden X videos y que los nuevos se reproduzcan.
+   - En una corrección: mismo `n`, versión nueva. Si algo va al Drive, aclarar que son los de `completos/`.
+4. **Verificar desde la nube** que estén en `gabriel.json` y que cada mp4 cargue (`curl -sI`), y recién ahí decirle a Agus que ya puede avisarle a Gabriel.
 
-Pasos (PC Windows de Agus, carpeta `NXT_CLIENTES\_REVISION\_local`; desde una sesión en la nube hay que pedir esa carpeta con `request_computer_folder`):
-1. Agregar el video (usar la versión liviana `_celular` / `_para_subir` si existe):
-   `python publicar.py agregar gabriel "<ruta al mp4>" --titulo "Video 32" --version v01 --nombre "Gabriel Monsalve"`
-   - Mismo `--titulo` que uno anterior = corrección (reemplaza ese video y actualiza la versión).
-   - `python publicar.py lista` muestra qué hay en cada página.
-2. Armar el paquete con TODA la web (todas las entregas de todos los clientes, porque cada publicación reemplaza el sitio entero):
-   `python publicar.py paquete --destino "<scratchpad de la sesión>\partes"`
-   (nunca en el Escritorio: Google Drive sincroniza el Escritorio y la extensión de Chrome no sube esos archivos).
-3. Publicar en Chrome (Claude in Chrome, cuenta de Google de Agus): app.netlify.com/projects/nxt-revision/deploys → con JS crear un `<input type=file>` por cada parte → subir cada parte con file_upload (UNA por llamada, máximo 10 MB) → unirlas con JS en un solo `File([...partes], 'nxt-revision.zip')` → ponerlo en `#dropzone-file-upload` y disparar `change`. Esperar a que diga "Published".
-4. Verificar en vivo `nxt-revision.netlify.app/#gabriel`: que estén todos los videos (los viejos también) y que el nuevo cargue.
-5. Pasarle a Agus el link, listo para mandar.
+**Drive desde la nube**: `create_file` acepta hasta ~7 MB por archivo (`base64Content: "sha256:<hash>:<ruta>"`, `disableConversionToGoogleType: true`). Un completo no entra: `liviano.sh` hace una copia de menos de 7 MB para que haya algo en la carpeta el mismo día, y la Mac la reemplaza por el completo. La carpeta "Editados del 31 en adelante tanda 2" (id `1toMHRLqVumD2bVAaA_KiHuoto_8ojjfw`) es la del Drive de Agus.
 
-La página de Gabriel (`entregas/gabriel.json` del sitio) lista los videos en orden: `{ "n": 8, "titulo": "Video 38", "version": "final", "archivo": "videos/gabriel/video-38-final.mp4" }`. **`n` es la posición en la página** (1 = Video 31, 2 = Video 32 … 8 = Video 38, 9 = Video 39, 10 = Video 40) y el feedback se guarda con ese número: nunca renumerar. El video nuevo va al final con el `n` siguiente; una corrección reemplaza el archivo y conserva su `n`.
-- Desde la nube no hay token de Netlify (Agus no lo pasa) ni la carpeta de la PC: Agus publica. Para pasarle videos, versiones livianas (`GABRIEL_NN_drive.mp4`, 720×1280, 2 pasadas a 760k, 7–9 MB). El conector de Drive no sube archivos de más de ~7 MB. Si al subir al Drive le sale "file unreadable", el archivo está en una carpeta sincronizada (Escritorio) o no terminó de bajar: moverlo a Descargas.
+### Feedback del cliente
 
-**Cada video terminado va también al Drive de Agus** (Agus, 2026-11-24: "cada vez que lo terminamos, súbelo a mi Drive, así lo subo a la web directamente"): carpeta "Editados del 31 en adelante tanda 2" (id `1toMHRLqVumD2bVAaA_KiHuoto_8ojjfw`), en calidad completa (no la liviana: "no me sirve la versión liviana"), con el nombre `GABRIEL_NN.mp4`. Límite actual (2026-12-10): el conector de Drive no sube archivos de más de ~7 MB, ni siquiera pasándole el archivo por referencia (`sha256:<hash>:<ruta>` en `base64Content`): responde "over Google's limit of about 7 MB". Así que un video completo NO se puede subir desde la nube: se intenta, y si el conector lo rechaza, se le manda el mp4 completo por el chat (uno por archivo, para que los baje uno por uno) y se le avisa que no entró al Drive. Desde una sesión en su PC sí se puede copiar directo a esa carpeta. **Agus no quiere pasar claves ni tokens** (2026-12-10: "no quiero que me des claves ni eso"): no pedirle credenciales de Google ni de la API de Drive para saltar el límite. Los completos quedan en el chat con su nombre final (`GABRIEL_NN_correccion.mp4` o `GABRIEL_NN.mp4`) y él los baja y los sube desde la Mac.
-
-**Feedback del cliente**: leerlo directo del Apps Script (devuelve JSON con video, segundo, versión, nombre, texto y tipo "nota" o "aprobado"):
+Leerlo directo del Apps Script (JSON con video, segundo, versión, nombre, texto y tipo "nota" o "aprobado"; clave `comentarios`):
 `curl -sL "https://script.google.com/macros/s/AKfycbxy3y2s_HGwFCr2RdDcZnq3SPUQ2V1h5dhdoRyP3d3L686rPyvlN0GGX-1nIecDlDftEg/exec?entrega=gabriel"`
-(hosts script.google.com y script.googleusercontent.com habilitados en el entorno). "video" es la posición en la página: Video NN = posición NN − 30. También queda en la planilla "Feedback NXT" (hoja "Feedback"). Cuando Agus pregunte "¿qué dijo Gabriel?", leerlo y corregir con el segundo exacto.
+"video" es el `n` de la lista en vivo. También queda en la planilla "Feedback NXT" (hoja "Feedback"). Cuando Agus pregunte "¿qué dijo Gabriel?", leerlo y corregir con el segundo exacto.
 
 ## Correcciones de Gabriel del 2026-11-21 (AG1 y Lemme vs IM8) · valen para todos
 
