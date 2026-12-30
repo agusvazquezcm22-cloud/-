@@ -354,13 +354,12 @@ Gabriel ve sus videos y deja el feedback por segundo en su propio link de NXT: *
 2. **Repo privado `agusvazquezcm22-cloud/nxt-entregas`** (rama `main`), carpeta `gabriel_<tanda>/`: la copia web, y en `completos/` el entregado (50–95 MB, un commit por archivo).
    - GitHub no acepta archivos de más de 100 MB: el 79 pesaba 106 y se rehízo en dos pasadas a 9.600k con el mismo audio (SSIM 0,997). Mirar el peso ANTES de entregarlo, así es un solo archivo en todos lados.
    - Clonar con `git clone --depth 1`. Si el push da HTTP 413: `git fetch --unshallow origin main` y de nuevo. Si lo rechaza porque otra sesión subió algo (pasa con Amy): `git fetch origin main && git merge --no-edit FETCH_HEAD` y push. Nunca forzar.
-3. **Publica la sesión de su Mac, y el pedido se lo pega Agus** (desde la nube no se le puede escribir). Para que sea una sola línea:
-   - Dejar las instrucciones completas en `gabriel_<tanda>/PUBLICAR.md` del repo privado (tabla con archivo, `n`, título, versión y bytes; comando para bajar solo esos archivos; sha256; "sin borrar ni renumerar nada, solo la página de Gabriel"; qué va al Drive y qué no). Ejemplo: `gabriel_72-79/PUBLICAR.md`.
-   - Mirar con `get_session` cuál de las sesiones de la Mac está **conectada** (`connection_status`) y darle a Agus ESE nombre. El 2026-12-30 se le pasó una desconectada y perdió tiempo.
-   - La línea para pegar: «Publicá los videos nuevos de Gabriel en su web siguiendo gabriel_<tanda>/PUBLICAR.md del repo nxt-entregas».
-   - Ya probado y no sirve: escribirle a la Mac con `send_message` (rechazado), pedir el permiso desde una conversación larga (Agus toca Permitir y no se registra) y abrir otra sesión para que lo haga (el envío queda esperando que Agus lo apruebe ahí). No insistir: ir directo a la línea para pegar.
-   - En una corrección: mismo `n`, versión nueva. Si algo va al Drive, aclarar que son los de `completos/`.
-4. **Verificar desde la nube** que estén en `gabriel.json` y que cada mp4 cargue (`curl -sI`), y recién ahí decirle a Agus que ya puede avisarle a Gabriel.
+3. **Publicar: se le abre un chat a Agus y él solo toca Permitir.** Es la skill `nxt-publicar-web` (sirve para todos los clientes; copia en `nxt-entregas/_skill/nxt-publicar-web/`). Agus, 30/12: «nada de abrir la app quiero que lo haga spor aca» y «busco eso con todos los demas clientes que vayas abriendo en su chat».
+   - `pedido.py --cliente gabriel …` lee la lista en vivo, controla los archivos y arma `PUBLICAR.md`, `publicar.json` y el texto del chat. Un video nuevo va al final; una corrección conserva su `n`.
+   - `create_session` con ese texto («Publicar Gabriel … en su web») y avisarle a Agus que toque Permitir en los 2 o 3 carteles que salen; el último dice «Send message».
+   - No se le pide que abra la sesión de la Mac ni que pegue textos. Desde una conversación larga el permiso no se registra: por eso el chat es siempre nuevo.
+   - Lo que va al Drive (solo aprobados, y si Agus lo pide) se pasa en el mismo pedido con `--drive`: son los de `completos/`.
+4. **Verificar en vivo** con `verificar.py …/publicar.json` (están todos, cargan y pesan lo mismo que los entregados), y recién ahí decirle a Agus que ya puede avisarle a Gabriel.
 
 **Drive desde la nube**: `create_file` acepta hasta ~7 MB por archivo (`base64Content: "sha256:<hash>:<ruta>"`, `disableConversionToGoogleType: true`). Un completo no entra: `liviano.sh` hace una copia de menos de 7 MB para que haya algo en la carpeta el mismo día, y la Mac la reemplaza por el completo. La carpeta "Editados del 31 en adelante tanda 2" (id `1toMHRLqVumD2bVAaA_KiHuoto_8ojjfw`) es la del Drive de Agus.
 
