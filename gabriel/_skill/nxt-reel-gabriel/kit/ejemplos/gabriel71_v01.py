@@ -128,7 +128,7 @@ toma('20', 22.48, 24.00, xc('letrero', 'mixkit 21814: la mano da vuelta el carte
 toma('21', 24.00, 25.56, d3('lluvia', 'titulares y tuits reales tapan el aviso'), 'C')
 toma('21b', 25.56, 26.68, xc('redes', 'mixkit 45492: pulgar abajo y los tuits reales'), 'CD')
 usar('foto:el jefe de la otra cadena (Fox Business)')
-toma('22', 26.68, 27.44, Lienzo(im_(f'{A}/ceo/jefe.png'), (54, 0, 1215), (110, 60, 1100), dur_mov=0.8), 'CI')
+toma('22', 26.68, 27.44, Lienzo(im_(f'{A}/ceo/jefe.png'), (101, 0, 1118), (125, 20, 1070), dur_mov=0.8), 'CI')
 usar('captura:Fox Business "it\'s just nonsense"')
 toma('23', 27.44, 28.92, Hoja(im_(f'{A}/cap/fox_p.png'), (-70, 190, 1610), (-30, 250, 1490), [('caja', (461, 962, 729, 115), 0.36)], dur_mov=0.5), 'CI')
 # 8 · no se queda ahí: más visitas que nunca y +30 %
