@@ -1,8 +1,8 @@
-"""Video 69 («No pedir perdón», Protein World) · sonidos v01. Receta 3 de sonido_verde (solo el paquete de Naza): efectos bajos que
+"""Video 69 («No pedir perdón», Protein World) · sonidos v02. Receta 3 de sonido_verde (solo el paquete de Naza): efectos bajos que
 acompañan, nunca dos a menos de 0,9 s ni el mismo archivo dos veces seguidas (los aplica `montar`).
 La raya roja que tacha "Perdón" lleva siempre el mismo sonido (Fast Glitch 1); cuando vuelve SIN tachar, cae con un golpe.
 Los tiempos salen de cada escena 3D (cuándo pega el papel, cuándo se cierra el recuadro). Termina con su voz: nada después de "juzguen".
-Uso: python3 sonido69_v01.py <video_sin_sonido.mp4> <salida.mp4>"""
+Uso: python3 sonido69_v02.py <video_sin_sonido.mp4> <salida.mp4>"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '_kit'))
 from sonido_verde import *

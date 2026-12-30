@@ -1,4 +1,5 @@
-"""Video 69 · "No pedir perdón" (Protein World) · v01 (2026-12-29)
+"""Video 69 · "No pedir perdón" (Protein World) · v02 (2026-12-30): el mismo montaje que la v01 con el recorte de Gabriel más prolijo
+(hombros redondeados, y entre los dedos ya no asoman su silla ni el almohadón en 45,2-46,1 s).
 Guía de Gabriel (VIDEO 69, "NO PEDIR PERDÓN") + todas las reglas acumuladas hasta las correcciones de 62-68:
 - La imagen central es la palabra "Perdón" en una carta: la tacha la raya roja en la toma 2, vuelve tachada en la 11 y aparece SIN
   tachar en la 30. Es siempre la misma carta. Como la palabra está en la imagen, no se repite en el subtítulo ('~').
@@ -36,6 +37,26 @@ configurar(A, logo=None)
 RV.CARA_MIN = 90             # la gente chica del fondo (anden, multitud) no mueve los subtitulos
 import recorte_fino
 recorte_fino.activar(RV, CABEZA, CENTRO, tela=True)     # saca el almohadon a rayas que su app dejo pegado a los hombros y el verde de las manos movidas
+
+# 45,2-46,1 s: hace un gesto con los dedos y su app dejó adentro del hueco pedazos de la silla y del almohadón. Solo en esos cuadros (se
+# reconocen por su firma, no por el tiempo): por encima del hombro, lo que no es piel es fondo.
+_FIRMAS = np.load(f'{A}/firmas_dedos.npy').astype(np.int16) if os.path.exists(f'{A}/firmas_dedos.npy') else None
+_recorte = RV.recortar
+
+
+def _dedos(fr):
+    out, a = _recorte(fr)
+    if _FIRMAS is None or np.abs(_FIRMAS - fr[::96, ::90].astype(np.int16)).mean((1, 2, 3)).min() > 1.2: return out, a
+    y0, y1, x0 = 1120, 1500, 770; q = fr[y0:y1, x0:].astype(np.int16); r, g, b = q[..., 0], q[..., 1], q[..., 2]; E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+    piel = cv2.morphologyEx(((r - b > 26) & (r - g > 20) & (r > 88)).astype(np.uint8), cv2.MORPH_OPEN, E(5)); piel = cv2.morphologyEx(piel, cv2.MORPH_CLOSE, E(7))
+    x = np.arange(q.shape[1])[None, :] + x0; y = np.arange(q.shape[0])[:, None] + y0; hombro = 1336 + (x - 780) * .40           # línea del hombro, medida en los cuadros limpios de al lado
+    fuera = ((piel == 0) & (y < hombro)).astype(np.uint8); m = cv2.GaussianBlur(cv2.dilate(fuera, E(3)).astype(np.float32), (0, 0), 1.1)
+    a = a.copy(); z = slice(y0 - RV.Y0, y1 - RV.Y0); a[z, x0:] = a[z, x0:] * (1 - np.clip((m - .2) / .6, 0, 1)); return out, a
+
+
+RV.recortar = _dedos
+import hombros
+hombros.activar(RV, CABEZA)                             # el crudo corta los hombros en línea recta: caen redondos, como en el 70 y el 71
 
 
 def d3(nombre, que, ss=0.0, **k): usar(f'3d:{nombre} ({que})'); return Clip(f'{D3}/{nombre}.mp4', ss, **k)

@@ -4,12 +4,13 @@ Se actualiza cada vez que se termina una versión o una tanda de correcciones. L
 
 ## 2026-12-30 · Tanda 69–71 (v01): historias de marca con escenas 3D propias
 Agus (2026-12-29): "agarrá toda la data… agarrá todo lo que te dije… seguir por esta línea, ir a fondo con lo que quiere él y cada vez mejor… que todo vaya con todo". Gabriel subió los crudos del 69, 70 y 71 el 2026-12-29.
-- **69 «No pidió perdón» (Protein World)**, 57,55 s, 37 tomas (`kit/ejemplos/gabriel69_v01.py`):
+- **69 «No pidió perdón» (Protein World)**, 57,55 s, 37 tomas (`kit/ejemplos/gabriel69_v02.py`):
   - Portada: el cartel real intervenido por la gente, en el muro del metro de Londres, con la pregunta que se lee entera. A la foto le faltaba media letra por renglón y se completó con sus propias letras.
   - La carta "Perdón" es la imagen central: tachada en 0:01, vuelve con los micrófonos y se tacha en 0:13, y al final aparece sin tachar sobre el botón "Publicar".
   - "Llenó el metro de Londres" es un pasillo entero con el cartel; "70 mil" es un estadio; la firma es la petición real; el mensaje de la mujer y la respuesta de la marca son un chat que llega burbuja por burbuja (y hacen de subtítulo).
   - La marca aparece recién en "La marca se llama Protein World" con los tres frascos reales; el correo de ventas va con el frasco parado al lado y un "según la marca" chico.
   - Crudo: la app le dejó un almohadón a rayas pegado al hombro en ~40 momentos y manchas verdes en las manos. Se limpió con `recorte_fino.py`. Conviene avisarle que saque el almohadón de atrás.
+  - **v02**: mismo montaje, recorte más prolijo. Los hombros caen redondos (`hombros.py`) y se limpió lo que la app dejó entre los dedos en 45,2–46,1 s (`_dedos`). La v01 fue la que vio Agus primero; se entrega la v02.
   - Transcripción: dice "Mándaselo a **su** amigo" (la guía dice "ese"); el subtítulo sigue a la voz.
 - **70 «El pedido soñado» (Maxinutri)**, 55,00 s, 33 tomas (`kit/ejemplos/gabriel70_v01.py`):
   - Hilo: EL PEDIDO es un solo objeto (la misma pila de cajas en la bodega real que publicó Exame) contado en cinco momentos: se viene encima, un año entero de pilas en una, se parte en cinco y se llevan la chica, vuelve con moño de regalo, y los billetes se vuelven cajas.
@@ -17,8 +18,18 @@ Agus (2026-12-29): "agarrá toda la data… agarrá todo lo que te dije… segui
   - "Al dueño le llegó el pedido": su tablero de corcho con su foto real; la orden de compra se clava, se desenrolla y pasa el borde de abajo (la primera versión dejaba medio cuadro en blanco).
   - Antes de "Se llama Maxinutri" (34,78 s) no se ve ni la marca ni el logo (el polo del fundador va recortado); desde ahí, frascos, fábrica, sede y camiones reales.
   - El fundador: la única foto que hay (Exame), en dos encuadres distintos. Dos frases de la nota subrayadas ("a empresa havia quebrado", "o negócio era bom").
+  - La vidriera del localcito llena la mitad de arriba con los tres frascos (en la primera prueba quedaba media pantalla de vereda oscura).
   - Los 60 millones de dólares los dice el contador (con "345 millones de reales, 2025" chico) y el subtítulo calla la cifra.
   - Crudo: en 3 cuadros la mano salió transparente delante del pecho y se rellenó con la camiseta (`_prolijo` en el config).
+- **71 «No eres tú, es enero» (Equinox)**, 61,70 s, 52 tomas (`kit/ejemplos/gabriel71_v01.py`, `sonido71_v01.py`):
+  - La imagen central es EL AVISO real de la web de Equinox ("It's not you, it's January"), ampliado y con las letras limpias. Aparece recién cuando dice "aviso", en el celular de alguien que toca "Inscribirme"; vuelve en "se lo dijeron de frente" y entre los carteles iguales.
+  - Portada: un club suyo (video oficial sin logo) con un cartel luminoso "1 DE ENERO" colgado de la viga, atado a la cámara. Los primeros 11 s no adelantan qué hizo.
+  - La marca aparece recién en "se llaman ~": la recepción y las letras EQUINOX de la pared, en el lugar de la palabra clave.
+  - El "+30 %" lo dicen dos pilas de discos (10 contra 13) y "≈ 200 USD al mes, o más" una etiqueta que se da vuelta; el subtítulo calla las dos cifras. Los dos datos de la marca van con "según la empresa" chico.
+  - "Les cayeron encima": titulares y tuits reales (marca tapada) que caen por toda la pantalla. El jefe de la otra cadena va con su foto real y su frase recuadrada.
+  - Clips del banco (Mixkit, permitido por la guía): la billetera, el OPEN que se da vuelta a CLOSED, la reina que voltea al rey, etc. Ninguno repetido con el 69 ni el 70.
+  - La herramienta: el b-roll de Gabriel recortado sobre fondo limpio, porque el original tiene pinos y nieve y el video es de enero.
+  - Correcciones propias antes de entregar: ocho tomas dejaban hueco debajo del subtítulo y se agrandaron; la pasada de caras tomó por persona a Franklin en el billete (`Fija`).
 
 ## 2026-12-16 · Correcciones web 62–68 (71 notas): las siete aprobadas
 Gabriel aprobó 62 a 68 en la web el 2026-12-16. Versiones finales y qué cambió (el detalle, nota por nota, está en el docstring de cada config):

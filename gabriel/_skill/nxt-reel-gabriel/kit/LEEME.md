@@ -35,8 +35,9 @@
 - `hombros.py`: redondea el borde recto con el que el crudo corta los hombros (camiseta clara u oscura); se abre cuando pasa una mano.
 - `clave_ok.py`: conserva la pasada de caras ya hecha cuando un cambio del config no mueve tomas, encuadres ni subtítulos.
 - `material/`: `mixkit.py` y `bajar.py` (tomas de apoyo del banco que la guía permite), `hoja_banco.sh` (hojas para elegir mirando el
-  tramo exacto), `cita.js` (recorte de una frase de una nota con la marca tapada), `sr.py` (nitidez de fotos viejas, solo fotos).
-- `ejemplos/`: `gabriel69_v01.py`, `gabriel70_v01.py` y `gabriel71_v01.py` (historias de marca con escenas 3D + prensa + apoyo), `gabriel67_v03.py`, `gabriel66_v02.py`,
+  tramo exacto), `cita.js` (recorte de una frase de una nota con la marca tapada), `sr.py` (nitidez de fotos viejas, solo fotos). `material/clips71/`: cómo se armaron los clips del 71 (página real en un celular de croma,
+  cartel luminoso atado a la cámara, relleno de abajo sin costura, nota que sigue debajo del subtítulo).
+- `ejemplos/`: `gabriel69_v02.py`, `gabriel70_v01.py` y `gabriel71_v01.py` (historias de marca con escenas 3D + prensa + apoyo), `gabriel67_v03.py`, `gabriel66_v02.py`,
   `gabriel64_v04.py` (las versiones aprobadas de esa tanda) y sus `sonidoNN_vXX.py`.
 
 Necesita: ffmpeg, Python con numpy, opencv-python-headless, pillow y openai-whisper; Node con Playwright;

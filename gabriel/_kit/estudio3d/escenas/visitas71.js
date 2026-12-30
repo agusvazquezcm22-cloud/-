@@ -1,0 +1,22 @@
+// Una avalancha de cursores tapa la pagina del gimnasio (video 71, toma 26: 30,74-32,52)
+import { T, estudio, tela, papel, foto, X, Y, lim, ease, suave, lerp, prog, entra, azar, caja } from '/estudio.js';
+import { placa } from '/escenas/util71.js';
+const FL = [[0, 0], [0, -1.62], [.38, -1.27], [.62, -1.84], [.88, -1.73], [.64, -1.17], [1.13, -1.15]];     // flecha del mouse, punta en el origen
+const flecha = (cre, fondo, bi) => { const s = new T.Shape(); FL.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath(); const g = new T.ExtrudeGeometry(s, { depth: fondo, bevelEnabled: true, bevelThickness: bi, bevelSize: cre, bevelSegments: 2 }); return g; };
+export default async ({ N }) => {
+  const E = estudio({ N, desde: [-6, 11, 15], radio: 3, rapido: [[0, 1.95]] }), { s, c, D } = E, dur = 1.94, G = new T.Group(); s.add(G);
+  const w = 9.7, h = 6.05, ft = await foto('/x/v71/eqx/e7.jpg').catch(() => foto('/x/v71/web/hero.jpg')), im = ft.image, bw = 1940, bh = 1210, tx = tela(bw, bh, g => {
+    g.fillStyle = '#e9eaee'; g.fillRect(0, 0, bw, bh); [['#ff5f57', 62], ['#febc2e', 118], ['#28c840', 174]].forEach(([k, x]) => { g.fillStyle = k; g.beginPath(); g.arc(x, 62, 19, 0, 7); g.fill(); }); g.fillStyle = '#fff'; caja(g, 300, 26, 1340, 72, 36); g.fill(); g.fillStyle = '#c4c7cf'; caja(g, 360, 52, 520, 20, 10); g.fill();
+    const hh = bh - 124, k = Math.max(bw / im.width, hh / im.height), iw = im.width * k, ih = im.height * k; g.save(); g.beginPath(); g.rect(0, 124, bw, hh); g.clip(); g.drawImage(im, (bw - iw) / 2, 124 + (hh - ih) * .5, iw, ih); const d = g.createLinearGradient(0, 124, 0, bh); d.addColorStop(0, 'rgba(0,0,0,.42)'); d.addColorStop(.3, 'rgba(0,0,0,.05)'); d.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = d; g.fillRect(0, 124, bw, hh);
+    g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) g.fillRect(70, 176 + i * 22, 66, 7); for (let i = 0; i < 4; i++) { g.globalAlpha = .9; caja(g, 1120 + i * 190, 186, 130, 14, 7); g.fill(); } g.globalAlpha = 1; g.restore();
+  });
+  const V = placa(w, h, .34, .30, papel({ color: '#dcdee4' }), .05), ca = new T.Mesh(new T.PlaneGeometry(w - .06, h - .06), papel({ map: tx })); ca.position.z = .012; ca.receiveShadow = true; const W0 = new T.Group(); W0.add(V, ca); W0.position.y = Y(412); G.add(W0);
+  const n = 330, g1 = flecha(.0, .13, .03), g2 = flecha(.13, .09, .03), neg = new T.InstancedMesh(g1, new T.MeshLambertMaterial({ color: '#0d0d10' }), n), bla = new T.InstancedMesh(g2, new T.MeshLambertMaterial({ color: '#ffffff' }), n); for (const m of [neg, bla]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; W0.add(m); }
+  const R = azar(21), C = Array.from({ length: n }, (_, i) => { const u = i / n, a = R() * 6.283, t0 = .02 + 1.52 * Math.pow(u, .62), r = Math.sqrt(R()); let x = (R() * 2 - 1) * (w / 2 - .35), y = (R() * 2 - 1) * (h / 2 - .35) + .6; if (i < 26) { x *= .8; y *= .7; } const es = lerp(.62, 1.02, R()); return { x, y, z: .18 + u * 1.9 + R() * .2, a, d: 11 + R() * 6, t0, v: .26 + R() * .16, es, g: (R() - .5) * .34, k: R() }; }), M = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), p = new T.Vector3(), S = new T.Vector3(), cero = new T.Matrix4().makeScale(0, 0, 0);
+  const act = t => {
+    const z = suave(t / dur); let emp = 0;
+    C.forEach((o, i) => { const k = prog(t, o.t0, o.t0 + o.v); if (k <= 0) { neg.setMatrixAt(i, cero); bla.setMatrixAt(i, cero); return; } const b = 1 - (1 - k) ** 2.6, cl = k >= 1 ? 1 - .16 * Math.max(0, 1 - Math.abs(t - o.t0 - o.v - .05) / .05) : 1; p.set(o.x + Math.cos(o.a) * o.d * (1 - b), o.y + Math.sin(o.a) * o.d * (1 - b), o.z + 3.2 * (1 - b)); e.set(.10 * (o.k - .5), .16 * (o.k - .5), o.g + (1 - b) * (o.k - .5) * 1.6); q.setFromEuler(e); S.setScalar(o.es * cl); M.compose(p, q, S); neg.setMatrixAt(i, M); p.z -= .035; M.compose(p, q, S); bla.setMatrixAt(i, M); emp += Math.max(0, 1 - Math.abs(t - o.t0 - o.v) / .05); });
+    neg.instanceMatrix.needsUpdate = bla.instanceMatrix.needsUpdate = true; W0.position.z = -.02 * Math.min(8, emp); G.rotation.set(-.06, lerp(.20, -.10, z), lerp(-.02, .012, z)); c.position.set(lerp(.6, -.4, z), lerp(.6, .1, z), D / lerp(.99, 1.05, z)); c.lookAt(0, 0, 0);
+  };
+  return { dur, cuadro: k => E.cuadro(k, act, g => { g.font = '600 40px "Inter Display"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = 'rgba(250,250,248,.97)'; g.fillStyle = '#33353c'; g.strokeText('según la empresa', 540, 1150); g.fillText('según la empresa', 540, 1150); }) };
+};
