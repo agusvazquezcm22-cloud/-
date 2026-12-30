@@ -1,10 +1,10 @@
 """Junta SOLO los archivos que un config usa de verdad, para poder corregir el video en otro contenedor.
-Uso: python3 guardar_material.py <config.py> <carpeta_destino> [--listar]
+Uso: python3 guardar_material.py <config.py> <carpeta_destino> [--listar] [--todo]
 - Mira que archivos abre el config al cargarse y cuales quedan nombrados en sus tomas (clips, 3D, capturas, transcripcion).
-- Los clips del banco que se rehacen con rearmar.py no se copian: quedan anotados en reproducibles.txt.
+- Los clips del banco que se rehacen con rearmar.py no se copian: quedan anotados en reproducibles.txt (con --todo van tambien, y no hace falta volver a bajar nada).
 - Los videos se guardan en CRF 19 si pesan mas de 9 Mbps; lo demas va igual. Respeta las rutas relativas a la carpeta de trabajo."""
 import sys, os, json, subprocess, importlib.util, types, functools, shutil, glob, concurrent.futures as cf
-SP = os.environ.get('GAB_SP', '/tmp/claude-0/s/362676770452/scratchpad'); cfgp, dst = os.path.abspath(sys.argv[1]), sys.argv[2]
+SP = os.environ.get('GAB_SP', '/tmp/claude-0/s/362676770452/scratchpad'); ARGS = list(sys.argv); cfgp, dst = os.path.abspath(ARGS[1]), ARGS[2]
 vistos = set()
 def anota(p):
     if isinstance(p, bytes): p = p.decode('utf-8', 'ignore')
@@ -40,9 +40,9 @@ if C and os.path.exists(C + '/material.json'):
         for e in [t.get('elegido')] + t.get('alternativas', []):
             if e and e.get('banco') and e.get('corte') and e.get('archivo'): rep.add(os.path.realpath(f"{C}/{e['archivo']}"))
     vistos |= {os.path.realpath(p) for p in (C + '/material.json', C + '/tiempos.json') if os.path.exists(p)}
-fuera = ('/crudos/', '/stock/', '/m8/py/', '__pycache__', '/m8/banco/'); van = sorted(p for p in vistos if p not in rep and not any(x in p for x in fuera)); usados_rep = sorted(p for p in vistos if p in rep)
+fuera = ('/crudos/', '/stock/', '/m8/py/', '__pycache__', '/m8/banco/'); TODO = '--todo' in ARGS; van = sorted(p for p in vistos if (TODO or p not in rep) and not any(x in p for x in fuera)); usados_rep = [] if TODO else sorted(p for p in vistos if p in rep)
 print(os.path.basename(cfgp), 'usa', len(vistos), 'archivos ·', len(van), 'se guardan', sum(map(os.path.getsize, van)) // 10**6, 'MB ·', len(usados_rep), 'se rehacen del banco')
-if '--listar' in sys.argv or dst == '-': print('\n'.join(os.path.relpath(p, SP) + f'  {os.path.getsize(p)//1000}k' for p in van)); sys.exit()
+if '--listar' in ARGS or dst == '-': print('\n'.join(os.path.relpath(p, SP) + f'  {os.path.getsize(p)//1000}k' for p in van)); sys.exit()
 def uno(p):
     o = f'{dst}/{os.path.relpath(p, SP)}'; os.makedirs(os.path.dirname(o), exist_ok=True)
     if os.path.exists(o) and os.path.getsize(o) > 0: return os.path.getsize(o)
