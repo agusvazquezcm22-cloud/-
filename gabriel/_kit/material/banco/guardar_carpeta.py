@@ -7,7 +7,7 @@ for r in rutas:
     b = f'{SP}/{r}'
     if os.path.isfile(b): van.append(b); continue
     for d, _, fs in os.walk(b):
-        if '/trabajo/hojas' in d or '__pycache__' in d: continue
+        if '/trabajo/hojas' in d or d.endswith('/trabajo/th') or '__pycache__' in d: continue        # th = miniaturas de candidatos
         for f in fs:
             p = f'{d}/{f}'
             if '/trabajo/' in p and f.endswith(('.jpg', '.png')) and os.path.getsize(p) > 300_000 and '/app/' not in p: continue
