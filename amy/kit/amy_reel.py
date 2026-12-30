@@ -97,11 +97,12 @@ class Reel:
         instante ref (0 pegado al vidrio, 1 pegado a la pared); mov = intervalos con desenfoque de movimiento (nm = muestras: más si va rápido y lleva texto)."""
         self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z, nm=nm))
 
-    def recorte(self, j, t0, t1, cabeza=None, sombra=0.24, rescate=True):
+    def recorte(self, j, t0, t1, cabeza=None, sombra=0.24, rescate=True, objeto=None):
         """Entre t0 y t1 (salida) lo que va `atras` en la toma j usa el recorte de cine (amy_mate; hay que correr --mates una vez). cabeza = (cx, cy, alto)
-        de la cara en px del crudo si el clip no tiene pista de cara. sombra = cuánta sombra deja ella sobre lo de atrás. rescate: ver amy_mate.afinar."""
+        de la cara en px del crudo si el clip no tiene pista de cara. sombra = cuánta sombra deja ella sobre lo de atrás. rescate: ver amy_mate.afinar.
+        objeto = polígono (px de 1080x1920 sobre el fondo) de un poste o barra oscura que asoma pegado a su pelo: ver amy_mate.contra_objeto."""
         tm = self.T[j]; ts = [tm.reloj(f / FPS) for f in range(tm.rango[0], tm.rango[1] + 1)]; tm.fase = (np.floor(max(min(ts) - 0.04, 0.0) * 60) + 0.5) / 60
-        self.MATE[j] = dict(f0=max(fr(t0), tm.f0), f1=min(fr(t1) + 1, tm.f1), cab=cabeza, sombra=sombra, rescate=rescate)
+        self.MATE[j] = dict(f0=max(fr(t0), tm.f0), f1=min(fr(t1) + 1, tm.f1), cab=cabeza, sombra=sombra, rescate=rescate, objeto=objeto)
 
     def _npz(self, j): return f"{self.dir_mate}/{self.T[j].nombre}.npz"
 
@@ -119,7 +120,7 @@ class Reel:
         q, tm = self.MATE[j], self.T[j]; fo = f"{self.dir_mate}/fondo_{tm.clip}.png"
         if not os.path.exists(fo): MT.fondo(tm.src, red, fo, hilos=hilos, ref=tm.reloj((q["f0"] + q["f1"]) / 2 / FPS))
         cab = (lambda ts: q["cab"]) if q["cab"] else (lambda ts: (lambda c: None if c is None else ((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, c[3] - c[1]))(self.caras.caja(tm.clip, ts)))
-        MT.recortes(tm.src, red, fo, [tm.reloj(f / FPS) for f in range(q["f0"], q["f1"])], tm.fase, self._npz(j), q["f0"], cab, hilos, q["rescate"])
+        MT.recortes(tm.src, red, fo, [tm.reloj(f / FPS) for f in range(q["f0"], q["f1"])], tm.fase, self._npz(j), q["f0"], cab, hilos, q["rescate"], q["objeto"])
 
     FILM = {1: ((-6, 0.6), (-4, 2.4), (-2, 4.5), (0, 7), (1, 10), (2, 11.4), (4, 13), (6, 15), (8, 16.4), (10, 18)), 2: ((-5, 4.6), (-3, 6.4), (-1, 8), (0, 9.5), (1, 11.4), (3, 12.4), (5, 13.6), (7, 15.4)),
             3: ((-5, 1.6), (-3, 2.8), (-1, 4), (1, 5.2), (3, 6.6), (5, 7.8), (7, 9.4)), 4: ((-6, 6.4), (-4, 8.2), (-2, 9.6), (0, 11.5), (1, 14.2), (2, 15), (4, 16.4), (6, 17.4), (8, 19.4))}

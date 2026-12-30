@@ -154,9 +154,10 @@ r02 = V.reloj("E5"); tCon = T("contigo", "E5"); habla("IMG_5002", c5, c6, r02, "
 # ================================================================ E6 · nada de PDF: te voy a conocer
 r02b = V.reloj("E6"); tUn, tPdf, tEnti, tCono, tPreg, tQue = T("una", "E6"), T("pdf", "E6"), T("entiendes", "E6"), T("conocer", "E6"), T("preguntas", "E6"), T("quiero", "E6"); tAban, tCrear, tPlan, tCien, tAda, tMan = T("abandonar", "E6"), T("crear", "E6"), T("plan", "E6"), T("100", "E6"), T("adaptado", "E6"), T("mantener", "E6")
 tB1, tB2 = tQue - 0.04, V.pieza("E6", 2)["t0"] + 0.015; tP0, tP1 = tUn - 0.14, T("te", "E6", 2) - 0.04; tPl = T("vamos", "E6") - 0.06
-jP = habla("IMG_5002", c6, tB1, r02b, "E6a", (c6, 1.18, 770), (tP1 - 0.02, 1.26, 770, "lineal"), (tCono + 0.55, 1.62, 730), (tB1, 1.92, 700, "lineal")); R.recorte(jP, c6, tP1 + 0.5)
+POSTE = [(334, 960), (336, 900), (342, 702), (446, 702), (456, 960)]      # el poste de la máquina: asoma pegado al pelo cuando ella se inclina
+jP = habla("IMG_5002", c6, tB1, r02b, "E6a", (c6, 1.18, 770), (tP1 - 0.02, 1.26, 770, "lineal"), (tCono + 0.55, 1.62, 730), (tB1, 1.92, 700, "lineal")); R.recorte(jP, c6, tP1 + 0.5, objeto=[8, *POSTE])
 P61 = R.broll.ojos("IMG_4061", 15); r61 = C.reloj_fijo(tB1, 14.50, 1.0); suya("IMG_4061", tB1, tB2, r61, 1, "carros", (tB1, 1.50, lambda t: P61(r61(t)), (540, 600)), (tB2, 1.96, lambda t: P61(r61(t)), (540, 640)))
-jQ = habla("IMG_5002", tB2, c7, r02b, "E6d", (tB2, 2.10, 690), (tPl - 0.45, 1.84, 700, "lineal"), (tPl + 0.40, 1.18, 770), (c7, 1.26, 770, "lineal")); R.recorte(jQ, tPl - 0.1, c7)
+jQ = habla("IMG_5002", tB2, c7, r02b, "E6d", (tB2, 2.10, 690), (tPl - 0.45, 1.84, 700, "lineal"), (tPl + 0.40, 1.18, 770), (c7, 1.26, 770, "lineal")); R.recorte(jQ, tPl - 0.1, c7, rescate=False, objeto=POSTE)
 
 
 def g_pdf(c, t):                                                            # el PDF de siempre, gigante detrás de ella: renglones que no se entienden
@@ -176,10 +177,10 @@ SI = [("comida", tPlan - 0.12), ("fuerza", tCien + 0.06), ("cabeza", tAda - 0.04
 
 
 def g_plan(c, t):                                                           # el otro lado del PDF: la misma hoja, pero con su plan, corto y escrito a mano
-    e = res(t - tPl, 1.8, 0.80); w, h = 780, 920
-    with E.puesta(c, 540, 512 - 900 * (1 - e), 1.0, -1.0 + 5 * (1 - e)):
+    e = res(t - tPl, 1.8, 0.80); w, h = 780, 830      # termina arriba de la barra: ahí abajo asoma metal entre el pelo y la mano
+    with E.puesta(c, 540, 467 - 900 * (1 - e), 1.0, -1.0 + 5 * (1 - e)):
         O.hoja(c, w, h, 1.0, 0.42); x0 = -w / 2 + 62; E.texto(c, "tu plan", x0, -h / 2 + 166, 86, "bold", E.SALVIA_OSC); c.drawRRect(sk.RRect.MakeRectXY(sk.Rect.MakeXYWH(x0, -h / 2 + 189, 112, 11), 5.5, 5.5), E.pintura(E.SALVIA))
-        for i in range(5): c.drawLine(x0, -h / 2 + 338 + 118 * i, w / 2 - 62, -h / 2 + 338 + 118 * i, E.pintura(E.LINEA, 1, 3))
+        for i in range(4): c.drawLine(x0, -h / 2 + 338 + 118 * i, w / 2 - 62, -h / 2 + 338 + 118 * i, E.pintura(E.LINEA, 1, 3))
         for i, (s, t0) in enumerate(SI):
             y = -h / 2 + 308 + 118 * i; k = lim((t - t0) / 0.34); v = frena((t - t0 - 0.30) / 0.20, 2)
             if k > 0:

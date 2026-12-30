@@ -167,7 +167,25 @@ def afinar(I, m, B, CF, cab=None, rescate=True):
     o = np.zeros_like(m); o[y0:y1, x0:x1] = np.clip((r - 0.04) / 0.94, 0, 1); return o
 
 
-def recortes(src, ruta_red, fondo_png, ts, t0, salida, f0, cabeza=None, hilos=4, rescate=True):
+def contra_objeto(I, r, B, zona):
+    """Un poste o una barra oscura justo detrás del pelo: la red lo toma por pelo y queda un pedazo de máquina pegado. Dentro de `zona` (polígono en px de 1080x1920
+    sobre el fondo; que empiece unos 40 px a la izquierda del objeto, así el borde del pelo se busca igual contra la pared y no queda un escalón) no decide la red: por cada renglón se busca dónde empieza ella, que es donde la imagen deja de ser el fondo vacío.
+    Vale para un objeto que asoma por la izquierda de ella; con uno a la derecha, zona empieza con "der". Un número adelante = cuántos px puede entrar como mucho (26)."""
+    zona = list(zona); der = isinstance(zona[0], str); zona = zona[1:] if der else zona; tope = zona.pop(0) if isinstance(zona[0], int) else 26; pol = np.int32(zona); x0, y0 = pol.min(0); x1, y1 = pol.max(0) + 1; m = 24
+    if der: q = contra_objeto(I[:, ::-1], r[:, ::-1], B[:, ::-1], [tope] + [(W - 1 - a, b) for a, b in pol]); return q[:, ::-1]
+    y0, y1, xa, xb = max(y0, 0), min(y1, H), max(x0 - m, 0), min(x1 + 60, W); u0, u1 = max(y0 - 4, 0), min(y1 + 4, H); im, fo = (cv2.GaussianBlur(z[u0:u1, xa:xb], (0, 0), 0.8) for z in (I, B)); d = np.min([np.abs(im - np.roll(fo, k, (0, 1))).max(-1) for k in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))], axis=0)[y0 - u0:y1 - u0]
+    z = np.zeros((y1 - y0, xb - xa), np.uint8); cv2.fillPoly(z, [pol - np.int32([xa, y0])], 1); h, w = z.shape; e = (d > 20).astype(np.float32); sig = cv2.filter2D(e, -1, np.ones((3, 16), np.float32) / 48, anchor=(0, 1), borderType=cv2.BORDER_REPLICATE)      # sig = cuánto de los 16 px que siguen es ella: un tornillo del poste no alcanza
+    ok = (sig > 0.72) & (e > 0) & (z > 0); hay = ok.any(1); o = r.copy()
+    v0 = cv2.morphologyEx(r[y0:y1, xa:xb], cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0.5; va = np.where(v0.any(1), v0.argmax(1), w); b = ok.argmax(1).astype(np.float32); bien = hay & (b - va < tope) & (va < w); b = np.where(bien, b, va.astype(np.float32)); hay = va < w      # más adentro que eso no es el objeto: es pelo del mismo color, y en ese renglón manda la red (sin sus puntas sueltas)
+    if hay.sum() < 8: return r
+    yy = np.arange(h); b = np.interp(yy, yy[hay], b[hay]); b = np.median(np.stack([np.roll(np.pad(b, 13, "edge"), k)[13:-13] for k in range(-13, 14)]), axis=0); g = np.hanning(21)[1:-1]; b = np.convolve(np.pad(b, 9, "edge"), g / g.sum(), "valid")
+    xx = np.arange(w)[None]; ram = np.clip((xx - b[:, None] + 1.0) / 3.0, 0, 1).astype(np.float32); v = r[y0:y1, xa:xb]
+    xl = np.where(z.any(1), z.argmax(1), 0); tapa = np.array([v[i, max(q - 9, 0):max(q - 2, 1)].mean() > 0.4 or b[i] <= q + 2 for i, q in enumerate(xl)]); tapa = cv2.medianBlur(tapa.astype(np.uint8).reshape(-1, 1), 5)[:, 0] > 0      # renglones donde ella ya tapa el objeto entero: ahí la máscara no se toca
+    iz = (z > 0) & (xx < b[:, None] + 3); n = np.where(iz, np.minimum(np.maximum(v, ram), ram), v); n = np.where((xx >= b[:, None] + 1) & (xx < b[:, None] + 46), np.maximum(n, ram), n)
+    k = np.where((xx < b[:, None] + 46) & ~tapa[:, None] & ((z > 0) | (xx >= b[:, None])), np.clip(np.minimum(yy + 1, h - yy) / 9, 0, 1)[:, None], 0); o[y0:y1, xa:xb] = v + (n - v) * k; return o
+
+
+def recortes(src, ruta_red, fondo_png, ts, t0, salida, f0, cabeza=None, hilos=4, rescate=True, objeto=None):
     """ts = segundos del crudo de cada cuadro de salida (desde f0); t0 = desde dónde abre el crudo el montaje (así los dos leen los mismos cuadros).
     cabeza(ts) -> (cx, cy, alto) de la cara en px del crudo, o None."""
     red = Red(ruta_red, hilos); B0 = cv2.imread(fondo_png).astype(np.float32); CF = cv2.imread(fondo_png.replace(".png", "_conf.png"), 0).astype(np.float32) / 255; G0 = gris(B0); L = C.Lector(src, t0, max(ts) + 0.1, (0, 0, C.RW, C.RH), 0.5, 60, None); AL, DR, GA = [], [], []; dv = (0.0, 0.0)
@@ -177,7 +195,7 @@ def recortes(src, ruta_red, fondo_png, ts, t0, salida, f0, cabeza=None, hilos=4,
         im = L.get(t).astype(np.float32); m = red(im.astype(np.uint8)); lib = (cv2.dilate((m > 0.03).astype(np.uint8), np.ones((31, 31), np.uint8)) == 0) & (CF > 0.6)
         if i % 2 == 0: dv = deriva(gris(im), G0, lib, dv)
         B = corre(B0, *dv); ga = ganancia(im, B, lib); cab = cabeza(t) if cabeza else None
-        AL.append(np.uint8(np.round(afinar(im, m, B * ga, CF, None if cab is None else tuple(v / 2 for v in cab), rescate) * 255))); DR.append(dv); GA.append(ga)
+        al = afinar(im, m, B * ga, CF, None if cab is None else tuple(v / 2 for v in cab), rescate); al = contra_objeto(im, al, B * ga, objeto) if objeto else al; AL.append(np.uint8(np.round(al * 255))); DR.append(dv); GA.append(ga)
         if i % 30 == 0: print(f"{os.path.basename(salida)} {i}/{len(ts)}", flush=True)
     L.cerrar(); AL = np.stack(AL)
     if len(AL) > 2:                                                                                                             # un pelo de suavizado en el tiempo, solo donde casi no se mueve
