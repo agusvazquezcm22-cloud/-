@@ -91,7 +91,7 @@ tCu, tCn, tEs, tEs2, tSin, tCom, tEnt, tDos = T("cuatro", "E4"), T("conseguimos"
 tA2, tA3, tA4 = tSin - 0.04, tCom - 0.05, T("y", "E4", -1) - 0.03
 jM = habla("IMG_5001", c4, qa, r01, "E4a", (c4, 1.95, 700), (tMa - 0.42, 1.90, 700, "lineal"), (tMa + 0.46, 1.0, 708), (tIg - 0.28, 1.05, 712, "lineal"), (tIg + 0.50, 1.52, 700), (qa, 1.56, 700, "lineal"), mezcla=0.96, mano=1.0)
 jN = habla("IMG_5001", qa, tA2, r01b, "E4b", (qa, 1.24, 730), (tCn + 0.10, 1.0, 705), (tA2, 1.06, 712, "lineal"), mano=1.0)
-suya("IMG_4061", tA2, tA4, 5.42, 1.0, "comida y ella", (tA2, 1.0, (1080, 1920)), (tA4, 1.14, (1080, 1780)))
+suya("IMG_4061", tA2, tA4, 5.92, 1.0, "comida y ella", (tA2, 1.0, (1080, 1920)), (tA4, 1.14, (1080, 1780)))
 jO = habla("IMG_5001", tA4, c5, r01b, "E4c", (tA4, 1.0, 708), (c5, 1.22, 700, "lineal"), mano=1.0)
 R.recorte(jM, c4, qa); R.recorte(jN, qa, tA2); R.recorte(jO, tA4, c5)
 
@@ -188,7 +188,7 @@ def g_plan(c, t):                                                           # el
             if v > 0: z = sk.Path(); z.moveTo(x0 + 4, y - 32); z.lineTo(x0 + 26, y - 8); z.lineTo(x0 + 70, y - 66); E.trazo_parcial(c, z, v, E.pintura(E.SALVIA_OSC, 1, 13))
         k = res(t - tSel, 2.2, 0.62)
         if t > tSel:
-            with E.puesta(c, 262, -h / 2 + 352, (1.5 - 0.5 * min(k, 1.15)) * 0.90, -11): a = lim((t - tSel) / 0.10); c.drawCircle(0, 0, 122, E.pintura(E.SALVIA_OSC, a)); c.drawCircle(0, 0, 104, E.pintura(E.BLANCO, 0.75 * a, 4)); E.texto(c, "100 %", 0, 8, 70, "bold", E.BLANCO, a, "centro"); E.texto(c, "tuyo", 0, 58, 46, "semibold", E.BLANCO, a, "centro")
+            with E.puesta(c, 262, -h / 2 + 352, (1.5 - 0.5 * min(k, 1.15)) * 0.90, -11): a = lim((t - tSel) / 0.10); c.drawCircle(0, 0, 122, E.pintura(E.SALVIA_OSC, a)); c.drawCircle(0, 0, 104, E.pintura(E.BLANCO, 0.75 * a, 4)); E.texto(c, "100 %", 0, 8, 57, "bold", E.BLANCO, a, "centro"); E.texto(c, "tuyo", 0, 54, 44, "semibold", E.BLANCO, a, "centro")
 
 
 R.graf(tPl, c7, g_plan, atras=True, par=0.5, ref=tPl + 0.5, mov=[(tPl, tPl + 0.4)], nm=11); R.ev(tPl + 0.10, "papel", dur=0.5); [R.ev(q[1] + 0.02, "rotulador", dur=0.34) for q in SI]; R.ev(tSel + 0.02, "pop")
