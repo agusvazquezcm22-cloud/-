@@ -1,0 +1,12 @@
+<body style="margin:0"><style>
+@font-face{font-family:"Playfair";font-weight:800;src:url(/node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2)}
+@font-face{font-family:"Rotulador";src:url(/node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:"Mano";font-weight:700;src:url(/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:"Roboto";font-weight:400;src:url(/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2)}
+@font-face{font-family:"Roboto";font-weight:500;src:url(/node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2)}
+@font-face{font-family:"Roboto";font-weight:700;src:url(/node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2)}
+@font-face{font-family:"Oswald";font-weight:700;src:url(/node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","topojson":"/node_modules/topojson-client/dist/topojson-client.min.js"}}</script><script type="module">
+const q = new URLSearchParams(location.search); for (const f of ['800 100px "Inter Display"', '600 100px "Inter Display"', '800 90px Playfair', '90px Rotulador', '700 90px Mano', '400 40px Roboto', '500 40px Roboto', '700 40px Roboto', '700 90px Oswald']) await document.fonts.load(f); await document.fonts.ready;
+const m = await import('/escenas/' + q.get('e') + '.js'); const e = await m.default({ N: +q.get('n') || 6, op: q.get('op') || '' }); window.dur = e.dur; window.cuadro = k => e.cuadro(k); window.listo = 1;
+</script></body>
