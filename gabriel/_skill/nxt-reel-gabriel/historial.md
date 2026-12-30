@@ -2,6 +2,17 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-16 · Correcciones web 62–68 (71 notas): las siete aprobadas
+Gabriel aprobó 62 a 68 en la web el 2026-12-16. Versiones finales y qué cambió (el detalle, nota por nota, está en el docstring de cada config):
+- **62 v03**: silueta por idea, novena | posada en pantalla partida con las banderas, un buñuelo real, el b-roll nuevo de la herramienta entero en el cierre, `DUR` = voz + 0,12 s para que "envío" se oiga completa.
+- **63 v02**: pantalla dividida combinada con pantalla verde completa, tres puertas que se cierran con influencers, bandeja de DMs de Instagram, otro video de la fundadora. Tarjeta "Compártelo" en `cy=1170` (entre el subtítulo y su cabeza).
+- **64 v04**: dos rondas. La v03 seguía sin mostrar a Noah y Gabriel volvió por WhatsApp: "no muestra al fundador en ninguna de las partes que puse". Agus pasó una captura de Google Imágenes y se usaron cuatro fotos suyas distintas. Regla que dejó Agus: **mientras se cuenta la historia NO se ve el producto; cuando ya se habla de la marca, SÍ** (la foto de "la cocina de su mamá" va recortada sin el frasco; la foto con el frasco va recién en "lo que viene en este frasco").
+- **65 v02**: fuera todos los gráficos de texto y números; todo video real; ningún corte de la propia fuente al borde de una toma (`cortes.py`).
+- **66 v02**: Disney de verdad (On Ice, princesas), niños tomando las vitaminas en tres materiales distintos, carta firmada "Darren + Adam" por la foto que no existe.
+- **67 v03**: agüeros reales, Strava con su logo, gimnasio lleno y después vacío, "Salud" tachado (sin "NADA"), tres recuadros con un video por marca.
+- **68 v02**: "0 % pureza" como resultado de laboratorio, el ataque, el análisis, la ficha de Amazon, los dos b-rolls de Rayos X a pantalla completa.
+- **Lección:** si no aparece material de la persona que se nombra, se le pide una foto a Agus ANTES de entregar; nunca se entrega con tomas genéricas esperando que pase.
+
 ## 2026-12-15 · 62 v02 y 67 v02: el b-roll de la herramienta de ofertas
 - **Qué subió Gabriel.** El 2026-12-14 a las 20:38 subió a la carpeta "B-roll herramienta de ofertas" (de Drive, junto a "Video 62"… "Video 68") dos clips de 3 s, 576×1024:
   1. `1PnlyK0Adn3tsFlrujzxe1F6ombn044-v`: una tienda en el celular se escanea y se convierte en 5 ofertas de Navidad en estantes (pack, regalo, combo, suscripción, caja).

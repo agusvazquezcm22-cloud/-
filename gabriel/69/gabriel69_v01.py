@@ -13,6 +13,8 @@ Guía de Gabriel (VIDEO 69, "NO PEDIR PERDÓN") + todas las reglas acumuladas ha
 - "20 mil clientes nuevos" lleva "según la marca" en chico (regla 17). El director de marketing es una silueta (regla 18).
 - Los videos de apoyo (batido, metro, firmas, periodistas, celular, billetes, gente) son de un banco libre (Mixkit), como permite la
   guía ("Pexels u otro banco, que se vean reales"). Ninguno se repite.
+- Portada: la foto del cartel venia con la primera letra de cada renglon cortada; se completo con las mismas letras del cartel.
+- Mientras se lee el correo de ventas, el frasco real esta parado al lado de Gabriel (ya es la marca).
 - Silueta: cambia de lugar con cada idea ('CI' / 'C' / 'CD'). Termina con su voz (DUR = crudo), sin cola.
 Tiempos de la transcripción del crudo (57,55 s). Las escenas 3D se hacen con _kit/estudio3d (three.js, cuadro a cuadro).
 """
@@ -32,6 +34,8 @@ CENTRO = 532                 # columna del centro de la cabeza (medido)
 AUDIO_FILTRO = 'highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11'
 configurar(A, logo=None)
 RV.CARA_MIN = 90             # la gente chica del fondo (anden, multitud) no mueve los subtitulos
+import recorte_fino
+recorte_fino.activar(RV, CABEZA, CENTRO, tela=True)     # saca el almohadon a rayas que su app dejo pegado a los hombros y el verde de las manos movidas
 
 
 def d3(nombre, que, ss=0.0, **k): usar(f'3d:{nombre} ({que})'); return Clip(f'{D3}/{nombre}.mp4', ss, **k)

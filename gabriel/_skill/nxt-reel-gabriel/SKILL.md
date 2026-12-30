@@ -147,6 +147,34 @@ Agus, 2026-12-09, con un reel de referencia: "más impactos y cortes más rápid
 - **Su b-roll de la herramienta NXT** (ofertas por temporada, Rayos X): llega como adjunto de la nota (Drive, 576×1024, 3 s). Va a pantalla completa en el segundo que dice (agrandado con lanczos, estirado con `vel` si hace falta), él a un costado sin tapar la interfaz, y la foto del cierre sale del mismo b-roll ("cambiemos la foto para que esté alineada con el b-roll nuevo de la herramienta").
 - **Niños**: cuando él los pide (66), van escenas de anuncios reales publicados.
 
+## Historia con producto / sin producto (Agus, 2026-12-16) · vale para todos
+
+"Cuando estamos hablando de la historia, que no se vea el producto; si la imagen sale cuando ya se habla de él como parte de la marca, que se vea el producto." Antes de la revelación: fotos recortadas, logo y nombre tapados. Desde la revelación: el producto real en pantalla, y vuelve en el tramo de los resultados (en el 69, el frasco real parado al lado de Gabriel mientras se lee el correo de ventas).
+- Si de la persona que se nombra no aparece material, se le pide una foto a Agus **antes** de entregar.
+
+## Escenas 3D propias + material real (tanda 69–71, 2026-12-29)
+
+Agus: "seguir por esta línea, ir a fondo con lo que quiere él y cada vez mejor… que todo vaya con todo". Las guías 69, 70 y 71 piden lo mismo: **una imagen central que vuelve** (la carta "Perdón" / la pila de cajas "EL PEDIDO" / el cartel "It's not you, it's January"), **los primeros 15 s más trabajados que el resto**, **la marca escondida** hasta el segundo en que la nombra, y pruebas REALES (el cartel, la petición, los tuits, la nota, el correo).
+
+**Qué va en 3D y qué no.** El 3D es para la imagen central, los pocos objetos literales que se mueven y para agrandar una foto real chica. Todo lo demás, video real. Nunca más de ~4 s seguidos de gráfico.
+- **Foto real chica o borrosa → textura de un lugar real.** El cartel de 900 px pegado en un muro, un pasillo o una valla 3D del metro se ve enorme, nítido y en contexto (69: la portada, el pasillo entero lleno del mismo cartel en "llenó el metro de Londres", el metro de Nueva York).
+- **Foto cortada**: se completa con los propios píxeles de la foto (`69/material/completar_cartel.py`: a la portada le faltaba media letra por renglón; se copiaron la A, la B y la R del mismo cartel). No se inventa contenido.
+- **El objeto dice la palabra → el subtítulo la calla** (`~`): "Perdón" se lee en la carta, los mensajes se leen en las burbujas del chat.
+- **Pruebas de prensa o tuits**: recorte de papel roto pegado en la pared (`cita.js` captura la frase y tapa marca, nombre, usuario y foto), con el recuadro rojo medido en píxeles de la captura.
+- **Producto real en 3D**: la foto oficial proyectada sobre su propio volumen de revolución (contorno medido), no un frasco inventado.
+- **"Una sola persona" / "nadie"**: la multitud real se apaga y queda una persona encendida con el recuadro rojo.
+- La imagen central se ve distinta en cada vuelta (tachada → tachada otra vez → sin tachar): es la misma cosa, nunca la misma toma.
+
+**Herramientas** (`kit/estudio3d/`, `kit/material/`):
+- `cd kit/estudio3d && npm i` (three, gsap, fuentes) y poner las escenas en `escenas/`. Vista previa: `node r3d.js <escena> --op x --n 1 --prev 0,0.5,1 --ancho 400 --out hoja.jpg` (20–40 s). Final: `node r3d.js <escena> --op x --n 4 --out clip.mp4` (30 fps; 2–3 s por cuadro con la máquina cargada: en segundo plano). 1 unidad = 100 px en z = 0; `X(px)`, `Y(px)` pasan de píxeles a la escena. Las escenas del 69, 70 y 71 son las plantillas.
+- `mixkit.py <hoja.jpg> tema…` y `bajar.py id…`: banco libre, **solo si la guía lo permite** ("Pexels u otro banco, que se vean reales"). La miniatura miente: mirar siempre cuadros con `hoja_banco.sh` / `hoja_banco16.sh` (trae la grilla para calcular `recorte`). Lo mejor: toma a contraluz o de espaldas, sin cara de publicidad ni texto propio.
+- `prev_rapida.py config.py t1,t2,… hoja.jpg 4 400`: toma + Gabriel + subtítulo sin la pasada de caras (menos de 1 min; la pasada tarda ~7). Sirve para revisar TODAS las tomas antes del `--control`.
+- `RV.CARA_MIN = 90` en el config: la gente chica del fondo (una multitud, un andén) no mueve los subtítulos. Una cara grande sí: se reencuadra con `recorte=(w, h, x, y)` hasta que la boca quede arriba de y 735.
+- La pasada de caras se rehace si cambia el config o el motor: primero todos los cambios, después el control.
+- **`recorte_fino.py` (revisar en cada crudo nuevo)**: los crudos ya vienen recortados por la app de Gabriel sobre un verde plano, y la app falla cuando mueve las manos: deja manchas verdes adentro de la mano y pegado al hombro lo que hay atrás (69: un almohadón a rayas en ~40 momentos). `python3 kit/material/restos_verde.py crudo.mp4 CABEZA CENTRO hoja.jpg` y `manos_verdes.py` (mismos argumentos) muestran los peores cuadros; si hay, en el config: `import recorte_fino; recorte_fino.activar(RV, CABEZA, CENTRO, tela=True)`. Solo con camiseta OSCURA (con la blanca del 71 le tiñe la tela).
+- `clave_ok.py config.py`: si el cambio no mueve tomas, encuadres ni subtítulos (color, recorte, textos de una nota), pasa la pasada de caras ya hecha a la clave nueva y se ahorran los ~7 min.
+- El mejorador neuronal (`sr.py`) sirve para fotos sueltas; con la máquina cargada no termina un cuadro de video en 50 s → lanczos + enfoque suave.
+
 ## Íconos 3D pegados al subtítulo (Agus, 2026-12-09)
 
 "Los emojis que aplicaste están muy bien… que estén abajo del texto, la clave… en un costadito a la derecha, entre medio de priorizas y vender… en conjunto al texto, que no quede en el aire". Cada ícono 3D va pegado al bloque del subtítulo: a la derecha de la línea más ancha, a la altura del espacio entre la línea chica y la palabra clave verde, del tamaño de la clave. Si no entra a la derecha, a la izquierda. Nunca flotando en otro lugar de la pantalla. Lo hace `_kit/icono_sub.py` (usa la tarjeta de subtítulo que se ve en ese momento, ya acomodada por las caras; tamaño 0,9× la palabra clave; entra girando con la palabra verde y se va con el subtítulo).
@@ -245,6 +273,7 @@ Y al entregar: decir en dos líneas qué se hizo con cada cosa que pidió, y avi
 
 - La web que usa Agus ahora es la de **Cloudflare Pages** (`nxt-revision.pages.dev`, proyecto `nxt-revision`), publicada desde su Mac con `publicar.py`. El repo `agusvazquezcm22-cloud/agusvazquezcm22-cloud.github.io` solo la copia a GitHub Pages (por los bloqueos de LaLiga en España); no guarda videos.
 - **Netlify** (`nxt-revision.netlify.app`) quedó vieja: la API responde "Account credit usage exceeded – new deploys are blocked until credits are added".
+- Página actual: https://nxt-revision.pages.dev/gabriel (62→32, 63→33, 64→34, 65→35, 67→36, 68→37, 66→38, 69→39, 70→40, 71→41: desde el 66 ya no es número − 30).
 - Desde la nube no se llega a `nxt-revision.pages.dev` (la red lo bloquea y el servicio de entornos rechazó agregarlo) y la llave de Cloudflare guardada da "Invalid format for Authorization header" (hace falta un API Token con Cloudflare Pages: Edit). Mientras tanto: entregar el video en formato web (H.264 1080×1920, ~1,15 Mbps, AAC 128k, faststart; ~8–14 MB) con el nombre `video-NN-v01.mp4` y la línea para su lista: `{"n": NN−30, "titulo": "Video NN", "version": "v01", "archivo": "videos/gabriel/video-NN-v01.mp4"}`. No mandarle un `gabriel.json` armado con la lista de Netlify: la de Cloudflare tiene las correcciones.
 
 ## Al terminar cada video: subirlo a la web de revisión (SIEMPRE, sin que Agus lo pida)
