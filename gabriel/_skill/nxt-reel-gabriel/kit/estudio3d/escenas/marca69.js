@@ -1,0 +1,26 @@
+// La marca, ya nombrada: los tres frascos REALES (foto oficial proyectada sobre su propio volumen de revolucion) sobre un podio negro; les llueven las quejas y al final cae su respuesta real.
+import { T, estudio, tela, foto, papel, X, Y, lim, ease, suave, lerp, prog, entra, azar } from '/estudio.js';
+const TX = '/x/v69/tex/';
+export default async ({ N }) => {
+  const E = estudio({ N, sinFondo: true, color: '#f7e600', desde: [-6, 11, 14], radio: 2.8, luz: 1.75, ambiente: .24, domo: .5, area: 12, mapa: 2048, rapido: [[0, .42], [1.2, 3.4]], obturador: .5 }), { s, c, D } = E, dur = 3.46;
+  const pared = new T.Mesh(new T.PlaneGeometry(90, 90), new T.MeshLambertMaterial({ color: '#f6e80a' })); pared.position.z = -9; pared.receiveShadow = true; s.add(pared);
+  const PISO = Y(748), R = 4.95, podio = new T.Mesh(new T.LatheGeometry([[0, 0], [R - .16, 0], [R - .05, -.05], [R, -.16], [R, -30], [0, -30]].map(p => new T.Vector2(...p)), 128), new T.MeshStandardMaterial({ color: '#edcb00', roughness: .6, metalness: 0 })); podio.position.set(0, PISO, -.4); podio.castShadow = podio.receiveShadow = true; s.add(podio);
+  const im = await foto('/x/v69/marca/protein-world-gourmet-slender-blend.jpg'), P = await (await fetch('/x/v69/frascos/perfil.json')).json(), e = .0070, frasco = (n, x, z) => {
+    const q = P[n], yb = q.p[q.p.length - 1][1], pts = q.p.map(([r, y]) => new T.Vector2(Math.max(.001, r * e), (yb - y) * e)); pts.unshift(new T.Vector2(.001, pts[0].y)); pts.push(new T.Vector2(.001, 0)); pts.reverse();
+    const g = new T.LatheGeometry(pts, 120), a = g.attributes.position, uv = g.attributes.uv, lim0 = n == 'i' ? 566 : 1e4, lim1 = n == 'd' ? 1064 : -1e4; for (let i = 0; i < a.count; i++) { let px = q.cx + a.getX(i) / e * .97; if (px > lim0) px = 2 * lim0 - px; if (px < lim1) px = 2 * lim1 - px; uv.setXY(i, px / 1620, 1 - Math.min(yb - 3, yb - a.getY(i) / e) / 1080); }
+    const m = new T.Mesh(g, new T.MeshStandardMaterial({ map: im, roughness: .5, metalness: 0, envMapIntensity: .8 })); m.castShadow = m.receiveShadow = true; const G = new T.Group(); G.add(m); G.position.set(x, PISO, z); s.add(G); return G; };
+  const C = frasco('c', 0, .7), I = frasco('i', -2.62, -.9), Dr = frasco('d', 2.62, -.9);
+  const t2 = await foto(TX + 't2.jpg'), t4 = await foto(TX + 't4b.jpg'), gen = i => tela(900, 330, g => { const R = azar(70 + i); g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 330); g.fillStyle = ['#c3c8cf', '#b7bfc9', '#ccc4be'][i % 3]; g.beginPath(); g.arc(92, 92, 54, 0, 7); g.fill(); g.fillStyle = '#d5d8dc'; g.fillRect(172, 58, 210 + R() * 160, 28); g.fillStyle = '#e4e6e9'; g.fillRect(172, 100, 150, 20); g.fillStyle = '#8f959d'; g.fillRect(52, 186, 700 + R() * 110, 26); g.fillRect(52, 236, 330 + R() * 300, 26); }), TG = [0, 1, 2, 3, 4, 5].map(gen);
+  const nota = (tex, w, h) => { const m = new T.Mesh(new T.BoxGeometry(w, h, .035), [0, 1, 2, 3].map(() => papel({ color: '#eceae4' })).concat([papel({ map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .22 }), papel({ color: '#f4f2ed', emissive: '#4a4946' })])); m.castShadow = m.receiveShadow = true; s.add(m); return m; };
+  const Z = azar(33), LL = Array.from({ length: 50 }, (_, i) => { const lib = i % 5 > 2, x = lib ? (Z() - .5) * 11 : (Z() - .5) * 7.6, z = lib ? (i % 2 && i < 26 ? 5 + Z() * 4 : -3.5 - Z() * 2) : 2.4 + Z() * 1.5; return { m: nota(TG[i % 6], 3.3, 1.21), lib, x, z, tf: 1.36 + i * .038 + Z() * .05, d: .5 + Z() * .12, r0: [(Z() - .5) * 7, (Z() - .5) * 5, (Z() - .5) * 5], yaw: (Z() - .5) * 2.4, dx: (Z() - .5) * 4, h: .03 + i * .0045 }; });
+  const Q = nota(t2, 9.3, 9.3 * 245 / 2330), A = nota(t4, 8.6, 8.6 * 162 / 1452);
+  const act = t => {
+    const caer = (G, t0, x, z, gy, h) => { const p = prog(t, t0, t0 + .17), b = t > t0 + .17 ? Math.exp(-(t - t0 - .17) * 15) * Math.abs(Math.sin((t - t0 - .17) * 26)) * .34 : 0; G.visible = p > 0; G.position.set(x, PISO + h * (1 - p * p) + b, z); G.rotation.set(0, gy + (1 - p) * .5, (b * .1)); };
+    caer(C, -.06, 0, .7, -.05 + .05 * t, 9); caer(I, .05, -2.62, -.9, .16 + .03 * t, 9); caer(Dr, .13, 2.62, -.9, -.17 + .03 * t, 9);
+    for (const n of LL) { const p = (t - n.tf + n.d) / n.d; n.m.visible = p > 0; if (p <= 0) continue; if (n.lib) { n.m.position.set(n.x + n.dx * (p - .5), 10.5 - 11.5 * p - 2.5 * p * p, n.z); n.m.rotation.set(n.r0[0] * p + n.yaw, n.r0[1] * p, n.r0[2] * p); continue; } const q = Math.min(1, p), f = 1 - q; n.m.position.set(n.x + n.dx * f, PISO + n.h + 11 * (1 - q * q), n.z); n.m.rotation.set(-Math.PI / 2 + n.r0[0] * f, n.r0[1] * f, n.yaw + n.r0[2] * f); }
+    const e2 = 1 - (1 - prog(t, 1.62, 1.8)) ** 2; Q.visible = e2 > 0; Q.position.set(X(540) + (1 - e2) * -3, Y(474) + (1 - e2) * 5, 5.2 + (1 - e2) * 6); Q.rotation.set((1 - e2) * .8 - .08, 0, -.03 + (1 - e2) * -.5);
+    const b = entra(prog(t, 2.5, 2.74)); A.visible = t > 2.5; A.position.set(X(545), Y(582) - (1 - b) * 3, 5.6 + (1 - b) * 3); A.rotation.set((1 - b) * -.5 - .08, 0, .02 - (1 - b) * .3);
+    let go = 0; for (const t0 of [.11, .22, .30]) if (t > t0) go += Math.exp(-(t - t0) * 17) * Math.sin((t - t0) * 70) * .05; const k = lerp(1.0, 1.06, suave(prog(t, .3, dur))); c.position.set(lerp(-.7, .5, t / dur), 4.6 + go, D / k); c.lookAt(0, .55 + go * .4, 0);
+  };
+  return { dur, cuadro: k => E.cuadro(k, act) };
+};

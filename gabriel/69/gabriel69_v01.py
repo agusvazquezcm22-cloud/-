@@ -53,7 +53,7 @@ toma('05', 4.46, 6.50, fo('anden_v.jpg', (0, 44, 1200), (470, 44, 1200), 'el car
 # LA PREGUNTA: 'C'
 toma('06', 6.50, 8.14, d3('muro_q', 'la pregunta del cartel real, con recuadros'), 'C')
 # LAS FIRMAS: 'CD'
-toma('07', 8.14, 9.28, st(9585, 5.5, 'un estadio lleno: la escala de 70 mil personas'), 'CD')
+toma('07', 8.14, 9.28, st(9585, 5.5, 'un estadio lleno: la escala de 70 mil personas', recorte=(378, 672, 451, 48)), 'CD')
 toma('07b', 9.28, 9.92, st(241, 9.0, 'una mano firmando'), 'CD')
 toma('08', 9.92, 11.24, d3('firma', 'la peticion real, pegada sobre el cartel'), 'CD')
 # LA PRESION: 'CI' -> la carta entre microfonos: 'C'

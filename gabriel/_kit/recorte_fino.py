@@ -19,12 +19,20 @@ def zona_tela(f, a, cabeza, centro, Y0, k=3):
     banda=(yy>cabeza+490)&(yy<cabeza+900)&(dx>150)
     verde=(g-mx>60).astype(np.uint8); cerca=cv2.dilate(verde,E(2*(66//k)+1))>0
     piel0=cv2.morphologyEx(((r-b>34)&(r-g>25)&(r>105)).astype(np.uint8),cv2.MORPH_OPEN,E(5)); piel=cv2.dilate(piel0,E(5))>0
-    luz=(mn>116)&(r-b<56)&(r-g<26)&(g-mx<62)&cerca&banda&~piel; luz=cv2.morphologyEx(luz.astype(np.uint8),cv2.MORPH_OPEN,E(2))
-    n,lab,st=_cc(luz); gr=np.isin(lab,[j for j in range(1,n) if st[j,4]>=22]); 
-    if gr.sum()<22: return None
-    cg=cv2.dilate(gr.astype(np.uint8),E(2*(66//k)+1))>0; luz=(gr|((luz>0)&cg&(dx>185))).astype(np.uint8)
-    p=30; z=cv2.morphologyEx(cv2.copyMakeBorder(luz,p,p,p,p,cv2.BORDER_CONSTANT,value=0),cv2.MORPH_CLOSE,E(2*(33//k)+1))[p:-p,p:-p]; z=cv2.dilate(z,E(5))
-    z=(z>0)&~piel; al=cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA); A=al>.4
+    claro=(mn>116)&(r-b<56)&(r-g<26)&(g-mx<62)&banda&~piel; p=30; zona=np.zeros((h,w),bool)
+    for vuelta in range(2):                                          # la 2.a vuelta llega a lo que quedo lejos del verde, detras de lo ya borrado
+        luz=cv2.morphologyEx((claro&cerca&~zona).astype(np.uint8),cv2.MORPH_OPEN,E(2)); n,lab,st=_cc(luz); gr=np.isin(lab,[j for j in range(1,n) if st[j,4]>=22])
+        if gr.sum()<22: break
+        cg=cv2.dilate(gr.astype(np.uint8),E(2*(66//k)+1))>0; luz=(gr|((luz>0)&cg&(dx>185))).astype(np.uint8)
+        z=cv2.morphologyEx(cv2.copyMakeBorder(luz,p,p,p,p,cv2.BORDER_CONSTANT,value=0),cv2.MORPH_CLOSE,E(2*(33//k)+1))[p:-p,p:-p]; zona|=cv2.dilate(z,E(5))>0
+        cerca=cv2.dilate((zona|(verde>0)).astype(np.uint8),E(2*(48//k)+1))>0
+    # la tela de atras tenida de verde (rayas oscuras): la camiseta es azulada (g<r y g mucho menor que b), esto no
+    tinte=((g-r>4)&(g-b>-8)&(g-mx<62)&(mx<170)&banda&cerca&~piel).astype(np.uint8)
+    tinte=cv2.morphologyEx(tinte,cv2.MORPH_OPEN,E(4)); n,lab,st=_cc(tinte); gr=np.isin(lab,[j for j in range(1,n) if st[j,4]>=40])
+    if gr.any():
+        z=cv2.morphologyEx(cv2.copyMakeBorder(gr.astype(np.uint8),p,p,p,p,cv2.BORDER_CONSTANT,value=0),cv2.MORPH_CLOSE,E(2*(21//k)+1))[p:-p,p:-p]; zona|=cv2.dilate(z,E(4))>0
+    if not zona.any(): return None
+    z=zona&~piel; al=cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA); A=al>.4
     resto=(A&~z&(piel0==0)).astype(np.uint8); firme=cv2.morphologyEx(cv2.copyMakeBorder(resto,p,p,p,p,cv2.BORDER_REPLICATE),cv2.MORPH_OPEN,E(2*(12//k)+1))[p:-p,p:-p]>0
     alrededor=cv2.dilate(z.astype(np.uint8),E(2*(60//k)+1))>0
     fuera=z|(alrededor&~firme&~(cv2.dilate(piel0,E(3))>0))

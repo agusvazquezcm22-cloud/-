@@ -25,5 +25,18 @@
 - `transcribir.py`, `bajar_anuncios.py`, `web/*.js`: ver el flujo en SKILL.md. `web/pagina_larga.js` captura una página
   entera en tramos solapados; `web/test_por_pasos.js` recorre un test y captura cada pantalla con sus textos; `web/ejemplo_pasos_liquid.js` mide y captura un armador por pasos; `web/buscar_pagina.js` encuentra el id de la página de una marca en la Biblioteca; `web/reel_referencia.js` abre un reel de referencia de Instagram para estudiarlo; `web/ejemplo_producto_tel.js` captura la página de un producto sin esconder la columna de compra.
 
+## Agregado en la tanda 69–71 (2026-12-29)
+- `estudio3d/`: escenas 3D propias (three.js + GSAP) para la imagen central de cada historia. `escena.html` + `estudio.js` (luces, papel,
+  fotos sobre paneles, teléfonos, frascos) y `r3d.js` (graba cuadro a cuadro). `escenas/*.js`: las del 69, 70 y 71, para copiar.
+  Hoja: `node r3d.js <escena> --op x --n 1 --prev 0,0.5,1 --ancho 400 --out hoja.jpg`; clip: `node r3d.js <escena> --op x --n 4 --out clip.mp4`.
+- `prev_rapida.py`: cuadros sueltos con Gabriel y subtítulos SIN la pasada de caras (segundos en vez de minutos). Para probar tomas.
+- `recorte_fino.py`: limpia manchas verdes en manos rápidas y, con `tela=True`, lo que la app dejó pegado al hombro (69: un almohadón a
+  rayas). Solo camiseta oscura. `material/restos_verde.py` y `material/manos_verdes.py` dicen en qué segundos hay restos.
+- `clave_ok.py`: conserva la pasada de caras ya hecha cuando un cambio del config no mueve tomas, encuadres ni subtítulos.
+- `material/`: `mixkit.py` y `bajar.py` (tomas de apoyo del banco que la guía permite), `hoja_banco.sh` (hojas para elegir mirando el
+  tramo exacto), `cita.js` (recorte de una frase de una nota con la marca tapada), `sr.py` (nitidez de fotos viejas, solo fotos).
+- `ejemplos/`: `gabriel69_v01.py` (historia de marca con escenas 3D + prensa + apoyo), `gabriel67_v03.py`, `gabriel66_v02.py`,
+  `gabriel64_v04.py` (las versiones aprobadas de esa tanda) y sus `sonidoNN_vXX.py`.
+
 Necesita: ffmpeg, Python con numpy, opencv-python-headless, pillow y openai-whisper; Node con Playwright;
 fuentes Inter Display y Noto Color Emoji.

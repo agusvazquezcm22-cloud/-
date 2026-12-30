@@ -2,6 +2,16 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-30 · Tanda 69–71 (v01): historias de marca con escenas 3D propias
+Agus (2026-12-29): "agarrá toda la data… agarrá todo lo que te dije… seguir por esta línea, ir a fondo con lo que quiere él y cada vez mejor… que todo vaya con todo". Gabriel subió los crudos del 69, 70 y 71 el 2026-12-29.
+- **69 «No pidió perdón» (Protein World)**, 57,55 s, 37 tomas (`kit/ejemplos/gabriel69_v01.py`):
+  - Portada: el cartel real intervenido por la gente, en el muro del metro de Londres, con la pregunta que se lee entera. A la foto le faltaba media letra por renglón y se completó con sus propias letras.
+  - La carta "Perdón" es la imagen central: tachada en 0:01, vuelve con los micrófonos y se tacha en 0:13, y al final aparece sin tachar sobre el botón "Publicar".
+  - "Llenó el metro de Londres" es un pasillo entero con el cartel; "70 mil" es un estadio; la firma es la petición real; el mensaje de la mujer y la respuesta de la marca son un chat que llega burbuja por burbuja (y hacen de subtítulo).
+  - La marca aparece recién en "La marca se llama Protein World" con los tres frascos reales; el correo de ventas va con el frasco parado al lado y un "según la marca" chico.
+  - Crudo: la app le dejó un almohadón a rayas pegado al hombro en ~40 momentos y manchas verdes en las manos. Se limpió con `recorte_fino.py`. Conviene avisarle que saque el almohadón de atrás.
+  - Transcripción: dice "Mándaselo a **su** amigo" (la guía dice "ese"); el subtítulo sigue a la voz.
+
 ## 2026-12-16 · Correcciones web 62–68 (71 notas): las siete aprobadas
 Gabriel aprobó 62 a 68 en la web el 2026-12-16. Versiones finales y qué cambió (el detalle, nota por nota, está en el docstring de cada config):
 - **62 v03**: silueta por idea, novena | posada en pantalla partida con las banderas, un buñuelo real, el b-roll nuevo de la herramienta entero en el cierre, `DUR` = voz + 0,12 s para que "envío" se oiga completa.

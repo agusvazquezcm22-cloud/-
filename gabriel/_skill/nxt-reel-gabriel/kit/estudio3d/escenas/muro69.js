@@ -1,0 +1,70 @@
+// Muros de metro con los carteles REALES montados (enderezados y con la marca tapada).
+// op: a = Londres, el cartel rayado (primer cuadro) · b = Londres, la camara recorre dos carteles destruidos · c = el cartel tapado de quejas · ny = metro de Nueva York lleno de carteles
+import { T, estudio, tela, foto, papel, RoundedBoxGeometry, X, Y, lim, ease, suave, lerp, prog, entra, azar } from '/estudio.js';
+const TX = '/x/v69/tex/';
+function baldosas(E, { col = [232, 224, 204], junta = '#a79f8c', tw = .98, th = .49, trama = true, franja, z = 0, an = 60, al = 34, brillo = .34, cuadradas }) {
+  const cw = 128, ch = cuadradas ? 128 : 64, nx = 8, ny = cuadradas ? 8 : 16, R = azar(5), W = cw * nx, H = ch * ny;
+  const f = (bump) => (g) => { g.fillStyle = bump ? '#3a3a3a' : junta; g.fillRect(0, 0, W, H); const r2 = azar(9); for (let j = 0; j < ny; j++) for (let i = -1; i <= nx; i++) { const o = trama && j % 2 ? cw / 2 : 0, v = (((i + nx) % nx) * 7 + j * 13) % 11 / 11, x = i * cw + o + 2.5, y = j * ch + 2.5; if (bump) { g.fillStyle = '#e8e8e8'; g.beginPath(); g.roundRect(x, y, cw - 5, ch - 5, 7); g.fill(); } else { const q = .93 + v * .09; g.fillStyle = `rgb(${col.map(c => Math.min(255, c * q) | 0).join(',')})`; g.beginPath(); g.roundRect(x, y, cw - 5, ch - 5, 5); g.fill(); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x + 4, y + 3, cw - 13, 3); g.fillStyle = 'rgba(60,45,20,.13)'; g.fillRect(x + 4, y + ch - 11, cw - 13, 4); } } };
+  const rep = [an / (tw * nx), al / (th * ny)], map = tela(W, H, f(0), { rep }), bm = tela(W, H, f(1), { rep, dato: 1 }); bm.wrapS = bm.wrapT = map.wrapS = map.wrapT = T.RepeatWrapping;
+  const m = new T.Mesh(new T.PlaneGeometry(an, al), new T.MeshStandardMaterial({ map, bumpMap: bm, bumpScale: 1.6, roughness: brillo, metalness: 0 })); m.position.z = z; m.receiveShadow = true; E.s.add(m); return m;
+}
+function cartel(E, tex, w, h, x, y, z, op = {}) {              // lamina con marco de metal
+  const G = new T.Group(), m = new T.Mesh(new T.PlaneGeometry(w, h), papel({ map: tex })); m.position.z = .07; m.receiveShadow = true; G.add(m);
+  const me = new T.MeshStandardMaterial({ color: op.marco || '#8d8f93', roughness: .32, metalness: .85 }), b = op.b || .26, L = [[w + 2 * b, b, 0, h / 2 + b / 2], [w + 2 * b, b, 0, -h / 2 - b / 2], [b, h, -w / 2 - b / 2, 0], [b, h, w / 2 + b / 2, 0]];
+  for (const [a, c, px, py] of L) { const q = new T.Mesh(new RoundedBoxGeometry(a, c, .3, 3, .06), me); q.position.set(px, py, .1); q.castShadow = q.receiveShadow = true; G.add(q); } G.position.set(x, y, z || 0); E.s.add(G); return G;
+}
+const sombraBorde = (g, t) => { let r = g.createLinearGradient(0, 0, 0, 1920); r.addColorStop(0, 'rgba(12,10,20,.10)'); r.addColorStop(.12, 'rgba(12,10,20,0)'); r.addColorStop(.5, 'rgba(12,10,20,0)'); r.addColorStop(1, 'rgba(12,10,20,.5)'); g.fillStyle = r; g.fillRect(0, 0, 1080, 1920); };
+export default async ({ N, op }) => ({ a: rayado, b: recorrido, c: quejas, q: pregunta, ny: nuevayork })[op](N);
+const luces = (E, n = 1, c = '#fff4dc') => Array.from({ length: n }, () => { const l = new T.PointLight(c, 0, 30, 1.6); E.s.add(l); return l; });
+async function rayado(N) {
+  const E = estudio({ N, sinFondo: true, color: '#d9d2c0', desde: [-3, 12, 13], radio: 2.2, luz: 2.05, ambiente: .24, domo: .5, fov: 34 }), { s, c, D } = E, dur = 1.24; baldosas(E, { an: 80 });
+  const tx = await foto(TX + 'r_stop2.jpg'), e = .0055, w = 2414 * e, h = 1310 * e; cartel(E, tx, w, h, .98, Y(34) - h / 2, 0, { marco: '#b9b8b2', b: .34 }); const [tren] = luces(E, 1);
+  const fr = new T.Mesh(new T.PlaneGeometry(80, .98), new T.MeshStandardMaterial({ color: '#1d3f7a', roughness: .3 })); fr.position.set(0, Y(1332), .012); fr.receiveShadow = true; s.add(fr);
+  const rd = tela(900, 740, g => { g.clearRect(0, 0, 900, 740); g.lineWidth = 104; g.strokeStyle = '#dc241f'; g.beginPath(); g.arc(450, 370, 262, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(450, 370, 211, 0, 7); g.fill(); g.fillStyle = '#1c3f94'; g.fillRect(20, 300, 860, 140); g.fillStyle = '#fff'; g.font = '700 86px "Inter Display"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('UNDERGROUND', 450, 374); });
+  const pl = new T.Mesh(new RoundedBoxGeometry(5.1, 4.3, .14, 4, .06), papel({ color: '#f6f5f0' })); pl.position.set(-2.95, Y(1290), .12); pl.castShadow = pl.receiveShadow = true; s.add(pl); const rm = new T.Mesh(new T.PlaneGeometry(4.7, 4.7 * 740 / 900), papel({ map: rd, transparent: true })); rm.position.set(-2.95, Y(1290), .2); rm.receiveShadow = true; s.add(rm);
+  const act = t => { tren.position.set(lerp(-15, 14, t / dur), -2.2, 5.5); tren.intensity = 38 * Math.sin(Math.PI * lim(t / dur * .9 + .1)); const q = suave(t / dur * .85 + .1), k = 1 + .035 * q, px = -3.2, py = 3.4; c.position.set(px * (1 - 1 / k) - 2.1 + .5 * q, py * (1 - 1 / k) + .2, D / k); c.lookAt(px * (1 - 1 / k) + .1, py * (1 - 1 / k), 0); };
+  return { dur, cuadro: k => E.cuadro(k, act, sombraBorde) };
+}
+async function recorrido(N) {
+  const E = estudio({ N, sinFondo: true, color: '#d9d2c0', desde: [-3, 12, 13], radio: 2.2, luz: 2.0, ambiente: .22, domo: .45, area: 22, mapa: 2048, obturador: .5, rapido: [[.5, .95]] }), { c, D, luz } = E, dur = 1.72; baldosas(E, { an: 90 });
+  const a = await foto(TX + 'r_commodity.jpg'), b = await foto(TX + 'r_rojo.jpg'), wa = 11.4, ha = wa * 1500 / 2100, wb = 14.2, hb = wb * 575 / 1344; const xa = .35, xb = 17.2;
+  cartel(E, a, wa, ha, xa, Y(60) - ha / 2, 0, { marco: '#777a80', b: .3 }); cartel(E, b, wb, hb, xb, Y(96) - hb / 2, 0, { marco: '#777a80', b: .3 }); const ls = luces(E, 1);
+  const fr = new T.Mesh(new T.PlaneGeometry(90, .98), new T.MeshStandardMaterial({ color: '#1d3f7a', roughness: .3 })); fr.position.set(8, Y(1235), .012); fr.receiveShadow = true; E.s.add(fr);
+  const act = t => { const p = suave(prog(t, .5, .94)), x = lerp(-.35, .45, prog(t, 0, .6)) * (1 - p) + p * lerp(14.7, 15.7, suave(prog(t, .7, dur))); c.position.set(x, .1, D * (1 - .03 * Math.sin(p * Math.PI)) / lerp(1.0, 1.03, t / dur)); c.rotation.set(0, lerp(0, -.0, p), 0); E.centro.set(x, 0, 0); ls[0].position.set(x - 6 + t * 7, -1, 5.5); ls[0].intensity = 26; };
+  return { dur, cuadro: k => E.cuadro(k, act, sombraBorde) };
+}
+async function quejas(N) {
+  const E = estudio({ N, sinFondo: true, color: '#d9d2c0', desde: [-4, 11, 13], radio: 2.4, luz: 2.0, ambiente: .22, domo: .45, rapido: [[0, 1.3]] }), { s, c, D } = E, dur = 1.94; baldosas(E, {});
+  const li = await foto(TX + 'r_limpio.jpg'), t1 = await foto(TX + 't1.jpg'), t3 = await foto(TX + 't3.jpg'), w = 14.6, h = w * 1104 / 2184; cartel(E, li, w, h, .1, Y(64) - h / 2, 0, { marco: '#777a80', b: .3 });
+  const fr = new T.Mesh(new T.PlaneGeometry(60, .98), new T.MeshStandardMaterial({ color: '#1d3f7a', roughness: .3 })); fr.position.set(0, Y(1235), .012); fr.receiveShadow = true; s.add(fr);
+  const gen = i => tela(900, 300, g => { const R = azar(40 + i); g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 300); g.fillStyle = ['#c3c8cf', '#b7bfc9', '#ccc4be'][i % 3]; g.beginPath(); g.arc(92, 88, 52, 0, 7); g.fill(); g.fillStyle = '#d5d8dc'; g.fillRect(170, 58, 210 + R() * 160, 26); g.fillStyle = '#e4e6e9'; g.fillRect(170, 98, 150, 18); g.fillStyle = '#9aa0a8'; g.fillRect(52, 176, 700 + R() * 110, 24); g.fillRect(52, 222, 330 + R() * 300, 24); });
+  const nota = (tex, an, al) => { const m = new T.Mesh(new T.BoxGeometry(an, al, .035), [0, 1, 2, 3].map(() => papel({ color: '#eceae4' })).concat([papel({ map: tex }), papel({ color: '#ddd' })])); m.castShadow = m.receiveShadow = true; s.add(m); return m; };
+  // [textura, ancho, alto, x, y (px de pantalla), giro, t en que pega]
+  const L = [[gen(0), 5.2, 1.73, 860, 150, .09, .02], [gen(1), 5.0, 1.66, 420, 470, -.07, .1], [t1, 9.9, 9.9 * 395 / 1980, 520, 250, -.03, .06], [gen(2), 5.0, 1.66, 930, 520, .13, .30], [gen(3), 4.8, 1.6, 140, 120, -.13, .74], [t3, 9.0, 9.0 * 570 / 1840, 560, 545, .025, .52], [gen(4), 4.8, 1.6, 190, 800, .08, .95], [gen(5), 4.9, 1.63, 890, 830, -.07, 1.06], [gen(6), 4.8, 1.6, 560, 780, .02, 1.2]].map((q, i) => ({ m: nota(q[0], q[1], q[2]), x: X(q[3]), y: Y(q[4]), g: q[5], t: q[6], z: .16 + i * .05, s: i }));
+  const act = t => { for (const n of L) { const p = prog(t, n.t - .16, n.t), e = 1 - (1 - p) * (1 - p), r = t > n.t ? Math.exp(-(t - n.t) * 14) * Math.sin((t - n.t) * 46) * .05 : 0; n.m.visible = p > 0; n.m.position.set(n.x + (1 - e) * (n.s % 2 ? 2.4 : -2.4), n.y + (1 - e) * -1.8, n.z + (1 - e) * 9); n.m.rotation.set((1 - e) * .5 + r, (1 - e) * (n.s % 2 ? -.5 : .5), n.g + (1 - e) * (n.s % 2 ? .5 : -.5)); }
+    let sa = 0; for (const n of L) if (t > n.t) sa += Math.exp(-(t - n.t) * 16) * .045; const k = 1.01 + .04 * suave(t / dur); c.position.set(Math.sin(t * 60) * sa, .1 + Math.cos(t * 71) * sa, D / k); c.rotation.set(0, 0, 0); };
+  return { dur, cuadro: k => E.cuadro(k, act, sombraBorde) };
+}
+async function pregunta(N) {   // la camara pegada al cartel recorre la pregunta entera: ARE YOU -> BEACH BODY READY?, con los recuadros medidos sobre la foto (px de r_limpio.jpg)
+  const E = estudio({ N, sinFondo: true, color: '#d9d2c0', desde: [-4, 11, 13], radio: 2.2, luz: 2.0, ambiente: .23, domo: .45, area: 22, mapa: 2048, obturador: .5, rapido: [[.42, .9]] }), { s, c, D } = E, dur = 1.76, e = .0088, w = 2184 * e, h = 1104 * e, top = Y(-6); baldosas(E, { an: 90 });
+  const li = await foto(TX + 'r_limpio.jpg'); cartel(E, li, w, h, w / 2, top - h / 2, 0, { marco: '#777a80', b: .3 }); const [l] = luces(E, 1);
+  const fr = new T.Mesh(new T.PlaneGeometry(90, .98), new T.MeshStandardMaterial({ color: '#1d3f7a', roughness: .3 })); fr.position.set(10, Y(1235), .012); fr.receiveShadow = true; s.add(fr);
+  const M = new T.MeshBasicMaterial({ color: '#e3262e', toneMapped: false }), gr = .14, caja = (x0, y0, x1, y1, t0, t1) => { const a = x0 * e, b = x1 * e, u = top - y0 * e, d = top - y1 * e; return { t0, t1, L: [[a, u + gr / 2, 1, 0, b - a + gr / 2], [b, u + gr / 2, 0, -1, u - d + gr], [b + gr / 2, d, -1, 0, b - a + gr], [a, d - gr / 2, 0, 1, u - d + gr]].map(([ax, ay, dx, dy, L]) => { const m = new T.Mesh(new T.PlaneGeometry(1, 1), M); s.add(m); return { m, ax, ay, dx, dy, L }; }) }; };
+  const CJ = [caja(44, 262, 776, 506, .06, .34), caja(1140, 262, 2182 - 6, 726, .80, 1.14)];
+  const act = t => { for (const q of CJ) { const p = prog(t, q.t0, q.t1); q.L.forEach((d, i) => { const l = Math.max(.001, d.L * lim(p * 4 - i)); d.m.visible = l > .002; d.m.scale.set(d.dx ? l : gr, d.dy ? l : gr, 1); d.m.position.set(d.ax + d.dx * l / 2, d.ay + d.dy * l / 2, .1); }); }
+    const p = suave(prog(t, .42, .84)), x = lerp(lerp(310, 372, prog(t, 0, .5)), lerp(1640, 1662, suave(prog(t, .7, dur))), p) * e, k = lerp(1.0, 1.035, t / dur); c.position.set(x - (1 - p) * 1.6, .1, D * (1 - .05 * Math.sin(p * Math.PI)) / k); c.lookAt(x, .1, 0); E.centro.set(x, 0, 0); l.position.set(x - 5 + t * 6, 2, 6); l.intensity = 22; };
+  return { dur, cuadro: k => E.cuadro(k, act, sombraBorde) };
+}
+async function nuevayork(N) {
+  const E = estudio({ N, sinFondo: true, color: '#c9cbc8', desde: [-2, 11, 14], radio: 2.2, luz: 1.75, ambiente: .22, domo: .4, area: 26, mapa: 2048, obturador: .6 }), { s, c, D } = E, dur = 1.26, an = 110; baldosas(E, { col: [240, 240, 234], junta: '#8f918d', an, tw: .9, th: .45 });
+  // cenefa de mosaico y el letrero de la estacion
+  const cen = tela(1024, 128, g => { g.fillStyle = '#14365f'; g.fillRect(0, 0, 1024, 128); g.fillStyle = '#d9a520'; for (let i = 0; i < 64; i++) { g.fillRect(i * 16 + 1, 4, 14, 12); g.fillRect(i * 16 + 1, 112, 14, 12); } g.fillStyle = '#7f1d22'; for (let i = 0; i < 16; i++) { g.save(); g.translate(i * 64 + 32, 64); g.rotate(Math.PI / 4); g.fillRect(-17, -17, 34, 34); g.fillStyle = '#e8e2cc'; g.fillRect(-7, -7, 14, 14); g.fillStyle = '#7f1d22'; g.restore(); } g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1.5; for (let i = 0; i <= 64; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, 128); g.stroke(); } for (let j = 0; j <= 8; j++) { g.beginPath(); g.moveTo(0, j * 16); g.lineTo(1024, j * 16); g.stroke(); } }, { rep: [an / 11, 1] });
+  const ce = new T.Mesh(new T.PlaneGeometry(an, 1.36), new T.MeshStandardMaterial({ map: cen, roughness: .4 })); ce.position.set(0, Y(66), .02); ce.receiveShadow = true; s.add(ce);
+  const li = await foto(TX + 'r_limpio.jpg'), w = 10.3, h = w * 1104 / 2184, paso = 12.1; for (let i = -2; i < 5; i++) cartel(E, li, w, h, i * paso, Y(152) - h / 2, 0, { marco: '#2b2d31', b: .2 });
+  const cz = tela(512, 160, g => { g.fillStyle = '#101113'; g.fillRect(0, 0, 512, 160); g.fillStyle = '#fff'; g.fillRect(0, 14, 512, 4); g.font = '700 62px "Inter Display"'; g.textBaseline = 'middle'; g.fillText('42 St', 34, 92); g.fillStyle = '#cf2e2e'; g.beginPath(); g.arc(318, 90, 42, 0, 7); g.fill(); g.fillStyle = '#f3c317'; g.beginPath(); g.arc(424, 90, 42, 0, 7); g.fill(); g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText('1', 318, 93); g.fillStyle = '#111'; g.fillText('N', 424, 93); });
+  for (let i = -2; i < 5; i++) { const m = new T.Mesh(new T.BoxGeometry(5, 1.56, .12), [0, 1, 2, 3].map(() => papel({ color: '#101113' })).concat([papel({ map: cz }), papel({ color: '#111' })])); m.position.set(i * paso + 1.2, Y(1168), .1); m.castShadow = true; s.add(m); }
+  const ac = new T.MeshStandardMaterial({ color: '#1c5a48', roughness: .45, metalness: .25 }), rem = new T.SphereGeometry(.09, 10, 8);   // columnas de acero verdes que pasan por delante
+  for (let i = -1; i < 4; i++) { const G = new T.Group(); for (const [a, b, z] of [[1.5, .16, .55], [1.5, .16, -.55], [.16, 1.1, 0]]) { const m = new T.Mesh(new T.BoxGeometry(a, 40, a < 1 ? 1.1 : .16), ac); m.position.z = z; m.castShadow = m.receiveShadow = true; G.add(m); } for (let j = -14; j < 14; j++) for (const x of [-.55, .55]) { const r = new T.Mesh(rem, ac); r.position.set(x, j * .7, .66); G.add(r); } G.position.set(i * 11.5 + 5.4, 0, 8.5); s.add(G); }
+  const act = t => { const x = lerp(-2.2, 9.6, (t / dur) * .8 + .2 * suave(t / dur)); c.position.set(x, .1, D); c.rotation.set(0, -.13, 0); E.centro.set(x + 2, 0, 0); };
+  return { dur, cuadro: k => E.cuadro(k, act, sombraBorde) };
+}
