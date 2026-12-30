@@ -121,8 +121,16 @@ def color(q):
     o = cv2.cvtColor(np.clip(q, 0, 255).astype(np.float32) / 255, cv2.COLOR_BGR2YCrCb) * 255; o[..., 1:] = cv2.GaussianBlur(o[..., 1:], (0, 0), 1.2); return o * PESO
 
 
-def afinar(I, m, B, CF, cab=None):
-    """Borde fino: color de ella (propagado desde adentro) contra el fondo conocido. cab = (cx, cy, alto) de la cara, a 1080x1920."""
+def paleta(o, adentro, donde, n=12):
+    """Distancia de cada punto de `donde` al más cercano de los n colores de ella (los de `adentro`)."""
+    px = o[::3, ::3][adentro[::3, ::3]]
+    if len(px) < 500: return np.zeros(donde.shape[:2], np.float32)
+    cv2.setRNGSeed(5); px = px[np.random.default_rng(5).integers(0, len(px), 5000)]; cen = cv2.kmeans(px.astype(np.float32), n, None, (3, 20, 0.8), 1, cv2.KMEANS_PP_CENTERS)[2]; return np.sqrt(np.min([((donde - c) ** 2).sum(-1) for c in cen], axis=0))
+
+
+def afinar(I, m, B, CF, cab=None, rescate=True):
+    """Borde fino: color de ella (propagado desde adentro) contra el fondo conocido. cab = (cx, cy, alto) de la cara, a 1080x1920.
+    rescate = recuperar pedazos gruesos que la red perdió (ropa o pelo oscuro contra una máquina oscura); con el pelo contra algo claro o un marco conviene apagarlo."""
     y = np.flatnonzero(m.max(1) > 0.02); x = np.flatnonzero(m.max(0) > 0.02)
     if len(y) == 0: return m
     y0, y1, x0, x1 = max(y[0] - 40, 0), min(y[-1] + 41, H), max(x[0] - 40, 0), min(x[-1] + 41, W); im, a_, F0, cf = I[y0:y1, x0:x1], m[y0:y1, x0:x1], B[y0:y1, x0:x1], CF[y0:y1, x0:x1]; zp = _zona_pelo(cab, x0, y0, x1, y1)
@@ -130,26 +138,36 @@ def afinar(I, m, B, CF, cab=None):
     cB = color(F0); ib = color(cv2.GaussianBlur(im, (0, 0), 0.7)); dif = np.sqrt(np.min([((ib - np.roll(cB, d, (0, 1))) ** 2).sum(-1) for d in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))], axis=0)); igual = np.clip(1 - (dif - 8) / 11, 0, 1)      # 1 = este punto es el fondo (con un píxel de tolerancia)
     el = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); cerca = cv2.dilate((a_ > 0.9).astype(np.uint8), np.ones((71, 71), np.uint8)) > 0; dis = (dif > 15) & (cf > 0.9) & cerca
     mac = cv2.morphologyEx(cv2.morphologyEx((dis & (a_ < 0.6)).astype(np.uint8), cv2.MORPH_CLOSE, el(5)), cv2.MORPH_OPEN, el(13))      # pedazos GRUESOS que la red perdió (una manga oscura contra una máquina oscura); un contorno fino nunca entra: sería halo
-    et, st = cv2.connectedComponentsWithStats(mac)[1:3]; mac[np.isin(et, [k for k in range(1, len(st)) if st[k, 4] < 260 or (dif[et == k] > 34).mean() < 0.22])] = 0      # y con una parte que difiera mucho: un reflejo suyo en el espejo difiere poco
+    def parecido(al):                                              # 1 = el color de ella (propagado desde adentro), 0 = el del fondo; y cuánto se distinguen entre sí
+        s = cv2.erode((al > 0.985).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32); num, den = np.zeros_like(im), np.zeros_like(s)
+        for sg, pe in ((4, 1.0), (10, 0.05), (28, 0.002)): num += pe * cv2.GaussianBlur(im * s[..., None], (0, 0), sg); den += pe * cv2.GaussianBlur(s, (0, 0), sg)
+        D = color(num / np.maximum(den, 1e-6)[..., None]) - cB; n2 = (D * D).sum(-1); return np.clip(((color(im) - cB) * D).sum(-1) / np.maximum(n2, 1), 0, 1), np.sqrt(n2)
+    if not rescate: mac[:] = 0
+    q0, n0 = parecido(a_) if mac.any() else (None, None); pal = paleta(color(im), a_ > 0.985, color(cv2.GaussianBlur(im, (0, 0), 1.5))) if mac.any() else None      # pal = distancia al color de ella más cercano, de toda ella (piel, pelo, remera)
+    es_fondo = lambda z: np.median(n0[z]) > 60 and np.median(q0[z]) < 0.5 and np.median(pal[z]) > 1.2 * np.median(dif[z])      # más cerca del fondo que de cualquier color suyo; si ella y el fondo no se distinguen (pelo oscuro contra máquina oscura) el color no decide
+    et, st = cv2.connectedComponentsWithStats(mac)[1:3]; mac[np.isin(et, [k for k in range(1, len(st)) if st[k, 4] < 260 or (dif[et == k] > 34).mean() < 0.22 or es_fondo(et == k)])] = 0      # y con una parte que difiera mucho (un reflejo suyo en el espejo difiere poco) y con su color, no el del fondo (el vidrio que se ve entre los mechones)
     if mac.any():
-        u = np.uint8((a_ > 0.6) | (cv2.dilate(mac, el(7)) > 0) & dis); et, st = cv2.connectedComponentsWithStats(1 - u, connectivity=4)[1:3]; hue = [k for k in range(1, len(st)) if st[k, 4] < 900 and np.median(dif[et == k]) > 9]; u[np.isin(et, hue)] = 1
+        u = np.uint8((a_ > 0.6) | (cv2.dilate(mac, el(7)) > 0) & dis); et, st = cv2.connectedComponentsWithStats(1 - u, connectivity=4)[1:3]; hue = [k for k in range(1, len(st)) if st[k, 4] < 900 and np.median(dif[et == k]) > 9 and not es_fondo(et == k)]; u[np.isin(et, hue)] = 1
         et = cv2.connectedComponents(u)[1]; toca = np.unique(et[a_ > 0.9]); mac = cv2.GaussianBlur(cv2.erode(np.uint8((u > 0) & np.isin(et, toca[toca > 0]) & (cv2.dilate(mac, el(9)) > 0)), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.9)
     mac = mac.astype(np.float32)
     a_ = np.maximum(a_, mac)
     # ---- transparencia del borde: a qué se parece más, a ella o al fondo
     seg = cv2.erode((a_ > 0.985).astype(np.uint8), np.ones((7, 7), np.uint8)); banda = (cv2.dilate((a_ > 0.03).astype(np.uint8), np.ones((11, 11), np.uint8)) > 0) & (seg == 0)
-    s = seg.astype(np.float32); num, den = np.zeros_like(im), np.zeros_like(s)
-    for sg, pe in ((4, 1.0), (10, 0.05), (28, 0.002)): num += pe * cv2.GaussianBlur(im * s[..., None], (0, 0), sg); den += pe * cv2.GaussianBlur(s, (0, 0), sg)
-    D = color(num / np.maximum(den, 1e-6)[..., None]) - cB; n2 = (D * D).sum(-1); q = np.clip(((color(im) - cB) * D).sum(-1) / np.maximum(n2, 1), 0, 1); rn = np.sqrt(n2)
+    q, rn = parecido(a_)
     r = a_ + (q - a_) * np.clip((rn - 34) / 60, 0, 1) * cf * 0.75 * zp * (1 - mac)                                             # se cree en el color solo si ella y el fondo se distinguen
     r *= 1 - igual * cf * np.maximum(zp, np.clip((0.9 - a_) / 0.3, 0, 1)); r = np.where(banda, r, np.where(seg > 0, 1.0, a_ * (a_ > 0.03))).astype(np.float32)
+    ll = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1); junto = cv2.GaussianBlur((cv2.dilate((a_ > 0.9).astype(np.uint8), el(41)) > 0).astype(np.float32), (0, 0), 3)
+    pelo = ll(q, 0.30, 0.88) * ll(dif, 10, 19) * ll(rn, 20, 31) * cf * np.clip((zp - 0.12) / 0.88, 0, 1) * junto; pelo = cv2.medianBlur(np.uint8(255 * pelo), 5).astype(np.float32) / 255      # mechones que la red dejó a medias: no son el fondo vacío y tienen el color de ella
+    u = np.maximum(a_ * (a_ > 0.5), pelo); u = np.maximum(u, cv2.morphologyEx(u, cv2.MORPH_CLOSE, el(23)) * ll(cv2.GaussianBlur(dif, (0, 0), 1.0), 9, 17) * np.maximum(ll(q, 0.55, 0.85), 1 - ll(rn, 22, 34))); hay = cv2.dilate(pelo, el(21)); r = np.maximum(r, cv2.GaussianBlur(np.where(hay > 0.3, u, 0), (0, 0), 0.9))      # con el contorno parejo, sin muescas ni motas
+    et, st = cv2.connectedComponentsWithStats((r < 0.6).astype(np.uint8), connectivity=4)[1:3]; hoyo = [k for k in range(1, len(st)) if st[k, 4] < 260 and np.median(a_[et == k]) > 0.8]      # agujeritos que inventó el color (el borde entre la remera y el pelo): mandan la red
+    if hoyo: h = cv2.dilate(np.isin(et, hoyo).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; r[h] = np.maximum(r, a_)[h]
     g = gris(im) / 255; bx = lambda v: cv2.boxFilter(v, -1, (5, 5)); mg, mp = bx(g), bx(r); k = (bx(g * r) - mg * mp) / (bx(g * g) - mg * mg + 2e-4); r = np.where(banda, (1 - 0.5 * zp) * r + 0.5 * zp * (bx(k) * g + bx(mp - k * mg)), r)
     et, st = cv2.connectedComponentsWithStats((r > 0.35).astype(np.uint8))[1:3]; chico = np.flatnonzero(st[:, 4] < 400); r[np.isin(et, chico[chico > 0])] = 0
     suelto = (r > 0.03) & (cv2.dilate(np.isin(et, np.flatnonzero(st[:, 4] >= 400)[1:]).astype(np.uint8), np.ones((15, 15), np.uint8)) == 0); r[suelto] = 0      # rayitas sueltas lejos de ella: fuera
     o = np.zeros_like(m); o[y0:y1, x0:x1] = np.clip((r - 0.04) / 0.94, 0, 1); return o
 
 
-def recortes(src, ruta_red, fondo_png, ts, t0, salida, f0, cabeza=None, hilos=4):
+def recortes(src, ruta_red, fondo_png, ts, t0, salida, f0, cabeza=None, hilos=4, rescate=True):
     """ts = segundos del crudo de cada cuadro de salida (desde f0); t0 = desde dónde abre el crudo el montaje (así los dos leen los mismos cuadros).
     cabeza(ts) -> (cx, cy, alto) de la cara en px del crudo, o None."""
     red = Red(ruta_red, hilos); B0 = cv2.imread(fondo_png).astype(np.float32); CF = cv2.imread(fondo_png.replace(".png", "_conf.png"), 0).astype(np.float32) / 255; G0 = gris(B0); L = C.Lector(src, t0, max(ts) + 0.1, (0, 0, C.RW, C.RH), 0.5, 60, None); AL, DR, GA = [], [], []; dv = (0.0, 0.0)
@@ -159,7 +177,7 @@ def recortes(src, ruta_red, fondo_png, ts, t0, salida, f0, cabeza=None, hilos=4)
         im = L.get(t).astype(np.float32); m = red(im.astype(np.uint8)); lib = (cv2.dilate((m > 0.03).astype(np.uint8), np.ones((31, 31), np.uint8)) == 0) & (CF > 0.6)
         if i % 2 == 0: dv = deriva(gris(im), G0, lib, dv)
         B = corre(B0, *dv); ga = ganancia(im, B, lib); cab = cabeza(t) if cabeza else None
-        AL.append(np.uint8(np.round(afinar(im, m, B * ga, CF, None if cab is None else tuple(v / 2 for v in cab)) * 255))); DR.append(dv); GA.append(ga)
+        AL.append(np.uint8(np.round(afinar(im, m, B * ga, CF, None if cab is None else tuple(v / 2 for v in cab), rescate) * 255))); DR.append(dv); GA.append(ga)
         if i % 30 == 0: print(f"{os.path.basename(salida)} {i}/{len(ts)}", flush=True)
     L.cerrar(); AL = np.stack(AL)
     if len(AL) > 2:                                                                                                             # un pelo de suavizado en el tiempo, solo donde casi no se mueve

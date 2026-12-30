@@ -90,11 +90,11 @@ class Reel:
         instante ref (0 pegado al vidrio, 1 pegado a la pared); mov = intervalos con desenfoque de movimiento (nm = muestras: más si va rápido y lleva texto)."""
         self.G.append(dict(t0=t0, t1=t1, fn=fn, atras=atras, par=par, ref=t0 if ref is None else ref, mov=[(t0 - 0.02, t0 + 0.30), (t1 - 0.22, t1)] if mov is None else mov, ctx=ctx, z=z, nm=nm))
 
-    def recorte(self, j, t0, t1, cabeza=None, sombra=0.24):
+    def recorte(self, j, t0, t1, cabeza=None, sombra=0.24, rescate=True):
         """Entre t0 y t1 (salida) lo que va `atras` en la toma j usa el recorte de cine (amy_mate; hay que correr --mates una vez). cabeza = (cx, cy, alto)
-        de la cara en px del crudo si el clip no tiene pista de cara. sombra = cuánta sombra deja ella sobre lo de atrás."""
+        de la cara en px del crudo si el clip no tiene pista de cara. sombra = cuánta sombra deja ella sobre lo de atrás. rescate: ver amy_mate.afinar."""
         tm = self.T[j]; ts = [tm.reloj(f / FPS) for f in range(tm.rango[0], tm.rango[1] + 1)]; tm.fase = (np.floor(max(min(ts) - 0.04, 0.0) * 60) + 0.5) / 60
-        self.MATE[j] = dict(f0=max(fr(t0), tm.f0), f1=min(fr(t1) + 1, tm.f1), cab=cabeza, sombra=sombra)
+        self.MATE[j] = dict(f0=max(fr(t0), tm.f0), f1=min(fr(t1) + 1, tm.f1), cab=cabeza, sombra=sombra, rescate=rescate)
 
     def _npz(self, j): return f"{self.dir_mate}/{self.T[j].nombre}.npz"
 
@@ -112,7 +112,7 @@ class Reel:
         q, tm = self.MATE[j], self.T[j]; fo = f"{self.dir_mate}/fondo_{tm.clip}.png"
         if not os.path.exists(fo): MT.fondo(tm.src, red, fo, hilos=hilos, ref=tm.reloj((q["f0"] + q["f1"]) / 2 / FPS))
         cab = (lambda ts: q["cab"]) if q["cab"] else (lambda ts: (lambda c: None if c is None else ((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, c[3] - c[1]))(self.caras.caja(tm.clip, ts)))
-        MT.recortes(tm.src, red, fo, [tm.reloj(f / FPS) for f in range(q["f0"], q["f1"])], tm.fase, self._npz(j), q["f0"], cab, hilos)
+        MT.recortes(tm.src, red, fo, [tm.reloj(f / FPS) for f in range(q["f0"], q["f1"])], tm.fase, self._npz(j), q["f0"], cab, hilos, q["rescate"])
 
     FILM = {1: ((-6, 0.6), (-4, 2.4), (-2, 4.5), (0, 7), (1, 10), (2, 11.4), (4, 13), (6, 15), (8, 16.4), (10, 18)), 2: ((-5, 4.6), (-3, 6.4), (-1, 8), (0, 9.5), (1, 11.4), (3, 12.4), (5, 13.6), (7, 15.4)),
             3: ((-5, 1.6), (-3, 2.8), (-1, 4), (1, 5.2), (3, 6.6), (5, 7.8), (7, 9.4)), 4: ((-6, 6.4), (-4, 8.2), (-2, 9.6), (0, 11.5), (1, 14.2), (2, 15), (4, 16.4), (6, 17.4), (8, 19.4))}
@@ -133,6 +133,32 @@ class Reel:
             r = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{self.dir_film}/burn{n}.mov", "-vf", f"transpose={1 if giro > 0 else 2},scale=270:480:flags=area" + (",hflip" if espejo else ""), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
             a = np.frombuffer(r, np.uint8).reshape(-1, 480, 270, 3).astype(np.float32); base = np.minimum(a[0].reshape(-1, 3).mean(0), a[-1].reshape(-1, 3).mean(0)); a = np.clip((a - base) * 255 / (236 - base), 0, 255); self._mt[c] = np.stack([cv2.GaussianBlur(q, (0, 0), 1.6) for q in a])
         return self._mt[c]
+
+    # ------------------------------------------------------------ textura de película (amy_pelicula: los film overlays de NXT)
+    def luz(self, t0, t1, archivo, desde, k=0.9, zona=(0, 0, 1, 1), giro=0, espejo=False, cabeza=False, vel=1.0, entra=0.10, sale=0.18, sat=0.36, centro=0.25):
+        """Luz de película que se filtra por un borde entre t0 y t1: el pedazo de `archivo` (en dir_film/ov) que empieza en `desde`. zona = qué parte del cuadro original
+        (fracciones); giro, espejo y cabeza (de abajo hacia arriba) para que no haya dos iguales; centro = cuánto deja pasar en el medio, donde están la cara y la frase."""
+        import amy_pelicula as P
+        c = ("luz", archivo, desde, zona, giro, espejo, cabeza)
+        def dib(x, _):
+            if c not in self._mt: self._mt[c] = P.lector(f"{self.dir_film}/ov/{archivo}", desde, (t1 - t0) * vel, zona, giro, espejo, cabeza)
+            B, fps = self._mt[c]; p = min(max((x.f / FPS - t0) * vel * fps, 0), len(B) - 1.001) if len(B) > 1 else 0; a = int(p); q = B[a] * (1 - p + a) + B[min(a + 1, len(B) - 1)] * (p - a)
+            P.pantalla(x.img, P.tono(q, sat) * (k * E.suave((x.t - t0) / entra) * E.suave((t1 - x.t) / sale)) * P.centro_libre(centro))
+        self.graf(t0, t1, dib, ctx=True, z=92)
+
+    def textura(self, t0, t1, polvo=1.0, raya=0.55, grano=5.0, desde=0, paso=2, bordes=0.3, color=0.8):
+        """Polvo, rayas y grano de película sobre la imagen entre t0 y t1 (por debajo de las frases). Cada capa de polvo dura `paso` cuadros. bordes = 1 deja limpio el medio;
+        color = cuánto del color de película (amy_pelicula.color)."""
+        import amy_pelicula as P
+        def dib(x, _):
+            if color > 0: P.color(x.img, color)
+            if grano > 0:
+                if "grano" not in self._mt: self._mt["grano"] = P.Grano()
+                self._mt["grano"](x.img, x.f, grano)
+            if polvo > 0 or raya > 0:
+                if "polvo" not in self._mt: self._mt["polvo"] = P.Polvo(f"{self.dir_film}/ov/particulas02.mp4")
+                i = desde + x.f // paso; b = 1.0 if bordes <= 0 else cv2.resize(P.centro_libre(1 - bordes), (W, H)); P.motas(x.img, self._mt["polvo"](i, polvo, raya) * b, self._mt["polvo"](i + 997, 0.6 * polvo, 0.45 * raya) * b)
+        self.graf(t0, t1, dib, ctx=True, z=91)
 
     def limpiar(self, clip, punto, radio, desde):
         """Tapa algo chico y fijo del fondo (un detector, un enchufe) que hace ruido al lado de un gráfico, con la textura de al lado: punto y radio

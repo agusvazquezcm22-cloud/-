@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 9 v03: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
+"""Amy · Tanda 2 · video 9 v04: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
 
 Uso: python3 -I video9_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
   <carpeta_trabajo>/v9/raw   crudos de la carpeta «9.» del Drive + clips suyos de stock (la lista está en SUYOS) y las dos fotos de Mari
-  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT · v9/voz/voz.wav (medir/voz_crudos.py)
+  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT; film/ov: burn35mm, leakspack y particulas02 (film overlays de NXT) · v9/voz/voz.wav (medir/voz_crudos.py)
   video9_datos/ (junto a este script): piezas de voz, palabras con tiempos, caras, paredes y el seguimiento de la libreta
 Salida: <carpeta_trabajo>/out/AMY_T2_video9_<version>_master.mp4
 
@@ -242,7 +242,24 @@ def g_coment(c, t):                                                         # el
 
 
 R.graf(tCo, tCoX + 0.24, g_coment, mov=[(tCoX, tCoX + 0.24)]); R.ev(tCo + 0.05, "pop"); R.ev(tPon, "interruptor"); _av = cv2.imread(f"{S}/v1/avatar.png")
-R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
+R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True, z=99); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
+
+# ================================================================ película: polvo, rayas, grano y color de film en cada toma suya; en cada corte entra una luz distinta
+for a, b, n in ((tPero, tPor, 0), (tEsa, tPe2, 60), (tPe2, tP3, 100), (tEsp, c4, 160), (tA2, tA3, 30), (tA3, tA4, 55), (tB1, tB1b, 90), (tB1b, tB2, 120), (tNb, tPt, 10), (tPt, c7, 75), (c7, tC1, 115), (tTuc, tPq, 145), (c9, tO, 170), (tSien, c10, 20), (tO10, qz, 135)): R.textura(a, b, desde=n)
+R.textura(tHac, tO10, polvo=1.3, raya=0.9, grano=7.0, desde=45, color=0.45)      # «como hasta ahora»: blanco y negro, película más gastada
+DER, IZQ, TODO = (0.45, 0, 1, 1), (0, 0, 0.55, 1), (0, 0, 1, 1); B35, LK = "burn35mm.mp4", "leakspack.mp4"
+
+
+def luz(t, archivo, pico, antes, desp, zona=TODO, k=0.92, **kw):
+    """La luz llega a lo más fuerte en el corte: `pico` = ese momento dentro del overlay. antes chico = nace en el corte (no pisa lo que hay antes)."""
+    R.luz(t - antes, t + desp, archivo, pico - antes, k, zona, **kw)
+
+
+luz(tPero, B35, 0.72, 0.30, 0.34, DER, espejo=True); luz(tPor, LK, 71.05, 0.16, 0.34, DER, k=0.80); luz(tEsa, B35, 3.66, 0.28, 0.56, IZQ, cabeza=True); luz(tPe2, LK, 38.22, 0.20, 0.50, k=0.80)
+luz(tEsp, B35, 2.40, 0.24, 0.22, DER, cabeza=True); luz(tA2, LK, 75.20, 0.02, 0.50, IZQ, k=0.80, entra=0.02); luz(tA4, B35, 1.45, 0.22, 0.03, DER, espejo=True)      # estas dos, solo del lado de la comida: nunca sobre las fotos de Mari
+luz(tB1, B35, 5.92, 0.34, 0.34, DER, cabeza=True); luz(tB2, LK, 64.10, 0.12, 0.50, IZQ, k=0.80, espejo=True); luz(tNb, B35, 3.02, 0.36, 0.32, DER); luz(tPt, B35, 5.10, 0.12, 0.26, DER, espejo=True)
+luz(c7, LK, 32.38, 0.24, 0.20, DER, k=0.80, espejo=True, cabeza=True); luz(tTuc, B35, 5.45, 0.16, 0.30, TODO, giro=-1); luz(tO, LK, 14.62, 0.14, 0.22, DER, k=0.80, cabeza=True); luz(tSien, B35, 1.74, 0.12, 0.30, TODO, giro=1)
+luz(tHac, LK, 36.72, 0.16, 0.80, IZQ, sat=0.0, espejo=True); luz(qz, B35, 0.70, 0.30, 0.30, TODO, giro=1, k=0.85)
 
 # ================================================================ film: uno por cambio de tema, siempre distinto
 for t, n, g, esp in ((c4, 2, 1, False), (c5, 1, -1, False), (c9, 4, 1, True), (c10, 3, 1, False)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")

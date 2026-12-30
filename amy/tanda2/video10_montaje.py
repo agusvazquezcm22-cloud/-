@@ -25,6 +25,7 @@ FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuente
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
 for q in CA.d["IMG_5020"]["cara"]: q[0], q[2], q[4] = 2160 - q[0], 2160 - q[2], 2160 - q[4]      # las caras se midieron con el video dado vuelta
 R = M.Reel(V, CA, f"{S}/v10/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/v10/mates", f"{S}/film"
+[R.pared(f"IMG_{n}", f"{DAT}/pared_{n}.npz") for n in (5015, 5020)]                                  # manchas de óxido del cartel que hubo en esa pared (medir/pared.py, orden en video10_datos/paredes.sh)
 c2, c3, c4, c5, c6 = [V.corte(f"E{i}") for i in range(2, 7)]; fin = V.dur
 res, lim, suave, frena, acel, sk = E.resorte, E.lim, E.suave, E.frena, E.acelera, E.skia
 PNG = lambda n: cv2.imread(f"{S}/v10/raw/{n}")
@@ -84,6 +85,7 @@ def latidos(barridos, y=862, alto=238, vel=900, x0=-60):
 
 def rotulo(c, s, x, y, e=1.0):
     """Etiqueta clara con letra verde: se lee sobre pared y sobre máquinas."""
+    if e <= 0: return
     w = E.ancho(s, 44, "semibold") + 60; k = 0.7 + 0.3 * res(e * 0.35, 2.4, 0.7) if e < 1 else 1.0
     with E.puesta(c, x + w / 2, y, k): E.tarjeta(c, -w / 2, -37, w, 74, 37, 0.98 * e, E.TARJETA, 0.32 * e, 20, 10); E.texto(c, s, 0, 15, 44, "semibold", E.SALVIA_OSC, e, "centro")
 
@@ -104,7 +106,7 @@ def peso(P, y0, claves, rot=None, exceso=None):
             if a <= 0 or pos.x() <= xa: continue
             z = sk.Path(s); z.lineTo(pos.x(), y0); z.lineTo(P[0][0], y0); z.close(); c.save(); c.clipRect(sk.Rect.MakeLTRB(xa, -200, xb, y0 - 3)); c.drawPath(z, E.pintura((231, 178, 120), 0.72 * a)); c.restore()
         trazo(c, s, CLARO, 1.0, 15); c.drawCircle(pos.x(), pos.y(), 25, E.pintura(VERDE_PARED, 0.6)); c.drawCircle(pos.x(), pos.y(), 17, E.pintura(E.BLANCO))
-        if rot: rotulo(c, *rot, e)
+        if rot: rotulo(c, *rot[:3], e if len(rot) < 4 else lim((t - rot[3]) / 0.3))
     return fn
 
 
@@ -152,7 +154,7 @@ j5 = habla("IMG_5018", tQ2, c5, r18, "E4d", (tQ2, 1.32, 760), (tPerd, 1.36, 755,
 R.recorte(j4, tY4, tQP); R.recorte(j5, tQ2, c5)
 R.graf(tY4 - 0.02, tQP, latidos([(tY4 - 0.02, [(tY4 + 0.42, 0.26), (tGa4 + 0.62, 0.20)], []), (tQP - 0.38, [], [])], vel=640), atras=True, mov=[]); R.ev(tY4 + 0.42, "latido", db=-10); R.ev(tGa4 + 0.62, "latido", db=-13)
 P1, Y1 = [(-60, 458), (60, 470), (150, 548), (235, 730), (325, 905), (430, 1005), (545, 1035), (660, 995), (758, 880), (835, 690), (905, 470), (985, 305), (1130, 205)], 470
-R.graf(tQ2, c5, peso(P1, Y1, [(tQ2 + 0.02, -40), (tVas + 0.22, 300), (tRec + 0.06, 660), (tPerd + 0.24, 893), (tInc + 0.12, 908), (tMas + 0.18, 1060)], ("tu peso", 44, 392), [(890, 1200, tInc + 0.10)]), atras=True, par=1.0, ref=tPerd, mov=[]); R.ev(tInc + 0.16, "aire")
+R.graf(tQ2, c5, peso(P1, Y1, [(tQ2 + 0.02, -40), (tVas + 0.22, 300), (tRec + 0.06, 660), (tPerd + 0.24, 893), (tInc + 0.12, 908), (tMas + 0.18, 1060)], ("tu peso", 100, 392), [(890, 1200, tInc + 0.10)]), atras=True, par=1.0, ref=tPerd, mov=[]); R.ev(tInc + 0.16, "aire")
 
 # ================================================================ E5 · otra dieta
 r19 = V.reloj("E5"); tOt, tRest, tLa5, tAnt5 = T("otra", "E5") - 0.05, T("restrictiva", "E5") - 0.03, T("la", "E5"), T("anterior", "E5")
@@ -160,14 +162,14 @@ habla("IMG_5019", c5, tOt, r19, "E5a", (c5, 1.96, 700), (tOt, 1.62, 715, "lineal
 r41 = C.reloj_fijo(tOt, 1.42, 1.0); suya("IMG_4040", tOt, tRest, r41, 1, "pina", (tOt, 1.22, (1120, 1980), (540, 830)), (tRest, 1.40, (1090, 1900), (540, 800)))
 j6 = habla("IMG_5019", tRest, c6, r19, "E5c", (tRest, 1.42, 730), (tRest + 0.80, 1.12, 770), (c6, 1.16, 770, "lineal")); R.recorte(j6, tRest, c6)
 P2, Y2 = [(-60, 452), (20, 470), (95, 560), (170, 610), (250, 545), (320, 400), (395, 318), (470, 372), (545, 560), (640, 800), (725, 850), (810, 700), (890, 430), (975, 215), (1130, 120)], 470
-R.graf(tRest, c6, peso(P2, Y2, [(tRest - 0.40, 200), (tRest + 0.06, 396), (tRest + 0.46, 640), (tLa5 + 0.02, 760), (tAnt5 + 0.36, 1066)], ("tu peso", 44, 392), [(283, 508, tRest - 0.4), (878, 1200, tAnt5 + 0.12)]), atras=True, par=1.0, ref=c6 - 0.1, mov=[])
+R.graf(tRest, c6, peso(P2, Y2, [(tRest - 0.40, 200), (tRest + 0.06, 396), (tRest + 0.46, 640), (tLa5 + 0.02, 760), (tAnt5 + 0.36, 1066)], ("tu peso", 74, 392, tRest + 0.44), [(283, 508, tRest - 0.4), (878, 1200, tAnt5 + 0.12)]), atras=True, par=1.0, ref=c6 - 0.1, mov=[])
 
 # ================================================================ E6 · de esto a esto, sin rebote
 qa, qb = corte("E6", 1), corte("E6", 2); r20, r20b, r20c = V.reloj("E6", 0, 1), V.reloj("E6", 1, 2), V.reloj("E6", 2); tYa, tPas, tExa, tE1, tE2, t4, tMes, tSin, tReb = T("a", "E6"), T("pasaba", "E6"), T("exactamente", "E6"), T("esto", "E6"), T("esto", "E6", 2), T("4", "E6"), T("meses", "E6"), T("sin", "E6"), T("rebote", "E6")
 tSig, tCue, tCom, tTu, tTam = T("sígueme", "E6"), T("cuento", "E6"), T("cómo", "E6"), T("tú", "E6"), T("también", "E6"); F_SEG = fr(tTam + 0.10) - CARD.TAP
 j7 = habla("IMG_5020", c6, qa, r20, "E6a", (c6, 1.72, 715), (c6 + 1.0, 1.15, 735), (qa, 1.24, 728, "lineal"))
-j8 = habla("IMG_5020", qa, qb, r20b, "E6b", (qa, 1.55, 715), (tE1 - 0.05, 1.15, 735), (tMes + 0.2, 1.17, 735, "lineal"), (qb, 1.40, 715))
-R.recorte(j7, c6, qa); R.recorte(j8, qa, qb)
+j8 = habla("IMG_5020", qa, qb, r20b, "E6b", (qa, 1.55, 715), (tE1 - 0.05, 1.15, 735), (tMes + 0.2, 1.17, 735, "lineal"), (qb, 1.32, 720))
+R.recorte(j7, c6, qa, rescate=False); R.recorte(j8, qa, qb, rescate=False)      # pelo contra el vidrio claro y el marco: la red sola lo hace mejor
 
 
 def recorte(n, x0, y0, w, h, W2, H2): im = PNG(n)[y0:y0 + h, x0:x0 + w]; return E.imagen(cv2.resize(im, (W2, H2), interpolation=cv2.INTER_AREA if w > W2 else cv2.INTER_CUBIC))
@@ -204,8 +206,8 @@ def g_flecha(c, t):                                                         # de
 tY6 = tYa + 0.04
 R.graf(c6, qa, peso(P2, Y2, [(c6 - 2, 1000), (c6 - 1, 1066)], None, [(283, 508, 0), (878, 1200, 0)]), atras=True, par=1.0, ref=c6 + 1.2, mov=[])      # «exactamente lo mismo»: la misma línea sigue atrás
 R.graf(tY6, qa, g_foto(ANTES, 296, tY6, -1, None, 1.16, 560), atras=True, par=1.0, ref=c6 + 1.2, mov=[(tY6, tY6 + 0.4)], z=1, nm=11); R.ev(tY6 + 0.12, "camara")
-R.graf(tF1 - 0.02, qb, g_foto(ANTES, 268, tF1, -1, "antes"), atras=True, par=1.0, ref=tE2, mov=[(tF1, tF1 + 0.4)], z=1, nm=11); R.graf(tF2 - 0.02, qb, g_foto(DESP, 812, tF2, 1, "después"), atras=True, par=1.0, ref=tE2, mov=[(tF2, tF2 + 0.4)], z=1, nm=11)
-R.graf(t4 - 0.10, qb, g_meses, atras=True, par=1.0, ref=tE2, mov=[(t4 - 0.1, t4 + 0.2)], z=3); R.graf(tF2, qb, g_flecha, atras=True, par=1.0, ref=tE2, mov=[], z=2)
+R.graf(tF1 - 0.02, qb, g_foto(ANTES, 268, tF1, -1, "antes"), atras=True, par=0.5, ref=tE2, mov=[(tF1, tF1 + 0.4)], z=1, nm=11); R.graf(tF2 - 0.02, qb, g_foto(DESP, 812, tF2, 1, "después"), atras=True, par=0.5, ref=tE2, mov=[(tF2, tF2 + 0.4)], z=1, nm=11)
+R.graf(t4 - 0.10, qb, g_meses, atras=True, par=0.5, ref=tE2, mov=[(t4 - 0.1, t4 + 0.2)], z=3); R.graf(tF2, qb, g_flecha, atras=True, par=0.5, ref=tE2, mov=[], z=2)
 R.ev(tF1 + 0.10, "camara"); R.ev(tF2 + 0.10, "camara"); R.ev(t4 + 0.02, "pop")
 
 # ================================================================ E6c · sígueme
@@ -214,7 +216,22 @@ habla("IMG_5020", qb, tG0, r20c, "E6c", (qb, 1.72, 710), (tG0, 2.02, 695, "linea
 r87 = C.reloj_fijo(tG0, 5.92, 1.0); P87 = C.Pista.de_claves([(5.8, 1235, 1540), (6.0, 1275, 1560), (6.2, 1312, 1588), (6.5, 1265, 1598), (6.8, 1176, 1598), (7.0, 1114, 1598), (7.5, 1059, 1577)]).suave(10)
 suya("IMG_8755", tG0, tG1, r87, 1, "espejo", (tG0, 1.72, lambda t: P87(r87(t)), (540, 590)), (tG1, 2.08, lambda t: P87(r87(t)), (540, 560)), lut=curva(16, 246, 0.98))
 habla("IMG_5020", tG1, fin, r20c, "E6d", (tG1, 1.82, 700), (fin, 1.46, 730)); _av = cv2.imread(f"{S}/v1/avatar.png")
-R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
+R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True, z=99); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
+
+# ================================================================ película: los film overlays de NXT
+# Sobre sus tomas van polvo, rayas y grano; de toma a toma, una luz que se filtra por un borde y tiene su punto más fuerte justo en el corte. Ella hablando queda limpia.
+for a, b, n in ((tDie, tA1, 0), (tSim, tQue, 40), (c3, tPie, 85), (tPer, tY3, 130), (c4, tPor, 165), (tVue, tPe4, 20), (tPe4, tY4, 60), (tOt, tRest, 105), (tG0, tG1, 150)): R.textura(a, b, desde=n)
+DER, IZQ, TODO = (0.45, 0, 1, 1), (0, 0, 0.55, 1), (0, 0, 1, 1)      # del original apaisado: la mitad derecha, la izquierda o entero (con giro entra desde arriba o desde abajo)
+
+
+def destello(t, pico, antes, desp, zona=DER, k=0.92, **kw):
+    """Un pedazo de «35mm film burn» que llega a su pico en el corte t. Ninguno se repite."""
+    R.luz(t - antes, t + desp, "burn35mm.mp4", pico - antes, k, zona, **kw)
+
+
+destello(tDie, 0.74, 0.34, 0.36); destello(tSim, 5.96, 0.34, 0.32, espejo=True); destello(c3, 1.44, 0.20, 0.56, cabeza=True); destello(tPer, 2.41, 0.24, 0.22, espejo=True)
+destello(tVue, 3.02, 0.34, 0.36, espejo=True, cabeza=True); destello(tPe4, 5.45, 0.16, 0.30, TODO, giro=1); destello(tOt, 3.63, 0.18, 0.62, IZQ); destello(tG0, 0.74, 0.30, 0.34, espejo=True, cabeza=True)
+destello(tA1, 5.11, 0.13, 0.24); destello(tPie, 2.66, 0.10, 0.20, espejo=True); destello(tY4, 1.72, 0.12, 0.32, TODO, giro=-1); destello(c5, 6.07, 0.14, 0.24, cabeza=True); destello(qa, 0.70, 0.02, 0.44, TODO, giro=-1, k=0.85, entra=0.02)      # nace en el corte: nunca encima de la foto de la clienta
 
 # ================================================================ film entre temas (los cuatro son distintos)
 for t, n, g, esp in ((c2, 4, -1, False), (c4, 3, -1, True), (c6, 1, 1, True), (qb, 2, -1, True)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")
