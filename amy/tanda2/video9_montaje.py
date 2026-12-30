@@ -22,7 +22,7 @@ SUYOS = {2461: "báscula", 8524: "avena horneada y libreta", 4027: "entra al sú
 C.ESPEJO |= {f"IMG_{n}" for n in (4990, 4993, 4998, 5001, 5002, 5003, 5004, 5006, 5008)}      # grabados espejados: se dan vuelta (los carteles se leen)
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
-R = M.Reel(V, CA, f"{S}/v9/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/v9/mates", f"{S}/film"
+R = M.Reel(V, CA, f"{S}/v9/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/v9/mates", f"{S}/film"; R.broll = M.Caras(f"{DAT}/caras_broll.json")
 [R.pared(f"IMG_{n}", f"{DAT}/pared_{n}.npz") for n in (5001, 5002, 5006, 5008)]      # sombra del tubo, cable enrollado y restos de cartel (medir/pared.py, órdenes en video9_datos/paredes.sh)
 CO = {f"E{i}": V.corte(f"E{i}") for i in range(2, 11)}; CO["E1"] = 0.0; CO["FIN"] = V.dur
 res, lim, suave, frena, acel, sk = E.resorte, E.lim, E.suave, E.frena, E.acelera, E.skia
@@ -257,10 +257,10 @@ def luz(t, archivo, pico, antes, desp, zona=TODO, k=0.92, **kw):
 
 
 luz(tPero, B35, 0.72, 0.30, 0.34, DER, espejo=True); luz(tPor, LK, 71.05, 0.16, 0.34, DER, k=0.80); luz(tEsa, B35, 3.66, 0.28, 0.56, IZQ, cabeza=True); luz(tPe2, LK, 38.22, 0.20, 0.50, k=0.80)
-luz(tEsp, B35, 2.40, 0.24, 0.22, DER, cabeza=True); luz(tA2, LK, 75.20, 0.02, 0.50, IZQ, k=0.80, entra=0.02); luz(tA4, B35, 1.45, 0.22, 0.03, DER, espejo=True)      # estas dos, solo del lado de la comida: nunca sobre las fotos de Mari
+luz(tEsp, B35, 2.62, 0.10, 0.24, DER, espejo=True); luz(tA2, LK, 75.20, 0.02, 0.50, IZQ, k=0.80, entra=0.02); luz(tA4, B35, 1.45, 0.22, 0.03, DER, espejo=True)      # estas dos, solo del lado de la comida: nunca sobre las fotos de Mari
 luz(tB1, B35, 5.92, 0.34, 0.34, DER, cabeza=True); luz(tB1b, LK, 69.62, 0.12, 0.14, k=0.62, sale=0.14); luz(tPq, LK, 73.80, 0.16, 0.13, k=0.62, sale=0.13, espejo=True); luz(tB2, LK, 64.28, 0.12, 0.44, IZQ, k=0.66, espejo=True); luz(tNb, B35, 3.02, 0.36, 0.32, DER); luz(tPt, B35, 5.10, 0.12, 0.26, DER, espejo=True)
 luz(c7, LK, 32.38, 0.24, 0.20, DER, k=0.80, espejo=True, cabeza=True); luz(tTuc, B35, 5.45, 0.16, 0.30, TODO, giro=-1); luz(tO, LK, 14.70, 0.12, 0.20, DER, k=0.62, cabeza=True); luz(tSien, B35, 1.74, 0.12, 0.30, TODO, giro=1)
-luz(tHac, LK, 36.72, 0.16, 0.80, IZQ, sat=0.0, espejo=True); luz(tO10, LK, 22.90, 0.12, 0.20, IZQ, k=0.75); luz(qz, B35, 0.70, 0.30, 0.30, TODO, giro=1, k=0.68)      # en tO10 la luz trae el color de vuelta
+luz(tHac, LK, 36.72, 0.16, 0.80, IZQ, sat=0.0, espejo=True); luz(tO10, LK, 71.05, 0.14, 0.28, DER, k=0.85, espejo=True, cabeza=True); luz(qz, B35, 0.78, 0.12, 0.30, TODO, giro=1, k=0.68)      # en tO10 la luz trae el color de vuelta
 
 # ================================================================ film: uno por cambio de tema, siempre distinto
 for t, n, g, esp in ((c4, 2, 1, False), (c5, 1, -1, False), (c9, 4, 1, True), (c10, 3, 1, False)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")

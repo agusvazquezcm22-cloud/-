@@ -69,7 +69,7 @@ class X:
 
 class Reel:
     def __init__(self, voz, caras, raw, fu, fondos=None, modelo=None, mano=2.2):
-        self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano
+        self.v, self.caras, self.raw, self.fondos, self.modelo, self.mano = voz, caras, raw, fondos, modelo, mano; self.broll = None
         self.T, self.G, self.EV, self.TR, self.LIMP = [], [], [], [], []; self.FIX, self.REF = {}, {}; self.SUB = D.Subtitulos(fu); self.NF = fr(voz.dur); self._per = {}; self._red = None; self.pos_sub = []; self.MATE, self._mt, self.dir_mate, self.dir_film, self.previa = {}, {}, None, None, None
 
     # ------------------------------------------------------------ definición
@@ -148,7 +148,7 @@ class Reel:
 
     def textura(self, t0, t1, polvo=1.0, raya=0.55, grano=5.0, desde=0, paso=2, bordes=0.3, color=0.8):
         """Polvo, rayas y grano de película sobre la imagen entre t0 y t1 (por debajo de las frases). Cada capa de polvo dura `paso` cuadros. bordes = 1 deja limpio el medio;
-        color = cuánto del color de película (amy_pelicula.color)."""
+        color = cuánto del color de película (amy_pelicula.color). Los pelos largos quedan cerca de los bordes y sobre la cara no pasa nada (R.broll)."""
         import amy_pelicula as P
         def dib(x, _):
             if color > 0: P.color(x.img, color)
@@ -157,7 +157,9 @@ class Reel:
                 self._mt["grano"](x.img, x.f, grano)
             if polvo > 0 or raya > 0:
                 if "polvo" not in self._mt: self._mt["polvo"] = P.Polvo(f"{self.dir_film}/ov/particulas02.mp4")
-                i = desde + x.f // paso; b = 1.0 if bordes <= 0 else cv2.resize(P.centro_libre(1 - bordes), (W, H)); P.motas(x.img, self._mt["polvo"](i, polvo, raya) * b, self._mt["polvo"](i + 997, 0.6 * polvo, 0.45 * raya) * b)
+                i = desde + x.f // paso; b = np.ones((H, W), np.float32) if bordes <= 0 else cv2.resize(P.centro_libre(1 - bordes), (W, H)); o = cv2.resize(P.centro_libre(0.0), (W, H)); c = self.cara_salida(x.j, x.t, True)
+                if c is not None: Y, X_ = np.ogrid[0:H, 0:W]; d = np.hypot((X_ - (c[0] + c[2]) / 2) / (0.78 * (c[2] - c[0])), (Y - (c[1] + c[3]) / 2) / (0.74 * (c[3] - c[1]))); q = np.clip((d - 1) / 0.45, 0, 1).astype(np.float32); b = b * q * q * (3 - 2 * q)
+                P.motas(x.img, self._mt["polvo"](i, polvo, raya, o) * b, self._mt["polvo"](i + 997, 0.6 * polvo, 0.45 * raya, o) * b)
         self.graf(t0, t1, dib, ctx=True, z=91)
 
     def limpiar(self, clip, punto, radio, desde):
@@ -300,8 +302,9 @@ class Reel:
             with E.Capa(x.img, x.m if g["atras"] else None) as c: fn(c, t)
 
     # ------------------------------------------------------------ control
-    def cara_salida(self, j, t):
-        v, g, ts = self.vista(j, t); c = self.caras.caja(self.T[j].clip, ts)
+    def cara_salida(self, j, t, broll=False):
+        """Caja de la cara en la salida, o None. broll = también en los clips suyos (self.broll = Caras(ruta), hecho con medir/caras.py)."""
+        v, g, ts = self.vista(j, t); c = self.caras.caja(self.T[j].clip, ts); c = self.broll.caja(self.T[j].clip, ts) if c is None and broll and self.broll else c
         if c is None: return None
         p = [C.a_salida(q, v, g) for q in ((c[0], c[1]), (c[2], c[1]), (c[0], c[3]), (c[2], c[3]))]; return min(q[0] for q in p), min(q[1] for q in p), max(q[0] for q in p), max(q[1] for q in p)
 

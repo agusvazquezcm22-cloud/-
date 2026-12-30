@@ -190,6 +190,12 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - Texto fino sobre comida o envases: opción `claro` en la frase (sombra suave más fuerte) y correr el clip para que atrás quede algo liso. Que la frase no caiga encima de una marca o de otro texto impreso.
   - Nombres dentro de un gráfico: 38 px como mínimo. Se revisa achicando el cuadro a 390 px de ancho, que es como se ve en el celular.
 - **Tomas espejadas**: los crudos de los videos 9 y 10 vinieron dados vuelta (se nota en los carteles y en la marca de las máquinas). Se enderezan con `C.ESPEJO |= {clips}` y todo se escribe en coordenadas ya enderezadas (x → 2160 − x). Si Amy señala «de esto a esto», conviene mirar qué versión hace que el gesto vaya de izquierda a derecha.
+- **Tiempo: 1 hora por video** (Agus, 30/12: «recuerda 1 hora por video, esto te di para que los próximos salgan más rápido»). La línea ya está definida, así que no se vuelve a explorar:
+  - 0–10 min: bajar el crudo, voz y tiempos de las palabras (`medir/voz_crudos.py`, `medir/caras.py`).
+  - 10–25 min: montaje copiando la estructura del 10 (tomas, b-roll suyo, una sola idea dibujada, frases, película y luces). Lo que ya está resuelto en el kit se usa tal cual.
+  - 25–35 min: una sola pasada de revisión con hojas de cuadros y `--control`, todo junto, antes de renderizar.
+  - 35–55 min: `--mates` y `--par 4` (un render, sin otra cosa pesada al mismo tiempo: la prueba de voz con Whisper a la par lo hace tardar el doble). Una corrección se rehace con `--solo` y rangos **apenas por dentro** de la toma, así no arrastra a las vecinas.
+  - 55–60 min: ficha técnica, copia web y entrega. Whisper solo si cambió la voz; si no, alcanza con restar el audio de la versión anterior.
 - **La línea desde el 30/12** (Agus, sobre los videos 9 y 10: «las animaciones quedan vacías en los costados. Ella tiene que estar en el centro, zoom in, zoom out, overlay, film, de toma a toma, que no sea tan repetitivo y que los zooms sean suaves… que las animaciones vayan en base a lo que diga y aplica tomas b-rolls de ella por encima y cosas de comida de ella, que sea todo de ella»):
   - **Amy al centro** en todas las tomas (x ≈ 540). Nada de correrla para hacerle lugar a un gráfico: el gráfico llena la pared de punta a punta, detrás de ella.
   - **Zooms suaves**, uno entra y el siguiente sale. Sin golpes de cámara.

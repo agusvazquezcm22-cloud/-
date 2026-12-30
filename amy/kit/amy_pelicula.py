@@ -2,7 +2,8 @@
 
   luz      luces que se filtran por un borde: un pedazo de un overlay, llevado a crema y durazno, en pantalla. El centro queda protegido
            (ahí están la cara y la frase) y nunca se usa dos veces el mismo pedazo.
-  polvo    motas, pelos y rayas verticales sacados de «film particules 02». El original es un clip apaisado de 640x360 repetido en espejo tres veces:
+  polvo    motas, pelos y rayas verticales sacados de «film particules 02». Los pelos largos van solo cerca de los bordes (encima de ella distraen).
+           El original es un clip apaisado de 640x360 repetido en espejo tres veces:
            acá cada franja sale de un momento distinto (nada se repite) y las rayas sí corren de punta a punta, como en la película de verdad.
   grano    grano fino, solo en los medios tonos.
 Varios overlays traen el logo del canal de origen al principio y al final: usar solo el pedazo limpio. Nada de esto trae sonido."""
@@ -40,20 +41,25 @@ def pantalla(img, q):
 class Polvo:
     def __init__(self, ruta):
         r = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta, "-vf", "crop=640:360:0:389", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout; a = np.frombuffer(r, np.uint8).reshape(-1, 360, 640)[:300]
-        dif = [0] + [i for i in range(1, len(a)) if np.abs(a[i].astype(np.int16) - a[i - 1]).mean() > 0.12]; self.mota, self.raya = [], []; ker = np.ones((61, 1), np.uint8)      # cuadros repetidos fuera
+        dif = [0] + [i for i in range(1, len(a)) if np.abs(a[i].astype(np.int16) - a[i - 1]).mean() > 0.12]; self.mota, self.pelo, self.raya = [], [], []; ker = np.ones((61, 1), np.uint8)      # cuadros repetidos fuera
         for i in dif:
             d = np.clip(a[i].astype(np.int16) - cv2.medianBlur(a[i], 21) - 7, 0, 255).astype(np.uint8); v = cv2.morphologyEx(cv2.dilate(d, np.ones((1, 3), np.uint8)), cv2.MORPH_OPEN, ker); v = np.minimum(d, cv2.dilate(v, np.ones((9, 1), np.uint8))); col = np.flatnonzero(v.mean(0) > 6)
             m = d.copy()
             for c in col: m[:, max(c - 2, 0):c + 3] = 0
-            self.mota.append(m); self.raya.append(v)
+            lab, st = cv2.connectedComponentsWithStats((cv2.dilate(m, np.ones((3, 3), np.uint8)) > 8).astype(np.uint8), connectivity=8)[1:3]; largo = np.hypot(st[:, 2], st[:, 3]) > 20; largo[0] = False; p = np.where(largo[lab], m, 0).astype(np.uint8)
+            self.mota.append(m - p); self.pelo.append(p); self.raya.append(v)
         self.n = len(self.mota)
 
-    def __call__(self, i, mota=0.6, raya=0.3):
-        """Capa de polvo 1080x1920 (0..255) número i: cuatro franjas de momentos distintos y las rayas de uno solo, corridas de punta a punta."""
-        g = np.random.default_rng(7919 * i + 13); al, an = 860, 1529; out = np.zeros((H, W), np.float32); y = -int(g.integers(0, al)); k = 0      # 2,4 veces el original: motas que se ven en el celular
+    def __call__(self, i, mota=0.6, raya=0.3, borde=None):
+        """Capa de polvo 1080x1920 (0..255) número i: cuatro franjas de momentos distintos y las rayas de uno solo, corridas de punta a punta.
+        borde = máscara 1080x1920 de los pelos largos (None: van por todos lados)."""
+        g = np.random.default_rng(7919 * i + 13); al, an = 860, 1529; out, lar = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32); y = -int(g.integers(0, al)); k = 0      # 2,4 veces el original: motas que se ven en el celular
         while y < H:
-            m = self.mota[(i * 7 + k * 61) % self.n]; m = m[::-1] if g.random() < 0.5 else m; m = m[:, ::-1] if g.random() < 0.5 else m; x = int(g.integers(0, an - W)); m = cv2.resize(m, (an, al), interpolation=cv2.INTER_CUBIC)[:, x:x + W].astype(np.float32); a, b = max(y, 0), min(y + al, H); out[a:b] = np.maximum(out[a:b], m[a - y:b - y]); y += al; k += 1
-        out *= mota
+            q = (i * 7 + k * 61) % self.n; v, h = g.random() < 0.5, g.random() < 0.5; x = int(g.integers(0, an - W)); a, b = max(y, 0), min(y + al, H)
+            for m, o in ((self.mota[q], out), (self.pelo[q], lar)):
+                if m.any(): m = m[::-1] if v else m; m = m[:, ::-1] if h else m; m = cv2.resize(m, (an, al), interpolation=cv2.INTER_CUBIC)[:, x:x + W].astype(np.float32); o[a:b] = np.maximum(o[a:b], m[a - y:b - y])
+            y += al; k += 1
+        out = np.maximum(out, lar if borde is None else lar * borde) * mota
         if raya > 0:
             v = self.raya[(i * 7) % self.n]; v = cv2.resize(np.vstack([v, v[::-1], v]), (an, 3 * al), interpolation=cv2.INTER_LINEAR).astype(np.float32); y, x = int(g.integers(0, 3 * al - H)), int(g.integers(0, an - W)); out = np.maximum(out, v[y:y + H, x:x + W] * raya)
         return np.clip(out, 0, 255)

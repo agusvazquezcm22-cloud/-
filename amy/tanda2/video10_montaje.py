@@ -25,7 +25,7 @@ C.ESPEJO |= {f"IMG_{n}" for n in (5010, 5013, 5015, 5018, 5019)}             # g
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
 for q in CA.d["IMG_5020"]["cara"]: q[0], q[2], q[4] = 2160 - q[0], 2160 - q[2], 2160 - q[4]      # las caras se midieron con el video dado vuelta
-R = M.Reel(V, CA, f"{S}/v10/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/v10/mates", f"{S}/film"
+R = M.Reel(V, CA, f"{S}/v10/raw", FU, mano=1.6); R.dir_mate, R.dir_film = f"{S}/v10/mates", f"{S}/film"; R.broll = M.Caras(f"{DAT}/caras_broll.json")
 [R.pared(f"IMG_{n}", f"{DAT}/pared_{n}.npz") for n in (5015, 5020)]                                  # manchas de óxido del cartel que hubo en esa pared (medir/pared.py, orden en video10_datos/paredes.sh)
 c2, c3, c4, c5, c6 = [V.corte(f"E{i}") for i in range(2, 7)]; fin = V.dur
 res, lim, suave, frena, acel, sk = E.resorte, E.lim, E.suave, E.frena, E.acelera, E.skia
