@@ -1,4 +1,4 @@
-// node r3d.js <escena> [--prev t1,t2,... --out hoja.jpg] [--n submuestras] [--op texto] [--de k0 --a k1] [--out clip.mp4] [--paso 3 = un cuadro de cada 3, para mirar el movimiento rapido]
+// node r3d.js <escena> [--prev t1,t2,... --out hoja.jpg] [--n submuestras] [--m 1 = bordes suaves por hardware (MSAA): con --n 2 queda parejo y tarda la mitad que --n 4] [--op texto] [--de k0 --a k1] [--out clip.mp4] [--paso 3 = un cuadro de cada 3, para mirar el movimiento rapido]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), http = require('http'), { spawn } = require('child_process');
 const A = process.argv.slice(2), esc = A[0], op = (k, d) => { const i = A.indexOf('--' + k); return i < 0 ? d : A[i + 1]; }; const TIPO = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const RAIZ = __dirname, EXTRA = path.dirname(__dirname);   // /x/... = carpeta de trabajo (fotos)
@@ -6,7 +6,7 @@ const RAIZ = __dirname, EXTRA = path.dirname(__dirname);   // /x/... = carpeta d
   const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); const f = u.startsWith('/x/') ? path.join(EXTRA, u.slice(3)) : path.join(RAIZ, u); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': TIPO[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
   const puerto = srv.address().port, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); let mal = 0; p.on('console', m => { if (m.type() == 'error' || m.text().startsWith('>')) console.log(m.text().slice(0, 300)); }); p.on('pageerror', e => { mal = 1; console.log('ERR', e.message.slice(0, 400)); });
-  await p.goto(`http://localhost:${puerto}/escena.html?e=${esc}&n=${op('n', 6)}&op=${encodeURIComponent(op('op', ''))}`);
+  await p.goto(`http://localhost:${puerto}/escena.html?e=${esc}&n=${op('n', 6)}&m=${op('m', 0)}&op=${encodeURIComponent(op('op', ''))}`);
   for (let i = 0; i < 300 && !mal && !(await p.evaluate('window.listo')); i++) await new Promise(r => setTimeout(r, 100)); if (mal) { await b.close(); srv.close(); process.exit(1); }
   const dur = await p.evaluate('window.dur'), t0 = Date.now(), prev = op('prev'); const cua = async k => Buffer.from((await p.evaluate(k => window.cuadro(k), k)).split(',')[1], 'base64');
   if (prev) { const ts = prev.split(',').map(Number), fs2 = []; for (const t of ts) { const f = `/tmp/r3d_${process.pid}_${fs2.length}.jpg`; fs.writeFileSync(f, await cua(Math.round(t * 30))); fs2.push(f); } const an = +op('ancho', 420);

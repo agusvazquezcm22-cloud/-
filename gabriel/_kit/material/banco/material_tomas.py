@@ -3,9 +3,10 @@
     toma('5', 7.2, 8.6, M('5'), 'CI')                      # lo elegido
     toma('5b', 8.6, 9.4, M('5', alt=1), 'CI')              # la primera alternativa
     M('5', ss=1.2, vel=.8, cx=40, zoom=1.15, cy=30, subir=200)   # se puede pisar cualquier cosa
-    M.escena('8', 'podio73_sube')                          # clip 3D ya grabado (carpeta 3d/)
+    M.d3('8', 1.62)                                        # el clip 3D ya grabado de esa toma (3d/8_*.mp4), ajustado a lo que dura la frase
+    M.escena('8', '8_podio73_sube-1.6')                    # un clip 3D por su nombre
 Lo que todavia no tiene material sale como cuadro gris con el pedido escrito y queda en M.pend: el video no se entrega con pendientes."""
-import json, os, sys
+import glob, json, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from verde_ayudas import *
@@ -52,6 +53,13 @@ class Material:
     def escena(self, k, nombre, ss=0.0):
         f = f'{self.C}/3d/{nombre}.mp4'; usar(f'3d:{nombre}')
         return Clip(f, ss) if os.path.exists(f) else self.falta(k, f'3D {nombre}')
+
+    def d3(self, k, dur=None, ss=0.0):
+        """Clip 3D ya grabado. La animacion dura lo que dice el nombre (…-1.6.mp4) y despues queda 0,6 s quieta: con dur se acelera o frena apenas para que termine con la frase."""
+        f = sorted((x for x in glob.glob(f'{self.C}/3d/{k}_*.mp4') if not x.endswith('.tmp.mp4')), key=os.path.getmtime)
+        if not f: return self.falta(k, '3D sin renderizar: ' + (self.T.get(str(k), {}).get('grafico') or ''))
+        n = os.path.basename(f[-1]); q = re.search(r'-(\d+(?:\.\d+)?)', n); D = float(q.group(1)) if q else None; usar(f'3d:{n[:-4]}')
+        return Clip(f[-1], ss, vel=1.0 if not dur or not D else round(min(1.18, max(.85, D / dur)), 3))
 
     def falta(self, k, que=None):
         t = self.T.get(str(k), {}); txt = que or t.get('grafico') or t.get('pide', ''); self.pend.append((str(k), txt[:110]))

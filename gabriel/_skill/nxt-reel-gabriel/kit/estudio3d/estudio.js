@@ -25,7 +25,7 @@ export function trazo(pts, ancho, z, color = ROJO, semilla = 3, n = 90) {
   m.avance = p => { m.visible = p > 0; g.setDrawRange(0, Math.max(0, Math.round(lim(p) * n)) * 6); }; m.punta = p => cu.getPointAt(lim(p)); m.avance(0); return m;
 }
 export function estudio(op = {}) {
-  const N = op.N || 6, r = new T.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = op.tono ?? T.NoToneMapping; r.toneMappingExposure = op.expo ?? 1;
+  const N = op.N || 6, msaa = op.msaa ?? new URLSearchParams(location.search).get('m') == '1', r = new T.WebGLRenderer({ antialias: msaa, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = op.tono ?? T.NoToneMapping; r.toneMappingExposure = op.expo ?? 1;
   const s = new T.Scene(), pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = op.ambiente ?? .27; s.background = new T.Color(op.color || '#fafaf8');
   const fov = op.fov || 28, c = new T.PerspectiveCamera(fov, W / H, .5, 400), D = H / 200 / Math.tan(fov * Math.PI / 360); c.position.set(0, 0, D); c.lookAt(0, 0, 0);
   const luz = new T.DirectionalLight('#ffffff', op.luz ?? 1.6), domo = new T.DirectionalLight('#ffffff', op.domo ?? .6), A = op.area || 13;
@@ -38,7 +38,7 @@ export function estudio(op = {}) {
   const acc = document.createElement('canvas'); acc.width = W; acc.height = H; const g = acc.getContext('2d', { willReadFrequently: true }); E.g = g;
   E.rapido = op.rapido || [];                                // tramos [t0, t1] con movimiento rapido: mas submuestras
   E.cuadro = (k, act, encima) => {
-    const N = E.N > 1 && E.rapido.some(([a, b]) => k / 30 >= a - .034 && k / 30 < b) ? E.N * 2 : E.N;
+    const N = (E.N > 1 || msaa) && E.rapido.some(([a, b]) => k / 30 >= a - .034 && k / 30 < b) ? Math.max(3, E.N * 2) : E.N;
     for (let i = 0; i < N; i++) {
       const t = (k + (N > 1 ? (i + .5) / N * E.obturador : 0)) / 30; act(t);
       const a = halton(i + 1, 2) * 2 * Math.PI, q = Math.sqrt(halton(i + 1, 3)) * E.radio; luz.position.copy(E.centro).add(E.dirLuz).add(new T.Vector3(Math.cos(a) * q, Math.sin(a) * q, 0)); luz.target.position.copy(E.centro);

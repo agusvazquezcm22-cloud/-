@@ -18,7 +18,14 @@ def llamada(C, k, e, alt, largo):
     return f"M({', '.join(a)})"
 
 
+def mapa3d(C):
+    """toma -> [escena, op, segundos, 1 si el 3D es la imagen principal / 0 si es alternativa] (m8/3d.json)"""
+    f = os.path.join(os.path.dirname(C.rstrip('/')), '3d.json')
+    return json.load(open(f, encoding='utf-8')).get(os.path.basename(C.rstrip('/')), {}) if os.path.exists(f) else {}
+
+
 def escribir(o, S, G, T, C, dur, cy, cx, pal):
+    D3 = mapa3d(C); json.dump({s['id']: [round(s['t0'], 3), round(s['t1'], 3)] for s in S}, open(os.path.join(C, 'tiempos.json'), 'w')); lejos = [s['id'] for s in S if s['id'] in D3 and abs(s['t1'] - s['t0'] - D3[s['id']][2]) > .3]
     sys.path.insert(0, '/home/user/-/gabriel/_kit'); from verde_ayudas import armar_tarjetas
     G = list(G)
     for _ in range(40):                                      # si una tarjeta no llega al minimo, se une con la vecina mas corta
@@ -41,6 +48,12 @@ def escribir(o, S, G, T, C, dur, cy, cx, pal):
         fr = (s.get('dicho') or s['frase']).lower(); tx = ''
         if b >= dur - 6 and re.search(r's[ií]gueme|s[ií]geme', fr): tx = ', tarjeta_seguir(0.15)'
         elif b >= dur - 7 and re.search(r'm[aá]nd[aá]sel|comp[aá]rte|env[ií]ase', fr): tx = ', tarjeta_compartir(0.15)'
+        d3 = D3.get(s['id']); pri = d3 and (e is None or (d3[3] if len(d3) > 3 else 1))
+        if d3 and not pri: L.append(f"#   hay 3D de alternativa: M.d3('{s['id']}', {b - a:.2f})")
+        if pri:
+            L.append(f"toma('{s['id']}', {a:.4f}, {('DUR' if abs(b - dur) < .02 else f'{b:.4f}')}, M.d3('{s['id']}', {b - a:.2f}), '{lg}'{tx})"); EV.append(('plano', a + .05, limpio(t.get('grafico') or t.get('pide'), 60)))
+            if e: L.append(f"#   alternativa real: {llamada(C, s['id'], e, 0, b - a)}")
+            continue
         tm = w0(a, b) if b - a > 2.6 and al and e else None; q = lambda k, x, y, el, n, z='': L.append(f"toma('{k}', {x:.4f}, {('DUR' if abs(y - dur) < .02 else f'{y:.4f}')}, {llamada(C, s['id'], el, n, y - x)}, '{lg}'{z})")
         if tm: q(s['id'], a, tm, e, 0, tx); q(s['id'] + '_2', tm, b, al[0], 1)
         else: q(s['id'], a, b, e, 0, tx)
@@ -59,3 +72,4 @@ def escribir(o, S, G, T, C, dur, cy, cx, pal):
     so = os.path.join(os.path.dirname(os.path.abspath(o.salida)), f'sonido{nn}_v01.py')
     open(so, 'w', encoding='utf-8').write('\n'.join([f'"""Video {nn} · sonidos v01 (borrador de armar_base.py): falta afinar cada golpe con lo que se mueve en la toma. Receta 3, solo el paquete de Naza."""', 'import os, sys', "sys.path.insert(0, '/home/user/-/gabriel/_kit')", 'from sonido_verde import *', f"RAW = '{os.path.abspath(o.crudo)}'", "SON = os.environ.get('GAB_SONIDOS', '/tmp/claude-0/s/362676770452/scratchpad/sonidos')", f'DUR = {dur:.2f}', 'EVENTOS = ['] + Q + [']', "EVENTOS.sort(key=lambda e: e['t'])", "if __name__ == '__main__': print('\\n'.join(montar(RAW, sys.argv[1], sys.argv[2], EVENTOS, DUR, SON, fundido=0.03)[-8:]))", '']))
     print('escrito', o.salida, 'y', so, '·', len(SU), 'tarjetas')
+    if lejos: print('3D que conviene volver a renderizar con el tiempo real (render3d.py', nn, '--solo ' + ','.join(lejos) + ')')

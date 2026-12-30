@@ -1,0 +1,553 @@
+{
+ "72_eight_sleep": {
+  "2": [
+   "planb72",
+   "falta",
+   1.4
+  ],
+  "6b": [
+   "cama72",
+   "cuenta",
+   1.7
+  ],
+  "15": [
+   "cama72",
+   "nube",
+   1.7
+  ],
+  "18": [
+   "cama72",
+   "candado",
+   1.9
+  ],
+  "21b": [
+   "cama72",
+   "reloj",
+   1.5
+  ],
+  "25": [
+   "cama72",
+   "almanaque",
+   1.5
+  ],
+  "28": [
+   "cama72",
+   "pista",
+   1.6
+  ],
+  "31": [
+   "planb72",
+   "sigue",
+   2.0
+  ],
+  "33": [
+   "planb72",
+   "curioso",
+   1.8
+  ],
+  "34": [
+   "cama72",
+   "pedestales",
+   1.5
+  ],
+  "35": [
+   "cama72",
+   "pedestales2",
+   1.5
+  ],
+  "37b": [
+   "cama72",
+   "copias",
+   1.8
+  ],
+  "38": [
+   "planb72",
+   "lleno",
+   2.5
+  ]
+ },
+ "73_halo_top": {
+  "5": [
+   "helado73",
+   "maquina",
+   1.8
+  ],
+  "6b": [
+   "podio73",
+   "sube",
+   1.6
+  ],
+  "8": [
+   "podio73",
+   "vuelve",
+   1.6
+  ],
+  "18b": [
+   "helado73",
+   "tiendas",
+   2.0
+  ],
+  "20": [
+   "podio73",
+   "duda",
+   2.7
+  ],
+  "24": [
+   "helado73",
+   "cajon",
+   2.4
+  ],
+  "28": [
+   "helado73",
+   "doble",
+   1.8
+  ],
+  "29": [
+   "podio73",
+   "respiro",
+   0.6
+  ],
+  "30": [
+   "podio73",
+   "real",
+   1.5
+  ],
+  "36": [
+   "helado73",
+   "frasco",
+   1.7
+  ],
+  "36b": [
+   "helado73",
+   "frasco,1.8,1",
+   1.8
+  ]
+ },
+ "74_pocari_sweat": {
+  "3": [
+   "pocari74",
+   "vs",
+   2.0
+  ],
+  "4": [
+   "pocari74",
+   "mil",
+   1.3
+  ],
+  "7": [
+   "pocari74",
+   "suero",
+   2.0
+  ],
+  "9": [
+   "pocari74",
+   "sello",
+   3.0
+  ],
+  "12": [
+   "latas74",
+   "estante",
+   1.0
+  ],
+  "13": [
+   "pocari74",
+   "precio",
+   2.5
+  ],
+  "17": [
+   "pocari74",
+   "sola",
+   2.0
+  ],
+  "18": [
+   "pocari74",
+   "baja",
+   2.0
+  ],
+  "21": [
+   "pocari74",
+   "llena",
+   1.5
+  ],
+  "22": [
+   "latas74",
+   "mas",
+   2.0
+  ],
+  "25": [
+   "pocari74",
+   "japon",
+   1.5
+  ],
+  "29": [
+   "pocari74",
+   "barras",
+   2.0
+  ],
+  "34": [
+   "pocari74",
+   "sillon",
+   2.5
+  ]
+ },
+ "75_peloton": {
+  "6": [
+   "bici75",
+   "semanas",
+   2.6
+  ],
+  "10": [
+   "curva75",
+   "sube",
+   2.4
+  ],
+  "11": [
+   "bici75",
+   "oro",
+   2.4
+  ],
+  "12": [
+   "bici75",
+   "fabrica",
+   2.8
+  ],
+  "15": [
+   "curva75",
+   "cae",
+   2.4
+  ],
+  "16": [
+   "bici75",
+   "bodega",
+   2.6
+  ],
+  "18": [
+   "bici75",
+   "cancelada",
+   1.7
+  ],
+  "22": [
+   "bici75",
+   "perdidas",
+   3.4
+  ],
+  "26": [
+   "bici75",
+   "ventas",
+   2.4
+  ],
+  "27": [
+   "bici75",
+   "celuoro",
+   2.4
+  ],
+  "28": [
+   "bici75",
+   "nada",
+   2.4
+  ]
+ },
+ "76_ribena": {
+  "1": [
+   "ninas76",
+   "gigante",
+   2.4
+  ],
+  "3": [
+   "ninas76",
+   "nz",
+   2.4
+  ],
+  "4": [
+   "ninas76",
+   "carta",
+   2.6
+  ],
+  "5": [
+   "piezas76",
+   "buzon",
+   2.0
+  ],
+  "6": [
+   "ribena76",
+   "cajita",
+   2.0
+  ],
+  "7": [
+   "piezas76",
+   "balanza",
+   2.4
+  ],
+  "9": [
+   "ribena76",
+   "vasos",
+   2.8
+  ],
+  "10": [
+   "ninas76",
+   "duda",
+   1.9
+  ],
+  "18": [
+   "ribena76",
+   "cajita,2,1",
+   2.0
+  ],
+  "19": [
+   "piezas76",
+   "hoja",
+   1.8
+  ],
+  "22": [
+   "piezas76",
+   "cargos",
+   2.4
+  ],
+  "31": [
+   "ribena76",
+   "color",
+   2.4
+  ],
+  "32": [
+   "piezas76",
+   "hilo,1.9,1",
+   1.9
+  ],
+  "33": [
+   "piezas76",
+   "hilo",
+   2.6
+  ],
+  "34": [
+   "piezas76",
+   "tres",
+   3.4
+  ],
+  "35": [
+   "piezas76",
+   "rompe",
+   2.6
+  ]
+ },
+ "77_soldiers": {
+  "2": [
+   "deudas77",
+   "facturas",
+   1.6
+  ],
+  "6": [
+   "deudas77",
+   "visa",
+   1.6
+  ],
+  "8": [
+   "deudas77",
+   "local",
+   1.9
+  ],
+  "9": [
+   "deudas77",
+   "reja",
+   1.9
+  ],
+  "13": [
+   "deudas77",
+   "caja",
+   2.4
+  ],
+  "21": [
+   "saldo77",
+   "saldo",
+   2.7
+  ],
+  "22": [
+   "saldo77",
+   "sigue",
+   2.1
+  ],
+  "24b": [
+   "deudas77",
+   "quejas",
+   1.6
+  ],
+  "29b": [
+   "deudas77",
+   "sube",
+   2.4
+  ],
+  "34": [
+   "deudas77",
+   "cadena",
+   3.2
+  ]
+ },
+ "78_liquid_death": {
+  "2": [
+   "gente78",
+   "espaldas",
+   1.5
+  ],
+  "6": [
+   "lata78",
+   "giro,2.1",
+   2.1
+  ],
+  "7": [
+   "lata78",
+   "giro",
+   2.7
+  ],
+  "8": [
+   "gente78",
+   "cruzados",
+   1.3
+  ],
+  "9": [
+   "gente78",
+   "gondola",
+   3.0
+  ],
+  "10": [
+   "gente78",
+   "alcancia",
+   2.6
+  ],
+  "11": [
+   "gente78",
+   "meta",
+   2.1
+  ],
+  "12": [
+   "gente78",
+   "cero",
+   2.6
+  ],
+  "13": [
+   "gente78",
+   "poco",
+   2.4
+  ],
+  "14": [
+   "lata78",
+   "dibujo",
+   4.2
+  ],
+  "17": [
+   "gente78",
+   "telefonos",
+   3.0
+  ],
+  "20": [
+   "gente78",
+   "bodega",
+   2.7
+  ],
+  "21": [
+   "gente78",
+   "giran",
+   2.7
+  ],
+  "22": [
+   "gente78",
+   "plata",
+   2.1
+  ],
+  "27": [
+   "gente78",
+   "pasos,3.0,0",
+   3.0
+  ],
+  "28": [
+   "gente78",
+   "pasos,2.1,1",
+   2.1
+  ],
+  "30": [
+   "gente78",
+   "pasos,2.4,2",
+   2.4
+  ],
+  "32": [
+   "gente78",
+   "pasos,2.1,3",
+   2.1
+  ],
+  "33": [
+   "gente78",
+   "muro",
+   3.2
+  ],
+  "34": [
+   "gente78",
+   "pasos,2.4,4",
+   2.4
+  ]
+ },
+ "79_bodyarmor": {
+  "1": [
+   "monte79",
+   "monte",
+   2.4
+  ],
+  "2": [
+   "uno79",
+   "pinta",
+   3.1
+  ],
+  "8b": [
+   "monte79",
+   "lider",
+   2.2
+  ],
+  "10": [
+   "monte79",
+   "coco",
+   2.5
+  ],
+  "12": [
+   "monte79",
+   "oferta",
+   2.4
+  ],
+  "13": [
+   "monte79",
+   "uno",
+   3.7
+  ],
+  "14": [
+   "monte79",
+   "senala",
+   2.4
+  ],
+  "15": [
+   "monte79",
+   "dias",
+   3.0
+  ],
+  "17b": [
+   "monte79",
+   "sombra",
+   2.0
+  ],
+  "18": [
+   "monte79",
+   "pantallas",
+   2.4
+  ],
+  "20": [
+   "monte79",
+   "valla",
+   3.3
+  ],
+  "21": [
+   "monte79",
+   "podio",
+   1.4
+  ],
+  "26": [
+   "monte79",
+   "hueco",
+   1.7
+  ]
+ }
+}
