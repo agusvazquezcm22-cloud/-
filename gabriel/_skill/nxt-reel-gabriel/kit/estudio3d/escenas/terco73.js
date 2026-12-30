@@ -1,0 +1,17 @@
+// Video 73 · la palabra TERCO con volumen sobre el video real.  tapa,<dur>,<fr>,<n> (1: delante del delantal, el la mira) · golpe,<dur>,<fr>,<n>,<t> (2: arriba de la masa; en <t> cae el golpe: saltan y entra el subrayado) · vuelve,<dur>,<fr>,<n>,<t> (38: cae en «terco»)
+import { T, estudio, tela, trazo, ease, suave, lerp, prog, azar } from '/estudio.js';
+import { orbita } from '/escenas/piezas70.js'; import { entornoFoto } from '/escenas/envases.js'; import { fondoVideo } from '/escenas/fondo.js'; import { letras, sombra } from '/escenas/letras3d.js';
+export default async ({ N, op }) => {
+  const [modo, d1, car, nf, a1] = op.split(','), dur = +d1, tg = +(a1 || 0), E = estudio({ N, sinFondo: true, color: '#23262c', desde: [-7, 11, 13], radio: 3, luz: 1.45, domo: .55, ambiente: .34, area: 13, mapa: 2048, centro: [0, 0, 0], rapido: [[0, .25]] }), { s } = E, cam = orbita(E, 30), env = entornoFoto(E, { fondo: '#6d6a68', atras: .8, piso: .5, arriba: 3.0, izq: 5.4, der: 2.2 }), R = azar(7);
+  const gr = tela(512, 512, g => { g.fillStyle = '#f6eee0'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { g.fillStyle = R() < .5 ? 'rgba(214,196,166,.16)' : 'rgba(255,255,255,.30)'; g.beginPath(); g.arc(R() * 512, R() * 512, R() * 3.4, 0, 7); g.fill(); } }); gr.wrapS = gr.wrapT = T.RepeatWrapping; gr.repeat.set(.32, .32);
+  const mat = new T.MeshPhysicalMaterial({ map: gr, roughness: .46, clearcoat: .35, clearcoatRoughness: .35, envMap: env, envMapIntensity: .50, bumpMap: gr, bumpScale: .6, emissive: '#fff4e0', emissiveIntensity: modo == 'golpe' ? .10 : .16 }), lado = new T.MeshPhysicalMaterial({ color: '#c9b795', roughness: .6, envMap: env, envMapIntensity: .4 });
+  const arriba = modo == 'golpe', AL = arriba ? 2.75 : 2.95, G = await letras('TERCO', { alto: AL, prof: .85, bisel: .09, mat, lado, sep: .10 }), k = 9.75 / G.an, so = sombra('TERCO', G.an, AL, { op: arriba ? .55 : .72 }), H = new T.Group(); so.position.set(.22, AL * .46, -1.1); H.add(so, G); H.scale.setScalar(k); s.add(H); const yb = (y => (520 - y) / 100)(arriba ? 520 : modo == 'vuelve' ? 658 : 1236), Y0 = yb;
+  const u0 = [-4.55, 0], ra = trazo([[-4.7, .06], [-2.2, -.05], [.6, .05], [4.7, -.06]], .26, 0, '#e3262e', 9, 160); ra.position.set(0, Y0 - .42, .75); s.add(ra); ra.visible = modo != 'tapa';
+  const FV = fondoVideo(E, car, +nf, { brillo: arriba ? .92 : .96 }), golpe = (w, f, d) => w > 0 ? Math.exp(-w * d) * Math.sin(w * f) : 0;
+  return { dur, cuadro: async k_ => { await FV.poner(k_); return E.cuadro(k_, t => {
+    const p = t / dur; let sac = 0; H.position.set(0, Y0, .1); H.rotation.set(-.03, lerp(-.10, .05, suave(p)), 0);
+    G.L.forEach((m, i) => { m.position.y = 0; m.rotation.set(0, 0, 0); if (arriba) { const w = t - tg - i * .018, q = w > 0 ? Math.abs(Math.sin(w * 13)) * Math.exp(-w * 7.5) : 0; m.position.y = .62 * q; m.rotation.z = (i % 2 ? 1 : -1) * .10 * golpe(w, 21, 7); m.rotation.x = -.16 * q; } if (modo == 'vuelve') { const a = tg + i * .035, u = prog(t, a - .16, a), w = t - a; m.visible = u > 0; m.position.y = (1 - u * u) * 7 + (w > 0 ? Math.abs(Math.sin(w * 15)) * Math.exp(-w * 10) * .35 : 0); m.rotation.z = (1 - u) * (i % 2 ? .5 : -.5); sac += .10 * golpe(w, 60, 14); } });
+    so.visible = modo != 'vuelve' || t > tg; if (modo != 'tapa') ra.avance(ease(prog(t, tg + (arriba ? .06 : .24), tg + (arriba ? .34 : .50)))); if (arriba) sac += .55 * golpe(t - tg, 62, 13);
+    cam({ x: 0, y: 0, z: 0, d: lerp(35.83 * 1.012, 35.83 * .985, suave(p)) + sac, gp: 0, gy: 0, sx: 0, sy: 440, A: 11 }); FV.ajustar(0, 440);
+  }); } };
+};

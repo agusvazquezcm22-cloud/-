@@ -78,7 +78,14 @@ def partir(S, T, pal):
             co.append((x, round(pal[j]['s'] * FPS) / FPS if j else round((s['t0'] + tot * sum(du[:n]) / sum(du)) * FPS) / FPS, j)); i = j or i
         L = [dict(s)]
         for x, t, j in co: L[-1]['t1'] = t; L[-1]['i1'] = j or L[-1]['i1']; L.append(dict(s, id=x, t0=t, t1=s['t1'], i0=j or s['i0'], i1=s['i1']))
-        out += [q for q in L if q['t1'] - q['t0'] > .3]
+        n = 0                                                 # un pedazo de menos de 0,34 s no llega a verse: se lo queda el vecino mas corto (sin dejar huecos)
+        while len(L) > 1 and n < len(L):
+            if L[n]['t1'] - L[n]['t0'] > .34: n += 1; continue
+            v = n - 1 if n and (n == len(L) - 1 or L[n - 1]['t1'] - L[n - 1]['t0'] < L[n + 1]['t1'] - L[n + 1]['t0']) else n + 1
+            if v < n: L[v]['t1'], L[v]['i1'] = L[n]['t1'], L[n]['i1']
+            else: L[v]['t0'], L[v]['i0'] = L[n]['t0'], L[n]['i0']
+            L.pop(n); n = 0
+        out += L
     return out
 
 

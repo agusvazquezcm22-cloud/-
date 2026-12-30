@@ -42,3 +42,13 @@
 
 Necesita: ffmpeg, Python con numpy, opencv-python-headless, pillow y openai-whisper; Node con Playwright;
 fuentes Inter Display y Noto Color Emoji.
+
+## Agregado en la tanda 72–79 (2026-12-30): el material antes que el crudo
+- `material/banco/`: elegir y armar. `ENCARGO.md` (cómo se elige cada imagen), `preparar_banco.sh` + `indexar.py` (índice del banco libre), `buscar.py`, `bajar.py`, `cuadros.py`,
+  `vista.py`, `elegir.py`, `grafico.py`, `pendientes.py`, `hoja_material.py`, `material_md.py` (por video), `revisar_todo.py` (todos juntos), `adelanto.py` (video mudo con la silueta y las frases), `parecidos.py` (la misma escena entre todos los videos, aunque esté recortada distinto), `simular.py NN crudo_viejo.mp4 carpeta` (ensayo del armado sin el crudo),
+  `3d.json` + `render3d.py` + `hoja_3d.py` (imágenes propias), `rearmar.py` (vuelve a bajar los clips desde la lista).
+- `material/banco/gente_real.py cruzados|aplauden salida.mp4`: actores de fondo verde pasados a siluetas a contraluz (tres personas en un mismo lugar). Los números de los clips y las posiciones están arriba del archivo; con `x --prev 0.05,0.6 hoja.jpg` se ve antes de renderizar.
+- `material/banco/armar_base.py NN crudo.mp4 pal.json salida.py --guia guia.txt`: primera versión del config y del sonido con todo puesto en su segundo. Usa `material_tomas.py` (`M('5')` = lo elegido, `M.d3('8', 1.6)` = el 3D ajustado a la frase).
+  Las carpetas de trabajo se indican con las variables `GAB_SP` (carpeta de trabajo) y `GAB_M` (carpeta de los videos).
+- `estudio3d/escenas/`: las de los ocho videos. Para copiar: `mas73.js` (cartel, hoja, sello, calendario, contador, almanaque, chat sobre video real), `globo76.js` (globo que habla, flecha, chulo, racimo), `taller.js` (cinta, estantes, carteles, monedas),
+  `gente.js` (siluetas), `fondo.js` (video real de fondo), `envases.js` (pote, frasco, lata, botella, cajita).

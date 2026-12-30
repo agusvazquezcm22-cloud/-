@@ -132,7 +132,7 @@ def montar(crudo, video, salida, eventos, dur, sonidos, filtro_voz='highpass=f=7
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', crudo, '-vn', '-af', filtro_voz, '-ar', '48000', '-ac', '2', '-t', str(dur), voz], check=True)
     vI, vP = _medir(voz)
     informe, pico_fx, tonos = ns.armar_pista('ffmpeg', sonidos, eventos, dur, fx, pico_voz=vP, voz_lufs=vI)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', voz, '-i', fx, '-filter_complex', '[0:a][1:a]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.84:level=false:attack=3:release=60' + (f',afade=t=out:st={dur - fundido:.3f}:d={fundido:.3f}' if fundido else ''), '-ar', '48000', mez], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', voz, '-i', fx, '-filter_complex', '[0:a][1:a]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.84:level=false:attack=3:release=60,afade=t=in:st=0:d=0.012' + (f',afade=t=out:st={dur - fundido:.3f}:d={fundido:.3f}' if fundido else ''), '-ar', '48000', mez], check=True)
     mI, mP = _medir(mez)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', mez, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', str(dur), '-movflags', '+faststart', salida], check=True)
     L = ['%6.2fs %-10s %4.1f dB bajo la voz (%6.1f dBFS)  %s | %s' % (e['t'], e['tipo'], e['bajo_voz_db'], e['pico_dbfs'], e['archivos'], e['nota']) for e in informe]

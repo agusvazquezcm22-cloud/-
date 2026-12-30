@@ -26,15 +26,20 @@ for nn,k,n,x,p in E:
     if x.get('banco'): b.setdefault(x['banco'],[]).append((nn,k,'elegida' if n==0 else 'alt'))
 for i,l in b.items():
     if len(l)>1 and sum(q[2]=='elegida' for q in l)>1: print('REPETIDO',i,l); av+=1
+FH=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'tmp','huellas.json')      # las huellas se guardan: la segunda pasada tarda segundos
+try: HG=json.load(open(FH))
+except Exception: HG={}
 def huella(e):
-    nn,k,n,x,p=e; t=x['desde']+x['dura']*.45
+    nn,k,n,x,p=e; t=x['desde']+x['dura']*.45; cl=f"{p}|{t:.2f}|{x['cx']}|{os.path.getmtime(p):.0f}" if os.path.exists(p) else None
+    if cl in HG: return HG[cl]
     try:
         if x['tipo']=='imagen': im=Image.open(p).convert('RGB')
         else: im=Image.open(io.BytesIO(subprocess.run(['ffmpeg','-v','error','-ss',f'{t:.2f}','-i',p,'-frames:v','1','-vf','scale=160:-2','-f','image2pipe','-c:v','mjpeg','-'],capture_output=True).stdout)).convert('RGB')
-        w,h=im.size; an=min(w,h*9/16); x0=max(0,min(w-an,w*x['cx']/100-an/2)); q=im.crop((int(x0),0,int(x0+an),h)).resize((9,16)); return [v for px in q.getdata() for v in px]
+        w,h=im.size; an=min(w,h*9/16); x0=max(0,min(w-an,w*x['cx']/100-an/2)); q=im.crop((int(x0),0,int(x0+an),h)).resize((9,16)); HG[cl]=list(q.tobytes()); return HG[cl]
     except Exception: return None
 G=[e for e in E if e[2]==0]
 with cf.ThreadPoolExecutor(3) as ex: H=list(ex.map(huella,G))
+os.makedirs(os.path.dirname(FH),exist_ok=True); json.dump(HG,open(FH,'w'))
 for i in range(len(G)):
     for j in range(i):
         if H[i] and H[j]:

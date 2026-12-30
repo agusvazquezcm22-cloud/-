@@ -19,13 +19,13 @@ def llamada(C, k, e, alt, largo):
 
 
 def mapa3d(C):
-    """toma -> [escena, op, segundos, 1 si el 3D es la imagen principal / 0 si es alternativa] (m8/3d.json)"""
+    """toma -> [escena, op, segundos, 1 manda el 3D / 0 alternativa / 2 golpe al principio / 3 golpe al final] (m8/3d.json)"""
     f = os.path.join(os.path.dirname(C.rstrip('/')), '3d.json')
     return json.load(open(f, encoding='utf-8')).get(os.path.basename(C.rstrip('/')), {}) if os.path.exists(f) else {}
 
 
 def escribir(o, S, G, T, C, dur, cy, cx, pal):
-    D3 = mapa3d(C); json.dump({s['id']: [round(s['t0'], 3), round(s['t1'], 3)] for s in S}, open(os.path.join(C, 'tiempos.json'), 'w')); lejos = [s['id'] for s in S if s['id'] in D3 and abs(s['t1'] - s['t0'] - D3[s['id']][2]) > .3]
+    D3 = mapa3d(C); json.dump({s['id']: [round(s['t0'], 3), round(s['t1'], 3)] for s in S}, open(os.path.join(os.environ.get('GAB_TIEMPOS', C), 'tiempos.json'), 'w')); lejos = [s['id'] for s in S if s['id'] in D3 and (D3[s['id']] + [1])[3] == 1 and abs(s['t1'] - s['t0'] - D3[s['id']][2]) > .3]
     sys.path.insert(0, '/home/user/-/gabriel/_kit'); from verde_ayudas import armar_tarjetas
     G = list(G)
     for _ in range(40):                                      # si una tarjeta no llega al minimo, se une con la vecina mas corta
@@ -48,7 +48,12 @@ def escribir(o, S, G, T, C, dur, cy, cx, pal):
         fr = (s.get('dicho') or s['frase']).lower(); tx = ''
         if b >= dur - 6 and re.search(r's[ií]gueme|s[ií]geme', fr): tx = ', tarjeta_seguir(0.15)'
         elif b >= dur - 7 and re.search(r'm[aá]nd[aá]sel|comp[aá]rte|env[ií]ase', fr): tx = ', tarjeta_compartir(0.15)'
-        d3 = D3.get(s['id']); pri = d3 and (e is None or (d3[3] if len(d3) > 3 else 1))
+        d3 = D3.get(s['id']); mk = (d3[3] if len(d3) > 3 else 1) if d3 else 0; pri = d3 and (e is None or mk == 1)
+        if d3 and e and mk in (2, 3) and b - a > 1.1:            # golpe 3D al principio (2) o al final (3) y el resto con el video real, cortando donde empieza una palabra
+            c = min(d3[2], (b - a) * .62); x = a + c if mk == 2 else b - c; x = min([p['s'] for p in pal if a + .45 < p['s'] < b - .45 and abs(p['s'] - x) < .3] or [x], key=lambda q: abs(q - x)); fin = 'DUR' if abs(b - dur) < .02 else f'{b:.4f}'; i3 = s['id'] if mk == 2 else s['id'] + '_2'; ir = s['id'] + '_2' if mk == 2 else s['id']
+            P3 = f"M.d3('{s['id']}', {(x - a) if mk == 2 else (b - x):.2f})"; PR = llamada(C, s['id'], e, 0, (b - x) if mk == 2 else (x - a))
+            L += [f"toma('{i3}', {a:.4f}, {x:.4f}, {P3}, '{lg}')", f"toma('{ir}', {x:.4f}, {fin}, {PR}, '{lg}'{tx})"] if mk == 2 else [f"toma('{ir}', {a:.4f}, {x:.4f}, {PR}, '{lg}')", f"toma('{i3}', {x:.4f}, {fin}, {P3}, '{lg}'{tx})"]
+            EV.append(('plano', (a if mk == 2 else x) + .05, limpio(t.get('grafico') or t.get('pide'), 60))); continue
         if d3 and not pri: L.append(f"#   hay 3D de alternativa: M.d3('{s['id']}', {b - a:.2f})")
         if pri:
             L.append(f"toma('{s['id']}', {a:.4f}, {('DUR' if abs(b - dur) < .02 else f'{b:.4f}')}, M.d3('{s['id']}', {b - a:.2f}), '{lg}'{tx})"); EV.append(('plano', a + .05, limpio(t.get('grafico') or t.get('pide'), 60)))

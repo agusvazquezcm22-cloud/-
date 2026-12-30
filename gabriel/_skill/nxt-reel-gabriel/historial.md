@@ -2,6 +2,18 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-30 · Material de los 8 que vienen (72–79), antes de tener los crudos
+Agus: "dale genial hacé eso / juntá lo mejor". Las guías ya estaban escritas y Gabriel todavía no había subido los crudos: se dejó elegida la imagen de cada frase.
+- **72 Eight Sleep:** la imagen central es una caja de seguridad real con los rótulos PLAN A y PLAN B puestos sobre el mueble; en el inicio el lugar de B está vacío y en el cierre una mano lo llena y le cae el tilde. Titulares reales de Fortune y PCWorld. Falta: Gabriel en una videollamada propia (36).
+- **73 Halo Top:** el podio de helados; el tarro blanco se sube al 1 y recién en "La marca se llama Halo Top" gira y es el real. Carteles, sello, contador y mensaje sobre video. Falta: captura de la nota de GQ y la foto de los dos fundadores (CNBC), las dos con reemplazo real.
+- **74 Pocari Sweat:** cinco malas caras de cinco personas distintas y una lata azul sin marca hasta la toma 30. Cierra una persona tomando la bebida real.
+- **75 Peloton:** la curva verde sube en una pantalla real y la bici de la web oficial aparece sin logo hasta la 21. Montaña rusa en "pasó de valer".
+- **76 Ribena:** las dos chicas siempre de espaldas (eran menores: nunca sus fotos). El mismo vaso y el mismo chorro pasan de vainilla a verde en corte seco.
+- **77 Soldiers:** "R$ 0,82" en un celular real; la pareja en silueta real hasta la 27 y la foto de ellos recién en la 28.
+- **78 Liquid Death:** la lata se dibuja sola en la pantalla de una computadora real; el comercial se ve en un celular y en una tablet con el contador de vistas.
+- **79 BodyArmor:** el "1 %" gigante, la montaña y la foto real de Kobe solo en la 16, con respeto.
+- Queda pendiente siempre: los anuncios de las marcas (la Biblioteca de Meta cortó el acceso y no se insistió).
+
 ## 2026-12-30 · Tanda 69–71 (v01): historias de marca con escenas 3D propias
 Agus (2026-12-29): "agarrá toda la data… agarrá todo lo que te dije… seguir por esta línea, ir a fondo con lo que quiere él y cada vez mejor… que todo vaya con todo". Gabriel subió los crudos del 69, 70 y 71 el 2026-12-29.
 - **69 «No pidió perdón» (Protein World)**, 57,55 s, 37 tomas (`kit/ejemplos/gabriel69_v02.py`):
