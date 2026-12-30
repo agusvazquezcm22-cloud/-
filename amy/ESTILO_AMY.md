@@ -245,7 +245,11 @@ Qué tan firme es cada dato:
 - **Desde una sesión en la nube no se puede publicar ahí**:
   - `nxt-revision.pages.dev` no está habilitado en la red del entorno.
   - La subida de Cloudflare Pages manda una clave temporal en el encabezado Authorization, y el proxy de la sesión la reemplaza por la credencial guardada de api.cloudflare.com.
-  - Lo que se hace es entregarle a Agus los videos y los cambios de `amy.json` para que los publique, o trabajar en una sesión que corra en su Mac.
+  - **Camino que funciona desde la nube** (Agus lo aprobó el 30/12 para los videos 9 y 10; para otra tanda se le vuelve a preguntar, porque la regla general es no subir videos a git):
+    1. Subir solo las copias web al repo privado `nxt-entregas` (rama `main`), en una carpeta de Amy.
+    2. Abrir una sesión en su Mac (entorno «NXT_CLIENTES») que las baje de ahí, controle los sha256 y corra `publicar.agregar('amy', archivo, 'Video N', 'vNN')` copiando el archivo tal cual, más una sola publicación con `publicar.py publicar`. Antes compara `entregas/*.json` con la web en vivo, para no publicar de paso algo de otro cliente.
+    3. Quedan sin aprobar: los revisa Amy.
+  - Nunca publicar directo a Cloudflare desde la nube: la próxima publicación de la Mac sube su carpeta entera y borraría lo nuevo.
   - `herramientas/netlify_publicar.py` queda solo como referencia de la etapa Netlify.
 - **Leer lo que deja Amy**: `curl -sL "<NXT_FEEDBACK_URL>?entrega=amy"` (la dirección está en `assets/config.js` del sitio) devuelve `{"comentarios": [...]}` con `video` (= `n`), `version`, `segundo` (vacío = general), `tipo` (`nota` / `aprobado`), `nombre`, `texto`, `adjunto` y `fecha`. Es lo mismo que muestra la página.
   - Ojo: una aprobación firmada «NXT Media» no es de Amy.
