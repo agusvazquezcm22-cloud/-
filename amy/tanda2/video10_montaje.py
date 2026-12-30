@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 10 v02: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
+"""Amy · Tanda 2 · video 10 v03: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
 
 Uso: python3 -I video10_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
