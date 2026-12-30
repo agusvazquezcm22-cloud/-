@@ -101,6 +101,7 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 
 - **Voz**: el reductor de ruido al 80 % dejaba silencios muertos entre frases y la voz sonaba procesada. Desde el 30/12:
   - **sin la música del gimnasio** (Amy, sobre el video 9: «la música de fondo que tiene es muy ruidosa»; y sobre el 10 lo mismo). No la ponemos nosotros: suena en el gimnasio y queda grabada con su voz. Después ella le pone la suya en Instagram, así que el audio tiene que salir limpio. Se saca con `kit/medir/voz_sola.py` (una red que separa la voz) y `voz_crudos.py … --sola`. Los medidores dicen que la voz no cambia (menos de 1 dB por banda, las eses también);
+  - los golpes graves de las «p» y las «c» contra el micrófono que tiene en la mano también se van: corte de graves a 140 Hz (`GRAVES` en el motor; su voz empieza en 170 Hz). Antes y después se comparan con `medir/graves_voz.py`;
   - debajo queda un aire de habitación neutro, sin notas, 50 dB por debajo de la voz: nunca silencio digital;
   - uniones con fundido de 30 ms, siempre en lo más silencioso de la pausa.
 - **Pausas y velocidad**: el punto medio entre lo que pidieron los dos.
@@ -203,7 +204,7 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - 55–60 min: ficha técnica, copia web y entrega. Whisper solo si cambió la voz; si no, alcanza con restar el audio de la versión anterior.
 - **La línea desde el 30/12** (Agus, sobre los videos 9 y 10: «las animaciones quedan vacías en los costados. Ella tiene que estar en el centro, zoom in, zoom out, overlay, film, de toma a toma, que no sea tan repetitivo y que los zooms sean suaves… que las animaciones vayan en base a lo que diga y aplica tomas b-rolls de ella por encima y cosas de comida de ella, que sea todo de ella»):
   - **Amy al centro** en todas las tomas (x ≈ 540). Nada de correrla para hacerle lugar a un gráfico: el gráfico llena la pared de punta a punta, detrás de ella.
-  - **Zooms suaves**, uno entra y el siguiente sale. Sin golpes de cámara.
+  - **Zooms suaves**, uno entra y el siguiente sale. Sin golpes de cámara. Si una toma continua se parte en dos solo para el recorte, la segunda arranca con el mismo encuadre con que terminó la primera: un 7 % de diferencia ya se ve como un saltito.
   - **B-roll suyo a pantalla completa** sobre la voz, cada 3–5 s y un 25–30 % del tiempo. **En todos se la tiene que ver a ELLA** («los brolls sean todo de ella», 30/12): en el súper, entrenando, frente al espejo, subiéndose a la báscula. Un carro o una libreta sin ella no van. Cada clip dice lo mismo que la frase y ninguno se repite.
     - **Comida** (Amy, 30/12: «cuando digo comiendo lo que te gusta pon un clip de un plato de comida»): su plato, con su mano o su cuchara en el cuadro. Usados: IMG_7082 (la tortita con frutillas, video 9), IMG_4173 (verduras y pan) e IMG_5126 (la cuchara en el postre), video 10. Libres: IMG_8524 e IMG_2856.
     - **El súper cansa** (Amy, 30/12: «no me gustan los clips del supermercado aquí repetidos»): una sola vez, y no en dos videos seguidos. En el 9 quedó uno («qué es lo que te gusta comer») y en el 10, ninguno.
@@ -220,7 +221,7 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
   - **Entre dos tomas de Amy, corte seco.** Un fundido entre dos imágenes suyas deja doble imagen: es ruido visual.
 - **Recortes limpios** (`kit/amy_mate.py`), para que algo pase por detrás de ella:
   1. `--mates --rvm rvm_mobilenetv3_fp32.onnx` hace la máscara de cada toma marcada con `R.recorte(...)`: red de video, más el fondo vacío del mismo crudo para separar los pelos uno por uno. Guarda un `.npz` por toma. El modelo es GPL-3: no va al repo.
-  2. `--previa` da un recorte rápido para acomodar; el definitivo es siempre el de `--mates`.
+  2. `--previa` da un recorte rápido para acomodar; el definitivo es siempre el de `--mates`. Una toma de 9 s pide unos 6 GB de memoria al guardar: no correr Whisper al mismo tiempo.
   3. **Se revisa a tamaño real, a los dos lados del pelo**, en varios cuadros por toma: sin halo, sin pedazos de máquina pegados, sin mechones cortados, con las mangas enteras. Pelo contra vidrio claro: `rescate=False`. Un poste o una barra oscura justo detrás del pelo: `objeto=[…]` (polígono sobre el fondo); el borde lo decide la imagen contra el fondo vacío y no la red (video 9, hojas del PDF y de «tu plan»). `medir/borde.py` pone todos los cuadros sobre blanco para revisarlos de una mirada, y `medir/objeto.py` aplica la regla a un recorte ya hecho sin volver a correr la red. Dos arreglos rápidos más, también sobre el recorte ya hecho: `medir/remiendo.py` (pedacito de fondo pegado al pelo en pocos cuadros: los reemplaza por los vecinos buenos dentro de una caja) y `medir/como_fondo.py` (saca del borde lo que es igual al fondo vacío, por ejemplo la línea oscura que queda pegada al brazo).
   4. La máscara va cuadro por cuadro del video: si cambia la voz o se corre un corte, hay que rehacerlas todas (`--mates` tarda unos 10 min por video); si solo cambia el zoom, no.
   5. Un gráfico de atrás no puede empezar un cuadro antes que la toma con recorte: usar `cu(t)` del montaje del 10.

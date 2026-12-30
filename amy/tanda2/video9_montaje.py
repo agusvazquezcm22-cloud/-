@@ -207,7 +207,7 @@ habla("IMG_5004", c8, c9, r04, "E8", (c8, 2.24, 700), (c8 + 0.95, 1.40, 760), (t
 r06 = V.reloj("E9"); tO, tCre, tMi, tComu, tTro = T("o", "E9") - 0.03, T("créeme", "E9"), T("mí", "E9"), T("comunidad", "E9"), T("tropiezo", "E9"); qc = corte("E9", 1)
 suya("IMG_5775", c9, tO, 3.2, 1.0, "piso", (c9, 2.10, (655, 2960), (540, 985)), (tO, 2.32, (660, 2960), (540, 985)))      # cerca de ella: afuera quedan las pelotas del salón
 habla("IMG_5006", tO, qc, r06, "E9b", (tO, 1.50, 730), (qc, 2.20, 690, "lineal"), s=16)
-jR = habla("IMG_5006", qc, c10, r06, "E9c", (qc, 2.05, 700), (qc + 0.16, 2.03, 700, "lineal"), (tComu + 0.28, 1.40, 800), (T("tú", "E9") + 0.25, 1.57, 800, "lineal"), (T("apoyarte", "E9") + 0.40, 1.38, 800), (c10, 1.56, 800, "lineal"), s=16); R.recorte(jR, qc, c10)
+jR = habla("IMG_5006", qc, c10, r06, "E9c", (qc, 2.20, 690), (qc + 0.16, 2.19, 691, "lineal"), (tComu + 0.28, 1.40, 800), (T("tú", "E9") + 0.25, 1.57, 800, "lineal"), (T("apoyarte", "E9") + 0.40, 1.38, 800), (c10, 1.56, 800, "lineal"), s=16); R.recorte(jR, qc, c10)
 NP = 9; ANG = [math.radians(165 + 210 * i / (NP - 1)) for i in range(NP)]; RX, RY, YC = 408, 432, 808; ORD = [4, 3, 5, 2, 6, 1, 7, 0, 8]; tJ = T("y", "E9") - 0.02; tCae = tTro + 0.02; IC = 5; tPro = T("proceso", "E9") - 0.12; PRO = (0.46, 0.78, 0.60, 0.94, 0.70, 0.88, 0.52, 0.82, 0.64)
 
 
