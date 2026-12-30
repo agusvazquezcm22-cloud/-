@@ -14,6 +14,7 @@ Agus (2026-12-29): "agarrá toda la data… agarrá todo lo que te dije… segui
 - **70 «El pedido soñado» (Maxinutri)**, 55,00 s, 33 tomas (`kit/ejemplos/gabriel70_v01.py`):
   - Hilo: EL PEDIDO es un solo objeto (la misma pila de cajas en la bodega real que publicó Exame) contado en cinco momentos: se viene encima, un año entero de pilas en una, se parte en cinco y se llevan la chica, vuelve con moño de regalo, y los billetes se vuelven cajas.
   - "83 mil farmacias" es el mapa de Brasil que se llena de cruces y la cámara baja hasta el localcito de 70 metros, en una sola toma continua.
+  - "Al dueño le llegó el pedido": su tablero de corcho con su foto real; la orden de compra se clava, se desenrolla y pasa el borde de abajo (la primera versión dejaba medio cuadro en blanco).
   - Antes de "Se llama Maxinutri" (34,78 s) no se ve ni la marca ni el logo (el polo del fundador va recortado); desde ahí, frascos, fábrica, sede y camiones reales.
   - El fundador: la única foto que hay (Exame), en dos encuadres distintos. Dos frases de la nota subrayadas ("a empresa havia quebrado", "o negócio era bom").
   - Los 60 millones de dólares los dice el contador (con "345 millones de reales, 2025" chico) y el subtítulo calla la cifra.

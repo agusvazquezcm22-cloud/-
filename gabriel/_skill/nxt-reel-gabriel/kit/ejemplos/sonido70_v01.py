@@ -26,7 +26,7 @@ EVENTOS = [
     bop(7.93, L1, 'caen los 3 frascos en el estante'),
     # EL PEDIDO SOÑADO
     plano(8.84, 'los días se tachan'),
-    clic(10.56, MG7, 'la orden de compra se clava sobre su foto'),
+    clic(10.29, MG7, 'la orden de compra se clava en el tablero y se desenrolla'),
     tr(12.70, SLOW, AIRE_DEEP, 'doce pilas, una por mes'),
     plano(13.82, 'las cajas vuelan'),
     peso(15.03, 'la pila completa: el pedido'),

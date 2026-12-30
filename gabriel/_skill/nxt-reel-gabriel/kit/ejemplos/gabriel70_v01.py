@@ -7,6 +7,7 @@ la foto real de la bodega nueva de la marca publicada por Exame) y se cuenta en 
   13     ni la quinta parte: se parte en cinco, un camión se lleva la chica y las otras cuatro quedan grises
   26     "eso que casi lo quiebra… fue lo que estaba pidiendo": las grises vuelven a juntarse, ahora con moño de regalo
   28a    "te toca poner la plata para producirlo": los billetes se vuelven cajas
+  08     "al dueño le llegó el pedido": en su tablero, la orden de compra se desenrolla y no termina (pasa el borde de abajo)
 Todo lo demás es real: video de apoyo que muestra la frase exacta, el fundador (la única foto suya que hay, en dos encuadres que no se
 parecen), dos capturas de la nota de Exame con la frase subrayada y las fotos y videos de la marca. Nunca más de ~4 s seguidos de
 gráficos sin que aparezca algo real (04-06 son una sola toma continua de 4,8 s con tres vistas de menos de 2 s).
@@ -233,7 +234,7 @@ t_('05', 170, 230, mapa(48 / FPS), 'CD')
 t_('06', 230, 265, tres('mapa', 108 / FPS), 'C')
 # EL PEDIDO SOÑADO
 t_('07', 265, 300, real('mixkit:17413 s11.8 (los días se tachan uno tras otro)', f'{ST}/17413.mp4', 11.8, (432, 236, 405), (424, 232, 396), vel=4.0, grado=(1.12, -30, 1.12), caida=0.8), 'CI')
-t_('08', 300, 335, tres('foto'), 'C')
+t_('08', 300, 335, tres('tablero'), 'C')                                          # su tablero: la foto real y la orden que se desenrolla y no termina
 t_('09', 335, 381, real('mixkit:23852 s3.4 (entran los camiones al patio)', f'{ST}/23852.mp4', 3.4, (560, 0, 405), (606, 0, 392)), 'CD')
 t_('10', 381, 462, tres('doce'), 'C')
 t_('11', 462, 539, real('mixkit:23719 s0.2 (festeja sola en la oficina, de noche)', f'{ST}/23719.mp4', 0.2, (380, 0, 500), (400, 20, 470), grado=(1.12, 16, 1.06)), 'CI')
