@@ -354,8 +354,11 @@ Gabriel ve sus videos y deja el feedback por segundo en su propio link de NXT: *
 2. **Repo privado `agusvazquezcm22-cloud/nxt-entregas`** (rama `main`), carpeta `gabriel_<tanda>/`: la copia web, y en `completos/` el entregado (50–95 MB, un commit por archivo).
    - GitHub no acepta archivos de más de 100 MB: el 79 pesaba 106 y se rehízo en dos pasadas a 9.600k con el mismo audio (SSIM 0,997). Mirar el peso ANTES de entregarlo, así es un solo archivo en todos lados.
    - Clonar con `git clone --depth 1`. Si el push da HTTP 413: `git fetch --unshallow origin main` y de nuevo. Si lo rechaza porque otra sesión subió algo (pasa con Amy): `git fetch origin main && git merge --no-edit FETCH_HEAD` y push. Nunca forzar.
-3. **Texto para que Agus pegue en la sesión de su Mac** (la que publicó la vez anterior; desde la nube no se le puede escribir: `send_message` la rechaza por ser una sesión de su computadora, no insistir ni pedir más permisos):
-   > Publicá en la web de Gabriel (nxt-revision.pages.dev/gabriel) los videos nuevos. Están en agusvazquezcm22-cloud/nxt-entregas (main), carpeta gabriel_<tanda>/. Van al final, en este orden, sin borrar ni renumerar nada: video-NN-v01.mp4 → Video NN v01, n P (bytes)… Solo la página de Gabriel. Verificá en vivo que queden X videos y que los nuevos se reproduzcan.
+3. **Publica la sesión de su Mac, y el pedido se lo pega Agus** (desde la nube no se le puede escribir). Para que sea una sola línea:
+   - Dejar las instrucciones completas en `gabriel_<tanda>/PUBLICAR.md` del repo privado (tabla con archivo, `n`, título, versión y bytes; comando para bajar solo esos archivos; sha256; "sin borrar ni renumerar nada, solo la página de Gabriel"; qué va al Drive y qué no). Ejemplo: `gabriel_72-79/PUBLICAR.md`.
+   - Mirar con `get_session` cuál de las sesiones de la Mac está **conectada** (`connection_status`) y darle a Agus ESE nombre. El 2026-12-30 se le pasó una desconectada y perdió tiempo.
+   - La línea para pegar: «Publicá los videos nuevos de Gabriel en su web siguiendo gabriel_<tanda>/PUBLICAR.md del repo nxt-entregas».
+   - Ya probado y no sirve: escribirle a la Mac con `send_message` (rechazado), pedir el permiso desde una conversación larga (Agus toca Permitir y no se registra) y abrir otra sesión para que lo haga (el envío queda esperando que Agus lo apruebe ahí). No insistir: ir directo a la línea para pegar.
    - En una corrección: mismo `n`, versión nueva. Si algo va al Drive, aclarar que son los de `completos/`.
 4. **Verificar desde la nube** que estén en `gabriel.json` y que cada mp4 cargue (`curl -sI`), y recién ahí decirle a Agus que ya puede avisarle a Gabriel.
 
