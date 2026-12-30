@@ -247,8 +247,10 @@ Qué tan firme es cada dato:
   - La subida de Cloudflare Pages manda una clave temporal en el encabezado Authorization, y el proxy de la sesión la reemplaza por la credencial guardada de api.cloudflare.com.
   - **Camino que funciona desde la nube** (Agus lo aprobó el 30/12 para los videos 9 y 10; para otra tanda se le vuelve a preguntar, porque la regla general es no subir videos a git):
     1. Subir solo las copias web al repo privado `nxt-entregas` (rama `main`), en una carpeta de Amy.
-    2. Abrir una sesión en su Mac (entorno «NXT_CLIENTES») que las baje de ahí, controle los sha256 y corra `publicar.agregar('amy', archivo, 'Video N', 'vNN')` copiando el archivo tal cual, más una sola publicación con `publicar.py publicar`. Antes compara `entregas/*.json` con la web en vivo, para no publicar de paso algo de otro cliente.
+    2. Que Agus le pida a una sesión de su Mac en modo automático (la que publica es «Videos de Gabriel en revisión web») que las baje de ahí, controle los sha256 y corra `publicar.agregar('amy', archivo, 'Video N', 'vNN')` copiando el archivo tal cual, más una sola publicación con `publicar.py publicar`. Antes compara `entregas/*.json` con la web en vivo, para no publicar de paso algo de otro cliente.
+       - El pedido lo tiene que escribir **Agus en esa sesión**: si se lo pide otra sesión, prepara todo pero no publica (30/12). Lo más rápido es darle a Agus el mensaje ya escrito para pegar ahí.
     3. Quedan sin aprobar: los revisa Amy.
+    4. Comprobar desde acá: el entorno ya tiene permitidas la web y su copia para España.
   - Nunca publicar directo a Cloudflare desde la nube: la próxima publicación de la Mac sube su carpeta entera y borraría lo nuevo.
   - `herramientas/netlify_publicar.py` queda solo como referencia de la etapa Netlify.
 - **Leer lo que deja Amy**: `curl -sL "<NXT_FEEDBACK_URL>?entrega=amy"` (la dirección está en `assets/config.js` del sitio) devuelve `{"comentarios": [...]}` con `video` (= `n`), `version`, `segundo` (vacío = general), `tipo` (`nota` / `aprobado`), `nombre`, `texto`, `adjunto` y `fecha`. Es lo mismo que muestra la página.
