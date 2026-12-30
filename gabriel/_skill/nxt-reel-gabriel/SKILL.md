@@ -160,6 +160,9 @@ Agus: "seguir por esta línea, ir a fondo con lo que quiere él y cada vez mejor
 - **Foto real chica o borrosa → textura de un lugar real.** El cartel de 900 px pegado en un muro, un pasillo o una valla 3D del metro se ve enorme, nítido y en contexto (69: la portada, el pasillo entero lleno del mismo cartel en "llenó el metro de Londres", el metro de Nueva York).
 - **Foto cortada**: se completa con los propios píxeles de la foto (`69/material/completar_cartel.py`: a la portada le faltaba media letra por renglón; se copiaron la A, la B y la R del mismo cartel). No se inventa contenido.
 - **El objeto dice la palabra → el subtítulo la calla** (`~`): "Perdón" se lee en la carta, los mensajes se leen en las burbujas del chat.
+- **Lo mismo con las cifras.** Agus pide el contador cuando hay plata y Gabriel no quiere el número dos veces: el gráfico muestra la cifra y el subtítulo calla esas palabras (`~ ~ ~`) y sigue con el resto. 70: "unos 60 millones de dólares" lo dice el contador; 71: "un 30 %" lo dicen las pilas de discos y "los 200 dólares o más" la etiqueta. Si la imagen NO lleva el número (el mapa que se llena de puntos), la cifra va en el subtítulo ("83 mil").
+- **Un video que no llega hasta abajo no puede mostrar dónde termina**: lo que se completa con su propio borde se funde en ~120 px (70, el apretón de manos: se veía una línea horizontal justo encima de la cabeza de Gabriel).
+- **Un mapa o un objeto suelto sobre blanco tiene que llenar el cuadro hasta su cabeza** (70: el mapa de Brasil de la primera prueba dejaba media pantalla en blanco; agrandado 1,3× con la punta sur a y ~1340).
 - **Pruebas de prensa o tuits**: recorte de papel roto pegado en la pared (`cita.js` captura la frase y tapa marca, nombre, usuario y foto), con el recuadro rojo medido en píxeles de la captura.
 - **Producto real en 3D**: la foto oficial proyectada sobre su propio volumen de revolución (contorno medido), no un frasco inventado.
 - **"Una sola persona" / "nadie"**: la multitud real se apaga y queda una persona encendida con el recuadro rojo.
@@ -172,6 +175,8 @@ Agus: "seguir por esta línea, ir a fondo con lo que quiere él y cada vez mejor
 - `RV.CARA_MIN = 90` en el config: la gente chica del fondo (una multitud, un andén) no mueve los subtítulos. Una cara grande sí: se reencuadra con `recorte=(w, h, x, y)` hasta que la boca quede arriba de y 735.
 - La pasada de caras se rehace si cambia el config o el motor: primero todos los cambios, después el control.
 - **`recorte_fino.py` (revisar en cada crudo nuevo)**: los crudos ya vienen recortados por la app de Gabriel sobre un verde plano, y la app falla cuando mueve las manos: deja manchas verdes adentro de la mano y pegado al hombro lo que hay atrás (69: un almohadón a rayas en ~40 momentos). `python3 kit/material/restos_verde.py crudo.mp4 CABEZA CENTRO hoja.jpg` y `manos_verdes.py` (mismos argumentos) muestran los peores cuadros; si hay, en el config: `import recorte_fino; recorte_fino.activar(RV, CABEZA, CENTRO, tela=True)`. Solo con camiseta OSCURA (con la blanca del 71 le tiñe la tela).
+- **`hombros.py` (siempre, en todos los videos)**: el crudo corta los hombros en línea recta y ese borde vertical se ve, sobre todo con la camiseta blanca o sobre un gráfico claro. En el config, después de CABEZA, CENTRO y de `recorte_fino`: `import hombros; hombros.activar(RV, CABEZA)`. El hombro cae redondo como un brazo, y si pasa una mano por ese costado la curva se abre para no cortarla. Probado en los crudos 70 y 71 enteros. No cambia encuadres (alcanza con `clave_ok.py`).
+- **Tarjeta con lugar propio**: la pasada de caras manda el subtítulo arriba si detecta una cara en la franja, y a veces arriba es peor (70, cierre: le pisaba la cara al hombre). `class Fija(dict)` en el config (ver `kit/ejemplos/gabriel70_v01.py`) deja esa tarjeta quieta en el lugar de siempre. Mirar siempre los cuadros de las tarjetas que `caras.log` marca "SIN LUGAR".
 - `clave_ok.py config.py`: si el cambio no mueve tomas, encuadres ni subtítulos (color, recorte, textos de una nota), pasa la pasada de caras ya hecha a la clave nueva y se ahorran los ~7 min.
 - El mejorador neuronal (`sr.py`) sirve para fotos sueltas; con la máquina cargada no termina un cuadro de video en 50 s → lanczos + enfoque suave.
 
@@ -275,6 +280,16 @@ Y al entregar: decir en dos líneas qué se hizo con cada cosa que pidió, y avi
 - **Netlify** (`nxt-revision.netlify.app`) quedó vieja: la API responde "Account credit usage exceeded – new deploys are blocked until credits are added".
 - Página actual: https://nxt-revision.pages.dev/gabriel (62→32, 63→33, 64→34, 65→35, 67→36, 68→37, 66→38, 69→39, 70→40, 71→41: desde el 66 ya no es número − 30).
 - Desde la nube no se llega a `nxt-revision.pages.dev` (la red lo bloquea y el servicio de entornos rechazó agregarlo) y la llave de Cloudflare guardada da "Invalid format for Authorization header" (hace falta un API Token con Cloudflare Pages: Edit). Mientras tanto: entregar el video en formato web (H.264 1080×1920, ~1,15 Mbps, AAC 128k, faststart; ~8–14 MB) con el nombre `video-NN-v01.mp4` y la línea para su lista: `{"n": NN−30, "titulo": "Video NN", "version": "v01", "archivo": "videos/gabriel/video-NN-v01.mp4"}`. No mandarle un `gabriel.json` armado con la lista de Netlify: la de Cloudflare tiene las correcciones.
+
+### Cómo se entrega desde la nube (el camino que funciona, tandas 62–71)
+
+1. **Repo privado `agusvazquezcm22-cloud/nxt-entregas`** (rama `main`), carpeta `gabriel_<tanda>/`: `video-NN-vNN.mp4` (copia web, ~1,15 Mbps, 8–12 MB) y `completos/GABRIEL_NN_vNN.mp4` (el entregado, 50–90 MB, un commit por archivo; GitHub no acepta más de 100 MB por archivo).
+   - Clonar con `git clone --depth 1`. Si el push da HTTP 413: `git fetch --unshallow origin main` y de nuevo. Si lo rechaza porque otra sesión subió algo (pasó el 2026-12-30 con Amy): `git fetch --shallow-since=<fecha anterior al commit base> origin main && git merge --no-edit FETCH_HEAD` y push. Nunca forzar.
+2. **Los completos por el chat** (`SendUserFile`), todos juntos cuando están todos ("cuando termines todos pásame todos juntos").
+3. **Texto para pegar en la sesión de la Mac** (es la que publica y copia al Drive; desde la nube no se le puede escribir):
+   > Bajá de agusvazquezcm22-cloud/nxt-entregas (main), carpeta gabriel_<tanda>/, estos archivos y publicalos en la web de Gabriel como videos nuevos, al final, sin borrar ni renumerar nada: video-NN-v01.mp4 → posición P (Video NN, v01)… Después copiá los de la subcarpeta completos/ a su carpeta de Drive ("tanda 3 (41 en adelante)") con el mismo nombre.
+   - En una corrección: misma posición, versión nueva.
+   - **Al Drive van los COMPLETOS**, no las copias web: del 62 al 68 quedaron las livianas (10–12 MB) porque el texto no lo aclaraba, y Agus ya había dicho "no me sirve la versión liviana".
 
 ## Al terminar cada video: subirlo a la web de revisión (SIEMPRE, sin que Agus lo pida)
 

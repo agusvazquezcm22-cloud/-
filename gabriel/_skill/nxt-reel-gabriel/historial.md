@@ -11,6 +11,13 @@ Agus (2026-12-29): "agarrá toda la data… agarrá todo lo que te dije… segui
   - La marca aparece recién en "La marca se llama Protein World" con los tres frascos reales; el correo de ventas va con el frasco parado al lado y un "según la marca" chico.
   - Crudo: la app le dejó un almohadón a rayas pegado al hombro en ~40 momentos y manchas verdes en las manos. Se limpió con `recorte_fino.py`. Conviene avisarle que saque el almohadón de atrás.
   - Transcripción: dice "Mándaselo a **su** amigo" (la guía dice "ese"); el subtítulo sigue a la voz.
+- **70 «El pedido soñado» (Maxinutri)**, 55,00 s, 33 tomas (`kit/ejemplos/gabriel70_v01.py`):
+  - Hilo: EL PEDIDO es un solo objeto (la misma pila de cajas en la bodega real que publicó Exame) contado en cinco momentos: se viene encima, un año entero de pilas en una, se parte en cinco y se llevan la chica, vuelve con moño de regalo, y los billetes se vuelven cajas.
+  - "83 mil farmacias" es el mapa de Brasil que se llena de cruces y la cámara baja hasta el localcito de 70 metros, en una sola toma continua.
+  - Antes de "Se llama Maxinutri" (34,78 s) no se ve ni la marca ni el logo (el polo del fundador va recortado); desde ahí, frascos, fábrica, sede y camiones reales.
+  - El fundador: la única foto que hay (Exame), en dos encuadres distintos. Dos frases de la nota subrayadas ("a empresa havia quebrado", "o negócio era bom").
+  - Los 60 millones de dólares los dice el contador (con "345 millones de reales, 2025" chico) y el subtítulo calla la cifra.
+  - Crudo: en 3 cuadros la mano salió transparente delante del pecho y se rellenó con la camiseta (`_prolijo` en el config).
 
 ## 2026-12-16 · Correcciones web 62–68 (71 notas): las siete aprobadas
 Gabriel aprobó 62 a 68 en la web el 2026-12-16. Versiones finales y qué cambió (el detalle, nota por nota, está en el docstring de cada config):
