@@ -99,12 +99,17 @@ Estas indicaciones vienen de Amy y de Agus después de ver la primera versión d
 
 Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 
-- **Voz**: el reductor de ruido al 80 % dejaba silencios muertos entre frases y la voz sonaba procesada. Ahora:
-  - voz sin reductor, o como mucho suave;
-  - la voz en off va con el ambiente real de la toma por debajo, unos 20 dB más bajo;
-  - nunca silencio digital;
+- **Voz**: el reductor de ruido al 80 % dejaba silencios muertos entre frases y la voz sonaba procesada. Desde el 30/12:
+  - **sin la música del gimnasio** (Amy, sobre el video 9: «la música de fondo que tiene es muy ruidosa»; y sobre el 10 lo mismo). No la ponemos nosotros: suena en el gimnasio y queda grabada con su voz. Después ella le pone la suya en Instagram, así que el audio tiene que salir limpio. Se saca con `kit/medir/voz_sola.py` (una red que separa la voz) y `voz_crudos.py … --sola`. Los medidores dicen que la voz no cambia (menos de 1 dB por banda, las eses también);
+  - debajo queda un aire de habitación neutro, sin notas, 50 dB por debajo de la voz: nunca silencio digital;
   - uniones con fundido de 30 ms, siempre en lo más silencioso de la pausa.
-- **Pausas** (Agus, 30/12: «fijate que no haya silencios vacíos de toma a toma»): en cada empalme quedan **0,07 s** de aire dentro de una escena y **0,09 s** al cambiar de tema (`gap` en `piezas.json`); en «de esto… a esto», 0,13 s. Una pausa de más de 0,15 s en medio de una toma se recorta partiendo la pieza (`"sub": true`: no corre los números de las otras). Se controla con `medir/silencios.py`: ningún silencio pasa de 0,12 s. Antes se dejaban 0,2–0,4 s y se sentían vacíos.
+- **Pausas y velocidad**: el punto medio entre lo que pidieron los dos.
+  - Agus, 30/12, sobre el video 9 v04: «fijate que no haya silencios vacíos de toma a toma» (había 0,2–0,4 s).
+  - Amy, 30/12, sobre la v05: «siento que está como muy rápido» (quedaban 0,07–0,09 s, 240 palabras por minuto y 29 cortes en 68 s).
+  - Queda así: **0,17–0,20 s** entre frases de la misma escena, **0,22–0,26 s** al cambiar de tema o después de una idea fuerte, y ninguna pasa de 0,3 s (`medir/silencios.py`, sobre la voz ya limpia). `gap` en `piezas.json`; la primera y la última letra de cada pieza se miden en la voz separada, porque con la música de fondo se pasaban de largo hasta 0,3 s.
+  - En un video largo y denso, además, **voz e imagen al 93 %** (`voz_crudos.py … --vel 0.93`): no se nota en el tono ni en los labios y baja a unas 215 palabras por minuto. En uno corto que no se sintió rápido (el 10) no hace falta.
+  - Menos clips, no más: si dos b-rolls van pegados, sacar uno y dejarla hablar con un zoom lento.
+  - Una pausa larga en medio de una toma se recorta partiendo la pieza (`"sub": true`: no corre los números de las otras).
 - **Verde y clics**: 27 claves con clic en 67 s es la firma de los subtítulos automáticos. Máximo una clave cada 5 a 7 segundos (6 o 7 en un video de 40 s), clic solo en esas y suave.
 - **Insertos**: sin whoosh en cada uno; se cortan en seco.
 - **Encuadres**: cada cambio de plano tiene un motivo (lo que se está explicando). Se alterna entero, medio y cerrado. Sin zoom automático en cada corte.
@@ -199,9 +204,12 @@ Lo que delataba los videos 1 a 3 y cómo se trabaja desde el video 4:
 - **La línea desde el 30/12** (Agus, sobre los videos 9 y 10: «las animaciones quedan vacías en los costados. Ella tiene que estar en el centro, zoom in, zoom out, overlay, film, de toma a toma, que no sea tan repetitivo y que los zooms sean suaves… que las animaciones vayan en base a lo que diga y aplica tomas b-rolls de ella por encima y cosas de comida de ella, que sea todo de ella»):
   - **Amy al centro** en todas las tomas (x ≈ 540). Nada de correrla para hacerle lugar a un gráfico: el gráfico llena la pared de punta a punta, detrás de ella.
   - **Zooms suaves**, uno entra y el siguiente sale. Sin golpes de cámara.
-  - **B-roll suyo a pantalla completa** sobre la voz, cada 3–5 s y un 25–30 % del tiempo. **En todos se la tiene que ver a ELLA** («los brolls sean todo de ella», 30/12): en el súper, entrenando, frente al espejo, subiéndose a la báscula. Un carro, un plato o una libreta sin ella no van. La comida entra en la misma toma que ella (IMG_4061: de la comida sube a su cara). Cada clip dice lo mismo que la frase y ninguno se repite.
+  - **B-roll suyo a pantalla completa** sobre la voz, cada 3–5 s y un 25–30 % del tiempo. **En todos se la tiene que ver a ELLA** («los brolls sean todo de ella», 30/12): en el súper, entrenando, frente al espejo, subiéndose a la báscula. Un carro o una libreta sin ella no van. Cada clip dice lo mismo que la frase y ninguno se repite.
+    - **Comida** (Amy, 30/12: «cuando digo comiendo lo que te gusta pon un clip de un plato de comida»): su plato, con su mano o su cuchara en el cuadro. Usados: IMG_7082 (la tortita con frutillas, video 9), IMG_4173 (verduras y pan) e IMG_5126 (la cuchara en el postre), video 10. Libres: IMG_8524 e IMG_2856.
+    - **El súper cansa** (Amy, 30/12: «no me gustan los clips del supermercado aquí repetidos»): una sola vez, y no en dos videos seguidos. En el 9 quedó uno («qué es lo que te gusta comer») y en el 10, ninguno.
+    - **IMG_3144 (la selfie seria) no le gusta**: no usarla. Si no hay un clip que diga justo lo mismo, mejor ella hablando.
   - **Color natural en el b-roll, sin nada encima** («se ven con un filtro de cine, sacalo», 30/12): ni polvo, ni grano, ni rayas, ni fugas de luz, ni blanco y negro. Lo único permitido es corregir la bruma del lente o una dominante (`curva(...)`). La cara de ella se sigue con `R.broll.ojos(clip, 15)` para que quede en el centro.
-  - **Las animaciones salen de lo que dice.** Antes de dibujar algo, buscar si está filmado: «una lista de prohibidos» se escribe a mano sobre su libreta de verdad (video 9), «tu corazón late» es una línea que late en esa palabra (video 10). La pelota no gustó («la pelota no me gusta»): no vuelve, y tampoco pueden asomar pelotas de gimnasio en un b-roll.
+  - **Las animaciones salen de lo que dice.** Antes de dibujar algo, buscar si está filmado: «una lista de prohibidos» se escribe a mano sobre su libreta de verdad (video 9), «tu corazón late» es una línea que late en esa palabra (video 10; el sonido del latido, solo ahí: repetido por todo el video se confunde con música de fondo). La pelota no gustó («la pelota no me gusta»): no vuelve, y tampoco pueden asomar pelotas de gimnasio en un b-roll.
   - **Caso de éxito: «de esto… a esto»**, con las dos fotos **grandes y detrás de ella**, de punta a punta de la pared, los dos cuerpos a la misma escala, «antes» y «después» debajo y el tiempo arriba. Una foto chica en un costado queda vacía. La foto se muestra tal cual, solo recortada; ninguna luz ni polvo le pasa por encima.
   - Los carteles («antes», «después», «4 meses», «tu peso») tienen que quedar **enteros en todos los cuadros**: si la cámara entra mucho, el gráfico sigue a la cámara a medias (`par=0.3` a `0.5`).
   - Las frases no caen sobre ropa blanca, un logo ni otro texto impreso.

@@ -1,82 +1,89 @@
 [
- {
-  "clip": "IMG_5010.MOV",
-  "a": 7.54,
-  "b": 11.18,
-  "gap": 0.09,
-  "txt": "Cada vez que haces dieta le pasa algo a tu metabolismo que nadie te está contando.",
-  "e": "E1"
- },
- {
-  "clip": "IMG_5013.MOV",
-  "a": 0.33,
-  "b": 4.62,
-  "gap": 0.09,
-  "txt": "Tu cuerpo gasta energía simplemente por estar viva: que tu corazón lata, respirar, etc.",
-  "e": "E2"
- },
- {
-  "clip": "IMG_5015.MOV",
-  "a": 2.42,
-  "b": 7.72,
-  "gap": 0.09,
-  "txt": "Cuando comes poquito, pierdes peso, sí, pero también pierdes músculo y tu cuerpo empieza a funcionar con menos.",
-  "e": "E3"
- },
- {
-  "clip": "IMG_5018.MOV",
-  "a": 6.37,
-  "b": 12.88,
-  "gap": 0.07,
-  "txt": "Entonces dejas la dieta porque eso no lo aguanta nadie, vuelves a comer como antes, pero ahora con más hambre y con un cuerpo que gasta menos.",
-  "e": "E4"
- },
- {
-  "clip": "IMG_5018.MOV",
-  "a": 13.27,
-  "b": 13.81,
-  "gap": 0.07,
-  "txt": "¿Y qué pasa?",
-  "e": "E4"
- },
- {
-  "clip": "IMG_5018.MOV",
-  "a": 14.06,
-  "b": 16.64,
-  "gap": 0.09,
-  "txt": "Que vas a recuperar todo lo que perdiste e incluso más.",
-  "e": "E4"
- },
- {
-  "clip": "IMG_5019.MOV",
-  "a": 6.52,
-  "b": 9.33,
-  "gap": 0.09,
-  "txt": "¿Y qué haces tú? Otra dieta aún más restrictiva que la anterior.",
-  "e": "E5"
- },
- {
-  "clip": "IMG_5020.MOV",
-  "a": 8.6,
-  "b": 10.7,
-  "gap": 0.07,
-  "txt": "A Yandy le pasaba exactamente lo mismo,",
-  "e": "E6"
- },
- {
-  "clip": "IMG_5020.MOV",
-  "a": 10.96,
-  "b": 15.15,
-  "gap": 0.07,
-  "txt": "conseguimos pasar de esto a esto en 4 meses sin un efecto rebote.",
-  "e": "E6"
- },
- {
-  "clip": "IMG_5020.MOV",
-  "a": 15.56,
-  "b": 18.18,
-  "gap": 0.52,
-  "txt": "Sígueme y te cuento cómo lograrlo tú también.",
-  "e": "E6"
- }
+{
+"clip": "IMG_5010.MOV",
+"a": 7.54,
+"b": 11.18,
+"gap": 0.09,
+"txt": "Cada vez que haces dieta le pasa algo a tu metabolismo que nadie te está contando.",
+"e": "E1",
+"fix": {
+"haces": 7.98,
+"dieta": 8.14,
+"le": 8.43,
+"pasa": 8.57
+}
+},
+{
+"clip": "IMG_5013.MOV",
+"a": 0.33,
+"b": 4.62,
+"gap": 0.09,
+"txt": "Tu cuerpo gasta energía simplemente por estar viva: que tu corazón lata, respirar, etc.",
+"e": "E2",
+"vel": 0.947031
+},
+{
+"clip": "IMG_5015.MOV",
+"a": 2.7,
+"b": 7.72,
+"gap": 0.09,
+"txt": "Cuando comes poquito, pierdes peso, sí, pero también pierdes músculo y tu cuerpo empieza a funcionar con menos.",
+"e": "E3"
+},
+{
+"clip": "IMG_5018.MOV",
+"a": 6.37,
+"b": 12.88,
+"gap": 0.07,
+"txt": "Entonces dejas la dieta porque eso no lo aguanta nadie, vuelves a comer como antes, pero ahora con más hambre y con un cuerpo que gasta menos.",
+"e": "E4"
+},
+{
+"clip": "IMG_5018.MOV",
+"a": 13.27,
+"b": 13.81,
+"gap": 0.07,
+"txt": "¿Y qué pasa?",
+"e": "E4"
+},
+{
+"clip": "IMG_5018.MOV",
+"a": 14.06,
+"b": 16.64,
+"gap": 0.09,
+"txt": "Que vas a recuperar todo lo que perdiste e incluso más.",
+"e": "E4"
+},
+{
+"clip": "IMG_5019.MOV",
+"a": 6.52,
+"b": 9.33,
+"gap": 0.09,
+"txt": "¿Y qué haces tú? Otra dieta aún más restrictiva que la anterior.",
+"e": "E5"
+},
+{
+"clip": "IMG_5020.MOV",
+"a": 8.6,
+"b": 10.7,
+"gap": 0.07,
+"txt": "A Yandy le pasaba exactamente lo mismo,",
+"e": "E6"
+},
+{
+"clip": "IMG_5020.MOV",
+"a": 10.96,
+"b": 15.15,
+"gap": 0.07,
+"txt": "conseguimos pasar de esto a esto en 4 meses sin un efecto rebote.",
+"e": "E6"
+},
+{
+"clip": "IMG_5020.MOV",
+"a": 15.56,
+"b": 18.18,
+"gap": 0.52,
+"txt": "Sígueme y te cuento cómo lograrlo tú también.",
+"e": "E6"
+}
 ]

@@ -15,6 +15,8 @@ import amy_audio as A, amy_camara as C, amy_dinamico as D, amy_escena as E, amy_
 
 W, H, FPS = 1080, 1920, 30
 XF = 0.03
+# Corte de graves de la voz (48 dB por octava a 140 Hz). Su voz empieza en 170 Hz: lo que hay abajo son las «p», las «c» y el aire pegando en el micrófono que tiene en la mano, y el bajo del gimnasio
+GRAVES = ",".join("highpass=f=140:t=q:w=%s" % q for q in (0.51, 0.601, 0.9, 2.563))
 fr = lambda t: int(round(t * FPS))
 
 
@@ -50,8 +52,8 @@ class Voz:
     def pieza(self, e, n): return self._grupos(e)[n][0]
 
     def reloj(self, e, desde=0, hasta=None, holgura=0.05):
-        """Reloj de imagen de las piezas [desde:hasta) de la escena e (mismo crudo), con las pausas comprimidas sin salto."""
-        ps = [p for g in self._grupos(e)[desde:hasta] for p in g]; return C.reloj_bloques([(p["t0"], p["t1"], p["src0"], p["m0"], p["m1"]) for p in ps], holgura)
+        """Reloj de imagen de las piezas [desde:hasta) de la escena e (mismo crudo), con las pausas comprimidas sin salto. Si la voz va más despacio que en el crudo ("vel" en las piezas), la imagen también."""
+        ps = [p for g in self._grupos(e)[desde:hasta] for p in g]; k = ps[0].get("vel", 1); r = C.reloj_bloques([(p["t0"] * k, p["t1"] * k, p["src0"], p["m0"] * k, p["m1"] * k) for p in ps], holgura); return r if k == 1 else (lambda t: r(t * k))
 
 
 class Caras:
@@ -390,7 +392,7 @@ class Reel:
 
     def mezclar(self, base, voz, sfx, kit, salida, trabajo, niveles):
         """Voz (compresión suave, -14 LUFS) + efectos sobre el video base."""
-        vc = A.leer(voz, af="highpass=f=75,acompressor=threshold=-24dB:ratio=2:attack=15:release=180:makeup=2"); n = int(self.NF / FPS * A.SR); mez = np.zeros(n, np.float32); mez[:min(n, len(vc))] = vc[:n]
+        vc = A.leer(voz, af=GRAVES + ",acompressor=threshold=-24dB:ratio=2:attack=15:release=180:makeup=2"); n = int(self.NF / FPS * A.SR); mez = np.zeros(n, np.float32); mez[:min(n, len(vc))] = vc[:n]
         A.guardar(f"{trabajo}/mezcla.wav", mez); A.loudnorm(f"{trabajo}/mezcla.wav", f"{trabajo}/mezcla_norm.wav", I=-14, TP=-1.5)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", f"{trabajo}/mezcla_norm.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-ac", "2", "-c:a", "pcm_s16le", "-shortest", f"{trabajo}/basea.mov"], check=True)
         ev = sorted([dict({k: v for k, v in e.items() if k != "t"}, f=fr(e["t"])) for e in self.EV], key=lambda e: e["f"]); json.dump({"fps": FPS, "eventos": ev, "niveles": niveles}, open(f"{trabajo}/eventos.json", "w"))

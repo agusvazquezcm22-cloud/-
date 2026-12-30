@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 9 v05: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
+"""Amy · Tanda 2 · video 9 v06: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
 
 Uso: python3 -I video9_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
@@ -11,7 +11,9 @@ Salida: <carpeta_trabajo>/out/AMY_T2_video9_<version>_master.mp4
 Línea nueva (Agus, 29 y 30/12): Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, tomas suyas por encima de la voz en las
 que se la ve a ELLA y con su color natural (nada de polvo, grano, luces ni blanco y negro), sin silencios entre tomas, el quemado de película
 solo entre dos tomas de ella hablando, y la clienta GRANDE y por detrás de ella. El arranque es ella subiéndose a la báscula. Lo que está
-escrito va sobre cosas reales: la pared de su casa y la hoja de su plan."""
+escrito va sobre cosas reales: la pared de su casa y la hoja de su plan.
+v06 (correcciones de Amy, 30/12): más pausado (voz e imagen al 93 %, pausas de unos 0,2 s, menos clips), sin la música del gimnasio en la voz
+(medir/voz_sola.py), su plato de comida en «comiendo lo que le gusta», y ella hablando en «no quieres seguir»; el súper aparece una sola vez."""
 import sys, os, json, math, numpy as np, cv2
 S, KIT, VER = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, KIT)
@@ -19,7 +21,7 @@ import amy_camara as C, amy_dinamico as D, amy_escena as E, amy_objetos as O, am
 from amy_reel import fr, FPS, W, H
 
 ARG = sys.argv[4:]; AQUI = os.path.dirname(os.path.abspath(__file__)); DAT = f"{AQUI}/video9_datos"; WB = f"{S}/v9/w"; OUT = f"{S}/out"; os.makedirs(OUT, exist_ok=True)
-SUYOS = {2461: "se sube a la báscula", 3958: "se mira al espejo", 4027: "entra al súper", 4061: "ella en el súper, con los carros", 3959: "posa", 3960: "posa y sonríe", 1718: "curl", 5758: "polea", 5775: "en el piso", 3144: "selfie seria"}
+SUYOS = {2461: "se sube a la báscula", 3958: "se mira al espejo", 4061: "ella en el súper, con los carros", 3959: "posa", 3960: "posa y sonríe", 1718: "curl", 5758: "polea", 5775: "en el piso", 7082: "su plato: la mano agarra una porción"}
 C.ESPEJO |= {f"IMG_{n}" for n in (4990, 4993, 4998, 5001, 5002, 5003, 5004, 5006, 5008)}      # grabados espejados: se dan vuelta (los carteles se leen)
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
@@ -76,9 +78,7 @@ R.graf(tPero + 0.7, tPor, g_kg, atras=True, par=1.0, ref=tPeso + 0.3, mov=[(tRec
 r93 = V.reloj("E2"); tEsa, tPe2, tP3 = T("esa", "E2") - 0.05, T("pero", "E2") - 0.03, corte("E2", 1)
 habla("IMG_4993", c2, tEsa, r93, "E2a", (c2, 2.20, 700), (tEsa, 1.80, 700, "lineal"), mezcla=1.0, s=16)
 suya("IMG_3958", tEsa, tPe2, 1.30, 1.0, "espejo", (tEsa, 2.42, (1050, 1850), (540, 430)), (tPe2, 2.74, (1050, 1850), (540, 430)), lut=curva(44, 236, 1.05))
-r27 = C.reloj_fijo(tPe2, 4.25, 1.36); P27 = C.Pista.de_claves([(2.4, 690, 1960), (3.6, 640, 1960), (4.6, 700, 1960), (5.6, 960, 1960), (6.6, 1230, 1980), (7.4, 1330, 1980)]).suave(12)
-suya("IMG_4027", tPe2, tP3, r27, 1, "super", (tPe2, 2.0, lambda t: P27(r27(t)), (540, 900)), (tP3, 1.78, lambda t: P27(r27(t)), (540, 900)))
-habla("IMG_4993", tP3, c3, r93, "E2d", (tP3, 1.42, 730), (c3, 1.95, 690, "lineal"))
+habla("IMG_4993", tPe2, c3, r93, "E2c", (tPe2, 1.90, 700), (tP3 + 0.05, 1.42, 730), (c3, 1.95, 690))
 
 # ================================================================ E3 · yo soy Amy
 r98 = V.reloj("E3"); tEsp = T("especialista", "E3") - 0.05
@@ -88,12 +88,12 @@ suya("IMG_3959", tEsp, c4, 8.35, 0.80, "posa", (tEsp, 1.66, (815, 1430), (540, 4
 # ================================================================ E4 · Mari, grande y detrás de ella
 r01 = V.reloj("E4", 0, 1); r01b = V.reloj("E4", 1, 4); qa = corte("E4", 1); tMa, tMil, tDie, tRb, tIg = T("Mari", "E4"), T("mil", "E4"), T("dietas", "E4"), T("rebote", "E4"), T("igual", "E4")
 tCu, tCn, tEs, tEs2, tSin, tCom, tEnt, tDos = T("cuatro", "E4"), T("conseguimos", "E4"), T("esto", "E4"), T("esto", "E4", 2), T("sin", "E4"), T("comiendo", "E4"), T("entrenando", "E4"), T("dos", "E4")
-tA2, tA3, tA4 = tSin - 0.04, tCom - 0.05, T("y", "E4", -1) - 0.03
+tA3, tA4 = tCom - 0.07, T("y", "E4", -1) - 0.03
 jM = habla("IMG_5001", c4, qa, r01, "E4a", (c4, 1.95, 700), (tMa - 0.42, 1.90, 700, "lineal"), (tMa + 0.46, 1.0, 708), (tIg - 0.28, 1.05, 712, "lineal"), (tIg + 0.50, 1.52, 700), (qa, 1.56, 700, "lineal"), mezcla=0.96, mano=1.0)
-jN = habla("IMG_5001", qa, tA2, r01b, "E4b", (qa, 1.24, 730), (tCn + 0.10, 1.0, 705), (tA2, 1.06, 712, "lineal"), mano=1.0)
-suya("IMG_4061", tA2, tA4, 5.92, 1.0, "comida y ella", (tA2, 1.0, (1080, 1920)), (tA4, 1.14, (1080, 1780)))
+jN = habla("IMG_5001", qa, tA3, r01b, "E4b", (qa, 1.24, 730), (tCn + 0.10, 1.0, 705), (tA3, 1.08, 712, "lineal"), mano=1.0)
+suya("IMG_7082", tA3, tA4, 0.72, 1.0, "plato", (tA3, 1.0, (1080, 1920)), (tA4, 1.14, (1080, 1780)))
 jO = habla("IMG_5001", tA4, c5, r01b, "E4c", (tA4, 1.0, 708), (c5, 1.22, 700, "lineal"), mano=1.0)
-R.recorte(jM, c4, qa); R.recorte(jN, qa, tA2); R.recorte(jO, tA4, c5)
+R.recorte(jM, c4, qa); R.recorte(jN, qa, tA3); R.recorte(jO, tA4, c5)
 
 
 def recorte(n, x0, y0, w, h, W2, H2): im = PNG(n)[y0:y0 + h, x0:x0 + w]; return E.imagen(cv2.resize(im, (W2, H2), interpolation=cv2.INTER_AREA if w > W2 else cv2.INTER_CUBIC))
@@ -143,8 +143,8 @@ def g_flecha(c, t):                                                         # de
     for col, an, a in ((VERDE_PARED, 22, 0.55), (E.BLANCO, 13, 1.0)): p = E.pintura(col, a, an); E.trazo_parcial(c, q, k, p); (c.drawPath(r, p) if h > 0 else None)
 
 
-R.graf(tF1 - 0.02, tA2, g_foto(ANTES, 268, tF1, -1, "antes"), atras=True, par=1.0, ref=tEs2, mov=[(tF1, tF1 + 0.4)], z=1, nm=11); R.graf(tF2 - 0.02, tA2, g_foto(DESP, 812, tF2, 1, "después"), atras=True, par=1.0, ref=tEs2, mov=[(tF2, tF2 + 0.4)], z=1, nm=11)
-R.graf(tK, tA2, g_meses, atras=True, par=1.0, ref=tEs2, mov=[(tK, tK + 0.2), (tF1 - 0.1, tF1 + 0.34)], z=2); R.graf(tF2, tA2, g_flecha, atras=True, par=1.0, ref=tEs2, mov=[], z=3)
+R.graf(tF1 - 0.02, tA3, g_foto(ANTES, 268, tF1, -1, "antes"), atras=True, par=1.0, ref=tEs2, mov=[(tF1, tF1 + 0.4)], z=1, nm=11); R.graf(tF2 - 0.02, tA3, g_foto(DESP, 812, tF2, 1, "después"), atras=True, par=1.0, ref=tEs2, mov=[(tF2, tF2 + 0.4)], z=1, nm=11)
+R.graf(tK, tA3, g_meses, atras=True, par=1.0, ref=tEs2, mov=[(tK, tK + 0.2), (tF1 - 0.1, tF1 + 0.34)], z=2); R.graf(tF2, tA3, g_flecha, atras=True, par=1.0, ref=tEs2, mov=[], z=3)
 R.graf(tA4, c5, g_foto(ANTES, 268, None, -1, "antes"), atras=True, par=0.3, ref=tA4, mov=[]); R.graf(tA4, c5, g_foto(DESP, 812, None, 1, "después"), atras=True, par=0.3, ref=tA4, mov=[])      # crecen menos que ella: los carteles no se salen
 R.ev(tK + 0.04, "pop"); R.ev(tF1 + 0.10, "camara"); R.ev(tF2 + 0.10, "camara")
 
@@ -204,12 +204,10 @@ r04 = V.reloj("E8"); tTu8, tCab = T("tu", "E8"), T("cabeza", "E8")
 habla("IMG_5004", c8, c9, r04, "E8", (c8, 2.24, 700), (c8 + 0.95, 1.40, 760), (tTu8 - 0.62, 1.46, 760, "lineal"), (tCab + 0.30, 2.42, 690), (c9, 2.46, 690, "lineal"), mezcla=1.0, s=14)
 
 # ================================================================ E9 · cuando no hay ganas
-r06 = V.reloj("E9"); tO, tCre, tMi, tComu, tTro, tSien = T("o", "E9") - 0.03, T("créeme", "E9"), T("mí", "E9"), T("comunidad", "E9"), T("tropiezo", "E9"), T("quieres", "E9") - 0.16; qc = corte("E9", 1)
+r06 = V.reloj("E9"); tO, tCre, tMi, tComu, tTro = T("o", "E9") - 0.03, T("créeme", "E9"), T("mí", "E9"), T("comunidad", "E9"), T("tropiezo", "E9"); qc = corte("E9", 1)
 suya("IMG_5775", c9, tO, 3.2, 1.0, "piso", (c9, 2.10, (655, 2960), (540, 985)), (tO, 2.32, (660, 2960), (540, 985)))      # cerca de ella: afuera quedan las pelotas del salón
 habla("IMG_5006", tO, qc, r06, "E9b", (tO, 1.50, 730), (qc, 2.20, 690, "lineal"), s=16)
-jR = habla("IMG_5006", qc, tSien, r06, "E9c", (qc, 2.05, 700), (qc + 0.16, 2.03, 700, "lineal"), (tComu + 0.28, 1.40, 800), (T("tú", "E9") + 0.25, 1.57, 800, "lineal"), (T("apoyarte", "E9") + 0.40, 1.38, 800), (tSien, 1.52, 800, "lineal"), s=16); R.recorte(jR, qc, tSien)
-PS = C.Pista.de_claves([(2.8, 690, 1100), (2.95, 740, 1085), (3.2, 815, 1040), (3.4, 836, 1010), (3.5, 845, 960)]).suave(8); rS = C.reloj_fijo(tSien, 3.43 - 0.5 * (c10 - tSien), 0.5)      # hasta 3,43 s: después el teléfono sube de golpe y le corta la cabeza
-suya("IMG_3144", tSien, c10, rS, 1, "selfie", (tSien, 1.52, lambda t: PS(rS(t)), (540, 575)), (c10, 1.36, lambda t: PS(rS(t)), (540, 575)), lut=curva(20, 252, 1.05))
+jR = habla("IMG_5006", qc, c10, r06, "E9c", (qc, 2.05, 700), (qc + 0.16, 2.03, 700, "lineal"), (tComu + 0.28, 1.40, 800), (T("tú", "E9") + 0.25, 1.57, 800, "lineal"), (T("apoyarte", "E9") + 0.40, 1.38, 800), (c10, 1.56, 800, "lineal"), s=16); R.recorte(jR, qc, c10)
 NP = 9; ANG = [math.radians(165 + 210 * i / (NP - 1)) for i in range(NP)]; RX, RY, YC = 408, 432, 808; ORD = [4, 3, 5, 2, 6, 1, 7, 0, 8]; tJ = T("y", "E9") - 0.02; tCae = tTro + 0.02; IC = 5; tPro = T("proceso", "E9") - 0.12; PRO = (0.46, 0.78, 0.60, 0.94, 0.70, 0.88, 0.52, 0.82, 0.64)
 
 
@@ -227,7 +225,7 @@ def g_red(c, t):                                                            # la
             if v > 0: c.drawArc(sk.Rect.MakeLTRB(-67, -67, 67, 67), -90, 360 * PRO[i] * v, False, E.pintura(E.SALVIA, 1, 9))      # «el mismo proceso»: el avance de cada una
 
 
-R.graf(tJ, tSien, g_red, atras=True, par=1.0, ref=tComu + 0.4, mov=[(tCae, tCae + 0.3)], nm=9); R.ev(tJ + 0.10, "pop"); R.ev(tCae + 0.12, "aire")
+R.graf(tJ, c10, g_red, atras=True, par=1.0, ref=tComu + 0.4, mov=[(tCae, tCae + 0.3)], nm=9); R.ev(tJ + 0.10, "pop"); R.ev(tCae + 0.12, "aire")
 
 # ================================================================ E10 · cierre
 r08 = V.reloj("E10"); qz = corte("E10", 1); tHac, tO10, tMet, tPon, tConti = T("haciéndolo", "E10") - 0.03, T("o", "E10") - 0.03, T("método", "E10"), T("pongo", "E10"), T("contigo", "E10"); F_SEG = fr(tConti + 0.10) - CARD.TAP
@@ -254,11 +252,11 @@ CL = {"claro": True}
 R.frases(["lamento ser yo", "la que lo diga", "pero siempre que", ("~pierdes peso", CL), ("lo terminas | ~recuperando", CL), "porque", "~lo haces mal", "y lo sabes",
           "y es que tú sabes", ("que esa dieta", CL), ("no la vas a | *aguantar", CL), "pero la empezaste", "de todas formas", "pero {eso} acaba | *hoy",
           "yo soy | ~Amy", "especialista en", "pérdida de {grasa} en mujeres", "y ella es | *Mari", "venía de probar", "mil dietas", "y siempre sufrir", "efecto | *rebote", "igual que tú",
-          "[en cuatro meses]", "conseguimos pasar", "de esto", "a esto", ("sin pasar hambre", CL), ("comiendo | ~lo que le gusta", CL), "y entrenando", "*dos días en casa",
+          "[en cuatro meses]", "conseguimos pasar", "de esto", "a esto", "sin pasar hambre", ("comiendo | ~lo que le gusta", CL), "y entrenando", "*dos días en casa",
           "¿y qué hicimos | ~diferente?", "pues lo mismo", "que voy a hacer | ~contigo", "no te voy a dar", "una dieta en un PDF", "que ni siquiera", "entiendes", "*te voy a conocer", "te voy a hacer preguntas", ("quiero saber", CL), ("qué es lo que", CL), ("~te gusta comer", CL), "qué te hizo | *abandonar", "la última vez",
           "y entonces", "vamos a crear un plan", "100 % | ~adaptado a ti", "y que puedas | ~mantener", "entrenamiento de | *fuerza", "en casa", "o en gimnasio", "dependiendo de", "tus circunstancias", "y tu tiempo", "para que esté | ~adaptado a ti",
           "y por último", "pero no menos importante", "*tu cabeza", "¿qué pasa cuando", "no tienes ganas", "o todo se complica?", "si antes abandonabas", "créeme que esta vez", "va a ser | *diferente", "me tienes a mí", "y a una | ~comunidad", "de chicas", "que está pasando", "por el mismo proceso", "que tú",
-          "para ayudarte | *y apoyarte", "cada vez que haya", "un tropiezo", "o sientas que", "no quieres seguir", "así que mi reina", "puedes seguir haciéndolo", "como hasta ahora", "o puedes empezar a", "*hacerlo bien", "comenta | *método", "y me pongo en contacto", "contigo"])
+          "para ayudarte | *y apoyarte", "cada vez que haya", "un tropiezo", "o sientas que", "no quieres seguir", "así que mi reina", "puedes seguir haciéndolo", "como hasta ahora", "o puedes empezar a", "~hacerlo bien", "comenta | *método", "y me pongo en contacto", "contigo"])
 R.aclarar_ev(0.34)
 
 # ================================================================ salida

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 10 v04: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
+"""Amy · Tanda 2 · video 10 v05: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
 
 Uso: python3 -I video10_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
@@ -12,7 +12,9 @@ Línea nueva (Agus, 29 y 30/12), la misma del video 9: Amy siempre en el centro,
 encima de la voz en las que se la ve a ELLA y con su color natural (nada de polvo, grano ni luces encima), sin silencios entre tomas, el
 quemado de película solo entre temas y la clienta GRANDE y por detrás de ella. Sin la balanza de la v01.
 Dos líneas que llenan la pared de punta a punta y pasan por detrás de ella cuentan la idea: el latido (lo que gasta tu cuerpo: late
-fuerte, se debilita con la dieta) y el peso (baja, vuelve y se pasa de donde empezó; con la dieta siguiente, otra vez)."""
+fuerte, se debilita con la dieta) y el peso (baja, vuelve y se pasa de donde empezó; con la dieta siguiente, otra vez).
+v05 (correcciones de Amy, 30/12): ningún clip del súper (en su lugar, su plato y su postre, o ella hablando), sin la música del gimnasio en la
+voz (medir/voz_sola.py) y latidos solo donde nombra el corazón."""
 import sys, os, json, math, numpy as np, cv2
 S, KIT, VER = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, KIT)
@@ -20,7 +22,7 @@ import amy_camara as C, amy_escena as E, amy_seguir as CARD, amy_reel as M
 from amy_reel import fr, FPS, W, H
 
 ARG = sys.argv[4:]; AQUI = os.path.dirname(os.path.abspath(__file__)); DAT = f"{AQUI}/video10_datos"; WB = f"{S}/v10/w"; OUT = f"{S}/out"; os.makedirs(OUT, exist_ok=True)
-SUYOS = {4061: "ella en el súper, con los carros", 4027: "ella entra con el carro", 5792: "espejo: marca bíceps y sonríe", 8755: "espejo: de perfil y de frente"}
+SUYOS = {4173: "su plato de verduras", 5126: "su postre: la cuchara saca un bocado", 5792: "espejo: marca bíceps y sonríe", 8755: "espejo: de perfil y de frente"}
 C.ESPEJO |= {f"IMG_{n}" for n in (5010, 5013, 5015, 5018, 5019)}             # grabados espejados: se dan vuelta. IMG_5020 no: así «de esto» señala a la izquierda y «a esto» a la derecha
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
@@ -113,13 +115,12 @@ def peso(P, y0, claves, rot=None, exceso=None):
 
 
 # ================================================================ E1 · le pasa algo a tu metabolismo
-r10 = V.reloj("E1"); tDie, tA1, tMet, tNad = T("dieta", "E1") - 0.08, T("a", "E1") + 0.02, T("metabolismo", "E1"), T("nadie", "E1")
+r10 = V.reloj("E1"); tDie, tA1, tMet, tNad = T("dieta", "E1") - 0.04, T("a", "E1") - 0.01, T("metabolismo", "E1"), T("nadie", "E1")
 habla("IMG_5010", 0, tDie, r10, "E1a", (0.0, 1.62, 700), (tDie, 2.05, 700, "lineal"))
-rD = C.reloj_fijo(tDie, 9.08, 1.0); PD = R.broll.ojos("IMG_4061", 15)      # su cara en el clip del súper: la cámara la acompaña
-suya("IMG_4061", tDie, tA1, rD, 1, "dieta", (tDie, 1.46, lambda t: PD(rD(t)), (540, 560)), (tA1, 1.62, lambda t: PD(rD(t)), (540, 575)))
+suya("IMG_4173", tDie, tA1, 0.60, 1.0, "plato", (tDie, 1.0, (1080, 1920)), (tA1, 1.12, (1080, 1980)))
 j1 = habla("IMG_5010", tA1, c2, r10, "E1c", (tA1, 1.95, 700), (tA1 + 0.95, 1.26, 735), (tNad + 0.10, 1.28, 735, "lineal"), (c2, 1.86, 700))
 R.recorte(j1, tA1, c2)
-R.graf(cu(tA1), c2, latidos([(tA1 - 0.02, [(tMet + 0.14, 1.0), (tNad + 0.05, 1.0)], []), (tA1 + 1.28, [(tA1 + 1.58, 1.0), (tA1 + 2.30, 0.9)], [])]), atras=True, mov=[]); R.ev(tMet + 0.14, "latido", db=-4); R.ev(tNad + 0.05, "latido", db=-6)
+R.graf(cu(tA1), c2, latidos([(tA1 - 0.02, [(tMet + 0.14, 1.0), (tNad + 0.05, 1.0)], []), (tA1 + 1.28, [(tA1 + 1.58, 1.0), (tA1 + 2.30, 0.9)], [])]), atras=True, mov=[])
 
 # ================================================================ E2 · gastas por estar viva
 r13 = V.reloj("E2"); tSim, tQue, tCor, tLat, tRes, tEtc = T("simplemente", "E2") - 0.04, T("que", "E2") - 0.03, T("corazón", "E2"), T("lata", "E2"), T("respirar", "E2"), T("etc", "E2")
@@ -129,7 +130,7 @@ suya("IMG_5792", tSim, tQue, 16.15, 1.0, "sonrie", (tSim, 1.62, (1000, 1790), (5
 j2 = habla("IMG_5013", tQue, c3, r13, "E2c", (tQue, 2.05, 700), (tQue + 0.90, 1.46, 720), (tRes, 1.47, 720, "lineal"), (c3, 1.72, 705))
 R.recorte(j2, tQue, c3); L1, L2 = tQue + 0.29, tQue + 0.95
 R.graf(cu(tQue), c3, latidos([(tQue - 0.02, [(L1, 1.0), (L2, 1.0)], []), (tRes - 0.10, [(tRes + 0.80, 0.9)], [(tRes + 0.24, 120, 92)])]), atras=True, mov=[])
-R.ev(L1, "latido"); R.ev(L2, "latido", db=-1)
+R.ev(L1, "latido", db=-3); R.ev(L2, "latido", db=-3)
 
 # ================================================================ E3 · comes poquito: se va el peso y se va el músculo
 r15 = V.reloj("E3"); tPie, tPer, tEmp, tCo3 = T("pierdes", "E3") - 0.04, T("pero", "E3") - 0.04, T("empieza", "E3"), T("con", "E3"); tY3 = T("tu", "E3") - 0.03
@@ -140,30 +141,25 @@ suya("IMG_5792", tPer, tY3, r57, 1, "biceps", (tPer, 2.00, (985, 2040), (540, 76
 j3 = habla("IMG_5015", tY3, c4, r15, "E3d", (tY3, 1.86, 700), (tY3 + 0.90, 1.50, 720), (tCo3 - 0.05, 1.51, 720, "lineal"), (c4, 1.72, 705))
 R.recorte(j3, tY3, c4); L3, L4, L5 = tY3 + 0.29, tY3 + 1.00, tCo3 + 0.16
 R.graf(cu(tY3), c4, latidos([(tY3 - 0.02, [(L3, 1.0), (L4, 0.62)], []), (tCo3 - 0.17, [(L5, 0.26)], [])]), atras=True, mov=[])
-R.ev(L3, "latido", db=-3); R.ev(L4, "latido", db=-7); R.ev(L5, "latido", db=-12)
 
 # ================================================================ E4 · vuelves a comer: con más hambre y gastando menos
 r18 = V.reloj("E4"); tPor, tVue, tPe4, tY4, tGa4 = T("porque", "E4") - 0.03, T("vuelves", "E4") - 0.04, T("pero", "E4") - 0.03, T("y", "E4", 1) - 0.03, T("gasta", "E4"); tQP, tQ2 = corte("E4", 1), corte("E4", 2)
 tVas, tRec, tPerd, tInc, tMas = T("vas", "E4"), T("recuperar", "E4"), T("perdiste", "E4"), T("incluso", "E4"), T("más", "E4", 2)
-r61 = C.reloj_fijo(c4, 16.42, 1.0); suya("IMG_4061", c4, tPor, r61, 1, "carros", (c4, 1.50, lambda t: PD(r61(t)), (540, 500)), (tPor, 1.76, lambda t: PD(r61(t)), (540, 500)))
-habla("IMG_5018", tPor, tVue, r18, "E4a", (tPor, 1.52, 715), (tVue, 2.10, 690))
-r27 = C.reloj_fijo(tVue, 0.70, 1.2); P27 = C.Pista.de_claves([(0.4, 972, 2050), (1.1, 972, 2050), (1.4, 1000, 2050), (1.7, 940, 2060), (2.0, 835, 2070), (2.4, 720, 2080), (2.7, 660, 2100)]).suave(12)
-suya("IMG_4027", tVue, tPe4, r27, 1, "vuelve", (tVue, 1.62, lambda t: P27(r27(t)), (540, 900)), (tPe4, 1.90, lambda t: P27(r27(t)), (540, 900)))
+habla("IMG_5018", c4, tVue, r18, "E4a", (c4, 1.30, 745), (tPor - 0.10, 1.40, 740, "lineal"), (tVue, 2.05, 690))
+suya("IMG_5126", tVue, tPe4, 4.55, 1.0, "postre", (tVue, 1.80, (1180, 2330), (540, 900)), (tPe4, 2.04, (1160, 2300), (540, 880)))
 j4 = habla("IMG_5018", tPe4, tQP, r18, "E4b", (tPe4, 1.62, 710), (tY4 - 0.10, 1.90, 700, "lineal"), (tY4 + 0.80, 1.32, 735), (tQP, 1.40, 730, "lineal"))
 habla("IMG_5018", tQP, tQ2, r18, "E4c", (tQP, 2.20, 690), (tQ2, 2.44, 690, "lineal"))
 j5 = habla("IMG_5018", tQ2, c5, r18, "E4d", (tQ2, 1.32, 760), (tPerd, 1.36, 755, "lineal"), (c5, 1.52, 740))
 R.recorte(j4, tY4, tQP); R.recorte(j5, tQ2, c5)
-R.graf(cu(tY4), tQP, latidos([(tY4 - 0.02, [(tY4 + 0.42, 0.26), (tGa4 + 0.62, 0.20)], []), (tQP - 0.38, [], [])], vel=640), atras=True, mov=[]); R.ev(tY4 + 0.42, "latido", db=-10); R.ev(tGa4 + 0.62, "latido", db=-13)
+R.graf(cu(tY4), tQP, latidos([(tY4 - 0.02, [(tY4 + 0.42, 0.26), (tGa4 + 0.62, 0.20)], []), (tQP - 0.38, [], [])], vel=640), atras=True, mov=[])
 P1, Y1 = [(-60, 458), (60, 470), (150, 548), (235, 730), (325, 905), (430, 1005), (545, 1035), (660, 995), (758, 880), (835, 690), (905, 470), (985, 305), (1130, 205)], 470
 R.graf(tQ2, c5, peso(P1, Y1, [(tQ2 + 0.02, -40), (tVas + 0.22, 300), (tRec + 0.06, 660), (tPerd + 0.24, 893), (tInc + 0.12, 908), (tMas + 0.18, 1060)], ("tu peso", 100, 392), [(890, 1200, tInc + 0.10)]), atras=True, par=1.0, ref=tPerd, mov=[]); R.ev(tInc + 0.16, "aire")
 
 # ================================================================ E5 · otra dieta
 r19 = V.reloj("E5"); tOt, tRest, tLa5, tAnt5 = T("otra", "E5") - 0.05, T("restrictiva", "E5") - 0.03, T("la", "E5"), T("anterior", "E5")
-habla("IMG_5019", c5, tOt, r19, "E5a", (c5, 1.96, 700), (tOt, 1.62, 715, "lineal"))
-r41 = C.reloj_fijo(tOt, 10.12, 1.0); suya("IMG_4061", tOt, tRest, r41, 1, "otra dieta", (tOt, 1.66, lambda t: PD(r41(t)), (540, 600)), (tRest, 1.94, lambda t: PD(r41(t)), (540, 640)))
-j6 = habla("IMG_5019", tRest, c6, r19, "E5c", (tRest, 1.42, 730), (tRest + 0.80, 1.12, 770), (c6, 1.16, 770, "lineal")); R.recorte(j6, tRest, c6)
+j6 = habla("IMG_5019", c5, c6, r19, "E5c", (c5, 1.96, 700), (tOt - 0.10, 1.90, 702, "lineal"), (tRest + 0.80, 1.12, 770), (c6, 1.16, 770, "lineal")); R.recorte(j6, tOt, c6)
 P2, Y2 = [(-60, 452), (20, 470), (95, 560), (170, 610), (250, 545), (320, 400), (395, 318), (470, 372), (545, 560), (640, 800), (725, 850), (810, 700), (890, 430), (975, 215), (1130, 120)], 470
-R.graf(tRest, c6, peso(P2, Y2, [(tRest - 0.40, 200), (tRest + 0.06, 396), (tRest + 0.46, 640), (tLa5 + 0.02, 760), (tAnt5 + 0.36, 1066)], ("tu peso", 74, 392, tRest + 0.44), [(283, 508, tRest - 0.4), (878, 1200, tAnt5 + 0.12)]), atras=True, par=1.0, ref=c6 - 0.1, mov=[])
+R.graf(tOt, c6, peso(P2, Y2, [(tOt + 0.02, -60), (tRest + 0.06, 396), (tRest + 0.46, 640), (tLa5 + 0.02, 760), (tAnt5 + 0.36, 1066)], ("tu peso", 74, 392, tRest + 0.44), [(283, 508, tRest - 0.3), (878, 1200, tAnt5 + 0.12)]), atras=True, par=1.0, ref=c6 - 0.1, mov=[])
 
 # ================================================================ E6 · de esto a esto, sin rebote
 qa, qb = corte("E6", 1), corte("E6", 2); r20, r20b, r20c = V.reloj("E6", 0, 1), V.reloj("E6", 1, 2), V.reloj("E6", 2); tYa, tPas, tExa, tE1, tE2, t4, tMes, tSin, tReb = T("a", "E6"), T("pasaba", "E6"), T("exactamente", "E6"), T("esto", "E6"), T("esto", "E6", 2), T("4", "E6"), T("meses", "E6"), T("sin", "E6"), T("rebote", "E6")
@@ -225,13 +221,13 @@ for t, n, g, esp in ((c2, 4, -1, False), (c6, 1, 1, True), (qb, 2, -1, True)): R
 
 # ================================================================ subtítulos
 CL = {"claro": True}
-R.frases(["cada vez que", ("haces dieta", CL), ("le pasa algo a | ~tu metabolismo", CL), "que nadie", "te está contando",
+R.frases(["cada vez que haces", ("~dieta", CL), ("le pasa algo", CL), "a tu | ~metabolismo", "que nadie", "te está contando",
           "tu cuerpo | *gasta energía", "simplemente", "por estar viva", "que tu corazón lata", "respirar", "etc.",
           ("cuando comes | ~poquito", CL), "pierdes peso, sí", ("pero también pierdes | *músculo", {"hasta": tY3}), "[y]", "tu cuerpo empieza", "a funcionar | ~con menos",
-          ("entonces dejas la dieta", CL), "porque eso no lo | ~aguanta nadie", ("vuelves a comer | *como antes", CL), "pero ahora con | ~más hambre", "y con un cuerpo", "que | *gasta menos", "¿y qué pasa?", "que vas a recuperar", "todo lo que perdiste", "e | *incluso más",
-          "¿y qué haces tú?", ("~otra dieta", CL), "aún más | ~restrictiva", "que la anterior",
+          "entonces dejas la dieta", "porque eso no lo | ~aguanta nadie", ("vuelves a comer | *como antes", CL), "pero ahora con | ~más hambre", "y con un cuerpo", "que | *gasta menos", "¿y qué pasa?", "que vas a recuperar", "todo lo que perdiste", "e | *incluso más",
+          "¿y qué haces tú?", "~otra dieta", "aún más | ~restrictiva", "que la anterior",
           "[a yandy]", "le pasaba exactamente", "lo mismo", "conseguimos pasar", "de esto", "a esto", "[en 4 meses]", "sin un | *efecto rebote", "~sígueme", "y te cuento", "cómo lograrlo", "tú también"])
 R.aclarar_ev(0.34)
 
 # ================================================================ salida
-if __name__ == "__main__": R.main(ARG, os.path.abspath(__file__), [S, KIT, VER], f"{OUT}/AMY_T2_video10_{VER}_master.mp4", WB, f"{S}/v10/voz/voz.wav", f"{S}/sfx/wav", KIT, {"clave": -17, "pop": -22, "barrido": -18, "seguir": -15, "toque": -14, "aire": -25, "latido": -13})
+if __name__ == "__main__": R.main(ARG, os.path.abspath(__file__), [S, KIT, VER], f"{OUT}/AMY_T2_video10_{VER}_master.mp4", WB, f"{S}/v10/voz/voz.wav", f"{S}/sfx/wav", KIT, {"clave": -17, "pop": -22, "barrido": -18, "seguir": -15, "toque": -14, "aire": -25, "latido": -15})
