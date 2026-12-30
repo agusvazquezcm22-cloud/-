@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 9 v04: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
+"""Amy · Tanda 2 · video 9 v05: «Siempre que pierdes peso lo terminas recuperando» (Mari, 4 meses y el plan en tres pasos).
 
 Uso: python3 -I video9_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
   <carpeta_trabajo>/v9/raw   crudos de la carpeta «9.» del Drive + clips suyos de stock (la lista está en SUYOS) y las dos fotos de Mari
-  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT; film/ov: burn35mm, leakspack y particulas02 (film overlays de NXT) · v9/voz/voz.wav (medir/voz_crudos.py)
-  video9_datos/ (junto a este script): piezas de voz, palabras con tiempos, caras, paredes y el seguimiento de la libreta
+  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT · v9/voz/voz.wav (medir/voz_crudos.py)
+  video9_datos/ (junto a este script): piezas de voz, palabras con tiempos, caras y paredes
 Salida: <carpeta_trabajo>/out/AMY_T2_video9_<version>_master.mp4
 
-Línea nueva (Agus, 29/12): Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, mucha toma suya por encima de la voz
-(ella, su comida, su libreta), film entre temas, y la clienta GRANDE y por detrás de ella. Sin la pelota de la v02. El arranque es ella
-subiéndose a la báscula. Lo que está escrito va sobre cosas reales: la pared de su casa y la hoja de su libreta."""
+Línea nueva (Agus, 29 y 30/12): Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, tomas suyas por encima de la voz en las
+que se la ve a ELLA y con su color natural (nada de polvo, grano, luces ni blanco y negro), sin silencios entre tomas, el quemado de película
+solo entre dos tomas de ella hablando, y la clienta GRANDE y por detrás de ella. El arranque es ella subiéndose a la báscula. Lo que está
+escrito va sobre cosas reales: la pared de su casa y la hoja de su plan."""
 import sys, os, json, math, numpy as np, cv2
 S, KIT, VER = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, KIT)
@@ -18,7 +19,7 @@ import amy_camara as C, amy_dinamico as D, amy_escena as E, amy_objetos as O, am
 from amy_reel import fr, FPS, W, H
 
 ARG = sys.argv[4:]; AQUI = os.path.dirname(os.path.abspath(__file__)); DAT = f"{AQUI}/video9_datos"; WB = f"{S}/v9/w"; OUT = f"{S}/out"; os.makedirs(OUT, exist_ok=True)
-SUYOS = {2461: "báscula", 8524: "avena horneada y libreta", 4027: "entra al súper", 3959: "posa", 3960: "posa y sonríe", 4046: "carro lleno", 7082: "frutillas", 4061: "los dos carros", 5126: "arándanos", 4173: "plato", 1718: "curl", 5758: "polea", 5775: "en el piso", 3144: "selfie seria"}
+SUYOS = {2461: "se sube a la báscula", 3958: "se mira al espejo", 4027: "entra al súper", 4061: "ella en el súper, con los carros", 3959: "posa", 3960: "posa y sonríe", 1718: "curl", 5758: "polea", 5775: "en el piso", 3144: "selfie seria"}
 C.ESPEJO |= {f"IMG_{n}" for n in (4990, 4993, 4998, 5001, 5002, 5003, 5004, 5006, 5008)}      # grabados espejados: se dan vuelta (los carteles se leen)
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
@@ -72,20 +73,12 @@ def g_kg(c, t):                                                             # lo
 R.graf(tPero + 0.7, tPor, g_kg, atras=True, par=1.0, ref=tPeso + 0.3, mov=[(tRec - 0.05, tRec + 0.30)], nm=15); R.ev(tPero + 0.24, "plato"); R.ev(tRec + 0.10, "interruptor")
 
 # ================================================================ E2 · la dieta que no vas a aguantar
-r93 = V.reloj("E2"); tEsa, tAg, tPe2, tP3 = T("esa", "E2") - 0.05, T("aguantar", "E2"), T("pero", "E2") - 0.03, corte("E2", 1)
+r93 = V.reloj("E2"); tEsa, tPe2, tP3 = T("esa", "E2") - 0.05, T("pero", "E2") - 0.03, corte("E2", 1)
 habla("IMG_4993", c2, tEsa, r93, "E2a", (c2, 2.20, 700), (tEsa, 1.80, 700, "lineal"), mezcla=1.0, s=16)
-rL1 = C.reloj_fijo(tEsa, 0.22, 0.98); LIB = PA.Libreta(f"{DAT}/libreta.json")
-jL1 = suya("IMG_8524", tEsa, tPe2, rL1, 1, "libreta1", (tEsa, 1.42, (720, 1290)), (tPe2, 1.58, (690, 1230)))
+suya("IMG_3958", tEsa, tPe2, 1.30, 1.0, "espejo", (tEsa, 2.42, (1050, 1850), (540, 430)), (tPe2, 2.74, (1050, 1850), (540, 430)), lut=curva(44, 236, 1.05))
 r27 = C.reloj_fijo(tPe2, 4.25, 1.36); P27 = C.Pista.de_claves([(2.4, 690, 1960), (3.6, 640, 1960), (4.6, 700, 1960), (5.6, 960, 1960), (6.6, 1230, 1980), (7.4, 1330, 1980)]).suave(12)
-j27 = suya("IMG_4027", tPe2, tP3, r27, 1, "super", (tPe2, 2.0, lambda t: P27(r27(t)), (540, 900)), (tP3, 1.78, lambda t: P27(r27(t)), (540, 900)))
+suya("IMG_4027", tPe2, tP3, r27, 1, "super", (tPe2, 2.0, lambda t: P27(r27(t)), (540, 900)), (tP3, 1.78, lambda t: P27(r27(t)), (540, 900)))
 habla("IMG_4993", tP3, c3, r93, "E2d", (tP3, 1.42, 730), (c3, 1.95, 690, "lineal"))
-NO = [("pan", (142, 332), 172, tEsa + 0.26), ("pasta", (84, 460), 244, tEsa + 0.52), ("postre", (36, 584), 228, tAg - 0.02)]
-
-
-def g_no(x, t): LIB.dibujar(x, rL1, [(s, p, a, 1.0) for s, p, a, _ in NO], [((p[0] - 14, p[1] - 30), a + 30, frena((t - t0) / 0.16, 2)) for s, p, a, t0 in NO])      # lo prohibido, tachado al lado de lo rico
-
-
-R.graf(tEsa - 0.1, tPe2, g_no, ctx=True); [R.ev(q[3] + 0.02, "rotulador", dur=0.3) for q in NO[::2]]
 
 # ================================================================ E3 · yo soy Amy
 r98 = V.reloj("E3"); tEsp = T("especialista", "E3") - 0.05
@@ -98,8 +91,7 @@ tCu, tCn, tEs, tEs2, tSin, tCom, tEnt, tDos = T("cuatro", "E4"), T("conseguimos"
 tA2, tA3, tA4 = tSin - 0.04, tCom - 0.05, T("y", "E4", -1) - 0.03
 jM = habla("IMG_5001", c4, qa, r01, "E4a", (c4, 1.95, 700), (tMa - 0.42, 1.90, 700, "lineal"), (tMa + 0.46, 1.0, 708), (tIg - 0.28, 1.05, 712, "lineal"), (tIg + 0.50, 1.52, 700), (qa, 1.56, 700, "lineal"), mezcla=0.96, mano=1.0)
 jN = habla("IMG_5001", qa, tA2, r01b, "E4b", (qa, 1.24, 730), (tCn + 0.10, 1.0, 705), (tA2, 1.06, 712, "lineal"), mano=1.0)
-suya("IMG_4046", tA2, tA3, 0.50, 1.15, "carro", (tA2, 1.10, (1080, 2050)), (tA3, 1.24, (1080, 2050)))
-suya("IMG_7082", tA3, tA4, 0.60, 1.25, "frutillas", (tA3, 1.24, (1000, 1950)), (tA4, 1.04, (1080, 1920)))
+suya("IMG_4061", tA2, tA4, 5.42, 1.0, "comida y ella", (tA2, 1.0, (1080, 1920)), (tA4, 1.14, (1080, 1780)))
 jO = habla("IMG_5001", tA4, c5, r01b, "E4c", (tA4, 1.0, 708), (c5, 1.22, 700, "lineal"), mano=1.0)
 R.recorte(jM, c4, qa); R.recorte(jN, qa, tA2); R.recorte(jO, tA4, c5)
 
@@ -161,13 +153,10 @@ r02 = V.reloj("E5"); tCon = T("contigo", "E5"); habla("IMG_5002", c5, c6, r02, "
 
 # ================================================================ E6 · nada de PDF: te voy a conocer
 r02b = V.reloj("E6"); tUn, tPdf, tEnti, tCono, tPreg, tQue = T("una", "E6"), T("pdf", "E6"), T("entiendes", "E6"), T("conocer", "E6"), T("preguntas", "E6"), T("quiero", "E6"); tAban, tCrear, tPlan, tCien, tAda, tMan = T("abandonar", "E6"), T("crear", "E6"), T("plan", "E6"), T("100", "E6"), T("adaptado", "E6"), T("mantener", "E6")
-tB1, tB1b, tB2 = tQue - 0.04, T("gusta", "E6") - 0.22, V.pieza("E6", 2)["t0"] + 0.015; tP0, tP1 = tUn - 0.14, T("te", "E6", 2) - 0.04; tNb, tPt = tCrear + 0.02, T("y", "E6", -1) - 0.03
+tB1, tB2 = tQue - 0.04, V.pieza("E6", 2)["t0"] + 0.015; tP0, tP1 = tUn - 0.14, T("te", "E6", 2) - 0.04; tPl = T("vamos", "E6") - 0.06
 jP = habla("IMG_5002", c6, tB1, r02b, "E6a", (c6, 1.18, 770), (tP1 - 0.02, 1.26, 770, "lineal"), (tCono + 0.55, 1.62, 730), (tB1, 1.92, 700, "lineal")); R.recorte(jP, c6, tP1 + 0.5)
-jC = suya("IMG_4061", tB1, tB1b, 14.35, 1.0, "carros", (tB1, 1.52, (1440, 1560), (540, 900)), (tB1b, 1.66, (1440, 1500), (540, 880)))
-jA = suya("IMG_5126", tB1b, tB2, 4.35, 1.2, "arandanos", (tB1b, 1.05, (1080, 1800)), (tB2, 1.18, (1130, 1740)))
-habla("IMG_5002", tB2, tNb, r02b, "E6d", (tB2, 2.10, 690), (tNb, 1.42, 740, "lineal"))
-rL2 = C.reloj_fijo(tNb, 0.10, 0.94); jL2 = suya("IMG_8524", tNb, tPt, rL2, 1, "libreta2", (tNb, 2.02, (560, 1010), (540, 860)), (tPt, 1.72, (610, 1080), (540, 860)))
-suya("IMG_4173", tPt, c7, 0.30, 1.25, "plato", (tPt, 1.0, (1080, 1920)), (c7, 1.12, (1080, 2040)))
+P61 = R.broll.ojos("IMG_4061", 15); r61 = C.reloj_fijo(tB1, 14.50, 1.0); suya("IMG_4061", tB1, tB2, r61, 1, "carros", (tB1, 1.50, lambda t: P61(r61(t)), (540, 600)), (tB2, 1.96, lambda t: P61(r61(t)), (540, 640)))
+jQ = habla("IMG_5002", tB2, c7, r02b, "E6d", (tB2, 2.10, 690), (tPl - 0.45, 1.84, 700, "lineal"), (tPl + 0.40, 1.18, 770), (c7, 1.26, 770, "lineal")); R.recorte(jQ, tPl - 0.1, c7)
 
 
 def g_pdf(c, t):                                                            # el PDF de siempre, gigante detrás de ella: renglones que no se entienden
@@ -183,13 +172,25 @@ def g_pdf(c, t):                                                            # el
 
 
 R.graf(tP0, tP1 + 0.42, g_pdf, atras=True, par=0.5, ref=tP0 + 0.4, mov=[(tP0, tP0 + 0.4), (tP1, tP1 + 0.42)], nm=11); R.ev(tP0 + 0.10, "papel", dur=0.5); R.ev(tEnti, "pop"); R.ev(tP1 + 0.10, "aire")
-SI = [("comida", (92, 352), 246, tPlan - 0.10), ("fuerza", (52, 480), 214, tCien + 0.12), ("cabeza", (10, 604), 226, tAda - 0.02)]
+SI = [("comida", tPlan - 0.12), ("fuerza", tCien + 0.06), ("cabeza", tAda - 0.04)]; tSel = T("ti", "E6") - 0.04; MANO = sk.Typeface.MakeFromFile(PA.FUENTE)
 
 
-def g_si(x, t): LIB.dibujar(x, rL2, [(s, p, a, lim((t - t0) / 0.34)) for s, p, a, t0 in SI], [])      # el plan, escrito en la misma hoja: comida, fuerza y cabeza
+def g_plan(c, t):                                                           # el otro lado del PDF: la misma hoja, pero con su plan, corto y escrito a mano
+    e = res(t - tPl, 1.8, 0.80); w, h = 780, 920
+    with E.puesta(c, 540, 512 - 900 * (1 - e), 1.0, -1.0 + 5 * (1 - e)):
+        O.hoja(c, w, h, 1.0, 0.42); x0 = -w / 2 + 62; E.texto(c, "tu plan", x0, -h / 2 + 166, 86, "bold", E.SALVIA_OSC); c.drawRRect(sk.RRect.MakeRectXY(sk.Rect.MakeXYWH(x0, -h / 2 + 189, 112, 11), 5.5, 5.5), E.pintura(E.SALVIA))
+        for i in range(5): c.drawLine(x0, -h / 2 + 338 + 118 * i, w / 2 - 62, -h / 2 + 338 + 118 * i, E.pintura(E.LINEA, 1, 3))
+        for i, (s, t0) in enumerate(SI):
+            y = -h / 2 + 308 + 118 * i; k = lim((t - t0) / 0.34); v = frena((t - t0 - 0.30) / 0.20, 2)
+            if k > 0:
+                f = sk.Font(MANO, 152); f.setSubpixel(True); an = f.measureText(s); q = E.pintura((40, 48, 34)); q.setStyle(sk.Paint.kStrokeAndFill_Style); q.setStrokeWidth(3.2); c.save(); c.clipRect(sk.Rect.MakeLTRB(x0 + 70, y - 150, x0 + 96 + (an + 24) * k, y + 80)); c.drawString(s, x0 + 96, y, f, q); c.restore()
+            if v > 0: z = sk.Path(); z.moveTo(x0 + 4, y - 32); z.lineTo(x0 + 26, y - 8); z.lineTo(x0 + 70, y - 66); E.trazo_parcial(c, z, v, E.pintura(E.SALVIA_OSC, 1, 13))
+        k = res(t - tSel, 2.2, 0.62)
+        if t > tSel:
+            with E.puesta(c, 262, -h / 2 + 352, (1.5 - 0.5 * min(k, 1.15)) * 0.90, -11): a = lim((t - tSel) / 0.10); c.drawCircle(0, 0, 122, E.pintura(E.SALVIA_OSC, a)); c.drawCircle(0, 0, 104, E.pintura(E.BLANCO, 0.75 * a, 4)); E.texto(c, "100 %", 0, 8, 70, "bold", E.BLANCO, a, "centro"); E.texto(c, "tuyo", 0, 58, 46, "semibold", E.BLANCO, a, "centro")
 
 
-R.graf(tNb - 0.1, tPt, g_si, ctx=True); [R.ev(q[3] + 0.02, "rotulador", dur=0.34) for q in SI]
+R.graf(tPl, c7, g_plan, atras=True, par=0.5, ref=tPl + 0.5, mov=[(tPl, tPl + 0.4)], nm=11); R.ev(tPl + 0.10, "papel", dur=0.5); [R.ev(q[1] + 0.02, "rotulador", dur=0.34) for q in SI]; R.ev(tSel + 0.02, "pop")
 
 # ================================================================ E7 · fuerza
 r03 = V.reloj("E7"); tC1, tDep, tTuc, tY7, tPq = T("en", "E7") - 0.04, T("dependiendo", "E7"), T("tus", "E7") - 0.04, T("y", "E7"), T("para", "E7") - 0.04
@@ -230,9 +231,8 @@ R.graf(tJ, tSien, g_red, atras=True, par=1.0, ref=tComu + 0.4, mov=[(tCae, tCae 
 # ================================================================ E10 · cierre
 r08 = V.reloj("E10"); qz = corte("E10", 1); tHac, tO10, tMet, tPon, tConti = T("haciéndolo", "E10") - 0.03, T("o", "E10") - 0.03, T("método", "E10"), T("pongo", "E10"), T("contigo", "E10"); F_SEG = fr(tConti + 0.10) - CARD.TAP
 habla("IMG_5008", c10, tHac, r08, "E10a", (c10, 2.42, 690), (tHac, 1.70, 720, "lineal"), mezcla=1.0, s=16)
-jV = suya("IMG_2461", tHac, tO10, 4.62, 0.92, "bascula2", (tHac, 2.62, (490, 1100), (540, 760)), (tO10, 2.40, (490, 1110), (540, 760)), lut=CASA)
+suya("IMG_2461", tHac, tO10, 4.62, 0.92, "bascula2", (tHac, 2.62, (490, 1100), (540, 760)), (tO10, 2.40, (490, 1110), (540, 760)), lut=CASA)
 suya("IMG_3960", tO10, qz, 32.05, 1.15, "sonrie", (tO10, 1.72, (690, 1480), (540, 660)), (qz, 2.10, (670, 1470), (540, 640)), lut=curva(14, 250, 0.96))
-R.graf(tHac - 0.02, tO10 + 0.14, lambda x, t: E.blanco_y_negro(x.img, 1.0) if t < tO10 - 0.001 else None, ctx=True, z=-5)      # «como hasta ahora», en blanco y negro
 habla("IMG_5008", qz, fin, r08, "E10d", (qz, 1.36, 800), (tPon + 0.2, 1.66, 760, "lineal"), (fin, 1.52, 740)); tCo, tCoX = tMet - 0.18, F_SEG / FPS + 0.55
 
 
@@ -244,26 +244,9 @@ def g_coment(c, t):                                                         # el
 R.graf(tCo, tCoX + 0.24, g_coment, mov=[(tCoX, tCoX + 0.24)]); R.ev(tCo + 0.05, "pop"); R.ev(tPon, "interruptor"); _av = cv2.imread(f"{S}/v1/avatar.png")
 R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True, z=99); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
 
-# ================================================================ película: polvo, rayas, grano y color de film en cada toma suya; en cada corte entra una luz distinta
-R.textura(tPero, tPor, grano=2.5)      # el clip de la báscula ya trae su propio ruido
-for a, b, n in ((tEsa, tPe2, 60), (tPe2, tP3, 100), (tEsp, c4, 160), (tA2, tA3, 30), (tA3, tA4, 55), (tB1, tB1b, 90), (tB1b, tB2, 120), (tNb, tPt, 10), (tPt, c7, 75), (c7, tC1, 115), (tTuc, tPq, 145), (c9, tO, 170), (tSien, c10, 20), (tO10, qz, 135)): R.textura(a, b, desde=n)
-R.textura(tHac, tO10, polvo=1.3, raya=0.9, grano=7.0, desde=45, color=0.45)      # «como hasta ahora»: blanco y negro, película más gastada
-DER, IZQ, TODO = (0.45, 0, 1, 1), (0, 0, 0.55, 1), (0, 0, 1, 1); B35, LK = "burn35mm.mp4", "leakspack.mp4"
-
-
-def luz(t, archivo, pico, antes, desp, zona=TODO, k=0.92, **kw):
-    """La luz llega a lo más fuerte en el corte: `pico` = ese momento dentro del overlay. antes chico = nace en el corte (no pisa lo que hay antes)."""
-    R.luz(t - antes, t + desp, archivo, pico - antes, k, zona, **kw)
-
-
-luz(tPero, B35, 0.72, 0.30, 0.34, DER, espejo=True); luz(tPor, LK, 71.05, 0.16, 0.34, DER, k=0.80); luz(tEsa, B35, 3.66, 0.28, 0.56, IZQ, cabeza=True); luz(tPe2, LK, 38.22, 0.20, 0.50, k=0.80)
-luz(tEsp, B35, 2.62, 0.10, 0.24, DER, espejo=True); luz(tA2, LK, 75.20, 0.02, 0.50, IZQ, k=0.80, entra=0.02); luz(tA4, B35, 1.45, 0.22, 0.03, DER, espejo=True)      # estas dos, solo del lado de la comida: nunca sobre las fotos de Mari
-luz(tB1, B35, 5.92, 0.34, 0.34, DER, cabeza=True); luz(tB1b, LK, 69.62, 0.12, 0.14, k=0.62, sale=0.14); luz(tPq, LK, 73.80, 0.16, 0.13, k=0.62, sale=0.13, espejo=True); luz(tB2, LK, 64.28, 0.12, 0.44, IZQ, k=0.66, espejo=True); luz(tNb, B35, 3.02, 0.36, 0.32, DER); luz(tPt, B35, 5.10, 0.12, 0.26, DER, espejo=True)
-luz(c7, LK, 32.38, 0.24, 0.20, DER, k=0.80, espejo=True, cabeza=True); luz(tTuc, B35, 5.45, 0.16, 0.30, TODO, giro=-1); luz(tO, LK, 14.70, 0.12, 0.20, DER, k=0.62, cabeza=True); luz(tSien, B35, 1.74, 0.12, 0.30, TODO, giro=1)
-luz(tHac, LK, 36.72, 0.16, 0.80, IZQ, sat=0.0, espejo=True); luz(tO10, LK, 71.05, 0.14, 0.28, DER, k=0.85, espejo=True, cabeza=True); luz(qz, B35, 0.78, 0.12, 0.30, TODO, giro=1, k=0.68)      # en tO10 la luz trae el color de vuelta
-
-# ================================================================ film: uno por cambio de tema, siempre distinto
-for t, n, g, esp in ((c4, 2, 1, False), (c5, 1, -1, False), (c9, 4, 1, True), (c10, 3, 1, False)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")
+# ================================================================ film: solo entre dos tomas de ella hablando
+# Los clips suyos van con su color, sin nada encima: ni polvo, ni grano, ni luces, ni blanco y negro (Agus, 30/12: «se ven con un filtro de cine, sacalo»).
+for t, n, g, esp in ((c3, 2, 1, False), (c5, 1, -1, False), (c8, 4, 1, True)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")
 
 # ================================================================ subtítulos
 CL = {"claro": True}
@@ -272,7 +255,7 @@ R.frases(["lamento ser yo", "la que lo diga", "pero siempre que", ("~pierdes pes
           "yo soy | ~Amy", "especialista en", "pérdida de {grasa} en mujeres", "y ella es | *Mari", "venía de probar", "mil dietas", "y siempre sufrir", "efecto | *rebote", "igual que tú",
           "[en cuatro meses]", "conseguimos pasar", "de esto", "a esto", ("sin pasar hambre", CL), ("comiendo | ~lo que le gusta", CL), "y entrenando", "*dos días en casa",
           "¿y qué hicimos | ~diferente?", "pues lo mismo", "que voy a hacer | ~contigo", "no te voy a dar", "una dieta en un PDF", "que ni siquiera", "entiendes", "*te voy a conocer", "te voy a hacer preguntas", ("quiero saber", CL), ("qué es lo que", CL), ("~te gusta comer", CL), "qué te hizo | *abandonar", "la última vez",
-          "y entonces", ("vamos a crear un plan", CL), ("100 % | ~adaptado a ti", CL), ("y que puedas | ~mantener", CL), "entrenamiento de | *fuerza", "en casa", "o en gimnasio", "dependiendo de", "tus circunstancias", "y tu tiempo", "para que esté | ~adaptado a ti",
+          "y entonces", "vamos a crear un plan", "100 % | ~adaptado a ti", "y que puedas | ~mantener", "entrenamiento de | *fuerza", "en casa", "o en gimnasio", "dependiendo de", "tus circunstancias", "y tu tiempo", "para que esté | ~adaptado a ti",
           "y por último", "pero no menos importante", "*tu cabeza", "¿qué pasa cuando", "no tienes ganas", "o todo se complica?", "si antes abandonabas", "créeme que esta vez", "va a ser | *diferente", "me tienes a mí", "y a una | ~comunidad", "de chicas", "que está pasando", "por el mismo proceso", "que tú",
           "para ayudarte | *y apoyarte", "cada vez que haya", "un tropiezo", "o sientas que", "no quieres seguir", "así que mi reina", "puedes seguir haciéndolo", "como hasta ahora", "o puedes empezar a", "*hacerlo bien", "comenta | *método", "y me pongo en contacto", "contigo"])
 R.aclarar_ev(0.34)

@@ -1,186 +1,195 @@
 [
-{
-"clip": "IMG_4990.MOV",
-"a": 8.7,
-"b": 13.42,
-"gap": 0.13,
-"txt": "Lamento ser yo la que lo diga, pero siempre que pierdes peso lo terminas recuperando porque lo haces mal",
-"e": "E1"
-},
-{
-"clip": "IMG_4990.MOV",
-"a": 13.61,
-"b": 14.2,
-"gap": 0.2,
-"txt": "y lo sabes.",
-"e": "E1"
-},
-{
-"clip": "IMG_4993.MOV",
-"a": 5.71,
-"b": 9.45,
-"gap": 0.24,
-"txt": "Y es que tú sabes que esa dieta no la vas a aguantar, pero la empezaste de todas formas.",
-"e": "E2"
-},
-{
-"clip": "IMG_4993.MOV",
-"a": 9.84,
-"b": 10.87,
-"gap": 0.2,
-"txt": "Pero eso acaba hoy.",
-"e": "E2"
-},
-{
-"clip": "IMG_4998.MOV",
-"a": 8.02,
-"b": 10.88,
-"gap": 0.1,
-"txt": "Yo soy Amy, especialista en pérdida de grasa en mujeres",
-"e": "E3"
-},
-{
-"clip": "IMG_5001.MOV",
-"a": 19.98,
-"b": 24.4,
-"gap": 0.24,
-"txt": "y ella es Mari. Venía de probar mil dietas y siempre sufrir efecto rebote, igual que tú.",
-"e": "E4"
-},
-{
-"clip": "IMG_5001.MOV",
-"a": 24.82,
-"b": 27.09,
-"gap": 0.42,
-"txt": "En cuatro meses conseguimos pasar de esto",
-"e": "E4"
-},
-{
-"clip": "IMG_5001.MOV",
-"a": 27.67,
-"b": 28.24,
-"gap": 0.24,
-"txt": "a esto",
-"e": "E4"
-},
-{
-"clip": "IMG_5001.MOV",
-"a": 28.52,
-"b": 32.19,
-"gap": 0.28,
-"txt": "sin pasar hambre, comiendo lo que le gusta y entrenando dos días en casa.",
-"e": "E4"
-},
-{
-"clip": "IMG_5002.MOV",
-"a": 11.19,
-"b": 12.26,
-"gap": 0.17,
-"txt": "¿Y qué hicimos diferente?",
-"e": "E5"
-},
-{
-"clip": "IMG_5002.MOV",
-"a": 12.43,
-"b": 13.89,
-"gap": 0.26,
-"txt": "Pues lo mismo que voy a hacer contigo.",
-"e": "E5"
-},
-{
-"clip": "IMG_5002.MOV",
-"a": 33.73,
-"b": 36.5,
-"gap": 0.17,
-"txt": "No te voy a dar una dieta en un PDF que ni siquiera entiendes.",
-"e": "E6"
-},
-{
-"clip": "IMG_5002.MOV",
-"a": 36.68,
-"b": 40.26,
-"gap": 0.22,
-"txt": "Te voy a conocer, te voy a hacer preguntas, quiero saber qué es lo que te gusta comer,",
-"e": "E6"
-},
-{
-"clip": "IMG_5002.MOV",
-"a": 40.69,
-"b": 42.72,
-"gap": 0.24,
-"txt": "qué te hizo abandonar la última vez.",
-"e": "E6"
-},
-{
-"clip": "IMG_5002.MOV",
-"a": 43.01,
-"b": 46.83,
-"gap": 0.24,
-"txt": "Y entonces vamos a crear un plan 100 % adaptado a ti y que puedas mantener.",
-"e": "E6"
-},
-{
-"clip": "IMG_5003.MOV",
-"a": 10.26,
-"b": 16.14,
-"gap": 0.24,
-"txt": "Entrenamiento de fuerza en casa o en gimnasio, dependiendo de tus circunstancias y tu tiempo para que esté adaptado a ti.",
-"e": "E7"
-},
-{
-"clip": "IMG_5004.MOV",
-"a": 5.0,
-"b": 6.82,
-"gap": 0.18,
-"txt": "Y por último, pero no menos importante,",
-"e": "E8"
-},
-{
-"clip": "IMG_5004.MOV",
-"a": 7.01,
-"b": 7.55,
-"gap": 0.3,
-"txt": "tu cabeza.",
-"e": "E8"
-},
-{
-"clip": "IMG_5006.MOV",
-"a": 14.58,
-"b": 20.07,
-"gap": 0.22,
-"txt": "¿Qué pasa cuando no tienes ganas o todo se complica? Si antes abandonabas, créeme que esta vez va a ser diferente.",
-"e": "E9"
-},
-{
-"clip": "IMG_5006.MOV",
-"a": 20.42,
-"b": 24.4,
-"gap": 0.14,
-"txt": "Me tienes a mí y a una comunidad de chicas que está pasando por el mismo proceso que tú",
-"e": "E9"
-},
-{
-"clip": "IMG_5006.MOV",
-"a": 24.57,
-"b": 28.6,
-"gap": 0.26,
-"txt": "para ayudarte y apoyarte cada vez que haya un tropiezo o sientas que no quieres seguir.",
-"e": "E9"
-},
-{
-"clip": "IMG_5008.MOV",
-"a": 6.26,
-"b": 9.82,
-"gap": 0.24,
-"txt": "Así que, mi reina, puedes seguir haciéndolo como hasta ahora o puedes empezar a hacerlo bien.",
-"e": "E10"
-},
-{
-"clip": "IMG_5008.MOV",
-"a": 10.13,
-"b": 12.12,
-"gap": 0.6,
-"txt": "Comenta método y me pongo en contacto contigo.",
-"e": "E10"
-}
+ {
+  "clip": "IMG_4990.MOV",
+  "a": 8.7,
+  "b": 13.42,
+  "gap": 0.07,
+  "txt": "Lamento ser yo la que lo diga, pero siempre que pierdes peso lo terminas recuperando porque lo haces mal",
+  "e": "E1"
+ },
+ {
+  "clip": "IMG_4990.MOV",
+  "a": 13.61,
+  "b": 14.2,
+  "gap": 0.09,
+  "txt": "y lo sabes.",
+  "e": "E1"
+ },
+ {
+  "clip": "IMG_4993.MOV",
+  "a": 5.71,
+  "b": 9.45,
+  "gap": 0.07,
+  "txt": "Y es que tú sabes que esa dieta no la vas a aguantar, pero la empezaste de todas formas.",
+  "e": "E2"
+ },
+ {
+  "clip": "IMG_4993.MOV",
+  "a": 9.84,
+  "b": 10.87,
+  "gap": 0.09,
+  "txt": "Pero eso acaba hoy.",
+  "e": "E2"
+ },
+ {
+  "clip": "IMG_4998.MOV",
+  "a": 8.02,
+  "b": 10.88,
+  "gap": 0.09,
+  "txt": "Yo soy Amy, especialista en pérdida de grasa en mujeres",
+  "e": "E3"
+ },
+ {
+  "clip": "IMG_5001.MOV",
+  "a": 19.98,
+  "b": 24.4,
+  "gap": 0.07,
+  "txt": "y ella es Mari. Venía de probar mil dietas y siempre sufrir efecto rebote, igual que tú.",
+  "e": "E4"
+ },
+ {
+  "clip": "IMG_5001.MOV",
+  "a": 24.82,
+  "b": 27.09,
+  "gap": 0.13,
+  "txt": "En cuatro meses conseguimos pasar de esto",
+  "e": "E4"
+ },
+ {
+  "clip": "IMG_5001.MOV",
+  "a": 27.67,
+  "b": 28.24,
+  "gap": 0.07,
+  "txt": "a esto",
+  "e": "E4"
+ },
+ {
+  "clip": "IMG_5001.MOV",
+  "a": 28.52,
+  "b": 32.19,
+  "gap": 0.09,
+  "txt": "sin pasar hambre, comiendo lo que le gusta y entrenando dos días en casa.",
+  "e": "E4"
+ },
+ {
+  "clip": "IMG_5002.MOV",
+  "a": 11.19,
+  "b": 12.26,
+  "gap": 0.07,
+  "txt": "¿Y qué hicimos diferente?",
+  "e": "E5"
+ },
+ {
+  "clip": "IMG_5002.MOV",
+  "a": 12.43,
+  "b": 13.89,
+  "gap": 0.09,
+  "txt": "Pues lo mismo que voy a hacer contigo.",
+  "e": "E5"
+ },
+ {
+  "clip": "IMG_5002.MOV",
+  "a": 33.73,
+  "b": 36.5,
+  "gap": 0.07,
+  "txt": "No te voy a dar una dieta en un PDF que ni siquiera entiendes.",
+  "e": "E6"
+ },
+ {
+  "clip": "IMG_5002.MOV",
+  "a": 36.68,
+  "b": 40.26,
+  "gap": 0.07,
+  "txt": "Te voy a conocer, te voy a hacer preguntas, quiero saber qué es lo que te gusta comer,",
+  "e": "E6"
+ },
+ {
+  "clip": "IMG_5002.MOV",
+  "a": 40.69,
+  "b": 42.72,
+  "gap": 0.07,
+  "txt": "qué te hizo abandonar la última vez.",
+  "e": "E6"
+ },
+ {
+  "clip": "IMG_5002.MOV",
+  "a": 43.01,
+  "b": 46.83,
+  "gap": 0.09,
+  "txt": "Y entonces vamos a crear un plan 100 % adaptado a ti y que puedas mantener.",
+  "e": "E6"
+ },
+ {
+  "clip": "IMG_5003.MOV",
+  "a": 10.26,
+  "b": 16.14,
+  "gap": 0.09,
+  "txt": "Entrenamiento de fuerza en casa o en gimnasio, dependiendo de tus circunstancias y tu tiempo para que esté adaptado a ti.",
+  "e": "E7"
+ },
+ {
+  "clip": "IMG_5004.MOV",
+  "a": 5.0,
+  "b": 6.82,
+  "gap": 0.07,
+  "txt": "Y por último, pero no menos importante,",
+  "e": "E8"
+ },
+ {
+  "clip": "IMG_5004.MOV",
+  "a": 7.01,
+  "b": 7.55,
+  "gap": 0.09,
+  "txt": "tu cabeza.",
+  "e": "E8"
+ },
+ {
+  "clip": "IMG_5006.MOV",
+  "a": 14.58,
+  "b": 17.12,
+  "gap": 0.07,
+  "txt": "¿Qué pasa cuando no tienes ganas o todo se complica?",
+  "e": "E9"
+ },
+ {
+  "clip": "IMG_5006.MOV",
+  "a": 17.315,
+  "b": 20.07,
+  "gap": 0.07,
+  "txt": "Si antes abandonabas, créeme que esta vez va a ser diferente.",
+  "e": "E9",
+  "sub": true
+ },
+ {
+  "clip": "IMG_5006.MOV",
+  "a": 20.42,
+  "b": 24.4,
+  "gap": 0.07,
+  "txt": "Me tienes a mí y a una comunidad de chicas que está pasando por el mismo proceso que tú",
+  "e": "E9"
+ },
+ {
+  "clip": "IMG_5006.MOV",
+  "a": 24.57,
+  "b": 28.6,
+  "gap": 0.09,
+  "txt": "para ayudarte y apoyarte cada vez que haya un tropiezo o sientas que no quieres seguir.",
+  "e": "E9"
+ },
+ {
+  "clip": "IMG_5008.MOV",
+  "a": 6.26,
+  "b": 9.82,
+  "gap": 0.07,
+  "txt": "Así que, mi reina, puedes seguir haciéndolo como hasta ahora o puedes empezar a hacerlo bien.",
+  "e": "E10"
+ },
+ {
+  "clip": "IMG_5008.MOV",
+  "a": 10.13,
+  "b": 12.12,
+  "gap": 0.52,
+  "txt": "Comenta método y me pongo en contacto contigo.",
+  "e": "E10"
+ }
 ]

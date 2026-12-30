@@ -60,7 +60,7 @@ voz, starts = A.unir(piezas, XF); A.guardar(f"{OUT}/voz.wav", voz)
 out = []; pz = []
 for i, p in enumerate(P):
     n, a, b, txt = p["clip"], p["a"], p["b"], p["txt"]; s0, m0, m1 = info[i]; t0 = starts[i]; t1 = t0 + len(piezas[i]) / SR; e = clip(n)[1]
-    pz.append(dict(clip=n, t0=round(t0, 4), t1=round(t1, 4), src0=round(s0, 4), m0=round(m0, 4), m1=round(m1, 4), e=p.get("e")))
+    pz.append(dict(clip=n, t0=round(t0, 4), t1=round(t1, 4), src0=round(s0, 4), m0=round(m0, 4), m1=round(m1, 4), e=p.get("e"), **({"sub": True} if p.get("sub") else {})))
     tr = json.load(open(f"{TR}/{n.split('.')[0]}.json"))["words"]
     hw = [(w["w"].strip(), w["s"], w["e"]) for w in tr if w["e"] > a + 0.03 and w["s"] < b - 0.03]
     g = txt.split(); gn = [norm(w) for w in g]; hn = [norm(w) for w, _, _ in hw]

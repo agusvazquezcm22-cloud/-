@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Amy · Tanda 2 · video 10 v03: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
+"""Amy · Tanda 2 · video 10 v04: «Cada vez que haces dieta le pasa algo a tu metabolismo» (por qué se recupera el peso; Yandy, 4 meses).
 
 Uso: python3 -I video10_montaje.py <carpeta_trabajo> <kit> <version> [--hoja a,b,paso | --t a,b,c] [--tramo a b salida] [--par n] [--control]
      antes de renderizar, una sola vez: ... --mates --rvm <rvm_mobilenetv3_fp32.onnx>      (recortes de cine, amy_mate.py)
   <carpeta_trabajo>/v10/raw  crudos de la carpeta «10.» del Drive + clips suyos de stock (la lista está en SUYOS) y las dos fotos de la clienta
-  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT; film/ov: burn35mm, leakspack y particulas02 (film overlays de NXT) · v10/voz/voz.wav (medir/voz_crudos.py)
+  <carpeta_trabajo>/film     burn1..4.mov, los quemados de película de NXT · v10/voz/voz.wav (medir/voz_crudos.py)
   video10_datos/ (junto a este script): piezas de voz, palabras con tiempos, caras y paredes
 Salida: <carpeta_trabajo>/out/AMY_T2_video10_<version>_master.mp4
 
-Línea nueva (Agus, 29 y 30/12), la misma del video 9: Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, toma suya por
-encima de la voz (su compra, su comida, ella), película de verdad encima (polvo, grano y una luz distinta en cada corte; el quemado, solo
-entre temas) y la clienta GRANDE y por detrás de ella. Sin la balanza de la v01.
+Línea nueva (Agus, 29 y 30/12), la misma del video 9: Amy siempre en el centro, zooms suaves hacia adentro y hacia afuera, tomas suyas por
+encima de la voz en las que se la ve a ELLA y con su color natural (nada de polvo, grano ni luces encima), sin silencios entre tomas, el
+quemado de película solo entre temas y la clienta GRANDE y por detrás de ella. Sin la balanza de la v01.
 Dos líneas que llenan la pared de punta a punta y pasan por detrás de ella cuentan la idea: el latido (lo que gasta tu cuerpo: late
 fuerte, se debilita con la dieta) y el peso (baja, vuelve y se pasa de donde empezó; con la dieta siguiente, otra vez)."""
 import sys, os, json, math, numpy as np, cv2
@@ -20,7 +20,7 @@ import amy_camara as C, amy_escena as E, amy_seguir as CARD, amy_reel as M
 from amy_reel import fr, FPS, W, H
 
 ARG = sys.argv[4:]; AQUI = os.path.dirname(os.path.abspath(__file__)); DAT = f"{AQUI}/video10_datos"; WB = f"{S}/v10/w"; OUT = f"{S}/out"; os.makedirs(OUT, exist_ok=True)
-SUYOS = {4040: "yogur ligero al carro", 5792: "espejo: marca bíceps y sonríe", 4032: "huevos en el carro casi vacío", 4055: "chocolate", 4058: "carro lleno", 2856: "bizcocho de frutos rojos", 8755: "espejo: terminó de entrenar"}
+SUYOS = {4061: "ella en el súper, con los carros", 4027: "ella entra con el carro", 5792: "espejo: marca bíceps y sonríe", 8755: "espejo: de perfil y de frente"}
 C.ESPEJO |= {f"IMG_{n}" for n in (5010, 5013, 5015, 5018, 5019)}             # grabados espejados: se dan vuelta. IMG_5020 no: así «de esto» señala a la izquierda y «a esto» a la derecha
 FU = {"light": f"{KIT}/fuentes/Montserrat-Light.ttf", "semibold": f"{KIT}/fuentes/Montserrat-SemiBold.ttf", "bold": f"{KIT}/fuentes/Montserrat-Bold.ttf"}
 V = M.Voz(f"{DAT}/palabras.json"); CA = M.Caras(f"{DAT}/caras.json"); T = V.t; FIN = V.fin
@@ -115,8 +115,8 @@ def peso(P, y0, claves, rot=None, exceso=None):
 # ================================================================ E1 · le pasa algo a tu metabolismo
 r10 = V.reloj("E1"); tDie, tA1, tMet, tNad = T("dieta", "E1") - 0.08, T("a", "E1") + 0.02, T("metabolismo", "E1"), T("nadie", "E1")
 habla("IMG_5010", 0, tDie, r10, "E1a", (0.0, 1.62, 700), (tDie, 2.05, 700, "lineal"))
-r40 = C.reloj_fijo(tDie, 0.22, 1.0); P40 = C.Pista.de_claves([(0.0, 1110, 1920), (0.3, 1150, 1950), (0.8, 1200, 2090), (1.3, 990, 2330), (1.8, 900, 2230), (2.4, 830, 2010)]).suave(10)
-suya("IMG_4040", tDie, tA1, r40, 1, "yogur", (tDie, 1.46, lambda t: P40(r40(t)), (540, 640)), (tA1, 1.62, lambda t: P40(r40(t)), (540, 640)))
+rD = C.reloj_fijo(tDie, 9.08, 1.0); PD = R.broll.ojos("IMG_4061", 15)      # su cara en el clip del súper: la cámara la acompaña
+suya("IMG_4061", tDie, tA1, rD, 1, "dieta", (tDie, 1.46, lambda t: PD(rD(t)), (540, 560)), (tA1, 1.62, lambda t: PD(rD(t)), (540, 575)))
 j1 = habla("IMG_5010", tA1, c2, r10, "E1c", (tA1, 1.95, 700), (tA1 + 0.95, 1.26, 735), (tNad + 0.10, 1.28, 735, "lineal"), (c2, 1.86, 700))
 R.recorte(j1, tA1, c2)
 R.graf(cu(tA1), c2, latidos([(tA1 - 0.02, [(tMet + 0.14, 1.0), (tNad + 0.05, 1.0)], []), (tA1 + 1.28, [(tA1 + 1.58, 1.0), (tA1 + 2.30, 0.9)], [])]), atras=True, mov=[]); R.ev(tMet + 0.14, "latido", db=-4); R.ev(tNad + 0.05, "latido", db=-6)
@@ -133,7 +133,7 @@ R.ev(L1, "latido"); R.ev(L2, "latido", db=-1)
 
 # ================================================================ E3 · comes poquito: se va el peso y se va el músculo
 r15 = V.reloj("E3"); tPie, tPer, tEmp, tCo3 = T("pierdes", "E3") - 0.04, T("pero", "E3") - 0.04, T("empieza", "E3"), T("con", "E3"); tY3 = T("tu", "E3") - 0.03
-suya("IMG_4032", c3, tPie, 0.86, 1.02, "carro vacio", (c3, 1.42, (1010, 2330)), (tPie, 1.12, (1060, 2200)))
+suya("IMG_8755", c3, tPie, 2.30, 1.0, "perfil", (c3, 1.62, (1050, 1610), (540, 500)), (tPie, 1.92, (1050, 1610), (540, 470)), lut=curva(16, 246, 0.98))
 habla("IMG_5015", tPie, tPer, r15, "E3b", (tPie, 2.05, 700), (tPer, 1.55, 715, "lineal"))
 r57 = C.tiempo_rampa(tPer, 7.86, [(tPer, 1.5), (tPer + 0.30, 1.1), (tPer + 0.55, 0.62), (tY3, 0.62)], tY3 + 0.5)      # levanta el brazo y se queda marcando justo en «músculo»
 suya("IMG_5792", tPer, tY3, r57, 1, "biceps", (tPer, 2.00, (985, 2040), (540, 760)), (tY3, 2.55, (965, 1985), (540, 740)), lut=BRUMA)
@@ -145,12 +145,11 @@ R.ev(L3, "latido", db=-3); R.ev(L4, "latido", db=-7); R.ev(L5, "latido", db=-12)
 # ================================================================ E4 · vuelves a comer: con más hambre y gastando menos
 r18 = V.reloj("E4"); tPor, tVue, tPe4, tY4, tGa4 = T("porque", "E4") - 0.03, T("vuelves", "E4") - 0.04, T("pero", "E4") - 0.03, T("y", "E4", 1) - 0.03, T("gasta", "E4"); tQP, tQ2 = corte("E4", 1), corte("E4", 2)
 tVas, tRec, tPerd, tInc, tMas = T("vas", "E4"), T("recuperar", "E4"), T("perdiste", "E4"), T("incluso", "E4"), T("más", "E4", 2)
-r55 = C.reloj_fijo(c4, 1.02, 0.87); P55 = C.Pista.de_claves([(0.9, 815, 3110), (1.1, 815, 3078), (1.3, 805, 3032), (1.5, 795, 2988), (1.75, 785, 2942), (1.95, 783, 2935)]).suave(8)      # el marrón liso de la tableta, entre el dibujo y la marca: ahí va la frase
-suya("IMG_4055", c4, tPor, r55, 1, "chocolate", (c4, 1.93, lambda t: P55(r55(t)), (540, 1206)), (tPor, 2.14, lambda t: P55(r55(t)), (540, 1206)))
+r61 = C.reloj_fijo(c4, 16.42, 1.0); suya("IMG_4061", c4, tPor, r61, 1, "carros", (c4, 1.50, lambda t: PD(r61(t)), (540, 500)), (tPor, 1.76, lambda t: PD(r61(t)), (540, 500)))
 habla("IMG_5018", tPor, tVue, r18, "E4a", (tPor, 1.52, 715), (tVue, 2.10, 690))
-suya("IMG_4058", tVue, tPe4, 0.18, 1.0, "carro lleno", (tVue, 1.34, (1080, 1500)), (tPe4, 1.06, (1080, 1880)))
-suya("IMG_2856", tPe4, tY4, 0.45, 1.15, "bizcocho", (tPe4, 1.34, (1130, 2350), (540, 830)), (tY4, 1.66, (1140, 2380), (540, 800)))
-j4 = habla("IMG_5018", tY4, tQP, r18, "E4b", (tY4, 1.95, 700), (tY4 + 0.90, 1.32, 735), (tQP, 1.40, 730, "lineal"))
+r27 = C.reloj_fijo(tVue, 0.70, 1.2); P27 = C.Pista.de_claves([(0.4, 972, 2050), (1.1, 972, 2050), (1.4, 1000, 2050), (1.7, 940, 2060), (2.0, 835, 2070), (2.4, 720, 2080), (2.7, 660, 2100)]).suave(12)
+suya("IMG_4027", tVue, tPe4, r27, 1, "vuelve", (tVue, 1.62, lambda t: P27(r27(t)), (540, 900)), (tPe4, 1.90, lambda t: P27(r27(t)), (540, 900)))
+j4 = habla("IMG_5018", tPe4, tQP, r18, "E4b", (tPe4, 1.62, 710), (tY4 - 0.10, 1.90, 700, "lineal"), (tY4 + 0.80, 1.32, 735), (tQP, 1.40, 730, "lineal"))
 habla("IMG_5018", tQP, tQ2, r18, "E4c", (tQP, 2.20, 690), (tQ2, 2.44, 690, "lineal"))
 j5 = habla("IMG_5018", tQ2, c5, r18, "E4d", (tQ2, 1.32, 760), (tPerd, 1.36, 755, "lineal"), (c5, 1.52, 740))
 R.recorte(j4, tY4, tQP); R.recorte(j5, tQ2, c5)
@@ -161,7 +160,7 @@ R.graf(tQ2, c5, peso(P1, Y1, [(tQ2 + 0.02, -40), (tVas + 0.22, 300), (tRec + 0.0
 # ================================================================ E5 · otra dieta
 r19 = V.reloj("E5"); tOt, tRest, tLa5, tAnt5 = T("otra", "E5") - 0.05, T("restrictiva", "E5") - 0.03, T("la", "E5"), T("anterior", "E5")
 habla("IMG_5019", c5, tOt, r19, "E5a", (c5, 1.96, 700), (tOt, 1.62, 715, "lineal"))
-r41 = C.reloj_fijo(tOt, 1.42, 1.0); suya("IMG_4040", tOt, tRest, r41, 1, "pina", (tOt, 1.22, (1120, 1980), (540, 830)), (tRest, 1.40, (1090, 1900), (540, 800)))
+r41 = C.reloj_fijo(tOt, 10.12, 1.0); suya("IMG_4061", tOt, tRest, r41, 1, "otra dieta", (tOt, 1.66, lambda t: PD(r41(t)), (540, 600)), (tRest, 1.94, lambda t: PD(r41(t)), (540, 640)))
 j6 = habla("IMG_5019", tRest, c6, r19, "E5c", (tRest, 1.42, 730), (tRest + 0.80, 1.12, 770), (c6, 1.16, 770, "lineal")); R.recorte(j6, tRest, c6)
 P2, Y2 = [(-60, 452), (20, 470), (95, 560), (170, 610), (250, 545), (320, 400), (395, 318), (470, 372), (545, 560), (640, 800), (725, 850), (810, 700), (890, 430), (975, 215), (1130, 120)], 470
 R.graf(tRest, c6, peso(P2, Y2, [(tRest - 0.40, 200), (tRest + 0.06, 396), (tRest + 0.46, 640), (tLa5 + 0.02, 760), (tAnt5 + 0.36, 1066)], ("tu peso", 74, 392, tRest + 0.44), [(283, 508, tRest - 0.4), (878, 1200, tAnt5 + 0.12)]), atras=True, par=1.0, ref=c6 - 0.1, mov=[])
@@ -220,31 +219,17 @@ suya("IMG_8755", tG0, tG1, r87, 1, "espejo", (tG0, 1.72, lambda t: P87(r87(t)), 
 habla("IMG_5020", tG1, fin, r20c, "E6d", (tG1, 1.82, 700), (fin, 1.46, 730)); _av = cv2.imread(f"{S}/v1/avatar.png")
 R.graf(F_SEG / FPS, fin + 1, lambda x, t: CARD.dibujar(x.img, x.f - F_SEG, _av, cy=1490), ctx=True, z=99); R.G[-1]["tarjeta"] = True; R.ev(F_SEG / FPS, "seguir"); R.ev((F_SEG + CARD.TAP) / FPS, "toque")
 
-# ================================================================ película: los film overlays de NXT
-# Sobre sus tomas van polvo, rayas y grano; de toma a toma, una luz que se filtra por un borde y tiene su punto más fuerte justo en el corte. Ella hablando queda limpia.
-for a, b, n in ((tDie, tA1, 0), (tSim, tQue, 40), (c3, tPie, 85), (tPer, tY3, 130), (c4, tPor, 165), (tVue, tPe4, 20), (tPe4, tY4, 60), (tOt, tRest, 105), (tG0, tG1, 150)): R.textura(a, b, desde=n)
-DER, IZQ, TODO = (0.45, 0, 1, 1), (0, 0, 0.55, 1), (0, 0, 1, 1)      # del original apaisado: la mitad derecha, la izquierda o entero (con giro entra desde arriba o desde abajo)
-
-
-def destello(t, pico, antes, desp, zona=DER, k=0.92, **kw):
-    """Un pedazo de «35mm film burn» que llega a su pico en el corte t. Ninguno se repite."""
-    R.luz(t - antes, t + desp, "burn35mm.mp4", pico - antes, k, zona, **kw)
-
-
-destello(tDie, 0.74, 0.34, 0.36); destello(tSim, 5.96, 0.34, 0.32, espejo=True); destello(c3, 1.44, 0.20, 0.56, cabeza=True); destello(tPer, 2.41, 0.24, 0.22, espejo=True)
-destello(tVue, 3.02, 0.34, 0.36, espejo=True, cabeza=True); destello(tPe4, 5.45, 0.16, 0.30, TODO, giro=1); destello(tOt, 3.63, 0.18, 0.62, IZQ); destello(tG0, 0.74, 0.30, 0.34, espejo=True, cabeza=True)
-destello(tA1, 5.11, 0.13, 0.24); destello(tPie, 2.66, 0.10, 0.20, espejo=True); destello(tY4, 1.72, 0.12, 0.32, TODO, giro=-1); destello(c5, 6.07, 0.14, 0.24, cabeza=True); destello(qa, 0.70, 0.02, 0.44, TODO, giro=-1, k=0.85, entra=0.02)      # nace en el corte: nunca encima de la foto de la clienta
-
-# ================================================================ film entre temas (los cuatro son distintos)
-for t, n, g, esp in ((c2, 4, -1, False), (c4, 3, -1, True), (c6, 1, 1, True), (qb, 2, -1, True)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")
+# ================================================================ film: solo entre dos tomas de ella hablando
+# Los clips suyos van con su color, sin nada encima: ni polvo, ni grano, ni luces (Agus, 30/12: «se ven con un filtro de cine, sacalo»).
+for t, n, g, esp in ((c2, 4, -1, False), (c6, 1, 1, True), (qb, 2, -1, True)): R.film(t, n, g, esp); R.ev(t - 0.10, "aire")
 
 # ================================================================ subtítulos
 CL = {"claro": True}
 R.frases(["cada vez que", ("haces dieta", CL), ("le pasa algo a | ~tu metabolismo", CL), "que nadie", "te está contando",
           "tu cuerpo | *gasta energía", "simplemente", "por estar viva", "que tu corazón lata", "respirar", "etc.",
           ("cuando comes | ~poquito", CL), "pierdes peso, sí", ("pero también pierdes | *músculo", {"hasta": tY3}), "[y]", "tu cuerpo empieza", "a funcionar | ~con menos",
-          ("entonces dejas la dieta", CL), "porque eso no lo | ~aguanta nadie", ("vuelves a comer | *como antes", CL), ("pero ahora con | ~más hambre", CL), "y con un cuerpo", "que | *gasta menos", "¿y qué pasa?", "que vas a recuperar", "todo lo que perdiste", "e | *incluso más",
-          "¿y qué haces tú?", ("~otra dieta", CL), ("aún más | ~restrictiva", CL), "que la anterior",
+          ("entonces dejas la dieta", CL), "porque eso no lo | ~aguanta nadie", ("vuelves a comer | *como antes", CL), "pero ahora con | ~más hambre", "y con un cuerpo", "que | *gasta menos", "¿y qué pasa?", "que vas a recuperar", "todo lo que perdiste", "e | *incluso más",
+          "¿y qué haces tú?", ("~otra dieta", CL), "aún más | ~restrictiva", "que la anterior",
           "[a yandy]", "le pasaba exactamente", "lo mismo", "conseguimos pasar", "de esto", "a esto", "[en 4 meses]", "sin un | *efecto rebote", "~sígueme", "y te cuento", "cómo lograrlo", "tú también"])
 R.aclarar_ev(0.34)
 

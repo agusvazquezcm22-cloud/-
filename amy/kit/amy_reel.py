@@ -40,11 +40,18 @@ class Voz:
     def t(self, w, e=None, n=1): return self._b(w, e, n)["s"]
     def fin(self, w, e=None, n=1): return self._b(w, e, n)["e"]
     def corte(self, e): return next(p["t0"] for p in self.pz if p["e"] == e) + XF / 2          # mitad del fundido de la voz
-    def pieza(self, e, n): return [p for p in self.pz if p["e"] == e][n]
+    def _grupos(self, e):
+        """Piezas de la escena e; una pausa interna recortada («sub») va con la pieza anterior y no corre los números."""
+        g = []
+        for p in self.pz:
+            if p["e"] == e: (g[-1].append(p) if p.get("sub") and g else g.append([p]))
+        return g
+
+    def pieza(self, e, n): return self._grupos(e)[n][0]
 
     def reloj(self, e, desde=0, hasta=None, holgura=0.05):
         """Reloj de imagen de las piezas [desde:hasta) de la escena e (mismo crudo), con las pausas comprimidas sin salto."""
-        ps = [p for p in self.pz if p["e"] == e][desde:hasta]; return C.reloj_bloques([(p["t0"], p["t1"], p["src0"], p["m0"], p["m1"]) for p in ps], holgura)
+        ps = [p for g in self._grupos(e)[desde:hasta] for p in g]; return C.reloj_bloques([(p["t0"], p["t1"], p["src0"], p["m0"], p["m1"]) for p in ps], holgura)
 
 
 class Caras:
