@@ -279,13 +279,14 @@ def hdr_a_sdr(path):
 class Clip:
     """Video a pantalla completa (cover), lectura secuencial. Las tomas HDR (HLG/PQ) se pasan a SDR con `hdr_a_sdr`."""
 
-    def __init__(self, path, ss=0.0, ancla=0.5, vel=1.0, subir=0, encaje=None, entero=None, recorte=None):
+    def __init__(self, path, ss=0.0, ancla=0.5, vel=1.0, subir=0, encaje=None, entero=None, recorte=None, correr=0, achicar=None):
+        # achicar=(escala, y): la escena entera mas chica, desde y px, para que un rotulo o un cartel suyo entre en la zona segura; alrededor sigue el color de sus bordes (fondos lisos: escenas 3D, capturas).
         # subir=px: corre el video hacia arriba (su texto queda sobre Gabriel).  encaje=(escala, y): el video entero, mas chico,
         # sobre su propia version desenfocada (portada: deja lugar arriba para el titulo sin tapar el anuncio).
         # entero=y: el video ENTERO a todo el ancho (no 9:16: cuadrado, 4:5, apaisado) desde y px, sobre su version desenfocada,
         # para no cortarle el texto de los costados.  recorte=(w, h, x, y): recorta el original antes (franjas negras, una zona).
         self.path, self.ss, self.ancla, self.vel, self.subir, self.encaje = path, ss, ancla, vel, subir, encaje
-        self.entero, self.recorte = entero, recorte
+        self.entero, self.recorte, self.correr, self.achicar = entero, recorte, correr, achicar
         self.p = None; self.n = -1; self.last = None
 
     def _cmd(self, ss, n=None):
@@ -314,15 +315,28 @@ class Clip:
         return self._subido(self.last.copy()), None
 
     def _subido(self, fr):
+        if self.achicar:
+            e, y = self.achicar; w, h = int(W * e), int(H * e); x = (W - w) // 2; fr = fr.copy(); fr[-4:] = fr[-5]; ch = cv2.resize(fr, (w, h), interpolation=cv2.INTER_AREA)
+            g = cv2.copyMakeBorder(ch, y, max(0, H - h - y), x, W - w - x, cv2.BORDER_REPLICATE)[:H].astype(np.float32); b = cv2.GaussianBlur(g, (0, 0), 26); n = 46
+            mx = np.clip(np.minimum(np.arange(W) - x, x + w - 1 - np.arange(W)) / n, 0, 1); my = np.clip((np.arange(H) - y) / n, 0, 1); m = (mx[None, :] * my[:, None])[:, :, None]
+            return np.ascontiguousarray(np.clip(g * m + b * (1 - m), 0, 255).astype(np.uint8))
         if self.encaje:
             k, y = self.encaje; w, h = int(W * k), int(H * k)
             ch = cv2.resize(fr, (w, h), interpolation=cv2.INTER_AREA)
             fondo = (cv2.GaussianBlur(fr, (0, 0), 42).astype(np.float32) * 0.62).astype(np.uint8)
             x = (W - w) // 2; h2 = min(h, H - y); fondo[y:y + h2, x:x + w] = ch[:h2]
             return fondo
+        if self.correr:                           # correr=px: a la derecha (o negativo, a la izquierda), para que una etiqueta pegada al borde entre en el margen de 65 px; el hueco sigue con el color del borde
+            d = abs(self.correr); z = fr if self.correr > 0 else fr[:, ::-1]; t = cv2.GaussianBlur(np.repeat(z[:, 2:10].astype(np.float32).mean(1, keepdims=True), 3, 1), (0, 0), 12)[:, 1:2]
+            g = np.concatenate([np.repeat(t, d, 1), z[:, :W - d].astype(np.float32)], 1); m = np.clip(np.linspace(1.5, 0, 70), 0, 1)[None, :, None]; y = max(0, d - 25); g[:, y:y + 70] = t * m + g[:, y:y + 70] * (1 - m)
+            g = np.clip(g, 0, 255).astype(np.uint8); fr = np.ascontiguousarray(g if self.correr > 0 else g[:, ::-1])
         if not self.subir: return fr
-        g = cv2.copyMakeBorder(fr, 0, self.subir, 0, 0, cv2.BORDER_REFLECT)[self.subir:self.subir + H]
-        g[H - self.subir:] = cv2.GaussianBlur(g[H - self.subir:], (0, 0), 28)
+        if self.subir < 0:                        # subir NEGATIVO = bajar el video (lo que estaba muy arriba entra en la zona segura): arriba sigue el color de su primer renglon, sin copiar lo que se ve abajo
+            d = -self.subir; t = cv2.GaussianBlur(np.repeat(fr[2:14].astype(np.float32).mean(0, keepdims=True), 3, 0), (0, 0), 22)[1:2]; g = np.concatenate([np.repeat(t, d, 0), fr[:H - d].astype(np.float32)]); n = min(110, d + 40)
+            m = np.clip(np.linspace(1.35, 0, n), 0, 1)[:, None, None]; y = d - 20 if d > 20 else 0; g[y:y + n] = t * m + g[y:y + n] * (1 - m); return np.ascontiguousarray(np.clip(g, 0, 255).astype(np.uint8))
+        fr = fr.copy(); fr[-5:] = fr[-6]          # el ultimo renglon de muchos anuncios es mas oscuro: se veia como una linea finita en la union (79 v02)
+        g = cv2.copyMakeBorder(fr, 0, self.subir, 0, 0, cv2.BORDER_REFLECT)[self.subir:self.subir + H]; y = H - self.subir
+        b = cv2.GaussianBlur(g[y:], (0, 0), 28).astype(np.float32); n = min(56, self.subir); m = np.linspace(0, 1, n)[:, None, None]; b[:n] = b[:n] * m + g[y:y + n] * (1 - m); g[y:] = b          # union fundida, sin corte
         return np.ascontiguousarray(g)
 
     def cerrar(self):

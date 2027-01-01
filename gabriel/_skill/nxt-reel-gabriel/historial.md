@@ -2,6 +2,21 @@
 
 Se actualiza cada vez que se termina una versión o una tanda de correcciones. Lo más nuevo arriba.
 
+## 2026-12-31 · Correcciones de Gabriel en la web, 72–79 → v02 (86 notas)
+Agus: "los que hay para hacerle feedback, apliquemos las correcciones tal cual quiere. Y una vez terminen, hacé un chequeo de que todo esté bien, como el chequeo que hago yo, y subilo directo al drive. Quiero confiar en vos en eso". Y sobre el cierre: "el coso de seguirlo o el final del CTA… va a topar con la zona segura, corregí eso".
+Ninguno de los seis v01 venía aprobado. La nota general fue la misma en todos: más dopamínico, cortes de 1,5 s, más marca y nada que no tenga que ver.
+- **72 v02** (7 notas), 56,57 s, 79 tomas. Los reels oficiales de Eight Sleep en todo el video, con el logo tapado hasta el nombre. Fuera el botón del auto, el humo, el restaurante y la cámara. El mueble PLAN B aparece una sola vez. «Variaciones» = mosaico de nueve reels distintos de la marca (`muro72.py`; a uno se le dejó afuera una frase grosera).
+- **73 v02** (9 notas), 64,70 s, 73 tomas. «Este abogado» = foto real del fundador. Los 340 millones, con el contador encima de tres videos de la marca. El reto del periodista: la nota real de Entrepreneur con la frase marcada. Cierre todo de Halo Top (`tarros73.py`).
+- **74 v02** (12 notas), 67,47 s, 89 tomas. Gatorade con sus anuncios reales; gente frustrada y una que rechaza la muestra; la oferta se mueve (`pocari74.py`). Desde el nombre, todo video o foto oficial.
+- **75 v02** (15 notas), 73,80 s, 92 tomas. Foto real del fundador las tres veces y su frase en TIME. Billetera vacía, despidos, pandemia y gimnasio lleno. Sin faro, binoculares, hielo ni montaña rusa (`bicis75.py`).
+- **78 v02** (18 notas), 76,90 s, 82 tomas. Portada nueva con los videos de la marca; Netflix con su logo; la escalera una vez, con algo real en cada escalón; prueba social siempre con la marca.
+- **79 v02** (25 notas), 76,67 s, 93 tomas. Foto real del fundador; las aguas que vendió (smartwater, vitaminwater); Gatorade y Coca-Cola con sus videos; Kobe las dos veces que lo nombra; cierre con el producto.
+- **Zona segura, en dos pasadas.** La primera bajó las tarjetas del llamado (`cy=1180`). La segunda, mirando un cuadro entero por toma del mp4 final con la línea de y 270, encontró unos 20 carteles más (1 %, CANCELADA, OFERTA, 120 yenes, la claqueta de la colecta, los escalones, la nota de Entrepreneur, las etiquetas de sabores…). Se rehicieron solo esas tomas con `parche.py`.
+- **Control final de los seis**: duración exacta, −14,1 / −14,2 LUFS, pico −1,5 dBFS, sin rayas, sin tomas repetidas, ninguna de más de 1,65 s. El 74 y el 75 pasaban de 100 MB y se achicaron a 96 (SSIM 0,991 y 0,993).
+- **Entrega**: completos en el repo privado (`gabriel_72-79/completos/GABRIEL_NN_v02.mp4`) y pedido a la Mac para dejarlos en su Drive (`subir_al_drive.sh`), por chat nuevo. La web sigue mostrando los v01.
+- **Lo que no se pudo**: fotos de Fortune y Fox Business, y más anuncios de la Biblioteca de Meta (cortó el acceso y no se insistió). La segunda foto que parecía del fundador de BodyArmor no se pudo confirmar y no se usó.
+- **Tomas de banco ya usadas en esta tanda** (no repetir en los próximos): están en los `clipsNN.sh` y en los `reproducibles.txt` del material guardado.
+
 ## 2026-12-30 · Tanda 72–79 (v01): 72, 73, 74, 75, 78 y 79
 Agus: "terminá todos y me los pasás y vemos si hay que ajustar algo, si no te doy el ok para mandarlos a la web". Gabriel subió los crudos de 72 a 75, 78 y 79; el 76 y el 77 todavía no. El 69 (v02), el 70 y el 71 los aprobó en la web el mismo día, sin una sola nota: ese es el nivel a sostener.
 Los seis salieron del material juntado antes de los crudos (entrada de abajo): transcribir → corregir la transcripción → lista de cortes → 3D con los tiempos reales → config → hojas → control → sonido → entrega.

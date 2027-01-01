@@ -243,11 +243,12 @@ def _check(d, cx, cy, r, color):
     d.line([(cx - r, cy), (cx - r * 0.3, cy + r * 0.7), (cx + r, cy - r * 0.7)], fill=color, width=max(3, int(r * 0.42)), joint='curve')
 
 
-def tarjeta_seguir(t0=0.0, cy=470, toque=0.72, nombre='Gabriel Monsalve', usuario='@gabriel.growthp'):
+def tarjeta_seguir(t0=0.0, cy=470, toque=0.72, esc=1.0, nombre='Gabriel Monsalve', usuario='@gabriel.growthp'):
     """Tarjeta de perfil (sin logo de Instagram, sin cursor): pildora blanca, avatar redondo con aro verde, nombre + verificado,
     @usuario y boton verde "Seguir". Entra subiendo 26 px con fundido de 0,18 s; a los `toque` s hay un toque (onda blanca, el boton se hunde)
     y pasa a "✓ Siguiendo" gris. Queda hasta el final de la toma. Uso: toma(..., GAB, tarjeta_seguir(t0=0.1))."""
     Wc, Hc, R = 900, 170, 85
+    cy = min(1500, max(cy, 276 + Hc * esc / 2))            # zona segura (Agus, 31-12): nunca arriba de y 270; el lugar bueno es cy=1180, esc=.89 (entre el subtitulo y la cabeza de Gabriel)
     def f(pil, tl, T):
         t = tl - t0
         if t < 0: return
@@ -284,9 +285,10 @@ def tarjeta_seguir(t0=0.0, cy=470, toque=0.72, nombre='Gabriel Monsalve', usuari
             ImageDraw.Draw(onda).ellipse((cxb - rr, cyb - rr, cxb + rr, cyb + rr), outline=(255, 255, 255, int(230 * (1 - p))), width=8)
             capa.alpha_composite(onda)
         if a < 1: capa.putalpha(capa.getchannel('A').point(lambda v: int(v * a)))
+        if esc != 1: capa = capa.resize((round(capa.width * esc), round(capa.height * esc)), Image.LANCZOS)
         px, py = (W - capa.width) // 2, int(cy - capa.height / 2 + dy)
         pil.paste(capa, (px, py), capa)
-    f.caja_titulo = ((W - Wc) / 2, cy - Hc / 2, (W + Wc) / 2, cy + Hc / 2)
+    f.caja_titulo = ((W - Wc * esc) / 2, cy - Hc * esc / 2, (W + Wc * esc) / 2, cy + Hc * esc / 2)
     return f
 
 
@@ -372,6 +374,7 @@ def tarjeta_agenda(t0=0.0, cy=470, toque=1.2, titulo='Agenda tu auditoría', sub
     subiendo 26 px con fundido de 0,18 s; en `toque` hay una onda blanca, el boton se hunde y pasa a "✓ `hecho_txt`" gris
     y el calendario se vuelve un check verde. Sonidos: `bop` al entrar y `clic(…, CUR, …)` en el toque."""
     Wc, Hc, R = 900, 170, 85
+    cy = min(1500, max(cy, 276 + Hc / 2))                  # zona segura: nunca arriba de y 270
     def f(pil, tl, T):
         t = tl - t0
         if t < 0: return

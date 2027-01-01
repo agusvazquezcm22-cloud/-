@@ -1,0 +1,5 @@
+#!/bin/bash
+# achicar.sh NN vNN MB : lleva la entrega a MB (2 pasadas) para que pase por GitHub (<100 MiB); el original queda en v<NN>/salida
+S=${GAB_SP:-/tmp/claude-0/s/362676770452/scratchpad}; REPO=${GAB_REPO:-/home/user/-/gabriel}; n=$1; v=$2; MB=${3:-96}; I=$S/v$n/salida/GABRIEL_${n}_$v.mp4; O=$REPO/entregas/GABRIEL_${n}_$v.mp4; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $I)
+K=$(python3 -c "print(int($MB*8e3/$D-330))"); cd $S/v$n/salida || exit 1; C="-c:v libx264 -preset slow -b:v ${K}k -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -threads 3 -passlogfile p2_$v"
+nice -n 5 ffmpeg -v error -y -i $I $C -pass 1 -an -f null /dev/null && nice -n 5 ffmpeg -v error -y -i $I $C -pass 2 -c:a copy -movflags +faststart $S/v$n/salida/chico_$v.mp4 && cp $S/v$n/salida/chico_$v.mp4 $O && ls -la $O && ffmpeg -v error -i $I -i $O -lavfi "[0:v][1:v]ssim=stats_file=-" -f null - 2>/dev/null | awk '{split($NF,a,"[()]"); for(i=1;i<=NF;i++) if($i ~ /^All:/){split($i,b,":"); s+=b[2]; if(m==""||b[2]<m)m=b[2]; c++}} END{print "ssim medio",s/c,"minimo",m,"cuadros",c}'; echo ACHICADO

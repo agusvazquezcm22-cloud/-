@@ -60,3 +60,14 @@ fuentes Inter Display y Noto Color Emoji.
   `reproducibles.txt` los clips del banco que rehace `rearmar.py`. Va al repo privado de entregas (`material_72-79/NN`); cómo volver a armar todo está en su `RESTAURAR.md`. `--listar` muestra la lista sin copiar; `--todo` guarda también los clips del banco (así se guardó esta tanda: 130 MB más y no hay que volver a bajar nada). `guardar_carpeta.py <destino> <rutas>`: lo mismo para un video que todavía no tiene crudo ni config.
 - `ejemplos/gabriel72_v01.py` a `gabriel79_v01.py` y sus `sonidoNN_v01.py`: listas de tomas completas de la tanda, todas con la misma estructura. La más ordenada para copiar: `gabriel79_v01.py`.
 - `estudio3d/escenas/cifra.js`: el contador de dinero sobre cualquier video (cartel claro, etiqueta chica arriba, recuadro rojo dibujado al llegar). `mas75.js`, `mas78.js`, `monte79.js`, `uno79.js`: objetos de esta tanda.
+
+## Agregado en las correcciones 72–79 (2026-12-31)
+- `material/correcciones/`: aplicar una tanda de notas y revisar el video final. Carpeta de trabajo en la variable `GAB_SP`, repo de ediciones en `GAB_REPO`.
+  `todo.py salida video.mp4 tiempos.txt [cols ancho por_hoja]` (un cuadro entero por toma del mp4 final, con la línea de la zona segura en y 270 y los márgenes), `zona.py` (solo la franja de arriba),
+  `revisar_edit.py config.py` (cuántas tomas, la más larga, las de más de 1,5 s y la línea `TS` con el medio de cada toma: esa lista es el `tiempos.txt`), `hojas.sh NN v02 <prefijo ABSOLUTO> t1,t2,… cols ancho por_hoja` (vista previa),
+  `parche.py config.py mudo.mp4 final.mp4 salida.mp4 id1,id2` (rehace solo esas tomas y cose el resto sin recomprimir), `entregar2.sh NN v02 DUR`, `achicar.sh NN v02 97` (para el límite de 100 MB),
+  `lineas.py video.mp4 config.py` (rayas donde termina una imagen), `probar_fuentes.py` (que cada clip exista y alcance), `planos.py` / `planos_de.py` / `tira.py` / `rejilla.py` / `ver_t.py` (elegir planos de los anuncios de una marca y medir dónde está su logo), `nitido.sh` (recorte de una fuente de 720p).
+- `render_verde.py` · `Clip` acepta `subir` negativo (baja la imagen), `correr=±px` y `achicar=(escala, y)`. `verde_ayudas.py` · las tarjetas del llamado tienen `esc` y no suben de la zona segura.
+- `material/banco/`: `marcas.py` (videos y fotos de una marca con zonas desenfocadas que siguen al logo), `sobre2.py` (`cartel`, `globos`, `logos`, `titulo`, `palabra` encima de un video), `pantalla.py`.
+- `material/ejemplos/`: `clips72.sh`, `clips74.sh`, `clips75.sh`, `muro72.py` (mosaico que se abre), `tarros73.py`, `bicis75.py`, `pocari74.py`, `colecta.py`, `netflix.py`, `pantallas7X.py`.
+- `ejemplos/gabriel72_v02.py` … `gabriel79_v02.py` y sus sonidos: las listas corregidas. Son la base para el próximo video.
